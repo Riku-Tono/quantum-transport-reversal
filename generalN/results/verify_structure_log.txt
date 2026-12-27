@@ -1,0 +1,16 @@
+[T1 ] random Hermitian networks (N=2..8, complex couplings, random Gamma_i): max |1/Phi - N/kappa - TrX| * Phi = 1.9e-14
+[T1'] 1/Phi - N/kappa depends on (r,kappa) only through x = r + kappa/Gamma: max rel. deviation = 2.5e-13
+[L2 ] T(J,d) = T(-J,-d): max rel. deviation = 0.0e+00;  nearest-neighbour chain T_+ = T_-: 0.0e+00
+[T3 ] Gamma^3 DeltaPhi/(d J^3) at Gamma = 1e2, 1e3, 1e4 (full model, kappa = 0.7, d = 0.4)  vs  F_N(r) = -c/t0^2
+      N=3  r=1.0  beta=1.0: +1.813977 +1.980302 +1.998019  ->  F = +2.000000
+      N=4  r=2.0  beta=1.0: +0.452876 +0.480615 +0.483490  ->  F = +0.483810
+      N=6  r=5.0  beta=1.0: -0.047114 -0.048169 -0.048273  ->  F = -0.048285
+      N=10 r=3.0  beta=1.0: +0.287046 +0.297830 +0.298923  ->  F = +0.299045
+      N=14 r=20.0 beta=1.0: +0.003905 +0.003971 +0.003974  ->  F = +0.003975
+      N=5  r=1.0  beta=2.0: +0.391415 +0.408577 +0.410323  ->  F = +0.410517
+      N=7  r=4.0  beta=0.5: +0.469640 +0.499177 +0.502237  ->  F = +0.502579
+[L2'] R(Gamma) = Gamma*(T_+ - T_-)*J/d - c(x):  R(G)/R(2G) should be 4 (only even powers of 1/Gamma)
+      N=3 x=1.0 a=0.5: ratios 3.9982, 3.9996
+      N=4 x=3.0 a=2.0: ratios 3.9452, 3.9863
+      N=6 x=2.0 a=1.0: ratios 4.0118, 4.0030
+      N=9 x=8.0 a=0.3: ratios 3.9974, 3.9994

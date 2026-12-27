@@ -1,0 +1,99 @@
+# assembled from separate single-threaded runs: `python finite_gamma.py a b c`, `c=13`, `d e f`, `g`, `h`
+(a) EXACT counterexample (Fractions, full Lindblad):  N=4, beta=1, J=1, d=3, kappa=1/20, r=33/10
+    x_c(4) is the unique positive root of 4935x^5+13600x^4-30456x^3-148618x^2-181071x-71830;
+    quintic(33/10) = 3237452251/20000 > 0  and quintic(3) = -474112 < 0  ->  3 < x_c(4) < 33/10 = r
+    Gamma= 1/100: DeltaPhi = -3.391825e-04 (exact sign -; Phi_+=6.234616e-04; float64 Lindblad check -3.392e-04; numerator has 64 digits)
+    Gamma=  15/2: DeltaPhi = +7.653280e-07 (exact sign +; Phi_+=9.583741e-03; float64 Lindblad check +7.653e-07; numerator has 39 digits)
+    Gamma= 10000: DeltaPhi = -2.632016e-14 (exact sign -; Phi_+=3.502965e-05; float64 Lindblad check -2.632e-14; numerator has 94 digits)
+    => signs (-,+,-): TWO reversals although r > x_c(4).  'r >= r_c implies downhill for all Gamma' is false for N=4.
+    [0s]
+(b) overshoot coefficient C_N(a) = lim Gamma^2 (h - x_c)/J^2 = alpha_N + beta_N a^2   (h = zero curve of DeltaPhi in the (Gamma,x) plane)
+    N    x_c          alpha_N      beta_N      check a=1 (pred / direct)     overshoot (C>0) for
+    3    2.91501138      -1.28667    -0.70501   -1.99168 / -1.99168        never
+    4    3.23746776      -1.28009    +1.49663   +0.21654 / +0.21654        a > 0.9248
+    5    3.58734637      +0.39191    +5.17523   +5.56714 / +5.56715        all a
+    6    3.98939157      +2.88985    +9.87183   +12.76168 / +12.76170        all a
+    7    4.47482654      +5.67926   +14.21503   +19.89429 / +19.89434        all a
+    8    5.09200991      +7.99823   +14.52098   +22.51922 / +22.51928        all a
+    9    5.92836683      +8.05590    +0.53838   +8.59427 / +8.59414        all a
+    10   7.16899447      +0.34506   -60.20752   -59.86246 / -59.86388        a < 0.0757
+    11   9.30421404     -37.78346  -300.76146   -338.54491 / -338.55479        never
+    12   14.30340785   -268.75585 -1664.04686   -1932.80271 / -1932.90632        never
+    13   56.92344791  -12430.81180 -71107.60457   -83538.41637 / -83565.34974        never
+    [6s]
+(c) x_sup(a) = sup_Gamma h(Gamma)  (kappa -> 0 limit of the true boundary),  kappa_c = sup_Gamma Gamma (h - x_c),
+    and r_true for the parameters of Lawrence-Wang-Segal (J=0.1, kappa=0.1, N*d=1  ->  a=10/N, kappa/J=1)
+    N=3   x_c=2.915011   | a=0.1 : x_sup=2.91501@G=inf, kappa_c=0 | a=1.0 : x_sup=2.91501@G=inf, kappa_c=0 | a=10.0: x_sup=2.91501@G=inf, kappa_c=0 | paper params a=3.333: r_true=x_c (escape to infinity)
+    N=4   x_c=3.237468   | a=0.1 : x_sup=3.23747@G=inf, kappa_c=0 | a=1.0 : x_sup=3.23863@G=9.54, kappa_c=0.0121 | a=10.0: x_sup=3.35778@G=21.4, kappa_c=2.97 | paper params a=2.500: r_true=x_c (escape to infinity)
+    N=5   x_c=3.587346   | a=0.1 : x_sup=3.59517@G=5.22, kappa_c=0.0446 | a=1.0 : x_sup=3.74048@G=3.56, kappa_c=0.63 | a=10.0: x_sup=3.97696@G=19, kappa_c=9.14 | paper params a=2.000: r_true=3.68704 (fold at Gamma/J=5.8)
+    N=6   x_c=3.989392   | a=0.1 : x_sup=4.12997@G=2.92, kappa_c=0.465 | a=1.0 : x_sup=4.31767@G=3.31, kappa_c=1.32 | a=10.0: x_sup=4.58062@G=19.3, kappa_c=14.6 | paper params a=1.667: r_true=4.21698 (fold at Gamma/J=4.94)
+    N=7   x_c=4.474827   | a=0.1 : x_sup=4.76264@G=2.66, kappa_c=0.889 | a=1.0 : x_sup=4.91376@G=3.34, kappa_c=1.84 | a=10.0: x_sup=5.15918@G=20.3, kappa_c=18.4 | paper params a=1.429: r_true=4.75835 (fold at Gamma/J=4.68)
+    N=8   x_c=5.092010   | a=0.1 : x_sup=5.45719@G=2.65, kappa_c=1.15 | a=1.0 : x_sup=5.52181@G=3.55, kappa_c=1.9 | a=10.0: x_sup=5.71861@G=21.9, kappa_c=17.8 | paper params a=1.250: r_true=5.32455 (fold at Gamma/J=4.77)
+    N=9   x_c=5.928367   | a=0.1 : x_sup=6.22363@G=2.88, kappa_c=1.01 | a=1.0 : x_sup=6.14936@G=4.01, kappa_c=1.03 | a=10.0: x_sup=6.26873@G=24.4, kappa_c=9.6 | paper params a=1.111: r_true=5.94507 (fold at Gamma/J=5.62)
+    N=10  x_c=7.168994   | a=0.1 : x_sup=7.16899@G=inf, kappa_c=0 | a=1.0 : x_sup=7.16899@G=inf, kappa_c=0 | a=10.0: x_sup=7.16899@G=inf, kappa_c=0 | paper params a=1.000: r_true=x_c (escape to infinity)
+    N=11  x_c=9.304214   | a=0.1 : x_sup=9.30421@G=inf, kappa_c=0 | a=1.0 : x_sup=9.30421@G=inf, kappa_c=0 | a=10.0: x_sup=9.30421@G=inf, kappa_c=0 | paper params a=0.909: r_true=x_c (escape to infinity)
+    N=12  x_c=14.303408  | a=0.1 : x_sup=14.30341@G=inf, kappa_c=0 | a=1.0 : x_sup=14.30341@G=inf, kappa_c=0 | a=10.0: x_sup=14.30341@G=inf, kappa_c=0 | paper params a=0.833: r_true=x_c (escape to infinity)
+    N=13  x_c=56.923448  | a=0.1 : x_sup=56.92345@G=inf, kappa_c=0 | a=1.0 : x_sup=56.92345@G=inf, kappa_c=0 | a=10.0: x_sup=56.92345@G=inf, kappa_c=0 | paper params a=0.769: r_true=x_c (escape to infinity)
+(d) crossings along the physical path  N=4, d/J=3.0, kappa/J=0.05   (x_c=3.237468)
+    r=3.0      : sign(G->0)=-1 sign(G->inf)=+1  #crossings=1  Gamma_*=['3.0785']
+    r=3.2      : sign(G->0)=-1 sign(G->inf)=+1  #crossings=1  Gamma_*=['4.1473']
+    r=3.2374   : sign(G->0)=-1 sign(G->inf)=+1  #crossings=1  Gamma_*=['4.49806']
+    r=3.24     : sign(G->0)=-1 sign(G->inf)=-1  #crossings=2  Gamma_*=['4.52678', '59.7419']
+    r=3.28     : sign(G->0)=-1 sign(G->inf)=-1  #crossings=2  Gamma_*=['5.09787', '14.5264']
+    r=3.3      : sign(G->0)=-1 sign(G->inf)=-1  #crossings=2  Gamma_*=['5.56859', '11.0901']
+    r=3.32     : sign(G->0)=-1 sign(G->inf)=-1  #crossings=2  Gamma_*=['6.66717', '8.13368']
+    r=3.325    : sign(G->0)=-1 sign(G->inf)=-1  #crossings=0  Gamma_*=[]
+    r=3.5      : sign(G->0)=-1 sign(G->inf)=-1  #crossings=0  Gamma_*=[]
+(d) crossings along the physical path  N=5, d/J=1.0, kappa/J=0.3   (x_c=3.587346)
+    r=3.0      : sign(G->0)=-1 sign(G->inf)=+1  #crossings=1  Gamma_*=['1.47149']
+    r=3.5      : sign(G->0)=-1 sign(G->inf)=+1  #crossings=1  Gamma_*=['2.25881']
+    r=3.577346 : sign(G->0)=-1 sign(G->inf)=+1  #crossings=1  Gamma_*=['2.58498']
+    r=3.584346 : sign(G->0)=-1 sign(G->inf)=+1  #crossings=3  Gamma_*=['2.62614', '23.6303', '75.4692']
+    r=3.586346 : sign(G->0)=-1 sign(G->inf)=+1  #crossings=3  Gamma_*=['2.63847', '18.9731', '280.018']
+    r=3.588346 : sign(G->0)=-1 sign(G->inf)=-1  #crossings=2  Gamma_*=['2.65108', '16.6242']
+    r=3.65     : sign(G->0)=-1 sign(G->inf)=-1  #crossings=2  Gamma_*=['3.35889', '5.33499']
+    r=3.69     : sign(G->0)=-1 sign(G->inf)=-1  #crossings=0  Gamma_*=[]
+    r=3.7      : sign(G->0)=-1 sign(G->inf)=-1  #crossings=0  Gamma_*=[]
+    r=3.75     : sign(G->0)=-1 sign(G->inf)=-1  #crossings=0  Gamma_*=[]
+    [1s]
+(e) fold point (tangency DeltaPhi = dDeltaPhi/dGamma = 0):  N=4, d/J=3.0, kappa/J=0.05
+    float64: Gamma_fold=7.32038529, r_true=3.3221292695   (x_c=3.2374677608)
+    40-digit check r = r_true-1e-06: max_Gamma D = 3.8335e-7 (two crossings near Gamma_fold)
+    40-digit check r = r_true+1e-06: max_Gamma D = -3.8335e-7 (no crossing near Gamma_fold)
+    [2s]
+(f) outermost crossing:  (x_c - r) Gamma_* / kappa   for  x_c - r = 1e-1 ... 1e-5   [n = total number of crossings]
+    N=3   d/J=1.0  kappa/J=1.0  : 1.169635(n=1)  1.019534(n=1)  1.001988(n=1)  1.000199(n=1)  1.000020(n=1)
+    N=4   d/J=0.3  kappa/J=1.0  : 1.104535(n=1)  1.011327(n=1)  1.001144(n=1)  1.000115(n=1)  1.000011(n=1)
+    N=4   d/J=3.0  kappa/J=0.05 : 7.437603(n=1)  0.878883(n=1)  0.089759(n=1)  0.008995(n=1)  0.948600(n=3)
+    N=5   d/J=1.0  kappa/J=0.3  : 0.739773(n=1)  0.086166(n=1)  0.933768(n=3)  0.993776(n=3)  0.999381(n=3)
+    N=6   d/J=1.0  kappa/J=2.0  : 0.423422(n=1)  0.967027(n=1)  0.996799(n=1)  0.999681(n=1)  0.999968(n=1)
+    N=8   d/J=0.5  kappa/J=1.0  : 0.233425(n=1)  0.866070(n=3)  0.988233(n=3)  0.998836(n=3)  0.999884(n=3)
+    N=12  d/J=0.2  kappa/J=1.0  : 6.268846(n=1)  2.397197(n=1)  1.265029(n=1)  1.032474(n=1)  1.003341(n=1)
+    N=13  d/J=1.0  kappa/J=0.5  : 183.152099(n=1)  58.317175(n=1)  18.791272(n=1)  6.303729(n=1)  2.395711(n=1)
+    [14s]
+(g) coherent limit Gamma = 0:  sign of <t>_- - <t>_+  (= sign DeltaPhi) on a 41 x 41 log grid  a, kappa in [1e-3, 1e3]
+    N=3  : downhill wins at 1681 points, uphill wins at 0 points; min |D|/T = 1.8e-03
+    N=4  : downhill wins at 1681 points, uphill wins at 0 points; min |D|/T = 4.3e-03
+    N=5  : downhill wins at 1681 points, uphill wins at 0 points; min |D|/T = 8.9e-03
+    N=6  : downhill wins at 1681 points, uphill wins at 0 points; min |D|/T = 9.0e-03
+    N=7  : downhill wins at 1681 points, uphill wins at 0 points; min |D|/T = 8.9e-03
+    N=8  : downhill wins at 1681 points, uphill wins at 0 points; min |D|/T = 8.7e-03
+    N=9  : downhill wins at 1681 points, uphill wins at 0 points; min |D|/T = 8.6e-03
+    N=10 : downhill wins at 1681 points, uphill wins at 0 points; min |D|/T = 8.5e-03
+    N=11 : downhill wins at 1681 points, uphill wins at 0 points; min |D|/T = 8.4e-03
+    N=12 : downhill wins at 1681 points, uphill wins at 0 points; min |D|/T = 8.3e-03
+    N=13 : downhill wins at 1681 points, uphill wins at 0 points; min |D|/T = 8.2e-03
+    N=14 : downhill wins at 1681 points, uphill wins at 0 points; min |D|/T = 8.1e-03
+    N=15 : downhill wins at 1681 points, uphill wins at 0 points; min |D|/T = 8.1e-03
+    N=16 : downhill wins at 1681 points, uphill wins at 0 points; min |D|/T = 8.0e-03
+    cross-check N=4 a=1.0 kappa=1.0: Gamma=0 formula -2.50455210e+03  vs  stable solver at Gamma=1e-8 -2.50451522e+03
+    cross-check N=7 a=0.3 kappa=3.0: Gamma=0 formula -1.70777310e+04  vs  stable solver at Gamma=1e-8 -1.70736510e+04
+    [48s]
+(h) N >= 14 (beta=1): no positive root of c_N(x); reversal for every r
+    N=14 d/J=0.3: x=1e5 row changes sign 1x, uphill for Gamma/J > 10.6791; r=0: n=1 [-1->+1]; r=10: n=1 [-1->+1]; r=100: n=1 [-1->+1]; r=10000: n=1 [-1->+1]
+    N=14 d/J=3.0: x=1e5 row changes sign 1x, uphill for Gamma/J > 64.5522; r=0: n=1 [-1->+1]; r=10: n=1 [-1->+1]; r=100: n=1 [-1->+1]; r=10000: n=1 [-1->+1]
+    N=16 d/J=0.3: x=1e5 row changes sign 1x, uphill for Gamma/J > 5.5899; r=0: n=1 [-1->+1]; r=10: n=1 [-1->+1]; r=100: n=1 [-1->+1]; r=10000: n=1 [-1->+1]
+    N=16 d/J=3.0: x=1e5 row changes sign 1x, uphill for Gamma/J > 35.8045; r=0: n=1 [-1->+1]; r=10: n=1 [-1->+1]; r=100: n=1 [-1->+1]; r=10000: n=1 [-1->+1]
+    N=20 d/J=0.3: x=1e5 row changes sign 1x, uphill for Gamma/J > 3.5752; r=0: n=1 [-1->+1]; r=10: n=1 [-1->+1]; r=100: n=1 [-1->+1]; r=10000: n=1 [-1->+1]
+    N=20 d/J=3.0: x=1e5 row changes sign 1x, uphill for Gamma/J > 24.6464; r=0: n=1 [-1->+1]; r=10: n=1 [-1->+1]; r=100: n=1 [-1->+1]; r=10000: n=1 [-1->+1]
+    [35s]

@@ -1,0 +1,11 @@
+W_n/n lower bound (n>=800): 10.63197592756601
+n 13 upper bound c/(8n) -0.009187035458221422
+n 100 upper bound c/(8n) -10.319346960051352
+n 200 upper bound c/(8n) -23.205674182657628
+n 300 upper bound c/(8n) -33.858627984981936
+n 400 upper bound c/(8n) -41.484852797207054
+n 500 upper bound c/(8n) -45.71957133561581
+n 600 upper bound c/(8n) -46.337971685425
+n 700 upper bound c/(8n) -43.17438256034206
+n 799 upper bound c/(8n) -36.19459723023888
+Largest upper bound -0.009187035458221422 at n 13

@@ -1,0 +1,11 @@
+numerator of T_- - T_+  = -a*g**3*(x + 1)*(256*a**4*x**2 + 2848*a**4*x - 6560*a**4 + 16*a**2*g**2*x**4 + 556*a**2*g**2*x**3 + 84*a**2*g**2*x**2 - 2860*a**2*g**2*x - 2404*a**2*g**2 + 600*a**2*x**2 + 960*a**2*x + 168*a**2 + 22*g**4*x**5 + 52*g**4*x**4 - 116*g**4*x**3 - 464*g**4*x**2 - 482*g**4*x - 164*g**4 + 39*g**2*x**4 + 207*g**2*x**3 + 219*g**2*x**2 - 207*g**2*x - 258*g**2 + 54*x**2 + 270*x + 324)/32
+ratio  numerator / P(g,x,a) = -a*g*(x + 1)/32
+denominator D_+ * D_- = (positive: see definiteness check below)
+sample: ratio = -1/14  D_+D_- = 9321933700/194481  -> sign(T_- - T_+) = sign( -1 * P )
+Result A/B: leading coefficient A(x) = 2*(x + 1)**2*(x + 2)*(11*x**2 - 18*x - 41) ; simple root r_c = 9/11 + 2*sqrt(133)/11 = 2.9150113808492356162
+B(x), L(x): all coefficients positive after x = 5/2 + t  ->  P > 0 for x >= r_c  (Result B, C confirmed)
+B(r_c) = a**2*(2938560*sqrt(133)/14641 + 37852608/14641) + 5653584*sqrt(133)/14641 + 65730960/14641 ~ [4900.0570, 0, 8942.7820]  (both coefficients > 0: no overshoot for N=3)
+lim Gamma^2 (h - r_c)/J^2 = -B(r_c)/A'(r_c) ~ [-0.70500913, 0, -1.2866673] (coefficients of a^2, a^0)
+sign(DeltaPhi) = -sign(P) confirmed at 200 random points with the full Lindblad solver
+Result E extension: #positive roots of P(g) for 2e5 random (a,k,r), 0<=r<r_c : {1: 200000}
+All three-site checks passed.

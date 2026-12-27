@@ -1,0 +1,4 @@
+Equation 11, all 65 transformed coefficients positive, minimum 8142
+Ground term lower coefficient 0.3325919701230192
+Opposite terms upper coefficient 0.28944937005936794
+Proved difference coefficient exceeds 0.041

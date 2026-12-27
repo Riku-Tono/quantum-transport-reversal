@@ -1,0 +1,20 @@
+# Local conversation history, third-party images and active research
+/log1/
+/work_*/
+/generalN/claude_final_proof/
+
+# Unpacked copies are tracked instead
+/quantum-reversal/quantum-reversal.zip
+/generalN/codex_proof.zip
+
+# Python environments and local settings
+/.codex_math_dependencies/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
