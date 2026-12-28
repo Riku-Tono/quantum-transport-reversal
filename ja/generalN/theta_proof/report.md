@@ -23,7 +23,7 @@ $$
 
 ## 判定量と符号
 
-[同時極限の判定式](../codex_proof/F_criterion.md) の向きに従い、出口を $0$、入口を $n$ とする。
+[同時極限の判定式](../codex_proof/F_criterion.md) の向きに従い、出口を $`0`$、入口を $n$ とする。
 $`C_{ij}=1/|i-j|`$（対角ゼロ）、 $`X=\operatorname{diag}(1,\ldots,n),\ t_i=1/i`$。
 $C+h X$ の実正規直交固有ベクトルを列に並べた行列を $V$ とする。
 $`P_{ij}=V_{ij}^2,\ f_j=(t^{\mathsf T}V_{\cdot j})^2/(t^{\mathsf T}t),\ b_j=P_{nj}`$ により

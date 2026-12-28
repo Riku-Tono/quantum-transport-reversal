@@ -12,7 +12,7 @@ $$
 
 ここで $`r_*`$ は長さの比である。両端の幅 $m$ の正方形は重ならない。
 $`R_j=\sum_{i\le j}i^{-2},\ \alpha_j=1/(2R_j),\ \alpha_\infty=1/(2\zeta(2))`$ とする。
-$k=.305$、 $`\xi=\alpha_n/\alpha_m\le1,\ \theta=\alpha_n/\alpha_\infty<1.0001=:\theta_*`$ を使う。
+$`k=.305`$、 $`\xi=\alpha_n/\alpha_m\le1,\ \theta=\alpha_n/\alpha_\infty<1.0001=:\theta_*`$ を使う。
 最後は $`R_n\ge\zeta(2)-1/(2m)`$ による。
 
 ## 1　片側の規格化と補正

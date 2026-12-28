@@ -38,7 +38,7 @@ $$
  v_i^{\mathsf T}\widetilde\eta=-\mathbf1_{\sigma_i=+1}p_i g_i .
 $$
 
-さらに $H=2F-I$、 $`\eta=-H\delta`$ と置く。地点基底で
+さらに $`H=2F-I`$、 $`\eta=-H\delta`$ と置く。地点基底で
 $`\eta_j=(2j-m-1)\delta_j/L`$ である。以下の表の値はすべて厳密な上界である。
 
 | $s$ | $`\|\delta\|_2`$ | $`\|\eta-\widetilde\eta\|_2`$ | $`\|\widetilde\eta\|_2`$ | $`\lvert P-\mathbf1\widetilde\eta^{\mathsf T}\rvert_*`$ | $`d(P-\mathbf1\widetilde\eta^{\mathsf T})`$ |
@@ -110,7 +110,7 @@ $$
  \mathcal E \le \frac2L\left(\frac56 A+\frac M{12}(1+H_L A)\right).
 $$
 
-以下で $(M,A)$ は $b$ に $(.71,.062)$、 $d$ に $(.197,.086)$ が使えることを示す。
+以下で $(M,A)$ は $b$ に $`(.71,.062)`$、 $d$ に $(.197,.086)$ が使えることを示す。
 $`H_L\le\log m+.58`$ は $`H_{500}-\log500<.58`$ と単調性による。右辺の上界は $m=6652$ で最大になる。
 $v$ では $`\sqrt{\mathcal E_v}\le\sqrt{\mathcal E_d}+\sqrt{\mathcal E_b}/2`$ を使う。
 
@@ -177,7 +177,7 @@ $$
  +\mathbf1_{s=d}\frac{8\cdot.9}{1.642}\,e^{-10} .
 $$
 
-最後の項では $`x\ge20`$ で $h(x)=.9$、 $`0\le\Phi'(x)\le1`$ を用いて $`2T(x)J'_d(x)`$ を積分した。
+最後の項では $`x\ge20`$ で $`h(x)=.9`$、 $`0\le\Phi'(x)\le1`$ を用いて $`2T(x)J'_d(x)`$ を積分した。
 [alt.py](../../../generalN/theta_proof/alt.py) は Arb で各端点を囲み、各差を区間演算で求めてから上端を使う。
 
 ## 5　再現方法

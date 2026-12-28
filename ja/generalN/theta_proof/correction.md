@@ -2,7 +2,7 @@
 
 [English](../../../generalN/theta_proof/correction.md) · **日本語** · [研究概要](../../README.md)
 
-幅 $m$ の[候補](../residual_proof/reduction.md) §3 を用いる。この節での列 $h$ は **$`\alpha=1/(2R_m)`$ を掛けた後の合成列** である。 $L=m-1$、 $`f_i=(m-i)/L`$、 $`F=\operatorname{diag} f`$、 $`Z=\zeta(2)`$、 $`\lambda=\alpha(Z-R_m)`$ とする。 $`U_b=A,\ U_d=B/R_m`$、 $`J_{ij}=\alpha\operatorname{sgn}(i-j)/(i-j)^2`$（対角ゼロ）、 $`W_b=U_b-J,\ W_d=U_d-J`$ とし、 $v$ の行列や列は $d+b/2$ とする。 $`T=FW_s F`$、 $`w=w^s`$ は [端の列](../toeplitz_proof/finite.md) §3 による。 $s$ は文脈により省く。
+幅 $m$ の[候補](../residual_proof/reduction.md) §3 を用いる。この節での列 $h$ は **$`\alpha=1/(2R_m)`$ を掛けた後の合成列** である。 $`L=m-1`$、 $`f_i=(m-i)/L`$、 $`F=\operatorname{diag} f`$、 $`Z=\zeta(2)`$、 $`\lambda=\alpha(Z-R_m)`$ とする。 $`U_b=A,\ U_d=B/R_m`$、 $`J_{ij}=\alpha\operatorname{sgn}(i-j)/(i-j)^2`$（対角ゼロ）、 $`W_b=U_b-J,\ W_d=U_d-J`$ とし、 $v$ の行列や列は $d+b/2$ とする。 $`T=FW_s F`$、 $`w=w^s`$ は [端の列](../toeplitz_proof/finite.md) §3 による。 $s$ は文脈により省く。
 
 $$
 h_k=\alpha w_k+\tfrac12\sum_{i\le \min(k,m)} [C_m,T]_{ii},\qquad

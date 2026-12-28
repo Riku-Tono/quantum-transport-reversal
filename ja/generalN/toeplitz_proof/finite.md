@@ -155,7 +155,7 @@ y_i=W^s_i+W^s_{n-i}-W^s_n,\qquad
 R_{s,0}=D_*^s-(D_*^s)' . \tag{4}
 $$
 
-偶の源では $e$ に $s=b$、 $f$ に $s=d$ を対応させる。
+偶の源では $e$ に $`s=b`$、 $f$ に $s=d$ を対応させる。
 
 $$
 \delta_i=2\alpha(2(i-1)p_i-h_i),\quad
@@ -265,7 +265,7 @@ $$
 \le2\alpha(Z+1).
 $$
 
-右辺は $`r\le i`$ に $Z$、 $`r>i`$ に $`i\sum_{r>i}r^{-2}\le1`$ を使った。 $`\delta_1=-2\alpha Z`$ なので $`\|\delta\|_2^2\le(2\alpha Z)^2+(2\alpha)^2<1.2^2`$ となる。従って
+右辺は $`r\le i`$ に $`Z`$、 $`r>i`$ に $`i\sum_{r>i}r^{-2}\le1`$ を使った。 $`\delta_1=-2\alpha Z`$ なので $`\|\delta\|_2^2\le(2\alpha Z)^2+(2\alpha)^2<1.2^2`$ となる。従って
 
 $$
 |c_i|\le\frac{\max\{\alpha(Z+1),(1+2\alpha)/2\}}{n-1}<\frac{0.81}{n-1}.
