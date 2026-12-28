@@ -1,6 +1,6 @@
 # 量子輸送の逆転を任意の地点数で調べる
 
-[リポジトリの概要](../README.md) · [全範囲の証明](theta_proof/report.md) · [Claude の検討報告](claude_theta_review/report.md)
+[概要（日本語）](../ja/README.md) · [English](../README.md) · [全範囲の証明](theta_proof/report.md) · [Claude の検討報告](claude_theta_review/report.md)
 
 ## 証明の読み方
 
@@ -27,7 +27,7 @@
 
 ### 証明書を確認する
 
-リポジトリのルートから実行する[一括検算の手順](../README.md#新しい証明を検算する)を参照してください。各段階の記録は [初期の検算](codex_proof/README.md)、[地点数別の証明書](claude_final_proof/README.md)、[残差の検算](residual_proof/README.md)、[最終評価の計算結果](theta_proof/finish.txt) にあります。
+リポジトリのルートから実行する[一括検算の手順](../ja/README.md#新しい証明を検算する)を参照してください。各段階の記録は [初期の検算](codex_proof/README.md)、[地点数別の証明書](claude_final_proof/README.md)、[残差の検算](residual_proof/README.md)、[最終評価の計算結果](theta_proof/finish.txt) にあります。
 
 ## 初期の報告書と数値例
 
@@ -50,7 +50,7 @@ python make_figure.py           # 3地点と4地点の零点曲線を再生成
 python compare_13_14.py         # 13地点と14地点の流束差を比較（--svg で図を再生成）
 ```
 
-`exact_strong_noise.py` は実行した範囲で `results/exact_strong_noise_beta1.json` を上書きします。保存済みの結果を変えずに13地点と14地点を検算するには、[ルートの手順](../README.md#手元で再現する)を使ってください。
+`exact_strong_noise.py` は実行した範囲で `results/exact_strong_noise_beta1.json` を上書きします。保存済みの結果を変えずに13地点と14地点を検算するには、[日本語版の再現手順](../ja/README.md#逆転の例を試す)を使ってください。
 
 小さな行列を大量に解くので、BLAS は単一スレッドの方が速い（`finite_gamma.py` は自動で設定する。
 他のスクリプトを並列に走らせるときは `OPENBLAS_NUM_THREADS=1` を付ける）。
