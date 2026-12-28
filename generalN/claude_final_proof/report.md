@@ -36,9 +36,7 @@ The results below are grouped by type of evidence.
 1. **Variational form of the exit Zeno limit (Theorem 1 and Proposition 2).** Codex's $F$ criterion applies when internal noise satisfies $`g\to0`$. **For any fixed $`g>0`$**, a criterion of the same form holds, namely $`\Delta F_g>0`$. Its coefficient has a quadratic-form representation using the positive semidefinite operator $`\mathcal N_g=\operatorname{off}+g^{-2}\operatorname{ad}_K^2`$. This yields both lower bounds (Dirichlet principle) and upper bounds (Thomson principle).
 2. **Exact leading term in the $K$ direction (Theorem 3).** We obtain the decomposition $`F(-a)-F(a)=m_1(n)\,a+\rho`$. For every $a$ the leading term is **exactly proportional to $a$**, with
 
-   $$
-   m_1(n)=\frac{u\,(4z+n-1)}{\|C\|_F^2},\qquad \lim_{n\to\infty}m_1(n)=\frac{6\zeta(3)}{\zeta(2)^2}=2.6655\ldots
-   $$
+   $`m_1(n)=\frac{u\,(4z+n-1)}{\|C\|_F^2},\qquad \lim_{n\to\infty}m_1(n)=\frac{6\zeta(3)}{\zeta(2)^2}=2.6655\ldots`$
 
    This avoids all the small denominators associated with dark states and level degeneracies in the $B$ criterion.
 3. **Residual bound (Theorem 4).** Each set of antisymmetric matrices (flows) satisfying the diagonal constraint gives an upper bound on the residual $`\rho`$ using only Frobenius norms. The flows can be independent of $a$, so **one set covers an entire interval of $a$**.
@@ -228,7 +226,9 @@ The leading term equals the positive contribution identified in §5 of Codex's `
 
 **Why the $F$ criterion is easier to handle [Numerical].** Computing $`B(\pm a)`$ involves division by overlaps between eigenvectors and $t$. Within the open region, $B(-a)$ can jump to $`10^6\sim10^{12}`$, while for $`an^3\lesssim30`$ the relative difference can fall below $`10^{-3}`$. In the same region $`\Delta F/a`$ stays within $`2.1\sim2.6`$ and differs from the leading coefficient by at most 16% (figure).
 
-![$`[F(-a)-F(a)]/a`$ (solid), exact leading coefficient $`m_1`$ (dotted) and lower bound from optimal flows (dashed) for $n=33,128,512$. Floating-point illustration.](fig_deltaF.svg)
+![Criterion and lower bound for three chain lengths](fig_deltaF.svg)
+
+$`[F(-a)-F(a)]/a`$ (solid), exact leading coefficient $`m_1`$ (dotted) and lower bound from optimal flows (dashed) for $n=33,128,512$. Floating-point illustration.
 
 ---
 

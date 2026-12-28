@@ -40,9 +40,7 @@ Here $`c_-`$ is the part odd under reflection. We check each bound in turn.
 - With a prime denoting reflection, $`\langle c(q),c(q)'\rangle\ge m/(q+L/2)^2`$. The function $`y^2/((y+1)^2(y+1/2)^2)`$ is unimodal with maximum at most $1$ and integral $`6-8\log2`$ on the positive half-line. Thus the weighted sum of inner products is at least $`(m/L)(6-8\log2-1/L)`$. Half the difference between the squared norm and this sum is the squared norm of the odd part.
 - Let $`d_i^0=2t-H_{i-1}-H_{m-i}\ge0`$. Nonnegativity follows from the upper bound on the central row sum. The mean and variance in §5 of the bounds on Z give $`\sum_i(d_i^0)^2\le m(.85^2+.72)`$. Partial fractions yield $`((2tI-C)c(q))_i=c(q)_i(d_i^0-\sum_{k<i}c(q)_k+\sum_{k>i}c(q)_k)`$. Using $`\sum_q w_q^2 c(q)_i^2\le1/L`$ and $`\sum_k c(q)_k\le\sqrt m\,\|c(q)\|`$ gives the upper bound
 
-  $$
-   \sqrt{m(.85^2+.72)/L}+\sqrt m\,(\sqrt{1.645}/L+1/\sqrt{3L}).
-  $$
+  $`\sqrt{m(.85^2+.72)/L}+\sqrt m\,(\sqrt{1.645}/L+1/\sqrt{3L}).`$
 
   For the second term we used $`w_q\|c(q)\|^2\le1/(qL)+L/(q+L)^2`$.
 - For the identity matrix return to the expression before (1). For $`r\ge1`$ we have $`\sum_{q\ge1}q^2/(q+r)^4\le1/(3r)+1/(16r^2)`$. Hence $`L^2\|T(I)\|_F^2\le(m/6+1/16)/L`$.

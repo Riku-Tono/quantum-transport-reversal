@@ -59,9 +59,7 @@ $$
   $`((2tI-C)c(q))_i=c(q)_i(d_i^0-\sum_{k<i}c(q)_k+\sum_{k>i}c(q)_k)`$。
   $`\sum_q w_q^2 c(q)_i^2\le1/L`$ と $`\sum_k c(q)_k\le\sqrt m\,\|c(q)\|`$ により上界は
 
-  $$
-   \sqrt{m(.85^2+.72)/L}+\sqrt m\,(\sqrt{1.645}/L+1/\sqrt{3L}).
-  $$
+  $`\sqrt{m(.85^2+.72)/L}+\sqrt m\,(\sqrt{1.645}/L+1/\sqrt{3L}).`$
 
   第二項には $`w_q\|c(q)\|^2\le1/(qL)+L/(q+L)^2`$ を使った。
 - 単位行列では (1) の前に戻る。 $`r\ge1`$ で $`\sum_{q\ge1}q^2/(q+r)^4\le1/(3r)+1/(16r^2)`$。

@@ -334,7 +334,9 @@ In units with $J=1$, denote the region where uphill transport wins by $`U_a=\{(\
 
 Theorem 4 gives $`h_a(\Gamma)-x_c\simeq C_N(a)J^2/\Gamma^2`$, with $`C_N(a)=A_N+B_Na^2`$ by Lemma 2(c). When $`C_N>0`$, the curve **rises above $`x_c`$** before returning to $`x_c`$. We call this an overshoot.
 
-![Zero curve $`h(\Gamma)`$ and physical paths. Left, $N=3$ approaches from below. Right, $N=4$ at $d/J=3$ overshoots $`x_c`$, so the path with $`r=3.30>x_c`$ crosses twice.](fig_zero_curves_en.svg)
+![Zero curves for three and four sites](fig_zero_curves_en.svg)
+
+Zero curve $`h(\Gamma)`$ and physical paths. Left, $N=3$ approaches from below. Right, $N=4$ at $d/J=3$ overshoots $`x_c`$, so the path with $`r=3.30>x_c`$ crosses twice.
 
 | $N$ | $`x_c`$ | $`A_N`$ | $`B_N`$ | Condition for overshoot ($`C_N>0`$) |
 |---:|---:|---:|---:|---|
