@@ -1,0 +1,144 @@
+beta=0.3: K_reg=2.2106799; asymptotic estimate of N_c: 3-term 1828, 2-term 1.24e+04
+    n=1003: c/n^(1+beta)=+5.671e-01
+    n=1828: c/n^(1+beta)=+3.839e-01
+    n=4497: c/n^(1+beta)=+5.819e-02
+    n=17347: c/n^(1+beta)=-5.637e-01
+    n=4497: c/n^(1+beta)=+5.819e-02
+    n=17347: c/n^(1+beta)=-5.637e-01
+    n=5103: c/n^(1+beta)=+7.151e-03
+    n=5182: c/n^(1+beta)=+8.471e-04
+    n=5201: c/n^(1+beta)=-6.319e-04
+    n=5193: c/n^(1+beta)=-2.516e-05
+    n=5192: c/n^(1+beta)=+5.388e-05
+    => N_c = 5194.034  (finer meshes moved log N by +6.8e-05; slope d(c/n^(1+beta))/dlog n = -0.4107)  [92s]
+beta=0.29: K_reg=2.2144147; asymptotic estimate of N_c: 3-term 6114, 2-term 2.047e+04
+    n=3355: c/n^(1+beta)=+3.581e-01
+    n=6114: c/n^(1+beta)=+1.691e-01
+    n=15037: c/n^(1+beta)=-1.554e-01
+    n=6114: c/n^(1+beta)=+1.691e-01
+    n=15037: c/n^(1+beta)=-1.554e-01
+    n=9773: c/n^(1+beta)=+6.487e-03
+    n=9943: c/n^(1+beta)=+2.143e-04
+    n=9954: c/n^(1+beta)=-1.876e-04
+    n=9949: c/n^(1+beta)=-4.885e-06
+    n=9948: c/n^(1+beta)=+3.155e-05
+    => N_c = 9950.284  (finer meshes moved log N by +4.2e-05; slope d(c/n^(1+beta))/dlog n = -0.3625)  [71s]
+beta=0.28: K_reg=2.2199228; asymptotic estimate of N_c: 3-term 1.783e+04, 2-term 4.038e+04
+    n=9787: c/n^(1+beta)=+2.452e-01
+    n=17832: c/n^(1+beta)=+7.202e-02
+    n=43860: c/n^(1+beta)=-2.166e-01
+    n=17832: c/n^(1+beta)=+7.202e-02
+    n=43860: c/n^(1+beta)=-2.166e-01
+    n=22322: c/n^(1+beta)=+3.323e-03
+    n=22551: c/n^(1+beta)=+1.524e-04
+    n=22572: c/n^(1+beta)=-1.370e-04
+    n=22562: c/n^(1+beta)=+7.770e-07
+    n=22563: c/n^(1+beta)=-1.302e-05
+    => N_c = 22562.9  (finer meshes moved log N by -7.1e-06; slope d(c/n^(1+beta))/dlog n = -0.3110)  [78s]
+beta=0.27: K_reg=2.2240602; asymptotic estimate of N_c: 3-term 5.954e+04, 2-term 1.036e+05
+    n=32676: c/n^(1+beta)=+1.749e-01
+    n=59540: c/n^(1+beta)=+2.738e-02
+    n=146444: c/n^(1+beta)=-2.110e-01
+    n=59540: c/n^(1+beta)=+2.738e-02
+    n=146444: c/n^(1+beta)=-2.110e-01
+    n=66025: c/n^(1+beta)=+1.042e-03
+    n=66284: c/n^(1+beta)=+3.649e-05
+    n=66302: c/n^(1+beta)=-3.325e-05
+    n=66293: c/n^(1+beta)=+1.631e-06
+    n=66294: c/n^(1+beta)=-2.256e-06
+    => N_c = 66299.34  (finer meshes moved log N by +7.4e-05; slope d(c/n^(1+beta))/dlog n = -0.2563)  [91s]
+beta=0.26: K_reg=2.2260658; asymptotic estimate of N_c: 3-term 2.897e+05, 2-term 4.125e+05
+    n=159003: c/n^(1+beta)=+1.245e-01
+    n=289723: c/n^(1+beta)=+8.316e-03
+    n=712604: c/n^(1+beta)=-1.734e-01
+    n=289723: c/n^(1+beta)=+8.316e-03
+    n=712604: c/n^(1+beta)=-1.734e-01
+    n=301905: c/n^(1+beta)=+1.725e-04
+    n=302163: c/n^(1+beta)=+3.491e-06
+    n=302173: c/n^(1+beta)=-3.058e-06
+    n=302168: c/n^(1+beta)=+2.146e-07
+    n=302169: c/n^(1+beta)=-4.385e-07
+    => N_c = 302189  (finer meshes moved log N by +6.5e-05; slope d(c/n^(1+beta))/dlog n = -0.1969)  [87s]
+beta=0.255: K_reg=2.2262502; asymptotic estimate of N_c: 3-term 8.328e+05, 2-term 1.089e+06
+    n=457056: c/n^(1+beta)=+1.029e-01
+    n=832811: c/n^(1+beta)=+3.931e-03
+    n=2.04838e+06: c/n^(1+beta)=-1.482e-01
+    n=832811: c/n^(1+beta)=+3.931e-03
+    n=2048383: c/n^(1+beta)=-1.482e-01
+    n=852401: c/n^(1+beta)=+7.605e-05
+    n=852784: c/n^(1+beta)=+1.540e-06
+    n=852800: c/n^(1+beta)=-1.572e-06
+    n=852792: c/n^(1+beta)=-1.578e-08
+    n=852791: c/n^(1+beta)=+1.775e-07
+    => N_c = 852689.4  (finer meshes moved log N by -1.2e-04; slope d(c/n^(1+beta))/dlog n = -0.1670)  [67s]
+beta=0.25: K_reg=2.2259175; asymptotic estimate of N_c: 3-term 3.255e+06, 2-term 3.941e+06
+    n=1.78614e+06: c/n^(1+beta)=+8.235e-02
+    n=3.25455e+06: c/n^(1+beta)=+1.562e-03
+    n=8.0049e+06: c/n^(1+beta)=-1.205e-01
+    n=3254549: c/n^(1+beta)=+1.562e-03
+    n=8004900: c/n^(1+beta)=-1.205e-01
+    n=3292236: c/n^(1+beta)=+4.840e-06
+    n=3292353: c/n^(1+beta)=+2.919e-08
+    n=3292354: c/n^(1+beta)=-1.202e-08
+    => N_c = 3292494  (finer meshes moved log N by +4.2e-05; slope d(c/n^(1+beta))/dlog n = -0.1346)  [60s]
+beta=0.245: K_reg=2.2250985; asymptotic estimate of N_c: 3-term 2.135e+07, 2-term 2.412e+07
+    n=1.17188e+07: c/n^(1+beta)=+6.231e-02
+    n=2.1353e+07: c/n^(1+beta)=+4.770e-04
+    n=5.25199e+07: c/n^(1+beta)=-9.140e-02
+    n=21352997: c/n^(1+beta)=+4.770e-04
+    n=52519898: c/n^(1+beta)=-9.140e-02
+    n=21452998: c/n^(1+beta)=-5.079e-07
+    n=21452891: c/n^(1+beta)=+1.926e-09
+    n=21452892: c/n^(1+beta)=-2.814e-09
+    => N_c = 2.145046e+07  (finer meshes moved log N by -1.1e-04; slope d(c/n^(1+beta))/dlog n = -0.1026)  [73s]
+beta=0.24: K_reg=2.2238269; asymptotic estimate of N_c: 3-term 3.853e+08, 2-term 4.101e+08
+    n=2.11452e+08: c/n^(1+beta)=+4.218e-02
+    n=3.8529e+08: c/n^(1+beta)=+5.678e-05
+    n=9.4766e+08: c/n^(1+beta)=-6.142e-02
+    n=385289970: c/n^(1+beta)=+5.678e-05
+    n=947660408: c/n^(1+beta)=-6.142e-02
+    n=385610334: c/n^(1+beta)=+1.865e-05
+    n=385715604: c/n^(1+beta)=-2.328e-07
+    n=385714306: c/n^(1+beta)=+5.917e-11
+    n=385714307: c/n^(1+beta)=-1.208e-10
+    => N_c = 3.857295e+08  (finer meshes moved log N by +3.9e-05; slope d(c/n^(1+beta))/dlog n = -0.0698)  [86s]
+beta=0.2375: K_reg=2.2230322; asymptotic estimate of N_c: 3-term 3.539e+09, 2-term 3.675e+09
+    n=1.94232e+09: c/n^(1+beta)=+3.200e-02
+    n=3.53913e+09: c/n^(1+beta)=+1.255e-05
+    n=8.70487e+09: c/n^(1+beta)=-4.626e-02
+    n=3539134533: c/n^(1+beta)=+1.255e-05
+    n=8704866309: c/n^(1+beta)=-4.626e-02
+    n=3539998345: c/n^(1+beta)=-3.925e-07
+    n=3539972143: c/n^(1+beta)=+1.465e-11
+    n=3539972144: c/n^(1+beta)=-4.846e-13
+    => N_c = 3.540621e+09  (finer meshes moved log N by +1.8e-04; slope d(c/n^(1+beta))/dlog n = -0.0525)  [87s]
+beta=0.235: K_reg=2.2221373; asymptotic estimate of N_c: 3-term 9.939e+10, 2-term 1.012e+11
+    n=5.45453e+10: c/n^(1+beta)=+2.171e-02
+    n=9.93881e+10: c/n^(1+beta)=-1.811e-06
+    n=5.454532423e+10: c/n^(1+beta)=+2.171e-02
+    n=9.938806076e+10: c/n^(1+beta)=-1.811e-06
+    n=9.938308736e+10: c/n^(1+beta)=-2.223e-08
+    n=9.938302629e+10: c/n^(1+beta)=-2.732e-10
+    n=9.938302479e+10: c/n^(1+beta)=+2.665e-10
+    => N_c = 9.93955e+10  (finer meshes moved log N by +1.3e-04; slope d(c/n^(1+beta))/dlog n = -0.0350)  [95s]
+beta=0.2325: K_reg=2.2211464; asymptotic estimate of N_c: 3-term 4.6e+13, 2-term 4.62e+13
+    n=2.52459e+13: c/n^(1+beta)=+1.129e-02
+    n=4.60011e+13: c/n^(1+beta)=-3.796e-06
+    n=2.524592186e+13: c/n^(1+beta)=+1.129e-02
+    n=4.600106885e+13: c/n^(1+beta)=-3.796e-06
+    n=4.599178847e+13: c/n^(1+beta)=-9.861e-08
+    n=4.599154743e+13: c/n^(1+beta)=-2.566e-09
+    n=4.599153489e+13: c/n^(1+beta)=+2.433e-09
+    => N_c = 4.599802e+13  (finer meshes moved log N by +1.4e-04; slope d(c/n^(1+beta))/dlog n = -0.0188)  [125s]
+beta=0.231: K_reg=2.2205075; asymptotic estimate of N_c: 3-term 2.075e+17, 2-term 2.076e+17
+    n=1.13859e+17: c/n^(1+beta)=-1.362e-01
+    n=6.24871e+16: c/n^(1+beta)=-1.309e-01
+    n=2.54053e+16: c/n^(1+beta)=-1.226e-01
+    n=6.58609e+15: c/n^(1+beta)=+3.224e-02
+    n=6.586089055e+15: c/n^(1+beta)=+3.224e-02
+    n=2.540534807e+16: c/n^(1+beta)=-1.226e-01
+    n=8.72343514e+15: c/n^(1+beta)=+2.927e-02
+    n=1.071891117e+16: c/n^(1+beta)=-1.141e-01
+    n=9.098214853e+15: c/n^(1+beta)=-1.124e-01
+    n=8.765822823e+15: c/n^(1+beta)=+2.921e-02
+    n=8.833403252e+15: c/n^(1+beta)=+2.915e-02

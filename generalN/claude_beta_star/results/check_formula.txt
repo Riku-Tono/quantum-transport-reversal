@@ -1,0 +1,38 @@
+(1) beta = 1, exact rational comparison with results/exact_strong_noise_beta1.json
+    N= 3  identical=True  c=+1.7600000000
+    N= 4  identical=True  c=+4.1107871720
+    N= 5  identical=True  c=+6.5903428410
+    N= 6  identical=True  c=+8.8559070466
+    N= 7  identical=True  c=+10.6393336289
+    N= 8  identical=True  c=+11.7237173828
+    N= 9  identical=True  c=+11.9291300147
+    N=10  identical=True  c=+11.1033280683
+    N=11  identical=True  c=+9.1154126456
+    N=12  identical=True  c=+5.8513404863
+    N=13  identical=True  c=+1.2106474797
+    N=14  C_int=-78.2680  C_exit=+73.3720  c=-4.896005
+(2) Theorem 3 triangle sum at finite q -> limit formula (mpmath, 60 digits)
+    N=5 beta=0.3: limit=5.34137027418376  |c(q)-limit| at q=1e6,1e12,1e24: 1.72e-5, 1.72e-11, 1.72e-23  ok=True
+    N=7 beta=0.1: limit=6.66070129610268  |c(q)-limit| at q=1e6,1e12,1e24: 3.71e-5, 3.71e-11, 3.71e-23  ok=True
+    N=8 beta=0.45: limit=15.8665100127728  |c(q)-limit| at q=1e6,1e12,1e24: 5.88e-5, 5.88e-11, 5.88e-23  ok=True
+    N=9 beta=0.75: limit=19.3330586317862  |c(q)-limit| at q=1e6,1e12,1e24: 5.46e-5, 5.46e-11, 5.46e-23  ok=True
+    N=6 beta=1.7: limit=2.59747748906014  |c(q)-limit| at q=1e6,1e12,1e24: 3.37e-6, 3.37e-12, 3.37e-24  ok=True
+(3) beta = 0: c = N - 2
+    N=3: c=1.000000000000
+    N=10: c=8.000000000000
+    N=57: c=55.000000000000
+(4) float64 implementations
+    N=12 beta=0.3: mp=24.833135956162  dense=24.833135956162
+    N=20 beta=0.1: mp=27.728042955808  dense=27.728042955808
+    N=30 beta=0.45: mp=102.61299294489  dense=102.612992944890
+    N=500 beta=0.1: dense c=+1.08799784e+03  fast c=+1.08799784e+03  rel.err(parts)=3.7e-16  CG iterations=[10, 10] residuals=['3.4e-16', '2.9e-16']
+    N=500 beta=0.3: dense c=+2.41070590e+03  fast c=+2.41070590e+03  rel.err(parts)=3.4e-15  CG iterations=[17, 17] residuals=['1.4e-16', '3.8e-16']
+    N=1500 beta=0.2: dense c=+7.55421653e+03  fast c=+7.55421653e+03  rel.err(parts)=8.3e-16  CG iterations=[13, 13] residuals=['1.6e-16', '4.7e-16']
+    N=1500 beta=0.45: dense c=-1.59836606e+05  fast c=-1.59836606e+05  rel.err(parts)=4.1e-15  CG iterations=[27, 27] residuals=['4.4e-16', '9.7e-16']
+    N=800 beta=0.8: dense c=-6.29026929e+05  fast c=-6.29026929e+05  rel.err(parts)=7.0e-14  CG iterations=[85, 87] residuals=['3.2e-15', '4.2e-15']
+    N=600 beta=1.0: dense c=-5.10362374e+05  fast c=-5.10362374e+05  rel.err(parts)=4.8e-13  CG iterations=[144, 148] residuals=['2.2e-14', '2.5e-14']
+(5) first negative N
+    beta=1.0: c_13=+1.2106  c_14=-4.8960
+    beta=0.5: c_75=+5.0778  c_76=-2.0268
+    beta=0.4: c_245=+1.8761  c_246=-4.6715
+ALL OK [1s]

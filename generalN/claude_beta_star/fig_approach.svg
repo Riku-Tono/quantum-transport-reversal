@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" font-family="system-ui, -apple-system, 'Segoe UI', 'Yu Gothic UI', Meiryo, sans-serif" role="img">
+<rect width="760" height="440" fill="#ffffff"/>
+<text x="64.0" y="22.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">β* の前後での c_N / n^(1+β)</text>
+<line x1="64" x2="582" y1="390.0" y2="390.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="394.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">-0.05</text>
+<line x1="64" x2="582" y1="335.3" y2="335.3" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="339.3" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">0</text>
+<line x1="64" x2="582" y1="280.7" y2="280.7" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="284.7" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">0.05</text>
+<line x1="64" x2="582" y1="226.0" y2="226.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="230.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">0.1</text>
+<line x1="64" x2="582" y1="171.3" y2="171.3" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="175.3" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">0.15</text>
+<line x1="64" x2="582" y1="116.7" y2="116.7" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="120.7" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">0.2</text>
+<line x1="64" x2="582" y1="62.0" y2="62.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="66.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">0.25</text>
+<line x1="64" x2="582" y1="390" y2="390" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="64.0" x2="64.0" y1="390" y2="394" stroke="#c2c2c2" stroke-width="1"/>
+<text x="64.0" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">10¹²</text>
+<line x1="138.0" x2="138.0" y1="390" y2="394" stroke="#c2c2c2" stroke-width="1"/>
+<text x="138.0" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">10¹⁶</text>
+<line x1="212.0" x2="212.0" y1="390" y2="394" stroke="#c2c2c2" stroke-width="1"/>
+<text x="212.0" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">10²⁰</text>
+<line x1="286.0" x2="286.0" y1="390" y2="394" stroke="#c2c2c2" stroke-width="1"/>
+<text x="286.0" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">10²⁴</text>
+<line x1="360.0" x2="360.0" y1="390" y2="394" stroke="#c2c2c2" stroke-width="1"/>
+<text x="360.0" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">10²⁸</text>
+<line x1="434.0" x2="434.0" y1="390" y2="394" stroke="#c2c2c2" stroke-width="1"/>
+<text x="434.0" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">10³²</text>
+<line x1="508.0" x2="508.0" y1="390" y2="394" stroke="#c2c2c2" stroke-width="1"/>
+<text x="508.0" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">10³⁶</text>
+<line x1="582.0" x2="582.0" y1="390" y2="394" stroke="#c2c2c2" stroke-width="1"/>
+<text x="582.0" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">10⁴⁰</text>
+<text x="323.0" y="428.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">サイト数 N</text>
+<text x="12.0" y="46.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">c_N / n^(1+β)</text>
+<line x1="64" x2="582" y1="335.3" y2="335.3" stroke="#c2c2c2" stroke-width="1.5"/>
+<polyline points="64.0,70.7 101.0,145.2 138.0,196.3 212.0,255.4 286.0,283.2 360.0,296.2 434.0,302.3 508.0,305.2 582.0,306.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="70.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="101.0" cy="145.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="138.0" cy="196.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="212.0" cy="255.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="286.0" cy="283.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="360.0" cy="296.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="434.0" cy="302.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="508.0" cy="305.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="582.0" cy="306.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="592.0" y="310.6" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">β = 0.2295　K = +0.0252</text>
+<polyline points="64.0,87.2 101.0,164.2 138.0,217.3 212.0,279.2 286.0,308.7 360.0,322.7 434.0,329.3 508.0,332.5 582.0,334.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="87.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="101.0" cy="164.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="138.0" cy="217.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="212.0" cy="279.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="286.0" cy="308.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="360.0" cy="322.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="434.0" cy="329.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="508.0" cy="332.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="582.0" cy="334.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="592.0" y="338.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">β = β*　K = 0</text>
+<polyline points="64.0,103.6 101.0,183.1 138.0,238.3 212.0,303.2 286.0,334.3 360.0,349.3 434.0,356.5 508.0,359.9 582.0,361.6" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="103.6" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="101.0" cy="183.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="138.0" cy="238.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="212.0" cy="303.2" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="286.0" cy="334.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="360.0" cy="349.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="434.0" cy="356.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="508.0" cy="359.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="582.0" cy="361.6" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="592.0" y="365.6" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">β = 0.2301　K = -0.0254</text>
+</svg>
