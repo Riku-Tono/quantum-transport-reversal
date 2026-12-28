@@ -1,40 +1,42 @@
-# 傾斜した量子鎖で、上りと下りの定常流束が逆転する十分条件
+# Sufficient conditions for reversal of the uphill and downhill steady-state fluxes in a tilted quantum chain
 
-このノートは今回の導出と計算による検証を記録する。査読や形式証明は受けていない。モデルの出典は Lawrence・Wang・Segal の [第II.1節](https://arxiv.org/html/2604.23005v1#S2.SS1)と[図3](https://arxiv.org/html/2604.23005v1#S3.F3)。以下の勾配反転、定理、数値保証は本ノートで扱う追加問題である。
+**English** · [日本語](../ja/quantum-reversal/proof.md) · [Project overview](../README.md) · [HTML](proof.html)
 
-## 結論
+This note records a derivation and its computational checks. It has not undergone peer review or formal verification. The model comes from [§II.1](https://arxiv.org/html/2604.23005v1#S2.SS1) and [Fig. 3](https://arxiv.org/html/2604.23005v1#S3.F3) of Lawrence, Wang, and Segal. Reversing the gradient, proving the theorems below, and certifying the numerical results are additional questions studied here.
 
-- **定理1**　任意の有限な $N\ge3$、$J>0$、$\kappa>0$ に対して、$d\ge32J$ なら一様な位相緩和率 $\Gamma$ を増やすと、下り優勢から上り優勢への交差が少なくとも1回ある。32は保守的な十分条件で、最小値とは主張しない。
-- **定理2**　$d>0$ がどんなに小さくても、各有限 $N\ge3$ で、十分に大きな有限の $\Gamma$ では上り優勢となる。したがって、どこか1点で下り優勢を証明すれば交差を保証できる。「十分に大きい」のしきい値は諸条件と $N$ に依存し得る。
-- **前回の条件での計算による証明**　$J=\kappa=1/10,\ d=1/N$ では、$3\le N\le128$ の全整数で $1/(10N)<\Gamma_*<1/N$ に少なくとも1個の交差がある。根拠は第5節と同梱の整数演算による検証。こちらの設定では $d/J=10/N$ なので定理1を適用していない。
-- 前回の条件を無制限の $N$ に拡張できるか、正の交点がいつも唯一かは、ここでは未証明。
+## Results
 
-## 1. モデルと流束の逆数
+- **Theorem 1.** For any finite $N\ge3$, $J>0$, and $\kappa>0$, if $d\ge32J$, increasing the uniform dephasing rate $\Gamma$ produces at least one crossing from a larger downhill flux to a larger uphill flux. The constant 32 is a conservative sufficient bound. We make no claim of optimality.
+- **Theorem 2.** However small $d>0$ may be, for each finite $N\ge3$ the uphill flux is larger at all sufficiently large finite $\Gamma$. It therefore suffices to prove downhill dominance at one point to guarantee a crossing. The threshold may depend on the parameters and on $N$.
+- **Computer-assisted proof for the earlier parameter set.** For $J=\kappa=1/10,\ d=1/N$ and every integer $3\le N\le128$, at least one crossing lies in $1/(10N)<\Gamma_*<1/N$. Section 5 and the accompanying integer-arithmetic check establish this result. Here $d/J=10/N$, so the proof does not use Theorem 1.
+- We leave open whether the earlier parameter set gives a reversal for arbitrarily large $N$ and whether the positive crossing is always unique.
 
-地点番号を $0,\ldots,m$、$m=N-1$ とする。$P_i=|i\rangle\langle i|$、$E_{ii}=di$、$T_{ii}=0$、$T_{ij}=t_{ij}=J/|i-j|$（$i\ne j$）。$\hbar=1$ とする。ハミルトニアンは $H_s=T+sE$、上りが $s=+1$、下りが $s=-1$。ジャンプ演算子は $\sqrt\Gamma P_i$ と $\sqrt\kappa |0\rangle\langle m|$。入口・出口を固定し、坂の傾きだけを反転する。両方向とも定常流束は $\Phi_s=\kappa(\rho_s)_{mm}$。議論の対象は流束の大小である。
+## 1. Model and reciprocal flux
 
-$\operatorname{off}$ は対角をゼロにする操作とする。単位流量を注入した線形方程式
+Number the sites $0,\ldots,m$, with $m=N-1$. Define $P_i=|i\rangle\langle i|$, $E_{ii}=di$, $T_{ii}=0$, and $T_{ij}=t_{ij}=J/|i-j|$ for $i\ne j$. Set $\hbar=1$. The Hamiltonian is $H_s=T+sE$, with $s=+1$ for uphill and $s=-1$ for downhill transport. The jump operators are $\sqrt\Gamma P_i$ and $\sqrt\kappa |0\rangle\langle m|$. Keep the entrance and exit fixed and reverse only the slope. The steady-state flux in either case is $\Phi_s=\kappa(\rho_s)_{mm}$. We compare their magnitudes.
+
+Let $\operatorname{off}$ set the diagonal to zero. Inject a unit flux and solve the linear equation
 
 $$
 \mathcal A_s R=i[H_s,R]+\Gamma\operatorname{off}R+\frac{\kappa}{2}\{P_m,R\}=P_0
 \tag{1}
 $$
 
-を解くと、トレースを取って $R_{mm}=1/\kappa$。従って $\rho_s=R/\operatorname{tr}R$ が元の再注入モデルの定常状態となり、
+Taking the trace gives $R_{mm}=1/\kappa$. Thus $\rho_s=R/\operatorname{tr}R$ is the steady state of the original reinjection model, and
 
 $$
 \tau_s=\operatorname{tr}R=\Phi_s^{-1}.
 $$
 
-**時間の大小は流束と逆**になる。$\Gamma>0$ では一意に解ける。実際、斉次方程式のエルミート解 $X$ と $\mathcal A_s X$ の内積の実部は $\Gamma\|\operatorname{off}X\|_F^2+\kappa\|X_{m,:}\|_2^2$ なので、解は対角かつ末端の成分がゼロである。$[H_s,X]=0$ と結合の連結性により $X=0$ となる。$R$ は半正定値である。例えば、吸収を含む発展 $e^{-t\mathcal A_s}$ は正値性を保つ。一般の複素行列では上の実部評価の末端項が $\kappa(\|X_{m,:}\|_2^2+\|X_{:,m}\|_2^2)/2$ となる。従って $\mathcal A_s$ の全固有値の実部は非負で、虚軸上の固有モードがあればこの評価から対角かつ末端ゼロとなり、非対角式からゼロになってしまう。よって $R=\int_0^\infty e^{-t\mathcal A_s}P_0\,dt$。正値性は微小時間のハミルトニアン発展、非対角減衰、末端の両側からの吸収を順に作用させた積の極限からも分かる。
+**The longer residence time corresponds to the smaller flux.** For $\Gamma>0$ the solution is unique. Indeed, for a Hermitian solution $X$ of the homogeneous equation, the real part of its inner product with $\mathcal A_s X$ is $\Gamma\|\operatorname{off}X\|_F^2+\kappa\|X_{m,:}\|_2^2$. Thus the solution is diagonal and its exit entry vanishes. The relation $[H_s,X]=0$ and connectivity of the couplings imply $X=0$. Moreover, $R$ is positive semidefinite. To see this, the evolution $e^{-t\mathcal A_s}$ including absorption preserves positivity. For a general complex matrix the exit term in the real-part estimate becomes $\kappa(\|X_{m,:}\|_2^2+\|X_{:,m}\|_2^2)/2$. Thus all eigenvalues of $\mathcal A_s$ have nonnegative real parts. Any eigenmode on the imaginary axis would be diagonal and vanish at the exit by this estimate, and the off-diagonal equations would then force the whole mode to vanish. Hence $R=\int_0^\infty e^{-t\mathcal A_s}P_0\,dt$. Positivity also follows by taking the product limit of successive short steps of Hamiltonian evolution, off-diagonal damping, and two-sided absorption at the exit.
 
-有限次元の逆行列なので $\Gamma>0$ で $\Phi_s$ は連続である。$\Gamma=0$ での可逆性は第3節で必要な条件のもとで確認する。
+The inverse is finite dimensional, so for $\Gamma>0$ the flux $\Phi_s$ is continuous. Section 3 establishes invertibility at $\Gamma=0$ under the conditions needed there.
 
-## 2. 強い位相緩和で上りが勝つ理由（定理2）
+## 2. Why uphill transport wins at strong dephasing (Theorem 2)
 
-### 2.1 非対角成分の消去
+### 2.1 Eliminating the off-diagonal entries
 
-$R=\operatorname{diag}p+X+iY$ とし、$X$ は実対称かつ対角ゼロ、$Y$ は実反対称。辺 $i<j$ ごとに上三角成分を並べる。次の記号を使う。
+Write $R=\operatorname{diag}p+X+iY$, where $X$ is real symmetric with zero diagonal and $Y$ is real antisymmetric. List the upper-triangular entries by edge $i<j$. We use the notation
 
 $$
 (Bp)_{ij}=t_{ij}(p_i-p_j),\qquad
@@ -42,7 +44,7 @@ D_{ij,ij}=\Gamma+\frac{\kappa}{2}\mathbf1_{\{j=m\}},\qquad
 (Q_HY)_{ij}=[H,Y]_{ij}.
 $$
 
-最後の式では辺ベクトルから反対称行列を復元して交換子を取る。転置 $Q_H^\top$ は対称行列 $X$ から $[H,X]_{ij}$ を作る。これは行列のトレース内積を展開すると分かる。(1) の実部と虚部を取ると
+In the last expression, reconstruct the antisymmetric matrix from the edge vector before taking the commutator. The transpose $Q_H^\top$ maps a symmetric matrix $X$ to $[H,X]_{ij}$, as one sees by expanding the trace inner product. The real and imaginary parts of (1) give
 
 $$
 X=D^{-1}Q_HY,\qquad
@@ -50,17 +52,17 @@ Y=(D+Q_H^\top D^{-1}Q_H)^{-1}Bp,\qquad
 K_sp=b=e_0-e_m,\quad K_s=2B^\top(D+Q_H^\top D^{-1}Q_H)^{-1}B.
 $$
 
-$\mathbf1$ を全成分1のベクトル、$+$ の上付き記号を定数直交空間での逆（定数方向ではゼロ）とすると、$p_m=1/\kappa$ により
+Let $\mathbf1$ denote the vector of ones. The superscript $+$ denotes the inverse on the orthogonal complement of the constants, extended by zero on constants. Since $p_m=1/\kappa$, we obtain
 
 $$
 \tau_s=N/\kappa+(\mathbf1-Ne_m)^\top K_s^+b.
 $$
 
-$L=2B^\top B$ は辺重み $w_r=2J^2/r^2$ のグラフラプラシアンである。$f=\mathbf1-N(e_0+e_m)/2,\ u=L^+ f,\ v=L^+b$ と置く。
+Here $L=2B^\top B$ is the graph Laplacian with edge weights $w_r=2J^2/r^2$. Set $f=\mathbf1-N(e_0+e_m)/2,\ u=L^+ f,\ v=L^+b$.
 
-### 2.2 最初に上下の差が出る項
+### 2.2 The first term that distinguishes the two slopes
 
-$D_0=D-\Gamma I$ として、$\Gamma\to\infty$ で展開する。各 $N$ は固定してよい。
+Write $D_0=D-\Gamma I$ and expand as $\Gamma\to\infty$. We may keep $N$ fixed.
 
 $$
 K_s=\frac L\Gamma-\frac{2 B^\top D_0B}{\Gamma^2}
@@ -68,7 +70,7 @@ K_s=\frac L\Gamma-\frac{2 B^\top D_0B}{\Gamma^2}
 +O(\Gamma^{-4}).
 $$
 
-$Q_H=Q_T+sQ_E$。定数直交空間で逆行列を展開すると、符号に依存する最初の差は
+We have $Q_H=Q_T+sQ_E$. Expanding the inverse on the orthogonal complement of the constants, the first difference that depends on the sign is
 
 $$
 \tau_+-\tau_-=\frac4\Gamma
@@ -76,9 +78,9 @@ u^\top B^\top(Q_T^\top Q_E+Q_E^\top Q_T)Bv+O(\Gamma^{-2}).
 \tag{2}
 $$
 
-ここで $\mathbf1-Ne_m=f+Nb/2$ のうち $b$ の寄与はゼロ。地点を左右反転すると $T$ は不変、$E$ は定数を除いて反転し、交差項が奇になる一方、$v$ は反対称なので $v$ 同士の二次形式は消える。
+In $\mathbf1-Ne_m=f+Nb/2$, the contribution from $b$ vanishes. Reflecting the sites leaves $T$ invariant and reverses $E$ up to an additive constant. The cross term is therefore odd. Since $v$ is antisymmetric, the quadratic form with $v$ on both sides vanishes.
 
-$\epsilon_i=di$ と置くと $(Q_E Bp)_{ij}=(\epsilon_i-\epsilon_j)t_{ij}(p_i-p_j)$、$(Q_T Bp)_{ij}=\sum_{k\ne i,j} t_{ik}t_{jk}(2p_k-p_i-p_j)$。これらを (2) に入れ、同じ3頂点の3辺を集めると
+With $\epsilon_i=di$, we have $(Q_E Bp)_{ij}=(\epsilon_i-\epsilon_j)t_{ij}(p_i-p_j)$ and $(Q_T Bp)_{ij}=\sum_{k\ne i,j} t_{ik}t_{jk}(2p_k-p_i-p_j)$. Substitute these into (2) and group the three edges of each triangle to obtain
 
 $$
 \tau_+-\tau_-=\frac8\Gamma\sum_{i<j}
@@ -88,39 +90,36 @@ t_{ij}(u_i-u_j)(v_i-v_j)
 \tag{3}
 $$
 
-具体的には、各三角形で $(2u_k-u_i-u_j)(\epsilon_i-\epsilon_j)(v_i-v_j)$ と $u,v$ を交換した項を3辺にわたり足すと、$2(2\epsilon_k-\epsilon_i-\epsilon_j)(u_i-u_j)(v_i-v_j)$ の3辺の和になる。各辺の共通因子は $t_{ij}t_{ik}t_{jk}$。
+Specifically, sum $(2u_k-u_i-u_j)(\epsilon_i-\epsilon_j)(v_i-v_j)$ and the term with $u,v$ exchanged over the three edges. This gives the sum of $2(2\epsilon_k-\epsilon_i-\epsilon_j)(u_i-u_j)(v_i-v_j)$ over those edges. The common factor on each edge is $t_{ij}t_{ik}t_{jk}$.
 
-### 2.3 係数の符号
+### 2.3 Sign of the coefficient
 
-$C_{ij}$ の和で $k$ と $i+j-k$ を対にすると、結合の積は同じで括弧の符号が逆になる。$i+j<m$ では右側に正の項が残り $C_{ij}>0$、$i+j=m$ ではゼロ、$i+j>m$ では負になる。
+In the sum for $C_{ij}$, pair $k$ with $i+j-k$. The coupling products agree and the expressions in parentheses have opposite signs. When $i+j<m$, positive terms remain on the right, so $C_{ij}>0$. The coefficient vanishes for $i+j=m$ and is negative for $i+j>m$.
 
-$v$ は左から右に非増加、$u$ は左右対称で端から中央へ非減少である。これを示すため、和がゼロの $g$ に対し $L^+g=\int_0^\infty e^{-tL}g\,dt$ を使う。$x(t)=e^{-tL}g$ は
+The vector $v$ is nonincreasing from left to right. The vector $u$ is reflection symmetric and nondecreasing from either end toward the center. To prove these statements, for zero-sum $g$ use $L^+g=\int_0^\infty e^{-tL}g\,dt$. The function $x(t)=e^{-tL}g$ satisfies
 
 $$
 x'_i=\sum_{k\ne i}w_{|i-k|}(x_k-x_i)
 $$
 
-に従う。
+1. For $g=b$ the initial vector is nonincreasing. Whenever adjacent entries satisfy $x_i=x_{i+1}$, the difference $x'_i-x'_{i+1}$ is a sum over $k$ of terms $(w_{|i-k|}-w_{|i+1-k|})(x_k-x_i)\ge0$. The ordering is preserved.
+2. For $g=f$ the initial vector is reflection symmetric and nondecreasing from the left end toward the center. Symmetry is preserved. When $x_i=x_{i+1}$ on the left half, the contribution from $i+1<k\le m-i$ to $x'_{i+1}-x'_i$ is nonnegative. Pairing $k<i$ with its reflection $m-k$ gives the contribution $[(w_r-w_{r+1})-(w_q-w_{q+1})](x_i-x_k)$. Here $r=i-k,\ q=m-i-1-k\ge r$, so discrete convexity of $w_r$ makes this nonnegative.
 
-1. $g=b$ は非増加。隣接する $x_i=x_{i+1}$ で、$x'_i-x'_{i+1}$ は各 $k$ について $(w_{|i-k|}-w_{|i+1-k|})(x_k-x_i)\ge0$ の和である。従って順序を保つ。
-2. $g=f$ は左右対称、左端から中央へ非減少。対称性を保ち、左半分で $x_i=x_{i+1}$ になったとき、$i+1<k\le m-i$ からの $x'_{i+1}-x'_i$ への寄与は非負。$k<i$ と鏡像 $m-k$ を組にすると、寄与は $[(w_r-w_{r+1})-(w_q-w_{q+1})](x_i-x_k)$ となる。$r=i-k,\ q=m-i-1-k\ge r$ で、$w_r$ の離散凸性から非負である。
+The adjacent-difference argument is rigorous for this linear system. Differences obey a closed linear system. If the derivative of a zero difference is nonnegative whenever all other differences are nonnegative, the coefficient matrix has nonnegative off-diagonal entries. Adding a sufficiently large multiple of the identity and using the power series for the matrix exponential proves preservation of nonnegativity. Integration gives the same ordering for $u,v$. On edge $(0,1)$ both initial differences are strict and remain strict after integration.
 
-この隣接差の議論は線形系で厳密に成立する。差だけで閉じる線形方程式において、ある差がゼロで他の差が非負ならその微分が非負ということは、係数行列の非対角要素が非負ということである。単位行列の十分大きな定数倍を足して行列指数のべき級数を使えば、非負性の保存が従う。積分して $u,v$ にも同じ順序が従う。辺 $(0,1)$ では両方の初期値に厳密な差があり、積分後も厳密である。
+Thus every edge contributes a nonpositive term to (3), and edge $(0,1)$ contributes a strictly negative term for $N\ge3$. For sufficiently large finite $\Gamma$ we have $\tau_+<\tau_-$, so **the uphill flux is larger**. This proves Theorem 2. Equality of the limiting values alone would leave the sign undetermined.
 
-従って (3) の各辺の寄与は非正で、$(0,1)$ の寄与は $N\ge3$ で厳密に負。十分大きい有限の $\Gamma$ で $\tau_+<\tau_-$、すなわち **上りの流束が大きい**。これで定理2を得る。極限値が等しいことだけからはこの符号は出ない。
+## 3. An exact criterion at zero dephasing
 
-
-## 3. 位相緩和ゼロでの厳密な判定式
-
-以下は各向きで別々に計算する。$a=e_0,\ b_m=e_m$ とし、第2節の $b$ と区別する。終点を最後のブロックに分け、
+Carry out this calculation separately for each orientation. Write $a=e_0,\ b_m=e_m$, distinguishing this notation from $b$ in §2. Separate the exit as the final block.
 
 $$
 H=\begin{pmatrix}K&t\\ t^\top&E_m\end{pmatrix}.
 $$
 
-$H$ の実正規直交固有ベクトルを $w_j$、$K$ のものを $v_j$ とする。どの $w_j$ も終点成分がゼロでないと仮定する（縮退があればその固有空間内に終点成分ゼロのベクトルがあるため、非縮退も必要）。同値な条件は $K$ に $t$ と直交する固有ベクトルがないことである。実際、そうした固有ベクトルがあれば終点にゼロを付けて $H$ の固有ベクトルにでき、逆も成り立つ。$H-i\kappa P_m/2$ の固有値の虚部は固有ベクトルの終点の重みに $-\kappa/2$ を掛けたもので厳密に負。従って (1) は $\Gamma=0$ でも可逆である。
+For $H$ choose real orthonormal eigenvectors $w_j$, and for $K$ choose $v_j$. Assume every $w_j$ has a nonzero exit component. This requires a simple spectrum, since a degenerate eigenspace contains a vector with zero exit component. Equivalently, $K$ has no eigenvector orthogonal to $t$. Such a vector could be extended by zero at the exit to give an eigenvector of $H$, and conversely. The imaginary part of each eigenvalue of $H-i\kappa P_m/2$ equals its eigenvector’s normalized weight at the exit times $-\kappa/2$ and is strictly negative. Thus (1) is invertible even at $\Gamma=0$.
 
-このとき $a'$ を $a$ の末端を除いたベクトルとして、
+Let $a'$ be $a$ with the exit entry removed. Then
 
 $$
 \tau_s(0)=\frac{A_s}{\kappa}+\frac{\kappa}{4} B_s,\qquad
@@ -129,13 +128,13 @@ B_s=\sum_{j=0}^{m-1}\left|\frac{v_j^\top a'}{v_j^\top t}\right|^2.
 \tag{4}
 $$
 
-**導出。** $K$ を対角化した実基底で $K=\operatorname{diag}(\mu_i)$ とする。$t,a'$ もこの基底へ変換し、
+**Derivation.** Choose a real basis diagonalizing $K$ so that $K=\operatorname{diag}(\mu_i)$. Transform $t,a'$ to this basis as well and write
 
 $$
 R=\begin{pmatrix}U+iV&z\\ z^\dagger&1/\kappa\end{pmatrix},\qquad z=x+iy
 $$
 
-と書く。$U$ は実対称、$V$ は実反対称である。(1) の左上ブロックの対角と非対角から
+Here $U$ is real symmetric and $V$ is real antisymmetric. The diagonal and off-diagonal entries in the upper-left block of (1) give
 
 $$
 y_i=\frac{(a'_i)^2}{2t_i},\qquad
@@ -143,37 +142,37 @@ y_i=\frac{(a'_i)^2}{2t_i},\qquad
 (\mu_i-\mu_j)U_{ij}=x_i t_j-t_i x_j\quad(i\ne j).
 $$
 
-右上ブロックから
+The upper-right block gives
 
 $$
 x=\frac{2}{\kappa}[(K-E_m I)y-Vt],\qquad
 Ut=(K-E_m I)x+t/\kappa+\kappa y/2.
 $$
 
-従って $V,y$ は $\kappa$ に依存せず、$x$ と $U$ の非対角は $1/\kappa$ に比例する。最後の式から $U_{ii}=c_i/\kappa+\kappa(a'_i/t_i)^2/4$（$c_i$ は $\kappa$ に依存しない）。これで $B_s$ の式を得る。さらに $\lim_{\kappa\downarrow0}\kappa R$ は存在し、(1) により $H$ と可換である。$H$ の固有基底で (1) の対角を取ると、その極限の第 $j$ 対角成分に $|w_j(m)|^2$ を掛けた値は $|w_j(0)|^2$ になる。これで $A_s$ も従う。
+Thus $V,y$ are independent of $\kappa$, and both $x$ and the off-diagonal entries of $U$ are proportional to $1/\kappa$. The last equation gives $U_{ii}=c_i/\kappa+\kappa(a'_i/t_i)^2/4$, where $c_i$ is independent of $\kappa$. This yields the formula for $B_s$. Moreover, $\lim_{\kappa\downarrow0}\kappa R$ exists and commutes with $H$ by (1). Taking the diagonal of (1) in the eigenbasis of $H$, we find that diagonal entry $j$ of this limit times $|w_j(m)|^2$ equals $|w_j(0)|^2$. This proves the formula for $A_s$ as well.
 
-以上と定理2から
+Combining this result with Theorem 2 gives
 
 $$
 4(A_+-A_-)+\kappa^2(B_+-B_-)>0
 \tag{5}
 $$
 
-は、任意の $N\ge3$ に利用できるもう一つの十分条件である。勾配が小さくても使え、$\Gamma$ を走査せずに検査できる。終点成分ゼロのモードがある場合にはこの判定を使わない。
+This is another sufficient condition for any $N\ge3$. It can apply even to small gradients and requires no sweep over $\Gamma$. We do not use it when a mode has zero exit component.
 
-## 4. 地点数に依存しない十分条件（定理1）
+## 4. A sufficient condition independent of chain length (Theorem 1)
 
-$\eta=J/d\le1/32$ とする。$H_s/d$ は対角が $s i$、非対角が $\eta/|i-j|$ の行列である。$K/d$ にも、最後の地点を取り除いた同じ構造がある。
+Let $\eta=J/d\le1/32$. The matrix $H_s/d$ has diagonal entries $s i$ and off-diagonal entries $\eta/|i-j|$. The matrix $K/d$ has the same structure with the last site removed.
 
-### 4.1 固有ベクトルの一様な評価
+### 4.1 Uniform eigenvector estimates
 
-$\eta=0$ で $s j$ だった固有値を $\lambda$ とし、一旦 $|\lambda-s j|\le1/4$ と仮定する。第 $j$ 成分を1に規格化した固有ベクトルの残りを $z_i$ とし、$\|z\|_*=\max_{i\ne j}|i-j|^2|z_i|$ とする。$C$ を対角0、非対角 $1/|i-k|$ の行列から第 $j$ 行・列を除いたもの、$D_{ii}=1/[s(j-i)]$、$h_i=D_{ii}/|i-j|$ とする。固有方程式は
+At $\eta=0$ consider the eigenvalue starting at $s j$. Denote its continuation by $\lambda$ and suppose for now that $|\lambda-s j|\le1/4$. Normalize component $j$ of the eigenvector to one. Denote the others by $z_i$ and set $\|z\|_*=\max_{i\ne j}|i-j|^2|z_i|$. Let $C$ be the matrix with zero diagonal and off-diagonal entries $1/|i-k|$ after deletion of row and column $j$. Set $D_{ii}=1/[s(j-i)]$ and $h_i=D_{ii}/|i-j|$. The eigenvalue equation becomes
 
 $$
 z=\eta h+\eta DCz-(\lambda-sj)Dz.
 $$
 
-$\|DC\|_*\le7$ である。実際、各行で
+We have $\|DC\|_*\le7$. Indeed, in each row,
 
 $$
 \sum_{k\ne i,j}\frac{|i-j|}{|i-k|\,|k-j|^2}
@@ -181,13 +180,13 @@ $$
 \le\frac{2\pi^2}{3}<7
 $$
 
-となる。最後はコーシー・シュワルツの不等式と $\sum_{r=1}^\infty r^{-2}=\pi^2/6$ による。$7\eta+1/4<1/2$ のため、第 $j$ 成分がゼロなら同じ式で非斉次項が消え、固有ベクトルがゼロになる。この規格化は正当で、$\|z\|_*\le2\eta$ となる。第 $j$ 行を使うと
+The last step follows from Cauchy–Schwarz and $\sum_{r=1}^\infty r^{-2}=\pi^2/6$. Since $7\eta+1/4<1/2$, if component $j$ vanished, the inhomogeneous term in the same equation would disappear and the entire eigenvector would vanish. The normalization is therefore valid and $\|z\|_*\le2\eta$. Row $j$ gives
 
 $$
 |\lambda-sj|\le 2\eta\|z\|_*\sum_{r=1}^\infty r^{-3}\le6\eta^2<1/4.
 $$
 
-固有値の連続性により、$\eta=0$ から増やしてもどの固有値も区間を出られない。各区間には固有値が1つずつあり、以上の評価が全域に適用できる。さらに
+By continuity, no eigenvalue can leave its interval as we increase the parameter from $\eta=0$. Each interval contains one eigenvalue, so the estimates apply throughout. Furthermore,
 
 $$
 \|z-\eta h\|_*\le14\eta^2+12\eta^3\le15\eta^2<\eta/2,
@@ -196,80 +195,79 @@ $$
 \tag{6}
 $$
 
-特に $z_i$ の符号は $s(j-i)$ と同じである。これで (4) の非零条件も保証された。
+In particular, $z_i$ has the sign of $s(j-i)$. This also ensures the nonvanishing condition in (4).
 
-### 4.2 $A_+>A_-$ の証明
+### 4.2 Proof of $A_+>A_-$
 
-入口を中心とする $j=0$ の固有ベクトルを考える。上りでは $z_i<0$、下りでは $z_i>0$（$i>0$）であり、$\lambda=\eta\sum_{i>0} z_i/i$ も同じ符号である。終点の行は
+Consider the eigenvector centered at the entrance, $j=0$. We have $z_i<0$ uphill and $z_i>0$ downhill for $i>0$, and $\lambda=\eta\sum_{i>0} z_i/i$ has the same sign as the entries in each case. The exit row gives
 
 $$
 m^2|z_m|=\frac{\eta}{1+|\lambda|/m}
 \left(1+\sum_{k=1}^{m-1}\frac{m z_k}{m-k}\right).
 $$
 
-括弧は (6) の符号と固有方程式により正である。$k=1$ の項だけでも絶対値は $\eta/2$ 以上。従って上りで $m^2|z_m|\le\eta(1-\eta/2)$、下りで $m^2|z_m|\ge\eta(1+\eta/2)/(1+6\eta^2/m)\ge\eta$ となる。$j=0$ の $A_+-A_-$ への寄与は
+The sign in (6) and the eigenvalue equation make the expression in parentheses positive. The term with $k=1$ alone has magnitude at least $\eta/2$. Thus we have $m^2|z_m|\le\eta(1-\eta/2)$ uphill and $m^2|z_m|\ge\eta(1+\eta/2)/(1+6\eta^2/m)\ge\eta$ downhill. The contribution of $j=0$ to $A_+-A_-$ is bounded below by
 
 $$
 \frac{m^4}{\eta^2}\left[(1-\eta/2)^{-2}-1\right]\ge m^4/\eta
 $$
 
-以上である。他の上りの項は非負。下りの $1\le j<m$ の各比の絶対値は (6) より $3(m-j)^2/j^2$ 以下で、$j=m$ の比の絶対値は1以下。従って $\sum_{r\ge1}r^{-4}<2$ を使えば
+The remaining uphill terms are nonnegative. For downhill transport and $1\le j<m$, each ratio has magnitude at most $3(m-j)^2/j^2$ by (6). For $j=m$ the magnitude is at most one. Hence using $\sum_{r\ge1}r^{-4}<2$ gives
 
 $$
 A_+-A_-\ge m^4/\eta-19m^4>0 .
 $$
 
-### 4.3 $B_+>B_-$ の証明
+### 4.3 Proof of $B_+>B_-$
 
-$K/d$ の固有ベクトルを同じように第 $j$ 成分が1の形で書く。終点への結合の和は
+Again write each eigenvector of $K/d$ with component $j$ equal to one. The sum of couplings to the exit is
 
 $$
 v_j^\top t=\frac{J}{m-j}
 \left(1+\sum_{\substack{i<m\\i\ne j}}\frac{(m-j)z_i}{m-i}\right).
 $$
 
-ここだけ $v_j$ は単位長ではなく第 $j$ 成分が1であり、比には影響しない。括弧内の補正の絶対値は、4.1節の行和評価を終点の行に使って $7\|z\|_*\le14\eta<1/2$ で抑えられる。
+Here alone we scale $v_j$ to have component $j$ equal to one instead of unit norm. This leaves the ratio unchanged. The row-sum estimate of §4.1 applied to the exit row bounds the magnitude of the correction inside the parentheses by $7\|z\|_*\le14\eta<1/2$.
 
-$j=0$ の上りの括弧は1以下、下りでは $i=1$ の項があるので $1+\eta/2$ 以上。$j\ge1$ の下りの比の絶対値は (6) から $3\eta m/(Jj^2)$ 以下。よって $\sum_{j\ge1}j^{-4}\le1+\int_1^\infty x^{-4}dx=4/3$ を使うと、
+For $j=0$ the uphill expression in parentheses is at most one. Downhill, the term with $i=1$ gives a lower bound of $1+\eta/2$. For $j\ge1$ the downhill ratio has magnitude at most $3\eta m/(Jj^2)$ by (6). Using $\sum_{j\ge1}j^{-4}\le1+\int_1^\infty x^{-4}dx=4/3$ yields
 
 $$
 B_+-B_-\ \ge\ \frac{m^2}{J^2}
 \left[1-(1+\eta/2)^{-2}-12\eta^2\right]>0 .
 $$
 
-最後の不等号は $0<\eta\le1/32$ で $1-(1+\eta/2)^{-2}\ge\eta/2>12\eta^2$ だからである。
+The last inequality follows because for $0<\eta\le1/32$ we have $1-(1+\eta/2)^{-2}\ge\eta/2>12\eta^2$.
 
-これで任意の $\kappa>0$ について (5) が成立した。ゼロ付近では下りが優勢で、定理2により十分大きい有限の位相緩和率では上りが優勢となる。差は連続な有理関数であり恒等的にゼロではないため、途中に符号が変わる正の交点が少なくとも1つある。これで定理1が従う。
+This establishes (5) for every $\kappa>0$. Downhill transport wins near zero, while Theorem 2 gives uphill dominance at sufficiently large finite dephasing rates. The difference is a continuous rational function that does not vanish identically, so at least one positive crossing changes its sign. This proves Theorem 1.
 
-$N=2$ には中継点がなくこの結論は成り立たない。一般の最近接結合だけの場合も、定常方程式を複素共役にして $H$ を $-H$ に変え、各地点の位相を交互に $+1,-1$ とすると結合符号だけが元に戻る。散逸項と対角占有率は不変なので両流束は等しい。
+For $N=2$ there is no intermediate site and the conclusion fails. More generally, with nearest-neighbor couplings alone, complex conjugation of the stationary equation changes $H$ to $-H$. Alternating the site phases between $+1,-1$ restores just the coupling signs. The dissipative terms and diagonal populations are invariant, so the two fluxes agree.
 
+## 5. Finite-range proof for the earlier parameters
 
-## 5. 前回のパラメータでの有限範囲の証明
-
-[検証プログラム](verify_crossings.py) と [全126件の区間](crossings.csv) を同梱した。Python 3.10 以降と NumPy のある環境で、次のコマンドにより再検算できる。
+The [verification program](verify_crossings.py) and [all 126 intervals](crossings.csv) accompany this note. Run the following command in the directory containing the program with Python 3.10 or later and NumPy installed.
 
 ```text
 python verify_crossings.py
 ```
 
-検査するのは上りの流束を下りの流束で割った比である。CSVの low は $\Gamma=1/(10N)$、high は $\Gamma=1/N$。それぞれ min と max が外側へ丸めた下限と上限である。
+We check the ratio of uphill to downhill flux. In the CSV file, low denotes $\Gamma=1/(10N)$ and high denotes $\Gamma=1/N$. The min and max columns give lower and upper bounds rounded outward.
 
-| 全126件での限界 | 上り／下り |
+| Extremum over all 126 cases | Uphill / downhill |
 |---|---:|
-| 弱い側の比の上限のうち最大（3地点） | 0.81434704 |
-| 強い側の比の下限のうち最小（128地点） | 1.05172501 |
+| Largest upper bound at the lower rate (3 sites) | 0.81434704 |
+| Smallest lower bound at the higher rate (128 sites) | 1.05172501 |
 
-すべての $N=3,\ldots,128$ で、前者が1未満、後者が1を超える。ここで述べるのは各区間に少なくとも一度の逆転があることに限る。浮動小数点の固有値分解で作った近似解は検証の出発点に過ぎない。以下の誤差評価自体は整数と有理数で計算している。
+For every $N=3,\ldots,128$, the first bound is below one and the second exceeds one. We claim only that each interval contains at least one reversal. An approximate solution from floating-point eigendecomposition supplies the starting point. The error estimates below use integer and rational arithmetic.
 
-### 5.1 残差からトレース誤差を評価する方法
+### 5.1 Bounding the trace error from the residual
 
-$J=\kappa=1/10,\ d=1/N,\ \Gamma=k/(10N),\ k\in\{1,10\}$ とする。近似エルミート行列を $\widehat R$、誤差を $X=R-\widehat R$、$x=\|X\|_F$ と置く。$\|\mathcal A_s\widehat R-P_0\|_F\le\delta$ が得られたとする。第1節の内積とコーシー・シュワルツの不等式から
+Set $J=\kappa=1/10,\ d=1/N,\ \Gamma=k/(10N),\ k\in\{1,10\}$. Write the approximate Hermitian matrix as $\widehat R$, with error $X=R-\widehat R$ and $x=\|X\|_F$. Suppose we have $\|\mathcal A_s\widehat R-P_0\|_F\le\delta$. The inner product from §1 and Cauchy–Schwarz give
 
 $$
 \Gamma\|\operatorname{off}X\|_F^2+\kappa\|X_{m,:}\|_2^2\le x\delta .
 $$
 
-$y_i=X_{ii}$ と置く。$\mathcal A_s X$ の**非対角成分だけ**を取る。対角部分と終点射影の反交換子はこの射影後に消える。全ての結合は少なくとも $J/m$ であるから、終点につながる辺だけを残した下界と合わせて
+Set $y_i=X_{ii}$. From $\mathcal A_s X$ retain **only the off-diagonal entries**. The anticommutator of the diagonal part with the exit projector vanishes under this projection. All couplings are at least $J/m$. Combining this with a lower bound from the edges connected to the exit alone gives
 
 $$
 \frac{\sqrt 2 J}{m}\|y-y_m\mathbf1\|_2
@@ -277,7 +275,7 @@ $$
 \le\delta+4\|\operatorname{off}X\|_F.
 $$
 
-ここで $H_s$ の対角を中心化し、最大絶対行和から $2\|H_s\|_2+\kappa+\Gamma\le4$ を用いた。プログラムは各 $N$ でこの上界を有理数で確認する。三角不等式から
+Here we centered the diagonal of $H_s$ and used the maximum absolute row sum to obtain $2\|H_s\|_2+\kappa+\Gamma\le4$. The program checks this bound for each $N$ using rational arithmetic. The triangle inequality gives
 
 $$
 x\le c\delta+D\sqrt{x\delta},\qquad
@@ -285,12 +283,12 @@ c=10m,\qquad
 D=\lceil\sqrt{10N}\rceil+(1+4c)\lceil\sqrt{10N/k}\rceil .
 $$
 
-$2D\sqrt{x\delta}\le x+D^2\delta$ より、
+By $2D\sqrt{x\delta}\le x+D^2\delta$,
 
 $$
 |\operatorname{tr}X|\le\lceil\sqrt N\rceil(2c+D^2)\delta .
 $$
 
-### 5.2 整数による検証
+### 5.2 Verification in integer arithmetic
 
-$\widehat R$ の実部・虚部は $2^{60}$ 倍して整数に丸め、その値を正確な有理数として使う。$H_s,\Gamma,\kappa/2$ の共通分母に $20\operatorname{lcm}(1,\ldots,N)$ を用いる。(1) の残差の全成分を整数で計算し、二乗和の平方根を整数で上に丸めてから共通分母で割る。これが $\delta$ である。上下それぞれの時間の区間が正であることを確認し、$\Phi_+/\Phi_-=\tau_-/\tau_+$ を区間で囲む。1のどちら側かが保証できなければプログラムは停止する。CSVには小数点以下8桁で外向きに丸めた比の範囲を記録した。近似解の作り方や計算機で区間幅が若干変わっても、通過した個々の不等式の保証には影響しない。
+Multiply the real and imaginary parts of $\widehat R$ by $2^{60}$, round to integers, and use the corresponding exact rational values. For $H_s,\Gamma,\kappa/2$ use the common denominator $20\operatorname{lcm}(1,\ldots,N)$. Compute each entry of the residual of (1) in integers, round the square root of the sum of squares up to an integer, and divide by the common denominator. This gives $\delta$. Verify that both residence-time intervals are positive and enclose $\Phi_+/\Phi_-=\tau_-/\tau_+$ in an interval. The program stops if it cannot certify which side of one the ratio lies on. The CSV records ratio bounds rounded outward to eight decimal places. Small variations in interval widths due to the approximate solver or machine leave each successfully certified inequality valid.

@@ -1,51 +1,53 @@
 ---
-title: "逆転の閾値とテプリッツ行列の交換子"
-subtitle: "全サイズでの重み付き評価と偶奇の残差"
-lang: ja
+title: "Reversal thresholds and commutators of Toeplitz matrices"
+subtitle: "Weighted bounds for all sizes and residuals of even and odd parity"
+lang: en
 ---
 
-## 結論と適用範囲
+**English** · [日本語](../../ja/generalN/toeplitz_proof/report.md) · [Project overview](../../README.md) · [HTML](report.html)
 
-$\beta=1,\ N\ge14,\ J,d,\kappa>0$ とする。 $a=d/J,\ n=N-1$ と書く。
+## Conclusions and scope
 
-**既報と合わせた結論。** $a\ge1/10$ なら、十分大きい全ての有限な出口ノイズ比 $r$ について、内部ノイズを変えると少なくとも一度は流束の大小が逆転する。従ってこの範囲で逆転の有限な消滅境界は存在しない。十分大きい $r$ の下限は各パラメータに依存してよい。さらに地点数が大きい場合、第 II 部 §6 から次の範囲まで保証できる。
+Assume $\beta=1,\ N\ge14,\ J,d,\kappa>0$. Write $a=d/J,\ n=N-1$.
 
-| 総地点数 $N$ | 消滅境界の不存在を保証する勾配 |
+**Conclusion combined with earlier results.** For $a\ge1/10$ and every sufficiently large finite exit noise ratio $r$, varying the internal noise reverses the ordering of the fluxes at least once. Thus there is no finite cutoff for reversals in this range. The lower bound on sufficiently large $r$ may depend on the parameters. For longer chains, §6 of Part II extends the guarantees as follows.
+
+| Total sites $N$ | Gradients guaranteeing no finite cutoff |
 |---:|---:|
 | $N\ge14$ | $d/J\ge0.10$ |
 | $N\ge321$ | $d/J\ge0.09$ |
 | $N\ge769$ | $d/J\ge0.08$ |
 | $N\ge3073$ | $d/J\ge0.07$ |
 
-表は十分条件を示す。各行の数値は逆転の生じる真の閾値を表していない。
+The table gives sufficient conditions. The numbers in each row need not be the actual thresholds for reversal.
 
-本稿は二つの構成を使う。
+We use two constructions.
 
-| 構成 | 証明したこと | 範囲 |
+| Construction | Result | Range |
 |---|---|---|
-| 第 I 部の交換子の厳密解 | 重み付き二乗ノルムは $O(n)$、混合残差は $O(\lvert a\rvert(1+\lvert a\rvert n))$ | $n\ge2$ |
-| 第 II 部の明示的な流れと $K^2$ | $\Delta F/a>0.03$ | $n\ge186$ で $0.11\le a\le19$、 $n\ge212$ で $0.10\le a\le19$、ほか §6 の三範囲 |
+| Exact commutator solution in Part I | Weighted squared norm $O(n)$ and mixed residual $O(\lvert a\rvert(1+\lvert a\rvert n))$ | $n\ge2$ |
+| Explicit flows and $K^2$ in Part II | $\Delta F/a>0.03$ | For $n\ge186$, the interval $0.11\le a\le19$, for $n\ge212$, the interval $0.10\le a\le19$, and three further ranges in §6 |
 
-第 I 部は解析証明である。第 II 部（finite.md）は端に現れる無限和の一部を整数演算で囲む計算機援用証明で、地点数に上限を設けていない。二つの構成は独立に使える。第 II 部では記号を定義し直す。
+Part I is an analytical proof. Part II (`finite.md`) is a computer-assisted proof using integer arithmetic to enclose some infinite sums at the edges, with no upper limit on chain length. The constructions work independently. Part II defines its notation afresh.
 
-### 既報との接続
+### Connection with earlier results
 
-1. $14\le N\le213$ については、既報『claude_final_proof/report.md』の定理 6 の議論と、同フォルダーの results/cert*.txt に残る地点数別の検証結果を使う。既報本文の表は $N=168$ までの版で、追加分は summarize_certs.py の集計で確認した。必要なのは $13\le n\le152$ で $[1/(20n^3),2]$、 $153\le n\le212$ で $[1/(20n^3),0.3]$ の証明書である。今回の作業でこれらの証明書を全件再生成してはいない。
-2. $N\ge213$ で $0.10\le a<2$ なら第 II 部から $\Delta F>0$。既報定理 1 により、十分大きい有限の $r$ では $g_1=\Gamma_1/J=r^{-1/4}$ で下りが優勢となる。 $a\ge2$ の下り優勢には既報の結果 (L) を使う。
-3. 同じ $r$ に対して十分大きい $g_2>g_1$ で上り優勢になることは既報の強ノイズ側 (S) による。流束の連続性から間に逆転がある。
+1. For $14\le N\le213$ we use the argument of Theorem 6 in `claude_final_proof/report.md` and the size-by-size checks recorded in `results/cert*.txt` in the same directory. The table in that report extends through $N=168$. We checked the additional sizes using `summarize_certs.py`. For $13\le n\le152$ we need certificates covering $[1/(20n^3),2]$ and for $153\le n\le212$ those covering $[1/(20n^3),0.3]$. We did not regenerate all those certificates for this report.
+2. For $N\ge213$ and $0.10\le a<2$, Part II gives $\Delta F>0$. By the earlier Theorem 1, for sufficiently large finite $r$, downhill transport dominates at $g_1=\Gamma_1/J=r^{-1/4}$. For $a\ge2$ we use the earlier result (L) for downhill dominance.
+3. At the same $r$, the earlier strong-noise result (S) gives uphill dominance for sufficiently large $g_2>g_1$. Continuity of the fluxes gives a reversal in between.
 
-小勾配側でも既報『codex_proof/small_gradient.md』の結果 (W) がある。上表で適用できる最小の下端を $a_0(N)$ と書く。これらを合わせると、未解決の候補は次の帯に絞られる。ここには追加の個別証明で既に覆われた地点数も含めている。
+For small gradients we also have result (W) of `codex_proof/small_gradient.md`. Write $a_0(N)$ for the smallest applicable lower endpoint in the table. Combining these results confines possible unresolved cases to the following band. This includes some sizes already covered by additional individual proofs.
 
 $$
  N>213,\qquad \frac{1}{20(N-1)^3}<\frac dJ<a_0(N).
 $$
 
-# 第 I 部　交換子方程式の厳密解
+# Part I  Exact solutions of the commutator equations
 
-## 1　定理
+## 1  Theorems
 
-$\beta=1,\ n=N-1\ge2$ とする。 $e_i$ は標準基底、 $E_i=e_i e_i^{\mathsf T}$、 $J_0$ は順序の反転、 $t_i=1/i$、 $t'=J_0t$、 $R=t^{\mathsf T}t$ と書く。
-行列、交換子、反交換子を
+Let $\beta=1,\ n=N-1\ge2$. Write $e_i$ for the standard basis, $E_i=e_i e_i^{\mathsf T}$, $J_0$ for reversal of the order, $t_i=1/i$, $t'=J_0t$ and $R=t^{\mathsf T}t$.
+Define the matrices, commutator and anticommutator by
 
 $$
  C_{ij}=\begin{cases}1/|i-j|&i\ne j,\\0&i=j,\end{cases}
@@ -53,40 +55,40 @@ $$
  [U,V]=UV-VU,\quad\{U,V\}=UV+VU
 $$
 
-とする。 $\|\cdot\|_F$ はフロベニウスノルム、 $\|\cdot\|_{\mathrm{op}}$ は作用素ノルムとする。 $\lesssim$ と $O$ の定数は $n$、勾配 $a=d/J$ に依存しない。
+Use $\|\cdot\|_F$ for the Frobenius norm and $\|\cdot\|_{\mathrm{op}}$ for the operator norm. The constants in $\lesssim$ and $O$ are independent of $n$ and the gradient $a=d/J$.
 
-**定理 1（奇の右辺）。** 実反対称行列の範囲で次の方程式はそれぞれ唯一解を持つ。
+**Theorem 1 (odd right-hand sides).** Each of the following equations has a unique real skew-symmetric solution.
 
 $$
  [C,A]=E_1-E_n,\qquad [C,B]=tt^{\mathsf T}-t't'^{\mathsf T}.
  \tag{1}
 $$
 
-絶対定数 $c$ が存在し、すべての $n\ge2$ について
+There exists an absolute constant $c$ such that for every $n\ge2$,
 
 $$
  \boxed{\ \|[X,A]\|_F^2+\|[X,B/R]\|_F^2\le c n\ }.
  \tag{2}
 $$
 
-さらに $G=[X,C]$ とすると $\|GA\|_F^2+\|GB\|_F^2\lesssim n$ も成り立つ。
-これは『claude_final_proof/report.md』§8.2 (i) と §8.3 の課題 1 を解く。§8.1 の符号まで含む補題全体は未証明である。 $B$ は式 (1) では規格化していない。
+Moreover, with $G=[X,C]$ we also have $\|GA\|_F^2+\|GB\|_F^2\lesssim n$.
+This resolves §8.2 (i) and Problem 1 of §8.3 in `claude_final_proof/report.md`. The full lemma including the sign in §8.1 remains open here. The matrix $B$ is unnormalized in (1).
 
-**定理 2（偶の右辺と残差）。** $T=tt^{\mathsf T}/R,\ T'=t't'^{\mathsf T}/R$ と置く。四つの源を
+**Theorem 2 (even right-hand sides and residuals).** Put $T=tt^{\mathsf T}/R,\ T'=t't'^{\mathsf T}/R$. Define four sources by
 
 $$
  s_f=T'+T,\quad s_e=E_1+E_n,\quad s_d=T'-T,\quad
  s_v=s_d+(E_n-E_1)/2
 $$
 
-とする。 $K=C+aX$、 $\mu_s=\operatorname{tr}(s)/n$ とするとき、 $a$ に依存しない実反対称行列 $A_s$ を選んで
+With $K=C+aX$ and $\mu_s=\operatorname{tr}(s)/n$, independently of $a$ we can choose real skew-symmetric matrices $A_s$ satisfying
 
 $$
  M_s=s+[K,A_s]-\mu_s I,\qquad
  \operatorname{diag}M_s=0
 $$
 
-とでき、次が同時に成り立つ。
+and simultaneously
 
 $$
  \begin{aligned}
@@ -95,31 +97,31 @@ $$
  \end{aligned}\tag{3}
 $$
 
-従って同報告 §3 の $\Delta F=m_1(n)a+\rho$ に対し
+Thus for the decomposition in §3 of that report, $\Delta F=m_1(n)a+\rho$, we have
 
 $$
  \boxed{|\rho|\lesssim |a|(1+|a|n)} .
  \tag{4}
 $$
 
-特に $|a|n\le L$ の帯で $\rho/a$ は地点数によらず有界になる。**式 (4) の定数と $m_1(n)$ の大小までは決まらない。** 全勾配での $\Delta F>0$ や、全パラメータでの逆転の消滅境界の不存在は、この二定理だけからは結論できない。
+In particular, on the band $|a|n\le L$ the ratio $\rho/a$ is bounded independently of size. **This does not compare the constant in (4) with $m_1(n)$.** These two theorems alone establish neither $\Delta F>0$ for all gradients nor the absence of a finite cutoff for all parameters.
 
-### 証明の見取り図
+### Outline of the proof
 
-1. $C$ と可換な正定値行列 $Q$ を作り、式 (1) を $\{Q,A\}=P$ と $B=QAQ$ に変換する。 $P$ は隣接点の差を取る行列である。
-2. $C$ の固有基底で $G$ の成分の絶対値を取った行列を $|G|$、端点 $e_1$ の係数を $p$ とする。固有値のどこに切れ目を入れても、それを横切る重みの和が $1$ 以下になる。これと階数 2 の恒等式を重ねて $\||G|p\|_2^2\lesssim n$ を示す。ここが主要な評価である。
-3. $\|[X,Q]\|_F$ 自体には $O(n)$ しか使わない。隣接差を掛けた $\|[X,Q]P\|_F$ を $O(\sqrt n)$ に落とし、式 (2) を導く。最後に偶の源を構成する。
+1. Construct a positive definite matrix commuting with $C$, denoted by $Q$, and transform (1) into $\{Q,A\}=P$ and $B=QAQ$. The matrix $P$ takes differences between adjacent sites.
+2. In the eigenbasis of $C$ take entrywise absolute values of $G$ to form $|G|$ and let the coordinates of the endpoint $e_1$ be $p$. Across any cut in the ordered eigenvalues the total crossing weight is at most $1$. Combining this with a rank-two identity gives $\||G|p\|_2^2\lesssim n$, the key estimate.
+3. For $\|[X,Q]\|_F$ itself we use only $O(n)$. Multiplication by the adjacent difference reduces $\|[X,Q]P\|_F$ to $O(\sqrt n)$, giving (2). Finally we construct the even sources.
 
-## 2　端点のスペクトル係数
+## 2  Spectral coefficients at the endpoints
 
-$S$ を下シフト $Se_i=e_{i+1}$（ $Se_n=0$）、 $P=S-S^{\mathsf T}$、 $D=2I-S-S^{\mathsf T}$、 $m=n+1$ とする。以下では全固有値が単純であることも証明する。
+Let $S$ be the lower shift $Se_i=e_{i+1}$ with $Se_n=0$. Set $P=S-S^{\mathsf T}$, $D=2I-S-S^{\mathsf T}$ and $m=n+1$. We also prove simplicity of every eigenvalue below.
 
-### 2.1　正の重み
+### 2.1  Positive weight
 
-$\langle\cdot\rangle$ を円周上の平均、 $x=2-2\cos\theta$ とする。 $-\log x$ のフーリエ係数は $C$ の各対角線の値になる。実際、 $-2\operatorname{Re}\log(1-r e^{i\theta})$ を展開し $r\uparrow1$ とすればよい。
-固有値 $\lambda$ では $-\log4<\lambda\le2H_{n-1}$ である。下限は記号の二次形式から、上限は行和から従う。 $H_k=\sum_{j=1}^k1/j$、 $H_0=0$ とする。
+Let $\langle\cdot\rangle$ denote the circular mean and put $x=2-2\cos\theta$. The Fourier coefficients of $-\log x$ give the diagonals of $C$. Indeed, expand $-2\operatorname{Re}\log(1-r e^{i\theta})$ and let $r\uparrow1$.
+Every eigenvalue $\lambda$ satisfies $-\log4<\lambda\le2H_{n-1}$. The symbol’s quadratic form gives the lower bound and the row sums give the upper bound. Write $H_k=\sum_{j=1}^k1/j$ and $H_0=0$.
 
-$z=e^{-\lambda}\in(0,4)$ とし、添字 $0,\ldots,m$ のテプリッツ行列 $W$ とその逆行列 $L$ を置く。
+For $z=e^{-\lambda}\in(0,4)$ take the Toeplitz matrix indexed by $0,\ldots,m$, denoted by $W$, and its inverse $L$.
 
 $$
  w(x)=\frac{\log x-\log z}{x-z}
@@ -127,7 +129,7 @@ $$
  W_{ij}=\langle w(x)\cos((i-j)\theta)\rangle,\qquad L=W^{-1}.
 $$
 
-$x=z$ では連続値を取る。 $w\ge 1/4$ なので $0<L\le4I$。端の係数を
+Take the continuous extension at $x=z$. Since $w\ge 1/4$ we have $0<L\le4I$. Define the endpoint coefficients by
 
 $$
  g(\lambda)=1/L_{00},\qquad
@@ -135,24 +137,24 @@ $$
  \tag{5}
 $$
 
-と定める。いずれも $1/4$ 以上である。
+Both are at least $1/4$.
 
-$Cv=\lambda v,\ J_0v=\sigma v$ を満たす実単位ベクトルを区間外ではゼロとして、
-$d_i=v_{i-1}-(2-z)v_i+v_{i+1}$ を $0\le i\le m$ で作る。
-$(z-x)w=-\log x-\lambda$ のフーリエ係数を取ると
+Extend a real unit vector satisfying $Cv=\lambda v,\ J_0v=\sigma v$ by zero outside the interval and form
+$d_i=v_{i-1}-(2-z)v_i+v_{i+1}$ for $0\le i\le m$.
+Taking Fourier coefficients of $(z-x)w=-\log x-\lambda$ gives
 
 $$
  Wd=(t^{\mathsf T}v)(e_0+\sigma e_m).
 $$
 
-ここだけ $e_0,e_m$ は拡大区間の両端である。 $t^{\mathsf T}v=0$ なら $d=0$ となり、 $d_0=v_1$ と漸化式から $v=0$ となる。従って
+Here only, $e_0,e_m$ denote the endpoints of the extended interval. If $t^{\mathsf T}v=0$ then $d=0$, and $d_0=v_1$ and the recurrence imply $v=0$. Hence
 
 $$
  v_1\ne0,\qquad t^{\mathsf T}v=q_\sigma(\lambda)v_1 .
  \tag{6}
 $$
 
-同一の反転符号で重複固有値があれば、線形結合で $v_1=0$ にできて矛盾する。異なる符号での重複も
+A repeated eigenvalue of the same parity would admit a linear combination with $v_1=0$, a contradiction. A repetition of opposite parity is also excluded by
 
 $$
  [C,P]=e_1t^{\mathsf T}+te_1^{\mathsf T}
@@ -160,11 +162,11 @@ $$
  \tag{7}
 $$
 
-から排除される。実際、その二つの固有ベクトルで挟むと左辺はゼロ、右辺は $2v_1\widetilde v_1(q_++q_-)\ne0$ である。 $C$ は反転と可換なのでこれで単純性が従う。
+Indeed, evaluated between the two eigenvectors, the left side vanishes and the right side equals $2v_1\widetilde v_1(q_++q_-)\ne0$. Since $C$ commutes with reflection, this proves simplicity.
 
-### 2.2　符号による差と導関数
+### 2.2  Parity differences and derivatives
 
-これから $-\log4<\lambda\le 2H_{n-1}$ の全区間で、一様に
+On the whole interval $-\log4<\lambda\le 2H_{n-1}$ we establish the uniform bounds
 
 $$
  \begin{aligned}
@@ -175,66 +177,66 @@ $$
  \end{aligned}\tag{8}
 $$
 
-を示す。微分は $\lambda$ に関するものである。
+where differentiation is with respect to $\lambda$.
 
-**逆行列の符号。** $L$ は非対角成分が非正で、行和が非負である。これを確認するため
+**Signs of the inverse.** The off-diagonal entries of $L$ are nonpositive and its row sums are nonnegative. To see this, consider
 
 $$
  f(x)=1/w(x)=\int_0^1 x^s z^{1-s}\,ds
 $$
 
-を考える。 $0<s<1$ で $x^s$ は $x/(x+b)$ の正の混合である。これは $x t^{s-1}/(x+t)$ の積分で $t=xu$ として分かる。 $(x+b)^{-1}$ の第 $k$ フーリエ係数は $e^{-|k|y}/\sqrt{b(b+4)}$、 $b=2\cosh y-2$ である。幾何級数を足せば確認できる。従って $f$ の非対角係数は非正で、 $f(0)=0$ よりその絶対値の総和は対角係数に等しい。最後の等式にはアーベル平均と単調収束を使える。
+For $0<s<1$ the function $x^s$ is a positive mixture of $x/(x+b)$, as seen by integrating $x t^{s-1}/(x+t)$ with the substitution $t=xu$. For $(x+b)^{-1}$ the Fourier coefficient of index $k$ is $e^{-|k|y}/\sqrt{b(b+4)}$, where $b=2\cosh y-2$. This follows by summing a geometric series. Thus the off-diagonal coefficients of $f$ are nonpositive. Since $f(0)=0$, their absolute sum equals the diagonal coefficient, by Abel means and monotone convergence.
 
-両側無限行列で記号 $f+\varepsilon$ を取り、 $[0,m]$ の外部を消去する。外部ブロックは正の定数倍の単位行列から、行和がその定数より小さい非負行列を引いた形なので、逆はノイマン級数で成分ごとに非負である。内部の定数 $1$ を外部で方程式の右辺がゼロになるように延長すると、その外部値は $0$ 以上 $1$ 以下である。よってシュール補行列は非対角成分が非正で、行和も非負となる。この行列は記号 $1/(f+\varepsilon)$ の有限圧縮の逆行列である。 $w$ は可積分だから $\varepsilon\downarrow0$ で $L$ が得られる。
+Take the bilateral matrix with symbol $f+\varepsilon$ and eliminate the exterior of $[0,m]$. The exterior block is a positive multiple of the identity minus a nonnegative matrix with row sums strictly smaller than that multiple, so its inverse is entrywise nonnegative by the Neumann series. Extend the interior constant $1$ by solving the homogeneous exterior equations. The exterior values lie between $0$ and $1$. Thus the Schur complement has nonpositive off-diagonal entries and nonnegative row sums. It is the inverse of the finite compression with symbol $1/(f+\varepsilon)$. Integrability of $w$ allows us to take $\varepsilon\downarrow0$ and recover $L$.
 
-**離れた端点の影響。** $W_k=W_{0k}$、 $h=\sqrt z$ と置くと、上のフーリエ係数より
+**Influence of the distant endpoint.** Setting $W_k=W_{0k}$ and $h=\sqrt z$, the Fourier coefficients above give
 
 $$
  W_k=\int_0^\infty\frac{e^{-ky}}{h^2+2\cosh y-2}\,dy .
 $$
 
-$0<h<2$ なので、 $h/2\le y\le h$ での積分と、分母を $h^2$ で下から抑える評価から
+Since $0<h<2$, integration over $h/2\le y\le h$ and a lower bound of $h^2$ on the denominator give
 
 $$
  W_0\gtrsim 1/h,\quad W_m\le1/(mh^2),\quad
  W_0-W_m\gtrsim \min(m,1/h).
 $$
 
-$Le_0=r e_0+\sum_{k=1}^m b_k(e_0-e_k)$ と書くと、先の符号から $r,b_k\ge0$。
-$WLe_0=e_0$ の両端を読むと $W_0r\le1$ および
-$(W_0-W_m)b_m\le W_m r$。 $mh\ge1$ では上の三評価、 $mh<1$ では $W_m/W_0\le1$ を使い
+Writing $Le_0=r e_0+\sum_{k=1}^m b_k(e_0-e_k)$, the signs just proved give $r,b_k\ge0$.
+Reading the two endpoint equations of $WLe_0=e_0$ gives $W_0r\le1$ and
+$(W_0-W_m)b_m\le W_m r$. For $mh\ge1$ use the three estimates above, and for $mh<1$ use $W_m/W_0\le1$ to obtain
 
 $$
  |L_{0m}|=b_m\lesssim 1/m .\tag{9}
 $$
 
-**変分評価。** $W$ の二次形式を係数ベクトルの多項式 $U(\xi)$、 $\xi=e^{i\theta}$ で書くと $\langle w|U|^2\rangle$ となる。次数は $m$ 以下とする。 $g$ は定数項を $1$ に固定したときの最小値、 $q_\sigma$ は定数項と第 $m$ 係数を $1,\sigma$ に固定したときの最小値の半分である。後者の最小化ベクトルは $q_\sigma L(e_0+\sigma e_m)$ となる。
+**Variational estimates.** For $W$ write the quadratic form using the coefficient polynomial $U(\xi)$ with $\xi=e^{i\theta}$ as $\langle w|U|^2\rangle$. Take degree at most $m$. Then $g$ is the minimum with the constant coefficient fixed at $1$, while $q_\sigma$ is half the minimum with the constant coefficient and coefficient of degree $m$ fixed at $1,\sigma$. The latter minimizing vector is $q_\sigma L(e_0+\sigma e_m)$.
 
-$y=\lambda+\log x$、 $\phi(y)=y/(1-e^{-y})$ とすると $xw=\phi(y)$ である。 $\phi(y)\le 1+\max(y,0)$、 $0\le\phi'(y)\le1$ が成り立つ。導関数の下限は $e^y\ge1+y$、上限は $\phi'(y)+\phi'(-y)=1$ から従う。
-$g$ には $U=1-\xi$、 $q_\sigma$ には $U=(1-\xi)(1-\sigma\xi^{m-1})$ を試す。いずれも規格化した試行値は $\lambda_++1+\log4$ 以下、試行値の微分は $1$ 以下である。これと式 (9) から $|q_\sigma-g|=q_\sigma g |L_{0m}|\lesssim(1+\lambda_+)^2/m\lesssim 1$ を得る。
+With $y=\lambda+\log x$ and $\phi(y)=y/(1-e^{-y})$ we have $xw=\phi(y)$. The bounds $\phi(y)\le 1+\max(y,0)$ and $0\le\phi'(y)\le1$ hold. The lower derivative bound follows from $e^y\ge1+y$ and the upper bound from $\phi'(y)+\phi'(-y)=1$.
+For $g$ try $U=1-\xi$ and for $q_\sigma$ try $U=(1-\xi)(1-\sigma\xi^{m-1})$. Both normalized trial values are at most $\lambda_++1+\log4$ and their derivatives at most $1$. Combining this with (9) gives $|q_\sigma-g|=q_\sigma g |L_{0m}|\lesssim(1+\lambda_+)^2/m\lesssim 1$.
 
-最小値と試行値の差を一様に抑える。定数項が $1$ の多項式では $\langle\log|U|\rangle\ge0$ である。各因子 $1-c\xi$ の平均対数が $\log\max(1,|c|)$ になることから分かる。 $\langle\log x\rangle=0$ より
+To bound the gap between the trial value and the minimum uniformly, note that for polynomials with constant term $1$ we have $\langle\log|U|\rangle\ge0$. Indeed, each factor $1-c\xi$ has mean logarithm $\log\max(1,|c|)$. Since $\langle\log x\rangle=0$,
 
 $$
  g\ge \exp\langle\log w\rangle=\exp\langle\log\phi(\lambda+\log x)\rangle
  \ge\lambda_+-O(1).
 $$
 
-最後の評価を詳しく見る。 $\lambda\ge1$ とし、 $Y=(-\log x)_+$ と置く。 $\Pr(Y>s)\lesssim e^{-s/2}$ は $x=4\sin^2(\theta/2)$ から従う。 $(\log\phi)'(y)=1/y-1/(e^y-1)$ は $0$ と $1$ の間にあり、 $y>0$ では $1/y$ 以下である。従って平均対数の $\log\phi(\lambda)$ からの減少は
+To detail the last estimate assume $\lambda\ge1$ and set $Y=(-\log x)_+$. The bound $\Pr(Y>s)\lesssim e^{-s/2}$ follows from $x=4\sin^2(\theta/2)$. The derivative $(\log\phi)'(y)=1/y-1/(e^y-1)$ lies between $0$ and $1$, and for $y>0$ it is at most $1/y$. Thus the decrease of the mean logarithm from $\log\phi(\lambda)$ is at most
 
 $$
  (2/\lambda)\langle Y\rangle+\langle (Y-\lambda/2)_+\rangle=O(1/\lambda)
 $$
 
-以下である。 $\phi(\lambda)\ge\lambda$ より所望の下限を得る。 $\lambda<1$ では下限は自明である。 $q_\sigma$ にも $g$ との差の評価から同じ下限が成り立つ。
+Since $\phi(\lambda)\ge\lambda$, this gives the desired lower bound. For $\lambda<1$ the lower bound is immediate. For $q_\sigma$ it follows from the bound on the difference from $g$.
 
-$W$ の積分表示で微分すると $0\le W'\le W$。最小値の微分は最小化ベクトルに $W'$ を適用した二次形式に等しい。最小化ベクトルの微分は固定した成分でゼロなので、交差項が消えるためである。試行ベクトルと最小化ベクトルの差の $W$ ノルムの二乗は、最小性による直交性から試行値と最小値の差に等しい。ここでは $q_\sigma$ のとき両ベクトルを $\sqrt2$ で割っている。この差は $O(1)$ であり、試行ベクトルの $W'$ ノルムは $1$ 以下なので、三角不等式で式 (8) の導関数評価が従う。
+Differentiating the integral representation of $W$ gives $0\le W'\le W$. The derivative of the minimum equals the quadratic form of $W'$ on the minimizer. Indeed, the minimizer’s derivative vanishes on the fixed entries, so the cross terms vanish. The squared $W$ norm of the difference between trial and minimizing vectors equals the gap between the trial value and the minimum by orthogonality at the minimum. For $q_\sigma$ divide both vectors by $\sqrt2$. This gap is $O(1)$, and the trial vector has $W'$ norm at most $1$. The triangle inequality gives the derivative estimate in (8).
 
-### 2.3　交換子の解
+### 2.3  Solution of the commutator equations
 
-固有値を $\lambda_1>\cdots>\lambda_n$、対応する実正規直交固有ベクトルを $v_j$、反転符号を $\sigma_j$ とする。
-$Qv_j=q_j v_j$、 $q_j=q_{\sigma_j}(\lambda_j)$ と定めると
-$Q\ge I/4,\ Qe_1=t,\ Qe_n=t'$ である。 $\mathcal E=Q-g(C)$ と書くと
+Denote the eigenvalues by $\lambda_1>\cdots>\lambda_n$, the corresponding real orthonormal eigenvectors by $v_j$ and their reflection parities by $\sigma_j$.
+Define $Qv_j=q_j v_j$ with $q_j=q_{\sigma_j}(\lambda_j)$. Then
+$Q\ge I/4,\ Qe_1=t,\ Qe_n=t'$. Writing $\mathcal E=Q-g(C)$ gives
 
 $$
  \|Q\|_F\lesssim\sqrt n,\qquad
@@ -242,32 +244,32 @@ $$
  \tag{10}
 $$
 
-実際、固定した正整数 $k$ に対して $\sum_j(1+(\lambda_j)_+)^k=O_k(n)$。これは各固有ベクトルのフーリエ多項式の絶対値二乗を重みとして、凸関数 $(1+y_+)^k$ にイェンセンの不等式を適用し、正規直交基底について和を取れば分かる。重みの和は各角度で $n$ となり、 $(1+(-\log x)_+)^k$ は可積分である。式 (8) を使えば式 (10) が従う。
+Indeed, for any fixed positive integer $k$ we have $\sum_j(1+(\lambda_j)_+)^k=O_k(n)$. Apply Jensen’s inequality with the squared modulus of the Fourier polynomial of each eigenvector as weight to the convex function $(1+y_+)^k$ and sum over the orthonormal basis. The weights sum to $n$ at each angle and $(1+(-\log x)_+)^k$ is integrable. Now (8) gives (10).
 
-式 (7) は $[C,P]=\{Q,E_1-E_n\}$ である。従って
+Equation (7) reads $[C,P]=\{Q,E_1-E_n\}$. Hence the choices
 
 $$
  \boxed{\ \{Q,A\}=P,\qquad B=QAQ\ }
  \quad\Longleftrightarrow\quad
  A_{ij}=\frac{P_{ij}}{q_i+q_j},\quad
  B_{ij}=\frac{q_iq_j P_{ij}}{q_i+q_j}
- \quad\text{（固有基底）}
+ \quad\text{(in the eigenbasis)}
  \tag{11}
 $$
 
-と置けば式 (1) を満たす。実際、第一式に $C$ との交換子を取って $\{Q,\cdot\}$ の可逆性を使えばよい。反対称行列での一意性は $C$ の単純性による。また
-$A=\int_0^\infty e^{-sQ}P e^{-sQ}\,ds$ なので $\|A\|_{\mathrm{op}}\le4$。
+satisfy (1). Indeed, take the commutator of the first identity with $C$ and use invertibility of $\{Q,\cdot\}$. Uniqueness among skew-symmetric matrices follows from the simple spectrum of $C$. Also,
+$A=\int_0^\infty e^{-sQ}P e^{-sQ}\,ds$, so $\|A\|_{\mathrm{op}}\le4$.
 
-## 3　切れ目を横切る和から得る一様評価
+## 3  A uniform estimate from sums across cuts
 
-この節ではベクトル $\mathbf1$ を全成分 $1$ の列とし、
+In this section let $\mathbf1$ be the column vector with every entry $1$ and set
 
 $$
  \eta_i=H_{n-i}-H_{i-1},\qquad
  p_j=v_j^{\mathsf T}e_1,\quad u_j=v_j^{\mathsf T}\mathbf1,\quad b_j=v_j^{\mathsf T}\eta
 $$
 
-とする。 $G=[X,C]$ は地点基底では $G_{ij}=\operatorname{sgn}(i-j)$ である。直接和を取ると
+The matrix $G=[X,C]$ in the site basis has entries $G_{ij}=\operatorname{sgn}(i-j)$. Direct summation gives
 
 $$
  [C,G]=\mathbf1\eta^{\mathsf T}+\eta\mathbf1^{\mathsf T},\qquad
@@ -275,12 +277,12 @@ $$
  \tag{12}
 $$
 
-以下、特に断らない行列成分は **$C$ の固有基底** で取り、 $|G|$ はこの基底で各成分の絶対値を取った行列を表す。
+Unless stated otherwise, all matrix entries below are in **the eigenbasis of $C$** and $|G|$ denotes the matrix of entrywise absolute values in this basis.
 
-### 3.1　正の重みと切断の恒等式
+### 3.1  Positive weights and a cut identity
 
-$u$ と $b$ は反転でそれぞれ偶、奇のモードにのみ支えを持つ。固有ベクトルの符号を選び、両者を成分ごとに非負にする。
-$W_*=(m/2)I-X$ とし、ここからは $W_*$ の成分を $w_{ij}^*$ と書く。対角は反転によりゼロで、 $\delta_{ij}=\lambda_i-\lambda_j$ とすると、 $i\ne j$ で
+The vectors $u$ and $b$ are supported only on the even and odd reflection modes respectively. Choose signs of the eigenvectors so that both vectors are entrywise nonnegative.
+Put $W_*=(m/2)I-X$ and henceforth write the entries of $W_*$ as $w_{ij}^*$. Reflection makes the diagonal zero. With $\delta_{ij}=\lambda_i-\lambda_j$ we have for $i\ne j$
 
 $$
  G_{ij}=\delta_{ij}w_{ij}^*,\qquad
@@ -288,9 +290,9 @@ $$
  \tag{13}
 $$
 
-従って $W_*$ は成分ごとに非負である。最大固有値 $(n-1)/2$ に対応する $p$ は、非負行列のレイリー商を考えると全成分が同符号となる。実際、絶対値を取っても商は減らず、最大固有値は単純で、式 (6) からゼロ成分はない。 $p^{\mathsf T}u=1$ なので $p>0$ である。
+Thus $W_*$ is entrywise nonnegative. The eigenvector for its largest eigenvalue $(n-1)/2$, namely $p$, has entries of one sign by the Rayleigh quotient for a nonnegative matrix. Indeed, taking absolute values cannot decrease the quotient, the largest eigenvalue is simple and (6) excludes zero entries. Since $p^{\mathsf T}u=1$, we have $p>0$.
 
-$Gp=u-p$ と反対称性から、任意の実数 $x_0$ に対して
+By $Gp=u-p$ and skew-symmetry, for any real $x_0$,
 
 $$
  0\le \sum_{\lambda_i>x_0\ge\lambda_j}G_{ij}p_i p_j
@@ -298,23 +300,23 @@ $$
  \tag{14}
 $$
 
-最大固有値の固有ベクトルは全成分が正になるように取れる。これは $C$ の非対角成分が正であることから従う。従って $u_1>0,\ b_1=0$。 $s_i=\lambda_1-\lambda_i$ と置くと、 $Gp=u-p$ の第 1 行から
+The eigenvector for the largest eigenvalue can be chosen strictly positive since the off-diagonal entries of $C$ are positive. Thus $u_1>0,\ b_1=0$. With $s_i=\lambda_1-\lambda_i$ the first row of $Gp=u-p$ gives
 
 $$
  \sum_{j>1}\frac{b_jp_j}{s_j}=1-p_1/u_1\le1 .
  \tag{15}
 $$
 
-### 3.2　上端からの距離のモーメント
+### 3.2  Moments of the distance from the upper endpoint
 
-固定した整数 $k\ge0$ に対し
+For each fixed integer $k\ge0$,
 
 $$
  \sum_i (1+s_i)^{2k}(u_i^2+b_i^2)\lesssim_k n .
  \tag{16}
 $$
 
-以下はこの補助評価の自足的な証明である。地点ベクトルを整数全体へゼロ延長し、平行移動を $\tau_h$、区間 $[1,n]$ への切り取りを $\Pi$ とする。 $0<\gamma\le1$ に対し
+Here is a self-contained proof of this auxiliary estimate. Extend site vectors by zero to all integers, denote translation by $\tau_h$ and truncation to $[1,n]$ by $\Pi$. For $0<\gamma\le1$ consider sequences satisfying
 
 $$
  \|f\|_2\lesssim \sqrt n,\qquad
@@ -323,50 +325,50 @@ $$
  \tag{17}
 $$
 
-を満たす列を考える。 $\mathbf1$ のゼロ延長は $\gamma=1/2$ で満たす。
+The zero extension of $\mathbf1$ satisfies this with $\gamma=1/2$.
 
-係数 $|c_r^\pm|\le 1$ の任意の作用素
+For arbitrary coefficients $|c_r^\pm|\le 1$ any operator of the form
 
 $$
  U=\sum_{r=1}^{n-1}\frac{c_r^+(\tau_r-I)+c_r^-(\tau_{-r}-I)}r
 $$
 
-は式 (17) を指数 $\gamma/2$ に変えて保つ。ノルムは $n^{-\gamma}\sum_{r<n}r^{\gamma-1}=O_\gamma(1)$ から従う。差分では平行移動の可換性により、各項の二重差分のノルムは $O(\sqrt n\,(\min(r,|h|)/n)^\gamma)$。従って和の評価には $1+\log(n/|h|)$ が掛かるだけであり、指数を半分にすれば吸収できる。
+preserves (17) with exponent $\gamma/2$. The norm bound follows from $n^{-\gamma}\sum_{r<n}r^{\gamma-1}=O_\gamma(1)$. For differences, translations commute, so the norm of the double difference in each summand is $O(\sqrt n\,(\min(r,|h|)/n)^\gamma)$. The estimate for the sum thus acquires only a factor of $1+\log(n/|h|)$, absorbed by halving the exponent.
 
-切り取り $\Pi$ でも、ある正の指数で式 (17) が保たれる。実際、長さ $h$ の任意の整数区間 $I_0$ で $f$ を $0,\dots,L-1$ の移動平均に置き換えると
+Truncation by $\Pi$ also preserves (17) with some positive exponent. Indeed, on any integer interval of length $h$, denoted by $I_0$, replace $f$ by its moving average over $0,\dots,L-1$ to obtain
 
 $$
  \|1_{I_0} f\|_2\lesssim
  \sqrt n\big((L/n)^\gamma+\sqrt{h/L}\big).
 $$
 
-第一項は差分、第二項は各点で移動平均の絶対値が $\|f\|_2/\sqrt L$ 以下であることによる。 $L=\lceil\sqrt{nh}\rceil$ を選べば、切り取りによる差分の追加分は両端の長さ $h$ の区間なので、指数 $\min(\gamma/2,1/4)>0$ が使える。
+The first term comes from differences and the second from the pointwise bound $\|f\|_2/\sqrt L$ on the absolute moving average. Choose $L=\lceil\sqrt{nh}\rceil$. Truncation adds differences only on intervals of length $h$ at both ends, so we may use exponent $\min(\gamma/2,1/4)>0$.
 
-$\eta$ は $\mathbf1$ に左右の移動を逆符号で足す上の $U$ を作用させ、切り取ったものとなる。また $(1+\lambda_1)I-C$ は区間上で $(1+\lambda_1-2H_{n-1})I$ と、左右の係数をともに $-1$ とした $\Pi U$ の和である。前者の係数は有界である。実際、全成分 $1$ のベクトルのレイリー商を使うと
-$2H_{n-1}-2(n-1)/n\le\lambda_1\le2H_{n-1}$。
-以上を固定回数だけ繰り返し、固有基底に直すと式 (16) を得る。
+The vector $\eta$ is obtained from $\mathbf1$ by applying the above operator $U$ with opposite coefficients for the left and right shifts, then truncating. On the interval, $(1+\lambda_1)I-C$ is the sum of $(1+\lambda_1-2H_{n-1})I$ and, with both coefficients equal to $-1$, the operator $\Pi U$. The first coefficient is bounded. Indeed, using the Rayleigh quotient of the vector with every entry $1$ gives
+$2H_{n-1}-2(n-1)/n\le\lambda_1\le2H_{n-1}$.
+Iterating a fixed number of times and changing to the eigenbasis gives (16).
 
-### 3.3　絶対値を取った後の評価
+### 3.3  Estimate after taking absolute values
 
-ここで
+We prove
 
 $$
  \boxed{\ \||G|p\|_2^2\lesssim n\ }
  \tag{18}
 $$
 
-を示す。各行 $i$ で $r=\lfloor s_i\rfloor,\ h_r=(1+r)^{-4}$ とする。
+In each row $i$ put $r=\lfloor s_i\rfloor,\ h_r=(1+r)^{-4}$.
 
-**離れた対。** $|\delta_{ij}|\ge h_r$ である列の寄与は、式 (13)、(15) と $\sum_j u_jp_j=1$ より
+**Distant pairs.** For the columns with $|\delta_{ij}|\ge h_r$, equations (13), (15) and $\sum_j u_jp_j=1$ give the following contribution.
 
 $$
  \sum_{|\delta_{ij}|\ge h_r}|G_{ij}|p_j
  \le u_i(1+s_i/h_r)+b_i/h_r .
 $$
 
-実際、 $s_j\le|\delta_{ij}|+s_i$ を使えばよい。式 (16) の $k=5$ により、これらの行の寄与の二乗和は $O(n)$ である。
+Indeed, use $s_j\le|\delta_{ij}|+s_i$. By (16) with $k=5$, the sum of the squares of these row contributions is $O(n)$.
 
-**近い対。** $W_*p=(n-1)p/2$ なので、各行でコーシー・シュワルツを使うと
+**Nearby pairs.** Since $W_*p=(n-1)p/2$, applying Cauchy–Schwarz in each row gives
 
 $$
  \left(\sum_{|\delta_{ij}|<h_r}|G_{ij}|p_j\right)^2
@@ -375,7 +377,7 @@ $$
  \tag{19}
 $$
 
-任意の区間 $I$ に対し $U_I=\sum_{s_i\in I}u_i p_i,\ V_I=\sum_{s_i\in I}b_i p_i$ とする。順序付きの対について
+For any interval $I$ put $U_I=\sum_{s_i\in I}u_i p_i,\ V_I=\sum_{s_i\in I}b_i p_i$. For ordered pairs,
 
 $$
  \sum_{s_i,s_j\in I} w_{ij}^*\delta_{ij}^2p_i p_j
@@ -383,61 +385,61 @@ $$
  \tag{20}
 $$
 
-一つ目の上界は、式 (14) の切れ目を $\lambda_1-I$ の上で積分すると、各対が長さ $|\delta_{ij}|$ だけ寄与することによる。両順序を数えるので係数 $2$ が付く。二つ目は式 (13) の積の形から直ちに従う。
+For the first bound integrate the cut in (14) over $\lambda_1-I$. Each pair contributes over a length $|\delta_{ij}|$. Counting both orders gives the factor $2$. The second bound follows directly from the product form in (13).
 
-$[r,r+1)$ を長さ $h_r$ に等分し、それぞれ左右に $h_r$ ずつ広げた区間 $I$ を取る。各近接対は対応する拡大区間内にあり、重複度は高々 $4$ である。 $\sum_I U_I\le4$、式 (15) から $\sum_I V_I\le4(r+2)$。従って式 (20) の右辺の和は
+Divide $[r,r+1)$ into equal intervals of length $h_r$, then extend each by $h_r$ on both sides to obtain intervals $I$. Each nearby pair belongs to the corresponding enlarged interval, and the overlap multiplicity is at most $4$. We have $\sum_I U_I\le4$ and, by (15), $\sum_I V_I\le4(r+2)$. Thus the sum of the right-hand sides in (20) is bounded by
 
 $$
  \lesssim\sqrt{h_r}\sum_I\sqrt{U_I V_I}
  \lesssim (1+r)^{-2}\sqrt{r+2}.
 $$
 
-これは $r\ge0$ で総和可能である。式 (19) の総和は $O(n)$ となり、離れた対と合わせて式 (18) が証明された。**隣接固有値間隔の一様な下限は使っていない。**
+This is summable over $r\ge0$. Summing (19) gives $O(n)$, and together with the distant pairs this proves (18). **The argument uses no uniform lower bound on adjacent eigenvalue gaps.**
 
-## 4　重み付き交換子の証明
+## 4  Proof of the weighted commutator bound
 
-### 4.1　差を一つ掛ける効果
+### 4.1  Effect of one difference factor
 
-ここでも固有基底での成分を使う。 $D=2I-S-S^{\mathsf T}$ の非対角成分には
+We continue to use the eigenbasis. For the off-diagonal entries of $D=2I-S-S^{\mathsf T}$,
 
 $$
  |D_{ij}|\lesssim p_i p_j,\qquad i\ne j
  \tag{21}
 $$
 
-が成り立つ。反転符号が違えばゼロであり、同じなら $[C,S]=e_1t^{\mathsf T}-t'e_n^{\mathsf T}$ とその転置から
-$D_{ij}=2p_i p_j(q_i-q_j)/(\lambda_i-\lambda_j)$ である。式 (8) を同符号の関数に適用すればよい。
+Entries of opposite parity vanish. For equal parity, $[C,S]=e_1t^{\mathsf T}-t'e_n^{\mathsf T}$ and its transpose give
+$D_{ij}=2p_i p_j(q_i-q_j)/(\lambda_i-\lambda_j)$. Now apply (8) to the function of that parity.
 
-地点基底で $D$ はゼロ境界を含む一階差分の二乗である。 $G$ の各行は符号列なので
+In the site basis $D$ is the squared first-difference operator with zero boundary values. Each row of $G$ is a sign sequence, so
 
 $$
  \operatorname{tr}(GDG^{\mathsf T})=O(n).
 $$
 
-一方、固有基底でこのトレースを展開したとき、非対角の項の絶対値の和は式 (18)、(21) によって $O(n)$ である。従って
+Expanding this trace in the eigenbasis, (18) and (21) bound the sum of the absolute off-diagonal terms by $O(n)$. Hence
 
 $$
  \sum_{ij}G_{ij}^2D_{jj}\lesssim n .
  \tag{22}
 $$
 
-$M=[X,Q]$ とする。式 (8) から $[X,g(C)]$ は成分の絶対値が定数倍の $|G|$ で抑えられ、式 (10) から $\|[X,\mathcal E]\|_F\lesssim\sqrt n$ である。 $\|p\|_2=1,\ \|D\|_{\mathrm{op}}\le4$ に注意すると
+Set $M=[X,Q]$. By (8), the absolute entries of $[X,g(C)]$ are bounded by a constant times $|G|$, and (10) gives $\|[X,\mathcal E]\|_F\lesssim\sqrt n$. Since $\|p\|_2=1,\ \|D\|_{\mathrm{op}}\le4$,
 
 $$
  \|M\|_F\lesssim n,\qquad
  \||M|p\|_2^2+\sum_{ij}M_{ij}^2D_{jj}\lesssim n .
 $$
 
-地点基底で左右の差を二つの一階差分に分けると $PP^{\mathsf T}\le4D$。再び式 (21) で非対角の項を抑えて
+Splitting the two-sided difference into two first differences in the site basis gives $PP^{\mathsf T}\le4D$. Using (21) again for the off-diagonal terms gives
 
 $$
  \|MP\|_F^2\le4\operatorname{tr}(MDM^{\mathsf T})\lesssim n .
  \tag{23}
 $$
 
-### 4.2　端点の項
+### 4.2  Endpoint terms
 
-$L_A=[A,Q]$ と置く。式 (1) から $A_{ij}$ は反転符号が同じならゼロで、異なれば $2p_i p_j/\delta_{ij}$ である。従って
+Set $L_A=[A,Q]$. By (1), $A_{ij}$ vanishes for equal reflection parity and equals $2p_i p_j/\delta_{ij}$ for opposite parity. Hence
 
 $$
  L_A=L_0+L_1,\quad L_0=[A,g(C)],\quad L_1=[A,\mathcal E],
@@ -445,7 +447,7 @@ $$
  \|L_1\|_F\lesssim n^{-1/2}.
 $$
 
-最後に $\|A\|_{\mathrm{op}}\le4$ を用いた。式 (11) より $2AQ=P+L_A$ なので $\|AQ\|_{\mathrm{op}}\lesssim1$。また
+We used $\|A\|_{\mathrm{op}}\le4$ in the last estimate. By (11), $2AQ=P+L_A$, so $\|AQ\|_{\mathrm{op}}\lesssim1$. Also,
 
 $$
  \|L_1Q\|_F
@@ -453,61 +455,61 @@ $$
  \|\mathcal E\|_F\|AQ\|_{\mathrm{op}}\lesssim n^{-1/2}.
 $$
 
-$M L_0$ は絶対値が成分ごとに定数倍の $(|M|p)p^{\mathsf T}$ で抑えられる。 $M L_1$ には $\|M\|_{\mathrm{op}}\lesssim n$ を使う。式 (23) と合わせて
+The absolute entries of $M L_0$ are bounded by a constant times $(|M|p)p^{\mathsf T}$. For $M L_1$ use $\|M\|_{\mathrm{op}}\lesssim n$. Together with (23) this gives
 
 $$
  \|MAQ\|_F+\|MA\|_F\lesssim\sqrt n .
  \tag{24}
 $$
 
-ここで $\|Q^{-1}\|_{\mathrm{op}}\le4$ を使った。
+Here we used $\|Q^{-1}\|_{\mathrm{op}}\le4$.
 
-$G$ に対しても $\|G L_A\|_F+\|G L_A Q\|_F\lesssim\sqrt n$ となる。 $L_0Q$ には $\|Qp\|_2=\|t\|_2\le\sqrt2$ を使えばよい。地点基底で
+For $G$ we likewise have $\|G L_A\|_F+\|G L_A Q\|_F\lesssim\sqrt n$. For $L_0Q$ use $\|Qp\|_2=\|t\|_2\le\sqrt2$. In the site basis,
 
 $$
  GP=-2I-S-S^{\mathsf T}+\mathbf1(e_1+e_n)^{\mathsf T}
 $$
 
-なので、式 (10) と $Qe_1=t,\ Qe_n=t'$ から $\|GP\|_F+\|GPQ\|_F\lesssim\sqrt n$ である。 $2AQ=P+L_A,\ 2B=(P-L_A)Q$ を用いると
+so (10) and $Qe_1=t,\ Qe_n=t'$ give $\|GP\|_F+\|GPQ\|_F\lesssim\sqrt n$. Using $2AQ=P+L_A,\ 2B=(P-L_A)Q$ yields
 
 $$
  \|GA\|_F+\|GB\|_F\lesssim\sqrt n .
  \tag{25}
 $$
 
-### 4.3　定理 1 の結論
+### 4.3  Conclusion of Theorem 1
 
-$U=[X,A]$ と置く。式 (11) から
+Set $U=[X,A]$. By (11),
 
 $$
  \{Q,U\}=[X,P]-MA-AM .
 $$
 
-$[X,P]=S+S^{\mathsf T}$ であり、 $M$ は反対称である。式 (24) から右辺のノルムは $O(\sqrt n)$。固有基底で $q_i+q_j\ge1/2$ で割ると $\|U\|_F\lesssim\sqrt n$ を得る。
+We have $[X,P]=S+S^{\mathsf T}$, and $M$ is skew-symmetric. Equation (24) bounds the norm of the right-hand side by $O(\sqrt n)$. In the eigenbasis divide by $q_i+q_j\ge1/2$ to get $\|U\|_F\lesssim\sqrt n$.
 
-さらに $QUQ$ は右辺の各成分に $q_iq_j/(q_i+q_j)\le\min(q_i,q_j)$ を掛けたものである。従って
+Moreover, $QUQ$ is obtained by multiplying the entries on the right by $q_iq_j/(q_i+q_j)\le\min(q_i,q_j)$. Hence
 
 $$
  \|QUQ\|_F\le \|[X,P]Q\|_F+\|MAQ\|_F+\|QAM\|_F
  \lesssim\sqrt n .
 $$
 
-$[X,B]=MAQ+QUQ+QAM$ と $R\ge1$ から式 (2) が従う。
+Combining $[X,B]=MAQ+QUQ+QAM$ and $R\ge1$ gives (2).
 
-**端点の追加恒等式。** $c_j=v_j^{\mathsf T}S v_j$ とすると $n q_j p_j^2=1+c_j\le2$。実際、 $GP$ の第 $j$ 対角を直前の地点基底の式から読むと $-2-2c_j+2u_jp_j$ である。一方、式 (7)、(13) を使うと
-$-2p_j\sum_k w_{jk}^*(q_j+q_k)p_k$ となる。 $W_*p=(n-1)p/2$ と $Xt=\mathbf1$ を代入すると $-2n q_j p_j^2+2p_j u_j$ なので一致から分かる。
+**Another endpoint identity.** With $c_j=v_j^{\mathsf T}S v_j$ we have $n q_j p_j^2=1+c_j\le2$. Indeed, from the preceding site-basis formula for $GP$ the diagonal entry of index $j$ is $-2-2c_j+2u_jp_j$. On the other hand, by (7) and (13) this equals
+$-2p_j\sum_k w_{jk}^*(q_j+q_k)p_k$. Substitution of $W_*p=(n-1)p/2$ and $Xt=\mathbf1$ gives $-2n q_j p_j^2+2p_j u_j$. Equating the two expressions proves the identity.
 
-## 5　偶の源と逆転判定への接続
+## 5  Even sources and the reversal criterion
 
-奇の源には $A_d=B/R,\ A_v=B/R+A/2$ を取れば、式 (1)、(2) から式 (3) の第一行が従う。偶の源には $s_e$ に対して $U=A$、 $s_f$ に対して $U=B/R$ とし、
+For odd sources choose $A_d=B/R,\ A_v=B/R+A/2$. Then (1) and (2) give the first line of (3). For the even source $s_e$ take $U=A$ and for $s_f$ take $U=B/R$. Set
 
 $$
  x_c=X-(n+1)I/2,\qquad V=\{x_c,U\}/(n-1),\qquad
  Z=s+[C,V]-2I/n
 $$
 
-と置く。 $V$ は反対称で、 $\|[X,V]\|_F\le\|[X,U]\|_F$ である。
-$[C,V]=(\{x_c,[C,U]\}-\{G,U\})/(n-1)$ だから、式 (25) と転置によって後半の寄与は $O(n^{-1/2})$。前半と $s$ の和は $s_e$ ならゼロ、 $s_f$ なら
+Then $V$ is skew-symmetric and $\|[X,V]\|_F\le\|[X,U]\|_F$.
+Since $[C,V]=(\{x_c,[C,U]\}-\{G,U\})/(n-1)$, by (25) and transposition the second part contributes $O(n^{-1/2})$. Adding the first part to $s$ gives zero for $s_e$ and, for $s_f$,
 
 $$
  \frac{\mathbf1t^{\mathsf T}+t\mathbf1^{\mathsf T}
@@ -515,11 +517,11 @@ $$
  -2tt^{\mathsf T}-2t't'^{\mathsf T}}{R(n-1)}
 $$
 
-で、これも $O(n^{-1/2})$ である。従って $\|Z\|_F\lesssim n^{-1/2}$。
+which is also $O(n^{-1/2})$. Hence $\|Z\|_F\lesssim n^{-1/2}$.
 
-**対角の補正。** $z_i=Z_{ii}/2,\ y_i=\sum_{k\le i}z_k$ とする。 $\operatorname{tr}Z=0$ より $y_0=y_n=0$。
-$Y_{i,i+1}=y_i=-Y_{i+1,i}$ 以外をゼロにすると $[C,Y]_{ii}=-2z_i$ であり、 $\|[X,Y]\|_F\le\sqrt2\,n\|z\|_2$ を得る。
-$c_0=0,\ c_r=1/r$ として $r\ge1$ では
+**Diagonal correction.** Set $z_i=Z_{ii}/2,\ y_i=\sum_{k\le i}z_k$. Since $\operatorname{tr}Z=0$ we have $y_0=y_n=0$.
+Set all entries to zero except $Y_{i,i+1}=y_i=-Y_{i+1,i}$. Then $[C,Y]_{ii}=-2z_i$ and $\|[X,Y]\|_F\le\sqrt2\,n\|z\|_2$.
+Put $c_0=0,\ c_r=1/r$. For $r\ge1$ we have
 
 $$
  [C,Y]_{i,i+r}
@@ -527,15 +529,15 @@ $$
  -(z_i+z_{i+r})c_{r+1}.
 $$
 
-第一項は $r=1$ ならゼロ、 $r>1$ なら $r-1$ 個の $z$ の和に $2/(r^2-1)$ を掛けたものなので、各上対角の 2 ノルムは両項を合わせて $4\|z\|_2/(r+1)$ 以下となる。二乗和により $\|[C,Y]\|_F\lesssim\|z\|_2$。よって $A_s=V+Y$ が式 (3) の第二行を与える。
+The first term vanishes for $r=1$. For $r>1$ it is the sum of $r-1$ entries of $z$ multiplied by $2/(r^2-1)$, so the 2-norm of each upper diagonal, including both terms, is at most $4\|z\|_2/(r+1)$. Summing squares gives $\|[C,Y]\|_F\lesssim\|z\|_2$. Thus $A_s=V+Y$ yields the second line of (3).
 
-**判定式。** $K$ と可換な実対称行列の非対角部分全体へのフロベニウス直交射影を $\mathcal P_a$、そこから $C$ 方向を除いた射影を $\mathcal P_a^\perp$ とする。トレースゼロで $K$ と可換な $Y_0$ に対し $\langle s,Y_0\rangle_F=\langle M_s,\operatorname{off}Y_0\rangle_F$。これは $[K,A_s]$ との内積と定数対角の寄与がゼロになるためである。従って既報の変分形式で
+**Criterion.** Denote the Frobenius orthogonal projection onto the off-diagonal parts of real symmetric matrices commuting with $K$ by $\mathcal P_a$. Remove the $C$ direction and call the resulting projection $\mathcal P_a^\perp$. For a traceless matrix commuting with $K$, denoted by $Y_0$, we have $\langle s,Y_0\rangle_F=\langle M_s,\operatorname{off}Y_0\rangle_F$. Both the inner product with $[K,A_s]$ and the contribution of the constant diagonal vanish. Thus the previous variational formulation gives
 
 $$
  G^\perp(s,s')=\langle\mathcal P_a^\perp M_s,\mathcal P_a^\perp M_{s'}\rangle_F .
 $$
 
-ここで $G^\perp$ は既報の双線形形式で、式 (12) の行列 $G$ とは別の記号である。 $u_0=t^{\mathsf T}Ct/R,\ z_0=(n+1)/2-H_n/R$ を使うと
+Here $G^\perp$ denotes the bilinear form in the earlier report, distinct from the matrix $G$ of (12). With $u_0=t^{\mathsf T}Ct/R,\ z_0=(n+1)/2-H_n/R$ we get
 
 $$
  \begin{aligned}
@@ -547,13 +549,13 @@ $$
  \end{aligned}
 $$
 
-式 (3) から式 (4) を得る。ここで使った $F$ は『claude_final_proof/report.md』§2–4 の出口ゼノン極限の判定量である。
+Equation (3) gives (4). Here $F$ is the exit-site Zeno limit criterion of §§2–4 of `claude_final_proof/report.md`.
 
-## 6　数値による照合
+## 6  Numerical cross-check
 
-表の各値は倍精度での検算値であり、証明の定数としては用いない。第 4 列は $A_v=A/2+B/R$、最後は式 (14) の切れ目を全て調べた最大値である。
+The table contains double-precision checks. None of these values serves as a constant in the proof. The fourth column uses $A_v=A/2+B/R$ and the last gives the maximum over all cuts in (14).
 
-| $n$ | $\|[X,A]\|_F^2/n$ | $\|[X,B/R]\|_F^2/n$ | $\|[X,A_v]\|_F^2/n$ | 式 (14) の最大値 |
+| $n$ | $\|[X,A]\|_F^2/n$ | $\|[X,B/R]\|_F^2/n$ | $\|[X,A_v]\|_F^2/n$ | Maximum in (14) |
 |---:|---:|---:|---:|---:|
 | 13 | 1.491650 | 0.245722 | 0.761929 | 0.638749 |
 | 64 | 1.638037 | 0.314113 | 0.867900 | 0.662527 |
@@ -561,10 +563,10 @@ $$
 | 1024 | 1.670685 | 0.346909 | 0.909641 | 0.704162 |
 | 2048 | 1.671566 | 0.348761 | 0.911791 | 0.713261 |
 
-同じディレクトリの check.py は NumPy のみを使用する。交換子、式 (14)、偶の対角補正をまとめて再計算する。
+The accompanying `check.py` uses only NumPy. It recomputes the commutators, (14) and the even diagonal correction together.
 
 ~~~text
 python -X utf8 -B check.py 13 64 256 1024 2048
 ~~~
 
-この証明では $n$ の上限を置いていない。残る課題は、特に $a\downarrow0$ のときの混合項を $m_1(n)a$ より小さく抑えるか、混合項の符号を直接決めることである。
+This proof imposes no upper bound on $n$. The remaining task at this stage, particularly as $a\downarrow0$, is to bound the mixed term below $m_1(n)a$ in magnitude or determine its sign directly.

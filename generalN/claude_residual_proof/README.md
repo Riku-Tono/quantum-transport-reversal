@@ -1,32 +1,34 @@
-# 最後の二不等式の検討（Claude、2026-12-28）
+# Investigating the last two inequalities (Claude, 28 December 2026)
 
-後続の[全勾配の証明](../theta_proof/report.md)は、ここで検討した二不等式の全称証明を必要としない方法で結論を導いています。
+**English** · [日本語](../../ja/generalN/claude_residual_proof/README.md) · [Project overview](../../README.md)
 
-[報告](report.md) を参照。対象は [../residual_proof/reduction.md](../residual_proof/reduction.md) の条件 I（ $P_n\le2.58$, $n\ge3516$ ）と条件 II（ $Q_m\le2.18$, $m\ge5000$ ）。
+The subsequent [proof for all gradients](../theta_proof/report.md) reaches its conclusion without needing to prove both inequalities for all indices.
 
-**全称証明は未完。** このフォルダーにあるのは、(1) 既存の定数だけで言える小さな厳密な拡張、(2) 帰着を弱める不等式と恒等式、(3) 浮動小数の数値実験、(4) 未完の箇所の一覧である。
+The [report](report.md) examines Condition I ($P_n\le2.58$, $n\ge3516$) and Condition II ($Q_m\le2.18$, $m\ge5000$) in [../residual_proof/reduction.md](../residual_proof/reduction.md).
 
-## ファイル
+**The proof for all indices remains incomplete.** This directory contains a small rigorous extension using only existing constants, inequalities and identities that weaken the sufficient conditions, floating-point experiments and a list of open steps.
 
-| ファイル | 種類 | 内容 |
+## Files
+
+| File | Type | Purpose |
 |---|---|---|
-| [report.md](report.md) | 文書 | 結論、数表、補題、未完の箇所 |
-| [corollary.py](corollary.py) | 有理数の検査 | 系 C： $n\ge3516,\ 0<an\le2.37$ で $\Delta F/a>0.0103$ |
-| [targets.py](targets.py) | 有理数の検査 | 一様評価が示せた場合に足りる目標値（§5.1） |
-| [check_framework.py](check_framework.py) | 浮動小数 | 定義からの $\Delta F$ と残差表示の照合 |
-| [identities.py](identities.py) | 浮動小数 | 補題 B などの恒等式の検算 |
-| [explore_P.py](explore_P.py), [explore_Q.py](explore_Q.py) | 浮動小数 | $P_n$, $Q_m$ の再現 |
-| [edge_sharp.py](edge_sharp.py) | 浮動小数 | edge.md (2),(4) の値と余裕 |
-| [leak.py](leak.py), [delta_part.py](delta_part.py), [diag_corr.py](diag_corr.py) | 浮動小数 | 有限サイズ補正の分解 |
-| [direct.py](direct.py) | 浮動小数 | 定義からの $\Delta F/a$ |
-| [common.py](common.py) | 部品 | 厳密解、端の核、候補の生成 |
-| [results/](results/) | 記録 | 上の各スクリプトの出力 |
+| [report.md](report.md) | Report | Conclusions, numerical tables, lemmas and open steps |
+| [corollary.py](corollary.py) | Rational check | Corollary C. For $n\ge3516,\ 0<an\le2.37$ we have $\Delta F/a>0.0103$ |
+| [targets.py](targets.py) | Rational check | Sufficient targets if uniform estimates can be proved (§5.1) |
+| [check_framework.py](check_framework.py) | Floating point | Compare $\Delta F$ from its definition with the residual representation |
+| [identities.py](identities.py) | Floating point | Check identities including Lemma B |
+| [explore_P.py](explore_P.py), [explore_Q.py](explore_Q.py) | Floating point | Reproduce $P_n$ and $Q_m$ |
+| [edge_sharp.py](edge_sharp.py) | Floating point | Values and margins in edge.md (2) and (4) |
+| [leak.py](leak.py), [delta_part.py](delta_part.py), [diag_corr.py](diag_corr.py) | Floating point | Decompose finite-size corrections |
+| [direct.py](direct.py) | Floating point | Evaluate $\Delta F/a$ from the definition |
+| [common.py](common.py) | Shared routines | Generate exact solutions, edge kernels and candidates |
+| [results/](results/) | Records | Output from the scripts above |
 
-「浮動小数」と書いたものは丸めを管理していない実験であり、不等式の証明には使えない。
+The floating-point experiments do not control rounding and cannot prove inequalities.
 
-## 実行
+## Running the checks
 
-Python 3.13 と NumPy 2.5 で実行した。有理数の検査は標準ライブラリだけで動く。
+The recorded runs used Python 3.13 and NumPy 2.5. Rational checks require only the standard library.
 
 ~~~text
 python -X utf8 -B corollary.py
@@ -42,4 +44,4 @@ python -X utf8 -B diag_corr.py 256 1024 2048
 python -X utf8 -B direct.py 8192 2.3 3.4 4.5 6.4 12.8
 ~~~
 
-添字 8192 の計算は 1 件あたり数分かかり、メモリーを 10 GB ほど使う。既存のフォルダーのファイルは変更していない。
+Each calculation at index 8192 takes a few minutes and uses about 10 GB of memory. This investigation left the files in existing directories unchanged.

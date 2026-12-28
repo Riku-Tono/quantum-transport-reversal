@@ -1,18 +1,20 @@
-# β=1、N≥34、1/[20(N−1)³] < d/J < 0.3 の領域への挑戦（Claude）
+# Investigating β = 1, N ≥ 34 and 1/[20(N−1)³] < d/J < 0.3 (Claude)
 
-[報告書（HTML）](report.html) · [報告書（Markdown、再検証用）](report.md) · 既存資料：[前報告](../report.md)、[ChatGPT](../beta1_threshold_proof.html)、[Codex](../codex_proof/report.html)
+**English** · [日本語](../../ja/generalN/claude_final_proof/README.md) · [Project overview](../../README.md)
 
-## この段階の結論
+[HTML report](report.html) · [Markdown report for checking the proof](report.md) · Earlier work by [Claude](../report.md), [ChatGPT](../beta1_threshold_proof.html) and [Codex](../codex_proof/report.html)
 
-後続の[全勾配の証明](../theta_proof/report.md)と[レビュー](../claude_theta_review/report.md)も参照してください。保存済みログの連続範囲は14〜221地点です。本文 §5 の表を作成した後に、[513地点の単独の記録](results/cert03_spot512.txt)も加わりました。
+## Conclusions at this stage
 
-- 全称命題（全ての N≥14）の完全証明には届いていない。反例も見つかっていない。
-- 残った領域のうち、地点数に上限を付けた範囲を計算機援用（整数・有理数演算）で証明した。到達範囲は `python summarize_certs.py` が `results/` のログから表にする。
-- 証明の骨格：F(−a)−F(a) = m₁(n)·a + 残差。主要項 m₁ は閉じた式で、残差は「流れ」（反対称行列）を与えるごとにフロベニウスノルムで上から押さえられる（報告書 §3、§4）。
+See also the subsequent [proof for all gradients](../theta_proof/report.md) and [review](../claude_theta_review/report.md). The saved logs cover 14–221 sites consecutively. A [separate record for 513 sites](results/cert03_spot512.txt) was added after the table in §5 was prepared.
 
-## 再現手順
+- This stage did not establish the full result for every N ≥ 14. No counterexample was found.
+- A computer-assisted proof using integer and rational arithmetic covered a bounded range of chain lengths in the remaining region. Run `python summarize_certs.py` to tabulate coverage from the logs in `results/`.
+- The proof writes F(−a)−F(a) = m₁(n)·a + residual. The leading coefficient m₁ has a closed form. Each choice of flows (antisymmetric matrices) gives a Frobenius-norm bound on the residual (§§3 and 4).
 
-Python 3.13 と NumPy 2.5 だけを使う（SciPy、Matplotlib、python-flint は不要）。このフォルダーで実行する。
+## Reproduction
+
+Only Python 3.13 and NumPy 2.5 are required. SciPy, Matplotlib and python-flint are optional. Run the commands in this directory.
 
 ```powershell
 python certify_F.py 13 152 1 2
@@ -26,11 +28,11 @@ python certify_F.py 153 220 1 3/10
 python summarize_certs.py
 ```
 
-`certify_F.py n_min n_max [step] [a_hi]` は、各 n について a ∈ [1/(20n³), a_hi] の全域で F(−a)−F(a) > 0 を検査し、1行ずつ出力する。NumPy は流れの候補を作るためだけに使い、判定は全て Python の整数と `Fraction` で行う。`-O` を付けると `assert` が無効になるので付けない。出力を `results/cert*.txt` に保存すると `summarize_certs.py` が拾う。
+For each n, `certify_F.py n_min n_max [step] [a_hi]` checks F(−a)−F(a) > 0 throughout a ∈ [1/(20n³), a_hi] and prints one line. NumPy supplies only the candidate flows. All decisions use Python integers and `Fraction`. Do not pass `-O` because it disables `assert`. Save output as `results/cert*.txt` so that `summarize_certs.py` will pick it up.
 
-所要時間（1プロセス）：n=33 で 0.2 秒、n=100 で 5 秒、n=150 で 20 秒。n^3.3 程度で増える。複数プロセスを同時に走らせる場合は `OPENBLAS_NUM_THREADS=1`（スクリプトが既定で設定する）。
+Single-process runtimes are 0.2 seconds for n=33, 5 seconds for n=100 and 20 seconds for n=150. Runtime grows roughly as n^3.3. When running several processes at once use `OPENBLAS_NUM_THREADS=1`, the script default.
 
-数値による検算と図：
+Run these commands for numerical checks and the figure.
 
 ```powershell
 python check_lindblad.py
@@ -52,7 +54,7 @@ python scan_numeric.py
 python make_figure.py
 ```
 
-報告書の HTML は次で作り直せる（pandoc 3.9）。
+Rebuild the HTML report with Pandoc 3.9 as follows.
 
 ```powershell
 python summarize_certs.py --write
@@ -62,26 +64,26 @@ python summarize_certs.py --write
 pandoc report.md -s --mathml --embed-resources -o report.html
 ```
 
-## ファイル
+## Files
 
-| ファイル | 内容 | 種別 |
+| File | Purpose | Type |
 |---|---|---|
-| `report.md` / `report.html` | 研究報告書 | — |
-| `report_template.md` | 証明書の表を差し込む前の原稿（`summarize_certs.py --write` が `report.md` を作る） | — |
-| `certify_F.py` | 定理5 の証明書 | 厳密計算 |
-| `summarize_certs.py` | ログから定理5 の表を作る | — |
-| `selftest_certify.py` | 証明書プログラムの健全性検査（主要項を消す・流れを 0 にすると不合格になること） | 検査 |
-| `core.py` | G_g、ΔF_g、m₁ の浮動小数計算 | 数値 |
-| `check_lindblad.py` | 定理1 と Codex の F 極限を元の方程式で照合 | 数値 |
-| `audit_strong.py`、`audit_weak.py` | 既存証明の中間不等式の検算 | 数値 |
-| `scan_numeric.py`、`zeno.py`、`ansatz_test.py`、`make_figure.py` | 報告書の表と図 | 数値 |
-| `explore1.py`〜`explore4.py`、`proto_flow.py`、`proto_flow2.py` | 探索に使った途中のスクリプト | 数値 |
-| `results/` | 実行ログ（`cert*.txt` が証明書の出力） | — |
+| `report.md` / `report.html` | Research report | — |
+| `report_template.md` | Draft before inserting the certificate table. Run `summarize_certs.py --write` to generate `report.md` | — |
+| `certify_F.py` | Certificates for Theorem 5 | Exact |
+| `summarize_certs.py` | Build the table for Theorem 5 from the logs | — |
+| `selftest_certify.py` | Sanity checks on the certificate program. Removing the leading term or setting the flows to zero should cause failure | Test |
+| `core.py` | Floating-point calculations of G_g, ΔF_g and m₁ | Numerical |
+| `check_lindblad.py` | Check Theorem 1 and Codex's F limit against the original equations | Numerical |
+| `audit_strong.py`, `audit_weak.py` | Check intermediate inequalities in earlier proofs | Numerical |
+| `scan_numeric.py`, `zeno.py`, `ansatz_test.py`, `make_figure.py` | Tables and figure in the report | Numerical |
+| `explore1.py` through `explore4.py`, `proto_flow.py`, `proto_flow2.py` | Exploratory scripts | Numerical |
+| `results/` | Run logs, with certificate output in `cert*.txt` | — |
 
-## 主張の区別
+## Status of the claims
 
-- **解析的証明**：報告書の定理1、命題2、定理3、定理4。
-- **計算機援用証明**：定理5（`certify_F.py`）。
-- **既存結果を前提にした統合**：定理6。ChatGPT の強ノイズ側と a≥2、Codex の a≤1/(20n³) と 0.3≤a<2 を使う。
-- **数値的観察**：§2.3、§7、§8.3、既存証明の検算（§1）。
-- **未証明**：N が到達範囲を超える場合の 1/[20(N−1)³] < d/J < 0.3。必要な補題は報告書 §8。
+- **Analytical proofs** cover Theorem 1, Proposition 2 and Theorems 3 and 4.
+- **Computer-assisted proof** establishes Theorem 5 (`certify_F.py`).
+- **Synthesis using earlier results** gives Theorem 6. This uses ChatGPT's strong-dephasing argument and a ≥ 2 case, and Codex's results for a ≤ 1/(20n³) and 0.3 ≤ a < 2.
+- **Numerical observations** appear in §§2.3, 7 and 8.3 and the checks of earlier proofs in §1.
+- **Still open at this stage** was the range 1/[20(N−1)³] < d/J < 0.3 beyond the covered values of N. Section 8 gives the required lemma.

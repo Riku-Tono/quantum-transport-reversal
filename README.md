@@ -12,7 +12,7 @@ For **three sites**, reversals disappear when the dephasing rate at the exit rea
 
 [Proof overview](generalN/theta_proof/report.md) · [Final inequality](generalN/theta_proof/finish.md) · [Review and limitations](generalN/claude_theta_review/report.md) · [Research history](generalN/README.md)
 
-The detailed reports are in Japanese. [Reproduction instructions](#reproducing-the-results) are available below in English.
+[Reproduce the results](#reproducing-the-results) · [Browse the reports](#research-materials)
 
 ## What changes between 13 and 14 sites?
 
@@ -97,7 +97,7 @@ The review focused on $\Delta F>0$. It did not rederive all the earlier analytic
 | Sign of $\Delta\Phi$ | Negative | Positive | Negative |
 | Larger flux | Downhill | Uphill | Downhill |
 
-Continuity guarantees at least two reversals. Looking only at the sign in the strong-dephasing limit would miss them. [Calculation log](generalN/results/finite_gamma_log.txt) · [Zero curves for three and four sites](generalN/fig_zero_curves.svg)
+Continuity guarantees at least two reversals. Looking only at the sign in the strong-dephasing limit would miss them. [Calculation log](generalN/results/finite_gamma_log.txt) · [Zero curves for three and four sites](generalN/fig_zero_curves_en.svg)
 
 ## Reproducing the results
 

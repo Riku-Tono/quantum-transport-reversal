@@ -1,158 +1,118 @@
-# 2～4本の固有モードによる、全地点数での勾配範囲の拡張
+# Extending the gradient range across all chain lengths with two to four eigenmodes
 
-## 結論
+**English** · [日本語](../../ja/generalN/codex_proof/modes_proof.md) · [Project overview](../../README.md)
 
-$\beta=1,\ n=N-1\ge24,\ 9/10\le a=d/J\le2$ とする。
-既存の `beta1_threshold_proof.html` §3 で上りに暗状態がない場合、次を示す。
+## Result
 
-\[
+Assume $\beta=1,\ n=N-1\ge24,\ 9/10\le a=d/J\le2$. In the absence of uphill dark states as defined in §3 of `beta1_threshold_proof.html`, we prove
+
+$$
 \frac{a^2}{n^2}\{B(-a)-B(a)\}>\frac1{50}.
-\]
+$$
 
-したがって §3.3 の経路 $g=(s-k)/r$ と §2 の強ノイズ側の結論を合わせると、
-任意の $J,d,\kappa>0$（上記の勾配条件の下）で、十分大きい全ての有限な出口ノイズ比 $r$ に対し逆転が起こる。
-上りに暗状態がある点は §3.1 の議論で直接処理する。この主張は全ての $r$ で逆転することまでは要求しない。
+Thus combining the path $g=(s-k)/r$ in §3.3 with the strong-dephasing result in §2, we obtain a reversal for any $J,d,\kappa>0$ under the stated gradient condition, at every sufficiently large finite exit noise ratio $r$. The argument of §3.1 applies directly wherever the uphill system has a dark state. The conclusion leaves open whether a reversal occurs for every $r$.
 
-## 1. 下りの上界
+## 1. Downhill upper bound
 
-既存の §5.1 の (6), (7) を使用する。これらの恒等式・評価の導出には $a\ge2$ の制限はない。
-$l=n-1,\ c_i=2/(n-i)+1/i+1/(i+1)-(2/n)\delta_{il}$ とする。
-(6) の非負の和のうち、最終列の最初の $q=22$ 行分を残す。
-$u_0=0$ として $q$ 次行列 $M$ を
+Use (6) and (7) of the earlier §5.1. Their derivations require no restriction to $a\ge2$. Let $l=n-1,\ c_i=2/(n-i)+1/i+1/(i+1)-(2/n)\delta_{il}$. From the nonnegative sum in (6), retain the first $q=22$ rows of the last column. With $u_0=0$, define the matrix $M$ of order $q$ by
 
-\[
+$$
 u_{1:q}^{\mathsf T} M u_{1:q}=\sum_{i=1}^q (u_i+u_{i-1})^2/i
-\]
+$$
 
-で定める。$M$ を $l$ 次までゼロで埋めたものを $\widetilde M$ とする。
-(7) で $\lambda=4$ として (6) を代入し平方完成すると
+Pad $M$ with zeros to order $l$ and call the result $\widetilde M$. In (7), set $\lambda=4$, substitute (6) and complete the square to obtain
 
-\[
+$$
  a^2(B(a)/n^2-1)
  \le \sup_{v\in\mathbb R^l}
  \{2(c-a e_l/2)^{\mathsf T}v-v^{\mathsf T}(I+\widetilde M/a-e_le_l^\mathsf T/4)v\}.
-\]
+$$
 
 
-ここで $v=2au$。$l>q$ なので末尾の座標を分離できる。
-$A\le a\le B$ に対して $R=M(BI+M)^{-1}$, $c^0_i=1/i+1/(i+1)$（$1\le i\le q$）とおく。
-$M(aI+M)^{-1}\succeq R\succeq0$ であり、各区間で $Rc^0$ の成分が全て非負であることを有理数で検査する。
-$c_{1:q}\ge c^0$ は成分ごとに成り立つので
-$c_{1:q}^\mathsf T R c_{1:q}\ge(c^0)^\mathsf T R c^0$。
-従って $L\le n\le U$ の各ブロックで
+Here $v=2au$. Since $l>q$, we can separate out the final coordinate. For $A\le a\le B$ set $R=M(BI+M)^{-1}$ and $c^0_i=1/i+1/(i+1)$ for $1\le i\le q$. We have $M(aI+M)^{-1}\succeq R\succeq0$ and check in rational arithmetic that all entries of $Rc^0$ are nonnegative on each interval. Since $c_{1:q}\ge c^0$ holds componentwise, $c_{1:q}^\mathsf T R c_{1:q}\ge(c^0)^\mathsf T R c^0$. Thus on each block $L\le n\le U$,
 
-\[
+$$
  a^2(B(a)/n^2-1)\le
  \|c\|^2-4+\tfrac13\left(4-A+\tfrac2{L(L-1)}\right)^2-(c^0)^\mathsf T R c^0.
  \tag{A}
-\]
+$$
 
-ここでは $c_l=2+1/[n(n-1)]$ を使った。
-$\|c\|^2$ は既存の §5.1 の等式から
-$6\zeta(2)+1+1/L^2+8H_{L-1}/L+8H_L/(L+1)-14/U$ 以下。
-$H_j=\sum_{k=1}^j 1/k$ とし、$U=\infty$ なら $1/U=0$ とする。
-$H_{n-1}/n$ は $n\ge3$ で単調減少である。
+Here we used $c_l=2+1/[n(n-1)]$. The identity in §5.1 bounds $\|c\|^2$ by $6\zeta(2)+1+1/L^2+8H_{L-1}/L+8H_L/(L+1)-14/U$. Define $H_j=\sum_{k=1}^j 1/k$ and, when $U=\infty$, take $1/U=0$. The ratio $H_{n-1}/n$ decreases monotonically for $n\ge3$.
 
-## 2. 上りの下界
+## 2. Uphill lower bound
 
-$K(a)$ の固有ベクトル $(1,-z_1,\ldots,-z_{n-1})$、固有値 $a-\delta$ を複数本構成する。
-固有方程式は
+Construct several eigenvectors $(1,-z_1,\ldots,-z_{n-1})$ of $K(a)$ with eigenvalues $a-\delta$. The eigenvalue equation is
 
-\[
+$$
  (ai+\delta)z_i+\sum_{j\ne i}\frac{z_j}{|i-j|}=\frac1i,
  \qquad \delta=\sum_j z_j/j.
  \tag{B}
-\]
+$$
 
-$K(-a)$ は $K(a)$ の行と列を反転し単位行列の $a(n+1)$ 倍を引いたものなので、固有値が互いに異なる限り
+Reversing the rows and columns of $K(a)$ and subtracting $a(n+1)$ times the identity gives $K(-a)$. Hence, as long as the eigenvalues are distinct,
 
-\[
- B(-a)/n^2\ \ge\ \sum_{\text{構成したモード}}\frac1{(1-W)^2},
+$$
+ B(-a)/n^2\ \ge\ \sum_{\text{constructed modes}}\frac1{(1-W)^2},
  \qquad W=\sum_{i=1}^{n-1}\frac{n z_i}{n-i}.
  \tag{C}
-\]
+$$
 
-$W=1$ なら上りの暗状態がある。固有ベクトルの単位長への規格化は比で消える。
-最小固有値の同定や、全固有値の列挙は必要ない。
+If $W=1$ the uphill system has a dark state. The normalization to unit length cancels in the ratio. We need neither identify the smallest eigenvalue nor list the full spectrum.
 
-### 2.1 頭部と尾部を同時に囲う
+### 2.1. Simultaneous enclosure of the leading block and tail
 
-$m=23$ として、頭部 $x=(z_1,\ldots,z_m,\delta)$ と尾部 $p_i=i^2 z_i$（$i>m$）に分ける。
-$a=a_0+\epsilon,\ |\epsilon|\le w$。
-(B) のうち最初の $m$ 式と最後の式を左辺にまとめたものを $F(x,p,a)$ とする。
-中心 $x^*=(z^*,d)$ には、サイズ $24$ の数値固有ベクトルから作った有理数を使う。
-$J$ を $F$ の $x$ に関する $(x^*,0,a_0)$ でのヤコビ行列、$P=J^{-1}$ とする。
-各 $n$ について次の連続写像を使う。
+Set $m=23$ and split the variables into the leading block $x=(z_1,\ldots,z_m,\delta)$ and tail $p_i=i^2 z_i$ for $i>m$. Write $a=a_0+\epsilon,\ |\epsilon|\le w$. Bring the first $m$ equations and the last equation in (B) to the left and denote the resulting vector by $F(x,p,a)$. Use a rational center $x^*=(z^*,d)$ obtained from a numerical eigenvector of size $24$. Let $J$ be the Jacobian of $F$ with respect to $x$ at $(x^*,0,a_0)$, and set $P=J^{-1}$. For each $n$ use the continuous map
 
-\[
+$$
  x'=x-P F(x,p,a),\qquad
  p'_i=\frac{1-\sum_{j\le m} i z_j/(i-j)-\sum_{j>m,\ j\ne i} i p_j/(j^2|i-j|)}{a+\delta/i}.
  \tag{D}
-\]
+$$
 
-箱 $|x-x^*|\le r,\ b\le p_i\le c$ を自分自身に写すことを以下の評価で検査する。
-分母は全て正であることを確認する。すると各有限な $n$ でブラウワーの不動点定理から (B) の解が存在する。
-$n=24$ では尾部は空で、同じ評価をそのまま使える。
+We check with the following bounds that this map takes the box $|x-x^*|\le r,\ b\le p_i\le c$ into itself and that all denominators are positive. Brouwer's fixed-point theorem then gives a solution to (B) for every finite $n$. At $n=24$ the tail is empty, and the same estimates apply.
 
-頭部の更新後の半径は、絶対値を全て成分別として
+Taking all absolute values componentwise, the updated radii of the leading block are bounded above by
 
-\[
+$$
  |PF(x^*,0,a_0)|+w|P((i z_i^*)_{i=1}^m,0)^\mathsf T|
  +|P|\,(( (wi+r_{m+1})r_i )_{i=1}^m,0)^\mathsf T
  +|P|\,G\max(|b|,|c|)
-\]
+$$
 
-以下である。これは $PJ=I$ による一次項の消去と、残った積 $\epsilon i(z_i-z_i^*)+(\delta-d)(z_i-z_i^*)$ の評価による。
-$H_k^{(s)}=\sum_{j=1}^k j^{-s}$ として
+This follows by canceling the linear term with $PJ=I$ and bounding the remaining product $\epsilon i(z_i-z_i^*)+(\delta-d)(z_i-z_i^*)$. With $H_k^{(s)}=\sum_{j=1}^k j^{-s}$, we have
 
-\[
+$$
  G_i=\sum_{j>m}\frac1{j^2(j-i)}
  =\frac{H_m-H_{m-i}}{i^2}-\frac{\zeta(2)-H_m^{(2)}}i,\quad
  G_{m+1}=\zeta(3)-H_m^{(3)} .
-\]
+$$
 
-尾部の更新では $1\le i/(i-j)\le(m+1)/(m+1-j)$（$i>m,\ j\le m$）を使う。
-また
+For the tail update use $1\le i/(i-j)\le(m+1)/(m+1-j)$ when $i>m,\ j\le m$. We also have
 
-\[
+$$
  \sum_{j>m,\ j\ne i}\frac i{j^2|i-j|}<0.203.
-\]
+$$
 
-実際、既存の §5.2 の全行和
-$3H_{i-1}/i+2H_{i-1}^{(2)}+2/i^2-\zeta(2)$ から $j\le m$ の項を引き、
-$24\le i<200$ は有理数で上から検査した。
-$i\ge200$ は $3H_{199}/200+\zeta(2)+2/200^2-H_m^{(2)}<0.203$ を用いた。
-従って尾部の和は $[0.203\min(0,b),0.203\max(0,c)]$ に入る。
-この評価を用いて (D) の像の包含を判定する。
-各モードの $\delta$ の区間が互いに交わらないことも検査する。
+Indeed, subtract the terms with $j\le m$ from the full row sum $3H_{i-1}/i+2H_{i-1}^{(2)}+2/i^2-\zeta(2)$ in §5.2 of the earlier report and check the upper bound by rational arithmetic for $24\le i<200$. For $i\ge200$ use $3H_{199}/200+\zeta(2)+2/200^2-H_m^{(2)}<0.203$. Thus the tail sum lies in $[0.203\min(0,b),0.203\max(0,c)]$. Use this bound to check inclusion of the image under (D). Also check that the $\delta$ intervals of the modes are pairwise disjoint.
 
-### 2.2 $W$ の評価と比較
+### 2.2. Bounding $W$ and comparing the results
 
-頭部では $U/(U-i)\le n/(n-i)\le L/(L-i)$ を使い、各項を通常の区間演算で評価する。
-尾部の寄与は $[b,c]$ に次の非負量を掛けた区間に入る。
+In the leading block use $U/(U-i)\le n/(n-i)\le L/(L-i)$ and bound each term by ordinary interval arithmetic. The tail contribution lies in the interval obtained by multiplying $[b,c]$ by the following nonnegative quantity.
 
-\[
+$$
  \theta_n=\sum_{i=m+1}^{n-1}\frac{n}{i^2(n-i)}
  =H_{n-1}^{(2)}-H_m^{(2)}
    +\frac{H_{n-1}-H_m+H_{n-m-1}}n.
-\]
+$$
 
-第1項 $H_{n-1}^{(2)}$ は $[\zeta(2)-1/(L-1),\zeta(2)]$、
-分数の分子は単調増加なので端点から上下を評価する。$U=\infty$ のときの分数は $[0,2H_{L-1}/L]$ に入る。
-得られた各 $W$ の区間を $[W_-,W_+]$ とする。
-$V=\sum 1/\max(1-W_-,W_+-1)^2$ は (C) の下界である。
-全ての区間で $V>1$ と $A^2(V-1)-\text{(A) 右辺の上界}>1/50$ を検査した。
+The first term $H_{n-1}^{(2)}$ belongs to $[\zeta(2)-1/(L-1),\zeta(2)]$. The numerator of the fraction increases monotonically, so use the endpoints for its upper and lower bounds. For $U=\infty$ the fraction lies in $[0,2H_{L-1}/L]$. Write $[W_-,W_+]$ for each resulting enclosure of $W$. Then $V=\sum 1/\max(1-W_-,W_+-1)^2$ is a lower bound in (C). We checked $V>1$ and $A^2(V-1)-\text{upper bound on the right of (A)}>1/50$ on every interval.
 
-## 3. 再現と範囲
+## 3. Reproduction and scope
 
-`certify_modes.py` は NumPy で中心の候補を探したあと、python-flint の有理数で全ての不等式を判定する。
-調和数やゼータ関数の切り捨てには上下向きの丸めと積分余項を使う。Python の最適化オプションを付けずに実行する。
+The script `certify_modes.py` uses NumPy to find candidate centers, then checks every inequality using rational arithmetic in python-flint. For truncated harmonic numbers and zeta sums it uses directed rounding and integral remainders. Run with Python optimization disabled.
 
 ```text
 python certify_modes.py
 ```
 
-勾配は $[0.9,1.2]$ で4モード、$[1.2,2]$ で2モードを使い、合計26区間。
-$n$ は24から99まで各整数、100から8191まで連続する整数区間、最後は $n\ge8192$ の1区間で、合計123ブロック。
-全3198組のうち最小の差の下界は約 $0.025938$（$a\in[0.90,0.91],\ n\ge8192$）。
-$0<a<0.9$ はこの検査の対象外である。
+The gradient subdivision uses four modes on $[0.9,1.2]$ and two on $[1.2,2]$, giving 26 intervals in total. There are 123 blocks of $n$, one per integer from 24 to 99, contiguous integer ranges from 100 to 8191 and one final block $n\ge8192$. Among all 3198 combinations the smallest lower bound on the difference was about $0.025938$ at $a\in[0.90,0.91],\ n\ge8192$. This check excludes $0<a<0.9$.

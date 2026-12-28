@@ -1,33 +1,35 @@
-# 幅 1024 の証明書と小勾配評価を接続する
+# Combining the width-1024 certificate with the small-gradient estimate
 
-[前報の式 (1)](../residual_proof/report.md) で、二方向を引いた後の主要係数は
+**English** · [日本語](../../ja/generalN/delta_proof/coverage.md) · [Project overview](../../README.md)
+
+In [equation (1) of the preceding report](../residual_proof/report.md), the leading coefficient after removing two directions is
 
 $$
 M(n)=\frac{5n-4}{(n-1)R_n^2}
  \sum_{j=1}^n \frac{H_{j-1}}{j^2}.
 $$
 
-$R_n=\sum_{i=1}^n i^{-2}<1.645$ より、 $n\ge10000$ なら
+Since $R_n=\sum_{i=1}^n i^{-2}<1.645$, for $n\ge10000$ we have
 
 $$
  M(n)>\frac5{1.645^2}\sum_{j=1}^{10000}\frac{H_{j-1}}{j^2}>2.219 .
 $$
 
-最後の不等式は $10^{-20}$ 単位で調和数の加数と外側の和の各項を順に切り下げて確かめた。これは [小勾配側](small675.md) の一方向を除いたときの $m_1(n)$ とは異なる。
+We checked the last inequality by rounding down the summands of each harmonic number and then each term of the outer sum in increments of $10^{-20}$. This coefficient differs from $m_1(n)$ in the [small-gradient argument](small675.md), where we remove one direction.
 
-## 1　大きな鎖について勾配の端点を取り直す
+## 1. Revising the gradient endpoints for long chains
 
-[端の補正の証明](../residual_proof/edge.md) の (2) が検査済みの幅 $m=1024$ をそのまま使う。[検証済みの上界](../residual_proof/verify.txt) の $10^5$ 倍を次に示す。
+Keep the width $m=1024$ already checked in equation (2) of the [edge correction proof](../residual_proof/edge.md). The following table gives the [verified upper bounds](../residual_proof/verify.txt) multiplied by $10^5$.
 
-| 源 | $10^5 x_s$ | $10^5 y_s$ | $10^5 u_s$ | $10^5 t_s$ |
+| Source | $10^5 x_s$ | $10^5 y_s$ | $10^5 u_s$ | $10^5 t_s$ |
 |---|---:|---:|---:|---:|
 | $b$ | 24355 | 5502643 | 15991 | 3443 |
 | $d$ | 9649 | 1005289 | 6290 | 1344 |
 | $v$ | 6988 | 2257575 | 4452 | 1165 |
 
-[coverage.py](coverage.py) はこの行と照合し、同付録の式 (3),(4) に従って $2.219-P_{fv}(a)-P_{ed}(a)/2$ を下から評価する。 $k=0.305$、 $H_n$ は各加数を $10^{-12}$ 単位で切り上げ、非負の平方根は $10^{-15}$ 単位で上に丸める。各行では $n$ が増えると損失は増加せず、固定した $n$ では $a$ について凸である。従って勾配の両端で確認すれば閉区間全体で $\Delta F/a\ge0.01$ となる。
+The script [coverage.py](coverage.py) checks these values and bounds $2.219-P_{fv}(a)-P_{ed}(a)/2$ from below using equations (3) and (4) of that appendix. Set $k=0.305$. Round each summand in $H_n$ upward in increments of $10^{-12}$ and each nonnegative square root upward in increments of $10^{-15}$. In each row the loss is nonincreasing in $n$ and, at fixed $n$, convex in $a$. Thus checking both gradient endpoints proves $\Delta F/a\ge0.01$ on the entire closed interval.
 
-| $n$ の下限 | $10^6a$ の範囲 | 左端の下界 | 右端の下界 |
+| Lower bound on $n$ | Range of $10^6a$ | Lower bound at left | Lower bound at right |
 |---:|---:|---:|---:|
 | 12000 | 500–550 | .050807 | .238285 |
 | 13500 | 490–500 | .039961 | .081541 |
@@ -41,19 +43,19 @@ $$
 | 65536 | 435–450 | .045901 | .115574 |
 | 131072 | 425–435 | .049084 | .097136 |
 
-## 2　全勾配の範囲
+## 2. Chain lengths covered for every positive gradient
 
-既報で $13\le n\le3515$ が全勾配で覆われている。[新しい小勾配評価](small675.md) は $n\ge3516$、 $0<a\le6.75/n$ を覆い、既存の表とつなぐと $n=12272$ まで届く。上表の最初の 5 行で左端を $u\,10^{-6}$ とすると、 $\lfloor6750000/u\rfloor$ は順に
+Earlier work covers $13\le n\le3515$ for all positive gradients. The [new small-gradient estimate](small675.md) covers $n\ge3516$ with $0<a\le6.75/n$ and extends the existing table through $n=12272$. Writing the left endpoint in each of the first five rows above as $u\,10^{-6}$, the successive values of $\lfloor6750000/u\rfloor$ are
 
 $$
 13500,\quad13775,\quad13917,\quad14004,\quad14033 .
 $$
 
-いずれも次に必要な下限まで切れ目なくつながり、 $N=n+1$ に戻すと $14\le N\le14034$ となる。 $n=14034$ では $14034\cdot0.000481=6.750354>6.75$ である。これは証明書と十分条件の間に隙間が生じる最初の地点数である。逆転が消えることは意味しない。
+Each reaches the next required lower bound without a gap. Returning to $N=n+1$ gives $14\le N\le14034$. At $n=14034$ we have $14034\cdot0.000481=6.750354>6.75$. This is the first chain length where a gap opens between the certificate and the sufficient condition. The gap leaves the existence of a reversal undecided.
 
-## 3　再現方法
+## 3. Reproduction
 
-Python 3.13、python-flint 0.9.0、NumPy 2.5.5 で検証した。このフォルダーで下記を実行する。最初の三つは Arb の区間演算、最後は整数と有理数の計算である。
+We verified the calculations with Python 3.13, python-flint 0.9.0 and NumPy 2.5.5. Run the commands below in this directory. The first three use Arb interval arithmetic. The last uses integers and rationals.
 
 ~~~text
 python -X utf8 -B delta.py
@@ -62,6 +64,6 @@ python -X utf8 -B small675.py
 python -X utf8 -B coverage.py
 ~~~
 
-各出力は [列和](delta.txt)、[第 3 項](leak.txt)、[小勾配](small675.txt)、[区間の接続](coverage.txt) に記録した。元の幅 $1024$ の行を再生成するには [既報の検証手順](../residual_proof/README.md) の verify.py を使う。本稿は数学的な導出と定数の検査を組み合わせたもので、形式証明支援系による確認は行っていない。
+The saved outputs cover the [column sums](delta.txt), [third term](leak.txt), [small gradients](small675.txt) and [interval coverage](coverage.txt). To regenerate the original width-$1024$ row, run verify.py as described in the [earlier verification instructions](../residual_proof/README.md). This report combines mathematical derivations with checks of constants. It has not been verified in a proof assistant.
 
-統合版は Pandoc を用い、[build_report.py](build_report.py) を実行して生成する。数式は MathML で埋め込んでいる。
+Run [build_report.py](build_report.py) to generate the combined report with Pandoc. The formulas are embedded as MathML.

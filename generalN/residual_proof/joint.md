@@ -1,32 +1,34 @@
-# 地点数の増加と勾配の消失を同時に扱う定理
+# Joint limit of increasing size and vanishing gradient
 
-## 結論と量化
+**English** · [日本語](../../ja/generalN/residual_proof/joint.md) · [Project overview](../../README.md)
 
-$n\to\infty,\ a\downarrow0$ を満たす任意の列で、 $an$ の大きさに制限を付けず、
+## Conclusion and quantifiers
+
+For any sequence satisfying $n\to\infty,\ a\downarrow0$, with no restriction on $an$,
 $$
 \boxed{\quad
  \liminf\frac{\Delta F}{a}>1.832,\qquad
  \limsup\frac{|\rho|}{a}<0.833 .
 \quad} \tag{1}
 $$
-$\rho=\Delta F-m_1(n)a$ は元の $K$ 方向だけの残差である。この定理は $a$ の減少速度を指定しない。特に $an\to\infty$ も含む。
+Here $\rho=\Delta F-m_1(n)a$ is the original residual after extracting only the $K$ direction. The theorem imposes no rate of decay on $a$ and includes $an\to\infty$.
 
-以下の証明では [端の流れ](taper.md)、[行列の極限](symbols.md)、[積分の証明](limit.md) を用いる。まず二つの方向を除く表示を
+We use the [edge flows](taper.md), [matrix limits](symbols.md) and [integral bounds](limit.md). First write the decomposition with two directions removed as
 $$
  \frac{\Delta F}{a}= M(n)+\frac1a
  \left(\langle\Pi R_f,\Pi R_v\rangle-\tfrac12\langle\Pi R_e,\Pi R_d\rangle\right)
 $$
-とする。 $\Pi$ は直交射影であるため $2\Pi-I$ は等長である。よって
+Since $\Pi$ is an orthogonal projection, $2\Pi-I$ is an isometry. Hence
 $$
  \left|\frac{\Delta F}{a}-M(n)-\frac{C_*}{2}\right|
  \le\frac{\|R_f\|_F\|R_v\|_F+\|R_e\|_F\|R_d\|_F/2}{2a},
  \qquad C_*=\frac{\langle R_f,R_v\rangle-\langle R_e,R_d\rangle/2}{a}. \tag{2}
 $$
-射影を含まない $C_*$ では、定数どうしと一次項どうしの内積が反転の偶奇により厳密にゼロになる。同じ議論が、 $C$ 方向だけを除いた表示にも使える。このとき (2) の $M(n)$ は $m_1(n)$、 $\Pi$ は $\Pi_\perp$ に置き換える。 $R_s$ には $M_s$ から任意の $C$ の倍数を引いた行列を使える。残す方向を $an$ の大きさによって選ぶ。
+In the unprojected term $C_*$, inner products between constant terms and between linear terms vanish exactly by reflection parity. The same argument applies after removing only the $C$ direction. In (2) replace $M(n)$ by $m_1(n)$ and $\Pi$ by $\Pi_\perp$. For $R_s$ we may take $M_s$ minus any multiple of $C$. We choose the directions according to the size of $an$.
 
-## 1　積分の追加検査
+## 1  Additional integral checks
 
-この付録で $R=\zeta(2),\ \alpha=1/(2R)$ と書く。角度の関数 $S,K_b,K_d,V_b,V_d$ は [積分の証明](limit.md) §1 に従う。以下を定める。
+Write $R=\zeta(2),\ \alpha=1/(2R)$ in this appendix. The angular functions $S,K_b,K_d,V_b,V_d$ follow [§1 of the integral bounds](limit.md). Define
 $$
 \begin{gathered}
  D_b=S-K_b,\quad D_d=S-K_d,\quad D_v=D_d+D_b/2,\\
@@ -35,9 +37,9 @@ $$
  E_1^*=2K_b-2,\qquad F_1^*=2K_d-2-1.778\lambda .
 \end{gathered}
 $$
-$F_0$ はこの節で用いる角度の関数である。 $\langle U,V\rangle$ は積の円周平均。 $Q_0$ は平均がゼロで、 $\alpha Q^{(0)}$ の極限記号である。
+Here $F_0$ is a function of angle and $\langle U,V\rangle$ denotes the circular mean of the product. The mean-zero function $Q_0$ is the limiting symbol of $\alpha Q^{(0)}$.
 
-| 量 | 上界または包含区間 |
+| Quantity | Upper bound or enclosure |
 |---|---:|
 | $\|D_b\|_2,\|D_d\|_2,\|D_v\|_2$ | $1.321,\ .532,\ .366$ |
 | $\|Y_b\|_2,\|Y_d\|_2,\|Y_v\|_2$ | $1.171,\ .218,\ .481$ |
@@ -45,22 +47,22 @@ $F_0$ はこの節で用いる角度の関数である。 $\langle U,V\rangle$ �
 | $\langle D_d,Y_d\rangle$ | $(-.076,-.071)$ |
 | $\langle Q_0,Y_v-Y_d/2\rangle$ | $(.494,.502)$ |
 | $\langle F_0,Y_v\rangle-\langle E,Y_d\rangle/2$ | $(.38,.43)$ |
-| $\langle Q_0,D_b\rangle,\ \langle Q_0,D_d\rangle$ | 下界 $-.444,\ .707$ |
+| $\langle Q_0,D_b\rangle,\ \langle Q_0,D_d\rangle$ | Lower bounds $-.444,\ .707$ |
 | $\|E_1^*\|_2,\|F_1^*\|_2,\|V_b\|_2,\|V_d\|_2$ | $1.155,\ .555,\ 1.294,\ .594$ |
 | $\langle F_1^*,Y_v\rangle-\langle E_1^*,Y_d\rangle/2$ | $(-.039,-.035)$ |
 
-[limit.py](limit.py) と [記録](limit.txt) を参照。追加した積分も同じ分割で区間全体を外向きに囲み、符号を残す積には上端と下端を両方使う。端の省略区間では積分の証明 §3 の $u$ に対し $|Q_0|,|E|,|F_0|\le24u^2$ が使える。実際 $E=2K_b-1-\alpha\lambda^2,\ F_0=2K_d-1-\alpha\lambda^2$ である。 $E_1^*,F_1^*,V_b,V_d$ も同じ $24u^2$ で抑えられる。追加の二乗には同節の誤差の 4 倍、積の和には 8 倍を使った。
+See [limit.py](limit.py) and the [record](limit.txt). We enclose the additional integrals on the same partition with outward rounding throughout each interval, using both endpoints for signed products. On the omitted endpoint interval, with $u$ as in §3 of the integral bounds, we have $|Q_0|,|E|,|F_0|\le24u^2$. Indeed, $E=2K_b-1-\alpha\lambda^2,\ F_0=2K_d-1-\alpha\lambda^2$. The functions $E_1^*,F_1^*,V_b,V_d$ obey the same bound $24u^2$. We allow 4 times the error of that section for the additional squares and 8 times for the sums of products.
 
-## 2　 $an\le6.4$ の部分列
+## 2  Subsequences with $an\le6.4$
 
-奇には鎖全体の厳密な $A,B/R_n$、偶には [偶成分の補題](Z_bounds.md) §7 の流れを使う。 $nM_{s,0}$ は対角補正前に $2K_s-2$ を極限記号に持つ。ここでは $s=e,f$ にそれぞれ $b,d$ を対応させた。[行列の極限](symbols.md) (3) と $Z=K_U+K_U^{\mathsf T}$ による。この記号は平均ゼロなので、地点対角のノルムを $\sqrt n$ で割るとゼロに収束する。補題 §7 (13) により定数項の補正は同じ規格化で消え、(12) により一次項の補正も消える。
+For odd sources use the exact whole-chain solutions $A,B/R_n$ and for even sources use the flows in [§7 of the even-component lemma](Z_bounds.md). Before diagonal correction $nM_{s,0}$ has limiting symbol $2K_s-2$, associating $s=e,f$ with $b,d$ respectively. This follows from [matrix limit (3)](symbols.md) and $Z=K_U+K_U^{\mathsf T}$. The symbol has mean zero, so the site diagonal norm divided by $\sqrt n$ tends to zero. By §7 of the lemma, (13) makes the constant correction vanish under the same normalization, and (12) does the same for the linear correction.
 
-この範囲では $C$ 方向だけを除く。 $R_e=M_e,\ R_f=M_f-1.778C/n$ として、 $R_d=M_d-\alpha_n a C,\ R_v=M_v-1.5\alpha_n a C$ とする。ここで $\alpha_n=1/(2R_n)$。直交射影 $\Pi_\perp$ の下では引いた項は全て消える。
+Here we remove only the $C$ direction. Set $R_e=M_e,\ R_f=M_f-1.778C/n$ and $R_d=M_d-\alpha_n a C,\ R_v=M_v-1.5\alpha_n a C$, where $\alpha_n=1/(2R_n)$. The orthogonal projection $\Pi_\perp$ annihilates all the subtracted terms.
 
-$nR_{e,0},nR_{f,0}$ の記号は順に $E_1^*,F_1^*$ である。 $R_{e,1},R_{f,1}$ はそれぞれ位置 $s=i/n$ の重み $2s-1$ と $V_b,V_d$ のテプリッツ行列の積に漸近する。実際、 $\{x,U\}/(n\pm1)$ との位置交換子は $\{x,[X,U]\}/(n\pm1)$ である。 $R_v/a,R_d/a$ は $Y_v,Y_d$ のテプリッツ行列に漸近する。上の漸近は全てノルムを $\sqrt n$ で割った意味であり、 $R_v,R_d$ の定数項は厳密にゼロなので $a$ がどれだけ小さくてもよい。
+The symbols of $nR_{e,0},nR_{f,0}$ are $E_1^*,F_1^*$ respectively. The matrices $R_{e,1},R_{f,1}$ approach the products of the position-dependent weight at $s=i/n$, namely $2s-1$, with the Toeplitz matrices of $V_b,V_d$ respectively. Indeed, the position commutator with $\{x,U\}/(n\pm1)$ equals $\{x,[X,U]\}/(n\pm1)$. The matrices $R_v/a,R_d/a$ approach the Toeplitz matrices of $Y_v,Y_d$. These approximations all use the norm divided by $\sqrt n$. The constant terms in $R_v,R_d$ vanish exactly, allowing arbitrarily small $a$.
 
-重みの二乗積分は $1/3$。反転の偶奇が違う定数項と一次項との交差は消える。また
-$C_*\to\langle F_1^*,Y_v\rangle-\langle E_1^*,Y_d\rangle/2$ である。よって (2) の一方向版から
+The integral of the squared weight is $1/3$. The constant and linear terms have opposite reflection parity, so their cross terms vanish. Also
+$C_*\to\langle F_1^*,Y_v\rangle-\langle E_1^*,Y_d\rangle/2$. Hence the one-direction version of (2) gives
 $$
  \limsup|\rho|/a\le
  \frac{.481\sqrt{.555^2+6.4^2\cdot.594^2/3}
@@ -68,65 +70,65 @@ $$
  <.833 . \tag{3}
 $$
 
-## 3　 $an>6.4$ の部分列
+## 3  Subsequences with $an>6.4$
 
-二方向を除いた (2) に戻る。 $m=\lfloor 3.2/a\rfloor$ とすれば $2m\le n,\ am\to3.2,\ m\to\infty$。部分列を取り $m/n\to r\in[0,1/2]$ としてよい。どの $r$ に対しても同じ上界を示す。
+Return to (2) with both directions removed. Setting $m=\lfloor 3.2/a\rfloor$ gives $2m\le n,\ am\to3.2,\ m\to\infty$. Pass to a subsequence such that $m/n\to r\in[0,1/2]$. We give the same upper bound for every $r$.
 
-[行列の極限](symbols.md) §5–6 の位置の重みを左端で $p=1-s$ とする。左端ブロックでの先頭項の符号と係数を次に示す。右端は反転した上で、定数項は源と同じ偶奇、一次項はその逆の偶奇を掛ける。
+Take the position weight from [§§5–6 of the matrix limits](symbols.md) to be $p=1-s$ at the left end. The table gives signs and coefficients of the leading terms in the left block. Reflect to obtain the right block, multiplying the constant term by the source parity and the linear term by the opposite parity.
 
-| 源 | $mR_{s,0}$ の端の項 | $R_{s,1}$ の端の項 |
+| Source | Edge term in $mR_{s,0}$ | Edge term in $R_{s,1}$ |
 |---|---:|---:|
 | $f$ | $-2pD_d$ | $-p^2Y_d$ |
 | $e$ | $-2pD_b$ | $-p^2Y_b$ |
 | $v$ | $2pD_v$ | $p^2Y_v$ |
 | $d$ | $2pD_d$ | $p^2Y_d$ |
 
-偶の定数項にはさらに鎖全体に $T_n(Q_0)/(n-1)$ がある。係数が極限の $\alpha$ に近づくための誤差は規格化後に消える。この項と端との積には $T_n(Q_0)$ の左上 $m$ 点が厳密に $T_m(Q_0)$ であることを使う。
+The even constant terms also contain $T_n(Q_0)/(n-1)$ on the entire chain. The error from the convergence of the coefficient to $\alpha$ vanishes after normalization. For its product with the edge, the top-left block of $T_n(Q_0)$ of size $m$ equals $T_m(Q_0)$ exactly.
 
-$\int_0^1 p^j ds=1/(j+1)$ として二乗を計算する。奇の源の $m\|R_s\|_F^2$ の極限は
+Using $\int_0^1 p^j ds=1/(j+1)$ to evaluate the squares, we obtain for odd sources the following limit of $m\|R_s\|_F^2$.
 $$
  \frac83\|D_s\|_2^2+\frac25(3.2)^2\|Y_s\|_2^2 .
 $$
-偶では同式で $e,f$ を $b,d$ と読み替えたうえ、
-$r(\|Q_0\|_2^2-4\langle Q_0,D_s\rangle)$ を加える。定数項と一次項は反転で直交する。内積の方は表を代入すると
+For even sources use the same expression with $e,f$ mapped to $b,d$ respectively and add
+$r(\|Q_0\|_2^2-4\langle Q_0,D_s\rangle)$. The constant and linear terms are orthogonal by reflection. For the inner product, substituting the table yields
 $$
  C_*\longrightarrow
  -2\langle D_d,Y_d\rangle+\frac{2r}{3}\langle Q_0,Y_v-Y_d/2\rangle .
 $$
-ここで、 $b,d$ の混合積は $v=d+b/2$ により相殺する。従って $C_*/2$ の極限は $.071+.494r/3$ 以上、 $.076+.502r/3$ 以下である。
+The mixed products of $b,d$ cancel by $v=d+b/2$. Hence the limit of $C_*/2$ is at least $.071+.494r/3$ and at most $.076+.502r/3$.
 
-$L(d,y)=8d^2/3+2(3.2)^2y^2/5,\ h_f=2.26^2-4\cdot .707,\ h_e=2.26^2+4\cdot .444$ として、表の上界から
+Set $L(d,y)=8d^2/3+2(3.2)^2y^2/5,\ h_f=2.26^2-4\cdot .707,\ h_e=2.26^2+4\cdot .444$. Using the table’s upper bounds, take
 $$
 \begin{aligned}
  A_f(r)^2&=L(.532,.218)+h_fr,\qquad A_v^2=L(.366,.481),\\
  A_e(r)^2&=L(1.321,1.171)+h_er,\qquad A_d^2=L(.532,.218)
 \end{aligned}
 $$
-を取れば $m\|R_s\|_F^2$ の極限は各 $A_s^2$ 以下。(2) によって
+Then the limits of $m\|R_s\|_F^2$ are at most the corresponding $A_s^2$. By (2),
 $$
  \limsup\left(M(n)-\Delta F/a\right)
  \le B(r)=\frac{A_f(r) A_v+A_e(r) A_d/2}{6.4}-.071-.494r/3 .
 $$
-$B$ は凹関数であり、右端の微分は
+The function $B$ is concave and its derivative at the right endpoint is
 $$
  B'(1/2)=\frac{h_f A_v/(2A_f(1/2))+h_e A_d/(4A_e(1/2))}{6.4}-.494/3>.046 .
 $$
-従って全区間で増加し、
+Thus it increases on the whole interval and
 $$
  B(r)\le B(1/2)<.387. \tag{4}
 $$
-根号を含む最後の評価も [積分の検査](limit.py) で確認する。
+The [integral check](limit.py) also verifies the last estimate involving radicals.
 
-## 4　元の主要係数に戻す
+## 4  Returning to the original leading coefficient
 
-$m_1(n)\to6\zeta(3)/\zeta(2)^2>2.665$、 $m_1(n)-M(n)\to\zeta(3)/\zeta(2)^2\in(.44,.445)$ である。§3 の範囲で (4) から
+We have $m_1(n)\to6\zeta(3)/\zeta(2)^2>2.665$ and $m_1(n)-M(n)\to\zeta(3)/\zeta(2)^2\in(.44,.445)$. In the range of §3, (4) gives
 $$
  \limsup(-\rho/a)<.445+.387=.832 .
 $$
-逆向きは (2) で $C_*$ の上界を使う。平方根の和は $r=1/2$ で最大なので
+For the reverse inequality, use the upper bound on $C_*$ in (2). The sum of the radicals is largest at $r=1/2$, so
 $$
  \limsup\rho/a< .387+.071+.494/6+.076+.502/6-.44=.26 .
 $$
-これと (3) から、どちらの部分列についても $\limsup|\rho|/a<.833$、従って $\liminf\Delta F/a>2.665-.833=1.832$ となる。二つの範囲を交互に通る列も、上極限または下極限を与える部分列を取り分ければ同じ結論になる。
+Together with (3), this gives $\limsup|\rho|/a<.833$ and hence $\liminf\Delta F/a>2.665-.833=1.832$ for either subsequence. For sequences alternating between the two ranges, apply the same argument to subsequences realizing the upper or lower limit.
 
-**この極限が残す問題。** (1) からある $n_0$ とある $\epsilon>0$ が存在して、 $n\ge n_0,\ 0<a<\epsilon$ で同時に $\Delta F/a>1.832$ となる。そうでなければ $n\ge j,\ 0<a<1/j$ の反例列を選べる。一方、 $a$ をある小さい正数に固定し $n$ だけを無限にする操作は (1) の仮定に入らない。また $\epsilon$ の数値的な下限もこの議論では得ていない。
+**What remains open.** By (1) there exist $n_0$ and $\epsilon>0$ such that throughout $n\ge n_0,\ 0<a<\epsilon$ we have $\Delta F/a>1.832$. Otherwise we could choose a sequence of counterexamples satisfying $n\ge j,\ 0<a<1/j$. Fixing $a$ at a small positive value and sending only $n$ to infinity falls outside the hypotheses of (1). This argument also gives no numerical lower bound on $\epsilon$.

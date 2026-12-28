@@ -1,7 +1,7 @@
 ---
-title: "位相緩和による量子輸送逆転：任意地点数への一般化と反例"
-subtitle: "独立導出・敵対的査読・反例探索の報告　｜　2026年12月27日　｜　担当：Claude"
-lang: ja
+title: "Dephasing-induced reversals in quantum transport for arbitrary chain lengths and counterexamples to proposed generalizations"
+subtitle: "Independent derivation, critical review and counterexample search · 27 December 2026 · Claude"
+lang: en
 header-includes: |
   <style>
   :root{color-scheme:light}
@@ -23,149 +23,151 @@ header-includes: |
   </style>
 ---
 
-## 0　結論の要約
+**English** · [日本語](../ja/generalN/report.md) · [Project overview](../README.md) · [HTML](report.html)
 
-依頼書（log14）の仮説を、こちらの仮説に合わせて成立させるのではなく、独立に導出し直して検証した。三地点の結果 A〜E はすべて正しい。一方、任意地点数への一般化は**一部だけが成立し、残りは厳密な反例で否定された**。
+## 0 Summary
 
-**成立したもの（証明つき）**
+I tested the hypotheses in the research brief (log14) by deriving the results independently. The three-site results A–E are all correct. **Only some generalizations to arbitrary chain lengths survive. Exact counterexamples disprove the rest.**
 
-1. **x = r + κ/Γ の構造は任意の N で厳密に成り立つ**（定理1）。地点数・結合・エネルギー配置によらず $1/\Phi_s = N/\kappa + T_s(\Gamma,x)$ と書け、$\Delta\Phi$ の符号は $\kappa$ を含まない関数 $T_-(\Gamma,x)-T_+(\Gamma,x)$ の符号に等しい。依頼書の変換 $X_s=\rho_s/\Phi_s-I/\kappa$ は正しい。
-2. **強ノイズ極限 $F_N(r,\beta)$ は任意の N で存在し、有限で、$J,d,\kappa$ に依存しない**（定理3）。三角形閉ループの和と接地グラフラプラシアンの逆行列で書ける一般式を得た。
-3. **臨界発散則 $\Gamma_*\sim\kappa/(x_c-r)$ は、強ノイズ根 $x_c$ が単根でありさえすれば普遍的に成り立つ**（定理4）。指数は1、係数は $\kappa$ で、N にも結合にも依存しない。
+**Results established by proof**
 
-**否定されたもの（厳密な反例つき）**
+1. **The dependence on x = r + κ/Γ is exact for every N** (Theorem 1). Regardless of the number of sites, couplings or energy profile, we can write $1/\Phi_s = N/\kappa + T_s(\Gamma,x)$. The sign of $\Delta\Phi$ equals the sign of a function with no explicit dependence on $\kappa$, namely $T_-(\Gamma,x)-T_+(\Gamma,x)$. This confirms the proposed transformation $X_s=\rho_s/\Phi_s-I/\kappa$.
+2. **The strong-dephasing limit $F_N(r,\beta)$ exists for every N, is finite and is independent of $J,d,\kappa$** (Theorem 3). The general formula uses a sum over closed triangular paths and the inverse of a grounded graph Laplacian.
+3. **The critical divergence law $\Gamma_*\sim\kappa/(x_c-r)$ holds whenever the strong-dephasing root $x_c$ is simple** (Theorem 4). The exponent is one and the prefactor is $\kappa$, independent of N and the couplings.
 
-4. **「任意の N で消滅境界が存在する」は偽。** $\beta=1$ では強ノイズ根は $N=3,\dots,13$ にしか存在しない。$N\ge14$ では $F_N(r)>0$ が全ての $r\ge0$ で成り立ち、出口のノイズをいくら強めても逆転は消えない（$N\le18$ はシュトゥルム列による厳密計算、$N\le640$ は数値）。
-5. **「強ノイズ極限の根が真の境界である」は $N\ge4$ で偽。** 厳密な反例：$N=4$、$d=3J$、$\kappa=J/20$、$r=33/10>x_c(4)=3.2374\ldots$ で、$\Delta\Phi$ の符号は $\Gamma/J=1/100,\ 15/2,\ 10^4$ において $(-,+,-)$ となる（有理数演算による厳密値）。境界より上で二度逆転する。
-6. **「境界は $J,d,\kappa$ に依存しない」は $N\ge4$ で偽。** 真の境界は $r_{\mathrm{true}}(d/J,\kappa/J)=\sup_\Gamma[h(\Gamma)-\kappa/\Gamma]\ge x_c$ で、上の例では $r_{\mathrm{true}}=3.32213$。
-7. **「交点は一つだけ」「$\Gamma_*>\kappa/(r_c-r)$」は $N\ge4$ で偽。** $x_c$ の直下で交点が3個になる例、直上で2個になる例がある。
-8. **消滅の仕組みは一つではない。** 三地点型（交点が無限遠へ逃げる）のほかに、**二つの交点が有限の $\Gamma$ で合体して消える型**（依頼書 §5 の接点条件を満たす）が $N\ge4$ で実際に起こる。
+**Claims disproved by exact counterexamples**
 
-**三地点が特別である理由**は一点に尽きる：零点曲線が $x_c$ に「下から」近づくのは $N=3$ では全ての $d/J$ で成り立つが、$N=4$ では $d/J<0.9248$ のときだけ、$N=5,\dots,9$ では全く成り立たない。
+4. **A cutoff need not exist for every N.** For $\beta=1$, the strong-dephasing root appears only for $N=3,\dots,13$. For $N\ge14$ the results indicate $F_N(r)>0$ for all $r\ge0$, so increasing the exit noise cannot eliminate reversals under the weak-noise condition in §8. The evidence consists of exact Sturm counts through $N\le18$ and numerical tests through $N\le640$.
+5. **The strong-dephasing root need not be the true cutoff for $N\ge4$.** An exact counterexample has $N=4$, $d=3J$, $\kappa=J/20$ and $r=33/10>x_c(4)=3.2374\ldots$. Rational arithmetic gives the signs of $\Delta\Phi$ at $\Gamma/J=1/100,\ 15/2,\ 10^4$ as $(-,+,-)$. Two reversals occur above the proposed cutoff.
+6. **Independence of the cutoff from $J,d,\kappa$ fails for $N\ge4$.** The true cutoff is $r_{\mathrm{true}}(d/J,\kappa/J)=\sup_\Gamma[h(\Gamma)-\kappa/\Gamma]\ge x_c$. In the example above, $r_{\mathrm{true}}=3.32213$.
+7. **Both uniqueness of the crossing and the inequality $\Gamma_*>\kappa/(r_c-r)$ fail for $N\ge4$.** Examples have three crossings just below $x_c$ and two just above it.
+8. **Reversals can disappear in more than one way.** In the three-site model a crossing escapes to infinity. A second mechanism, **coalescence and disappearance of two crossings at finite $\Gamma$**, satisfies the tangency conditions in §5 of the brief and occurs for $N\ge4$.
 
-以下、§1〜§8 が導出と証拠、§9 が三地点の査読結果、§10 が仮説ごとの判定表、§11 が先行研究との関係、§12 が未解決問題、§13 が再現方法である。主張ごとに **［証明］［厳密計算］［数値］** の区別を付けた。
+**What makes three sites special?** The zero curve approaches $x_c$ from below for $N=3$ at every $d/J$. For $N=4$ this happens only when $d/J<0.9248$, and for $N=5,\dots,9$ it never happens.
+
+Sections 1–8 give the derivations and evidence. Section 9 reviews the three-site results, §10 evaluates each hypothesis, §11 discusses prior work, §12 lists open problems and §13 explains reproduction. I distinguish **[Proof]**, **[Exact computation]** and **[Numerical]** throughout.
 
 ---
 
-## 1　設定と記号
+## 1 Setup and notation
 
-依頼書どおり、$N\ge3$、$\hbar=1$、
+As in the brief, take $N\ge3$ and $\hbar=1$, with
 
 $$H_s=\sum_{i=1}^{N}s(i-1)d\,|i\rangle\langle i|+\sum_{i<j}\frac{J}{|i-j|^{\beta}}\bigl(|i\rangle\langle j|+|j\rangle\langle i|\bigr),\qquad s=\pm1,$$
 
 $$\dot\rho=-i[H_s,\rho]+\sum_i\Gamma_i\mathcal D[|i\rangle\langle i|]\rho+\kappa\,\mathcal D[|1\rangle\langle N|]\rho,\qquad \Gamma_i=\Gamma\ (i<N),\ \ \Gamma_N=r\Gamma,$$
 
-$\Phi_s=\kappa\rho^{\mathrm{ss}}_{NN}$、$\Delta\Phi_N=\Phi_+-\Phi_-$。無次元量を $a=d/J$、$g=\Gamma/J$、$k=\kappa/J$ と書く。
+We use $\Phi_s=\kappa\rho^{\mathrm{ss}}_{NN}$ and $\Delta\Phi_N=\Phi_+-\Phi_-$. The dimensionless parameters are $a=d/J$, $g=\Gamma/J$ and $k=\kappa/J$.
 
-コヒーレンス $\rho_{ij}$（$i\ne j$）の減衰率は
+The decay rate of the coherence $\rho_{ij}$ for $i\ne j$ is
 
 $$\gamma_{ij}=\frac{\Gamma_i+\Gamma_j}{2}+\frac{\kappa}{2}\bigl(\delta_{iN}+\delta_{jN}\bigr)
-=\begin{cases}\Gamma & (i,j<N)\\[2pt] \dfrac{\Gamma}{2}(1+x) & (i\ \text{または}\ j=N)\end{cases},
+=\begin{cases}\Gamma & (i,j<N)\\[2pt] \dfrac{\Gamma}{2}(1+x) & (i\ \text{or}\ j=N)\end{cases},
 \qquad \boxed{x=r+\frac{\kappa}{\Gamma}}$$
 
-である。$\mathcal G[X]$ を「非対角成分に $\gamma_{ij}$ を掛け、対角成分を 0 にする」線形写像とする。
+Define $\mathcal G[X]$ as the linear map multiplying each off-diagonal entry by $\gamma_{ij}$ and setting the diagonal to zero.
 
 ---
 
-## 2　定理1：滞在時間方程式への厳密な簡約（課題④）
+## 2 Theorem 1. Exact reduction to a residence-time equation (question 4)
 
-**定理1 ［証明］**　$\Gamma>0$、$\kappa>0$ とし、結合グラフは連結とする（$H$ は任意のエルミート行列、$\Gamma_i\ge0$ は任意でよく、全ての $\gamma_{ij}>0$ であれば十分）。このとき定常状態は一意で $\Phi>0$ であり、
+**Theorem 1 [Proof].** Suppose $\Gamma>0$, $\kappa>0$ and the coupling graph is connected. The matrix $H$ can be any Hermitian matrix, and arbitrary $\Gamma_i\ge0$ are allowed provided every $\gamma_{ij}>0$. Then the steady state is unique, $\Phi>0$, and
 
 $$X:=\frac{\rho^{\mathrm{ss}}}{\Phi}-\frac{I}{\kappa}$$
 
-は次の方程式のただ一つのエルミート解である：
+is the unique Hermitian solution of
 
 $$-i[H,X]-\mathcal G[X]+|1\rangle\langle1|-|N\rangle\langle N|=0,\qquad X_{NN}=0. \tag{R}$$
 
-さらに
+Moreover, the inverse flux satisfies
 
 $$\boxed{\ \frac1{\Phi}=\frac N\kappa+\operatorname{Tr}X\ }$$
 
-が成り立つ。
+for the unique solution above.
 
-**証明**　純位相緩和項は $-\sum_{i\ne j}\frac{\Gamma_i+\Gamma_j}{2}\rho_{ij}|i\rangle\langle j|$、再注入項は $\kappa\rho_{NN}(|1\rangle\langle1|-|N\rangle\langle N|)-\frac\kappa2\sum_{i\ne N}(\rho_{iN}|i\rangle\langle N|+{\mathrm{h.c.}})$ である。したがって定常方程式は
+**Proof.** The pure dephasing term is $-\sum_{i\ne j}\frac{\Gamma_i+\Gamma_j}{2}\rho_{ij}|i\rangle\langle j|$ and the reinjection term is $\kappa\rho_{NN}(|1\rangle\langle1|-|N\rangle\langle N|)-\frac\kappa2\sum_{i\ne N}(\rho_{iN}|i\rangle\langle N|+{\mathrm{h.c.}})$. Thus the steady-state equation is
 
 $$-i[H,\rho]-\mathcal G[\rho]+\kappa\rho_{NN}\bigl(|1\rangle\langle1|-|N\rangle\langle N|\bigr)=0 .$$
 
-$\rho_{NN}=0$ なら $-i[H,\rho]-\mathcal G[\rho]=0$。$\rho$ との内積の実部を取ると $\sum_{i\neq j}\gamma_{ij}|\rho_{ij}|^2=0$ なので $\rho$ は対角、$[H,\rho]=0$ と連結性から $\rho=I/N$、これは $\rho_{NN}=0$ に反する。よって $\Phi=\kappa\rho_{NN}>0$。両辺を $\Phi$ で割り、$[H,I]=0$、$\mathcal G[I]=0$ を使えば $X$ は (R) を満たし、$X_{NN}=\rho_{NN}/\Phi-1/\kappa=0$。トレースを取れば $\operatorname{Tr}X=1/\Phi-N/\kappa$。一意性：(R) の二解の差 $Z$ は $-i[H,Z]-\mathcal G[Z]=0$ を満たし、上と同じ議論で $Z=cI$、$Z_{NN}=0$ から $Z=0$。∎
+If $\rho_{NN}=0$, then $-i[H,\rho]-\mathcal G[\rho]=0$. Taking the real part of the inner product with $\rho$ gives $\sum_{i\neq j}\gamma_{ij}|\rho_{ij}|^2=0$, so $\rho$ is diagonal. Then $[H,\rho]=0$ and connectivity imply $\rho=I/N$, contradicting $\rho_{NN}=0$. Thus $\Phi=\kappa\rho_{NN}>0$. Dividing through by $\Phi$ and using $[H,I]=0$ and $\mathcal G[I]=0$ shows that $X$ satisfies (R), with $X_{NN}=\rho_{NN}/\Phi-1/\kappa=0$. Taking the trace gives $\operatorname{Tr}X=1/\Phi-N/\kappa$. For uniqueness, the difference $Z$ of any two solutions of (R) satisfies $-i[H,Z]-\mathcal G[Z]=0$. The same argument as above gives $Z=cI$, and $Z_{NN}=0$ forces $Z=0$. ∎
 
-**系1（スケーリング）**　本モデルでは (R) に現れるパラメータは $(J,d,\beta,N,\Gamma,x)$ だけである。$T_s(\Gamma,x):=\operatorname{Tr}X_s$ と書くと
+**Corollary 1 (scaling).** In this model the only parameters entering (R) are $(J,d,\beta,N,\Gamma,x)$. Writing $T_s(\Gamma,x):=\operatorname{Tr}X_s$ gives
 
 $$\Delta\Phi_N=\Phi_+\Phi_-\,\mathcal D_N(\Gamma,x),\qquad \mathcal D_N(\Gamma,x):=T_-(\Gamma,x)-T_+(\Gamma,x),\qquad
 \operatorname{sign}\Delta\Phi_N=\operatorname{sign}\mathcal D_N\Bigl(\Gamma,\ r+\frac\kappa\Gamma\Bigr).$$
 
-$\kappa$ と $r$ は $x$ を通してしか符号に効かない。$(\Gamma,r,\kappa)$ の三次元の問題が、$(\Gamma,x)$ 平面上の一枚の符号地図と、その上の双曲線 $x=r+\kappa/\Gamma$（以下「物理的な経路」）に分解される。
+The parameters $\kappa$ and $r$ affect the sign only through $x$. The three-dimensional problem in $(\Gamma,r,\kappa)$ reduces to a single sign map in the $(\Gamma,x)$ plane and the hyperbola $x=r+\kappa/\Gamma$ on it, called the physical path below.
 
-**意味**　$X+I/\kappa=\int_0^\infty\rho_{\mathrm{abs}}(t)\,dt$ は、再注入なしで地点 $N$ から速度 $\kappa$ で吸収される系の滞在時間演算子であり、$1/\Phi$ は平均捕捉時間である。$T_s$ は「出口での待ち時間 $N/\kappa$ を除いた輸送時間」で、出口の吸収は出口地点への追加の位相緩和 $\kappa$ としてだけ働く（実効的に $\Gamma_N\to r\Gamma+\kappa$）。
+**Interpretation.** The matrix $X+I/\kappa=\int_0^\infty\rho_{\mathrm{abs}}(t)\,dt$ is the residence-time operator for a system with absorption at site $N$ at rate $\kappa$ and no reinjection. The quantity $1/\Phi$ is the mean trapping time. Thus $T_s$ measures transport time after removing the exit waiting time $N/\kappa$. Exit absorption acts only as additional dephasing of strength $\kappa$ at the exit, effectively $\Gamma_N\to r\Gamma+\kappa$.
 
-**検証 ［数値］**　ランダムな複素エルミート行列・ランダムな $\Gamma_i$（$N=2\sim8$、300例）で $|1/\Phi-N/\kappa-\operatorname{Tr}X|\cdot\Phi\le1.9\times10^{-14}$。本モデルで同じ $x$ を与える三組の $(r,\kappa)$ について $1/\Phi-N/\kappa$ が相対 $2.5\times10^{-13}$ で一致（`verify_structure.py`）。
+**Check [Numerical].** Random complex Hermitian matrices and random $\Gamma_i$ ($N=2\sim8$, 300 cases) gave $|1/\Phi-N/\kappa-\operatorname{Tr}X|\cdot\Phi\le1.9\times10^{-14}$. For three choices with the same $x$ and distinct pairs $(r,\kappa)$ in this model, $1/\Phi-N/\kappa$ agreed to relative precision $2.5\times10^{-13}$ (`verify_structure.py`).
 
 ---
 
-## 3　補題2：対称性と偶奇性（課題⑥の一部）
+## 3 Lemma 2. Symmetry and parity (part of question 6)
 
-**補題2 ［証明］**
+**Lemma 2 [Proof]**
 
-(a) $T(J,d)=T(-J,-d)$。　(R) の転置を取ると、$H$ が実対称なので $X^{\mathsf T}$ は $H\to-H$ とした方程式の解であり、トレースは変わらない。
+(a) $T(J,d)=T(-J,-d)$. Transpose (R). Because $H$ is real symmetric, $X^{\mathsf T}$ solves the equation with $H\to-H$ and the trace is unchanged.
 
-(b) 結合グラフが二部グラフなら $T_+=T_-$、すなわち全ての $\Gamma,r,\kappa$ で $\Delta\Phi\equiv0$。　副格子ごとに符号を変える対角ユニタリ $U$ で $UH(J,d)U=H(-J,d)$。(R) は対角ユニタリに対して共変だから $T(J,d)=T(-J,d)$。(a) と合わせて $T(J,d)=T(J,-d)$。最近接結合の鎖（$\beta\to\infty$）はこの場合に当たる。
+(b) A bipartite coupling graph implies $T_+=T_-$. Thus for all $\Gamma,r,\kappa$ we have $\Delta\Phi\equiv0$. The diagonal unitary $U$ assigning opposite signs to the two sublattices gives $UH(J,d)U=H(-J,d)$. Covariance of (R) under diagonal unitaries implies $T(J,d)=T(-J,d)$. Combining this with (a) gives $T(J,d)=T(J,-d)$. This includes chains with only nearest-neighbor couplings ($\beta\to\infty$).
 
-(c) $\mathcal D_N$ は $d$ について奇、$J$ について奇である。$T$ は $(J,d,\Gamma)$ について $-1$ 次の同次有理関数なので、$x$ を固定した $\Gamma\to\infty$ の展開は
+(c) The function $\mathcal D_N$ is odd in $d$ and odd in $J$. The function $T$ is rational in $(J,d,\Gamma)$ and homogeneous of degree $-1$. Hence for fixed $x$, as $\Gamma\to\infty$ the expansion takes the form
 
 $$\Gamma\,\mathcal D_N(\Gamma,x)=-\frac dJ\Bigl[c_N(x)+\frac{c^{(2)}_N(x;a)\,J^2}{\Gamma^2}+O(\Gamma^{-4})\Bigr],\qquad c^{(2)}_N(x;a)=c_{20}(x)+c_{02}(x)\,a^2,$$
 
-の形になり、**$1/\Gamma$ の奇数次は現れない**（$(J,d)\to(-J,-d)$ で不変なため）。
+with **no odd powers of $1/\Gamma$** by invariance under $(J,d)\to(-J,-d)$.
 
-(c) の数値確認：残差の比 $R(\Gamma)/R(2\Gamma)$ は $N=3,4,6,9$ で $3.95\sim4.01$（理論値4）。
+Numerical check of (c). The residual ratio $R(\Gamma)/R(2\Gamma)$ for $N=3,4,6,9$ was $3.95\sim4.01$ (predicted value 4).
 
 ---
 
-## 4　定理3：強ノイズ展開の一般式（課題②）
+## 4 Theorem 3. General strong-dephasing expansion (question 2)
 
-$v_{ij}=|i-j|^{-\beta}$、$q=(1+x)/2$、$\hat\gamma_{ij}=1$（$i,j<N$）または $q$（出口を含む対）、$\hat\omega_{ij}=i-j$ とする。
+Set $v_{ij}=|i-j|^{-\beta}$, $q=(1+x)/2$ and $\hat\gamma_{ij}=1$ for $i,j<N$, using $q$ instead for a pair containing the exit. Put $\hat\omega_{ij}=i-j$.
 
-- 古典遷移速度：$\hat k_{ij}=2v_{ij}^2/\hat\gamma_{ij}$。
-- 接地ラプラシアン：地点 $N$ を接地した $(N-1)\times(N-1)$ 行列 $\hat L$（$\hat L_{ii}=\sum_{k\ne i}\hat k_{ik}$、$\hat L_{ij}=-\hat k_{ij}$）。連結グラフなので正定値。
-- $u=\hat L^{-1}e_1$（単位流を流したときの占有分布）、$\tau=\hat L^{-1}\mathbf 1$（各地点から出口までの平均到達時間）、$u_N=\tau_N=0$。
+- Classical transition rates are $\hat k_{ij}=2v_{ij}^2/\hat\gamma_{ij}$.
+- Ground site $N$ to obtain the $(N-1)\times(N-1)$ Laplacian $\hat L$ with $\hat L_{ii}=\sum_{k\ne i}\hat k_{ik}$ and $\hat L_{ij}=-\hat k_{ij}$. Connectivity makes it positive definite.
+- Write $u=\hat L^{-1}e_1$ for the populations under unit current and $\tau=\hat L^{-1}\mathbf 1$ for mean first-passage times to the exit from each site. Set $u_N=\tau_N=0$.
 
-**定理3 ［証明］**　$x$ を固定して $\Gamma\to\infty$ とすると
+**Theorem 3 [Proof].** With $x$ fixed and $\Gamma\to\infty$,
 
 $$T_s=\frac{\Gamma}{J^2}\,t_0(x)+O(\Gamma^{-1}),\qquad T_+-T_-=\frac{d}{J\,\Gamma}\,c_N(x)+O(\Gamma^{-3}),$$
 
 $$t_0(x)=\sum_i u_i=\tau_1,\qquad
-c_N(x)=4\sum_{i}\tau_i\!\!\sum_{\substack{j,k\\ i,j,k\ \text{相異なる}}}\!\! v_{ij}v_{jk}v_{ki}
+c_N(x)=4\sum_{i}\tau_i\!\!\sum_{\substack{j,k\\ i,j,k\ \text{distinct}}}\!\! v_{ij}v_{jk}v_{ki}
 \left[\frac{(u_k-u_j)\bigl(\frac{\hat\omega_{ij}}{\hat\gamma_{ij}}+\frac{\hat\omega_{kj}}{\hat\gamma_{kj}}\bigr)}{\hat\gamma_{ij}\hat\gamma_{kj}}
 +\frac{(u_k-u_i)\bigl(\frac{\hat\omega_{ij}}{\hat\gamma_{ij}}+\frac{\hat\omega_{ik}}{\hat\gamma_{ik}}\bigr)}{\hat\gamma_{ij}\hat\gamma_{ik}}\right].$$
 
-したがって、$J,d,\kappa>0$ を固定した極限
+Thus for fixed $J,d,\kappa>0$, the limit
 
 $$\boxed{\ F_N(r,\beta)=\lim_{\Gamma\to\infty}\frac{\Gamma^3\Delta\Phi_N}{dJ^3}=-\frac{c_N(r)}{t_0(r)^2}\ }$$
 
-は存在し、有限で、$r,\beta,N$ だけの有理関数である（$\beta$ が整数のとき係数は有理数）。
+exists and is finite. It depends only on $r,\beta,N$ and is rational in the noise ratio for fixed chain length and coupling exponent. Integer $\beta$ gives rational coefficients.
 
-**証明の骨子**　(R) を占有 $p_i=X_{ii}$（$i<N$）とコヒーレンス $\xi=(X_{ij})_{i\ne j}$ に分けると
+**Proof sketch.** Split (R) into populations $p_i=X_{ii}$ for $i<N$ and coherences $\xi=(X_{ij})_{i\ne j}$. This gives
 
 $$(G_s+iK)\xi=-iBp,\qquad iC\xi=-e_1,\qquad G_s=\operatorname{diag}(\gamma_{ij}+is\,\omega_{ij}),$$
 
-（$K,B,C$ は結合 $J v_{ij}$ だけで決まる実行列）。$\xi$ を消去すると $M_sp=-e_1$、$M_s=C(G_s+iK)^{-1}B$、$T_s=-\mathbf 1^{\mathsf T}M_s^{-1}e_1$。$\Gamma$ が大きいとき $(G_s+iK)^{-1}=G_s^{-1}-iG_s^{-1}KG_s^{-1}+\cdots$ は収束し、
+Here $K,B,C$ are real matrices determined solely by the couplings $J v_{ij}$. Eliminating $\xi$ gives $M_sp=-e_1$, $M_s=C(G_s+iK)^{-1}B$ and $T_s=-\mathbf 1^{\mathsf T}M_s^{-1}e_1$. For sufficiently large $\Gamma$ the series $(G_s+iK)^{-1}=G_s^{-1}-iG_s^{-1}KG_s^{-1}+\cdots$ converges, yielding
 
-$$M_s=\frac{J^2}{\Gamma}\Bigl[-\hat L+s\,\frac{Jd}{\Gamma^2}\hat M_3+(\text{$s$ について偶の } O(\Gamma^{-2}))+O(\Gamma^{-4})\Bigr].$$
+$$M_s=\frac{J^2}{\Gamma}\Bigl[-\hat L+s\,\frac{Jd}{\Gamma^2}\hat M_3+(\text{terms even in $s$ of order } O(\Gamma^{-2}))+O(\Gamma^{-4})\Bigr].$$
 
-第1項は二次の遷移速度、$\hat M_3$ は三次（三角形 $v_{ij}v_{jk}v_{ki}$）の項を勾配について一次まで展開したもので、$d=0$ では $M_s$ の実数性から消える。$M_s^{-1}$ を一次摂動で展開すると $T_+-T_-=\frac{d}{J\Gamma}\cdot2\,\tau^{\mathsf T}\hat M_3u+O(\Gamma^{-3})$。$\Phi_\pm=1/(N/\kappa+T_\pm)\simeq J^2/(\Gamma t_0)$ と $x\to r$ から $F_N$ を得る。∎
+The first term gives the second-order transition rates. The matrix $\hat M_3$ comes from expanding the third-order term (triangles $v_{ij}v_{jk}v_{ki}$) to first order in the gradient. At $d=0$ it vanishes because $M_s$ is real. Expanding $M_s^{-1}$ to first order gives $T_+-T_-=\frac{d}{J\Gamma}\cdot2\,\tau^{\mathsf T}\hat M_3u+O(\Gamma^{-3})$. Using $\Phi_\pm=1/(N/\kappa+T_\pm)\simeq J^2/(\Gamma t_0)$ and $x\to r$ yields $F_N$. ∎
 
-$\hat M_3$ は Wu & Cao (2013) 式(36)（三地点・一様ノイズ）の三次速度を、任意の N・対ごとに異なる減衰率へ拡張して三角形について和を取り、勾配で線形化したものに当たる。
+The term $\hat M_3$ generalizes the third-order rates in Wu & Cao (2013), equation (36), from three sites with uniform noise to arbitrary N and pair-dependent damping. We sum over triangles and linearize in the gradient.
 
-**検証**　$N=3$ で既知の式と厳密に一致。$N=3\sim8$、$\beta=0.5,1,2$ で厳密解との差が $\Gamma^{-2}$ で減ることを確認。元のリンドブラッド方程式から求めた $\Gamma^3\Delta\Phi/(dJ^3)$ は $N=3,4,6,10,14$ で $F_N(r)$ に収束する（$\kappa$ 固定では $x\to r$ のため収束は $O(1/\Gamma)$）。
+**Checks.** For $N=3$ the result agrees exactly with the known formula. For $N=3\sim8$ and $\beta=0.5,1,2$, the discrepancy from the exact solution decays as $\Gamma^{-2}$. Evaluating $\Gamma^3\Delta\Phi/(dJ^3)$ from the original Lindblad equation at $N=3,4,6,10,14$ gives convergence to $F_N(r)$. With $\kappa$ fixed, $x\to r$ limits the convergence rate to $O(1/\Gamma)$.
 
 ---
 
-## 5　強ノイズ側の境界 $x_c(N,\beta)$（課題①⑤⑥）
+## 5 Strong-dephasing threshold $x_c(N,\beta)$ (questions 1, 5 and 6)
 
-強ノイズ側の境界候補は $c_N(x)=0$ の正根である。$c_N(0)<0$（$r=0$ では強ノイズで上り優勢）は調べた全ての場合で成り立つ。
+The candidate threshold at strong dephasing is a positive root of $c_N(x)=0$. Every case examined satisfied $c_N(0)<0$ (at $r=0$ uphill transport wins for strong dephasing).
 
-### 5.1　β = 1 の厳密な結果 ［厳密計算］
+### 5.1 Exact results for β = 1 [Exact computation]
 
-$F_N$ の分子は $N\ge4$ で $2N-3$ 次の整数係数多項式になる（$N=3$ だけ約分が起きて2次）。
+The numerator of $F_N$ for $N\ge4$ is an integer polynomial of degree $2N-3$. Only $N=3$ shows cancellation, reducing the degree to two.
 
 $$F_3(r)=-\frac{11r^2-18r-41}{(r+1)^3(r+2)},$$
 
@@ -173,10 +175,10 @@ $$F_4(r)=-\frac{8\,(4935r^5+13600r^4-30456r^3-148618r^2-181071r-71830)}{9\,(r+1)
 
 $$F_5(r)=-\frac{468666825r^7+2309265533r^6-377906289r^5-24463493678r^4-65705321997r^3-79103663551r^2-46492076683r-10848969360}{12\,(r+1)^3(1710r^3+8267r^2+12137r+5616)^2}.$$
 
-$N=6$ の分子（9次）：
-$81349470264240560r^9+566897771481930243r^8+653778826309962970r^7-5601508416876483666r^6-26313788925409247982r^5-54187519295912062620r^4-63620621350687080434r^3-44067671692809920094r^2-16837088827439096746r-2746569284639926455$。
+The degree-nine numerator for $N=6$ is
+$81349470264240560r^9+566897771481930243r^8+653778826309962970r^7-5601508416876483666r^6-26313788925409247982r^5-54187519295912062620r^4-63620621350687080434r^3-44067671692809920094r^2-16837088827439096746r-2746569284639926455$.
 
-| $N$ | 分子の次数 | 正根の数 | $x_c(N)$ | $c_N(\infty)$ |
+| $N$ | Numerator degree | Positive roots | $x_c(N)$ | $c_N(\infty)$ |
 |---:|---:|---:|---|---:|
 | 3 | 2 | 1 | 2.91501138084923561625 | +1.760 |
 | 4 | 5 | 1 | 3.23746776078408847162 | +4.111 |
@@ -189,37 +191,37 @@ $81349470264240560r^9+566897771481930243r^8+653778826309962970r^7-56015084168764
 | 11 | 19 | 1 | 9.30421403967691177784 | +9.115 |
 | 12 | 21 | 1 | 14.30340784654717818022 | +5.851 |
 | 13 | 23 | 1 | 56.92344791060960963748 | +1.211 |
-| 14 | 25 | **0** | 存在しない | −4.896 |
-| 15〜18 | 27〜33 | **0** | 存在しない | −12.5 〜 −45.5 |
+| 14 | 25 | **0** | None | −4.896 |
+| 15–18 | 27–33 | **0** | None | −12.5 to −45.5 |
 
-- 正根の個数はシュトゥルム列による厳密な数え上げ（$N\le18$）。$N\le13$ の正根は全て単根。
-- $N=4$ の5次式は $\mathbb Q$ 上既約で、ガロア群は $S_5$（位数120、非可解）。**$x_c(4)$ は根号で表せない。** 依頼書の「有限次数の多項式の根として表現できるか」への答えは「できる（$2N-3$ 次）、ただし $N\ge4$ では閉じた根号表示は期待できない」。
-- $x_c(N)$ は $N$ について単調増加で、偶奇による違いは見られない。$N=13\to14$ で $c_N(\infty)$ の符号が変わり、根が無限大へ抜ける。
-- $N\ge14$ では $c_N(x)<0$ が $x\ge0$ 全域で成り立つ。数値では $N=640$ まで $c_N(0)<0$ かつ $c_N(\infty)<0$、$N\le100$ は $x\in[0,10^6]$ の走査で根なし ［数値］。
+- Sturm sequences give exact counts of positive roots ($N\le18$). Every positive root for $N\le13$ is simple.
+- The quintic for $N=4$ is irreducible over $\mathbb Q$ and its Galois group is $S_5$, a nonsolvable group of order 120. **There is no expression for $x_c(4)$ in radicals.** Thus the threshold can be represented as the root of a finite-degree polynomial (degree $2N-3$), as asked in the brief. For $N\ge4$ one generally should not expect a formula in radicals.
+- The threshold $x_c(N)$ increases monotonically with $N$, with no apparent parity effect. As $N=13\to14$, the sign of $c_N(\infty)$ changes and the root escapes to infinity.
+- For $N\ge14$ the results indicate $c_N(x)<0$ throughout $x\ge0$. Numerically, up to $N=640$ we found $c_N(0)<0$ and $c_N(\infty)<0$. For $N\le100$ a scan of $x\in[0,10^6]$ found no root [Numerical].
 
-**帰結**　$\beta=1$、$N\ge14$ では、どんな $r$ でも強ノイズ側は上り優勢である。弱ノイズ側が下り優勢である限り（§8）、**逆転は全ての $r\ge0$ で起こり、消滅境界は存在しない**。「$N\to\infty$ で $r_c$ がどうなるか」（課題⑤）への答えは「有限の $N$ で発散し、その先には境界がない」である。$r_c\sim aN^b$、$a\log N+b$、$r_\infty+aN^{-b}$ のどれにも当てはまらない。
+**Consequence.** For $\beta=1$ and $N\ge14$ the results indicate that uphill transport wins at strong dephasing for any $r$. Provided downhill transport wins at weak dephasing (§8), **reversals occur for every $r\ge0$ and there is no cutoff**. This suggests an answer to question 5. As $N\to\infty$, the cutoff $r_c$ has already diverged at finite $N$ and no cutoff remains beyond that point. This fits none of the forms $r_c\sim aN^b$, $a\log N+b$ or $r_\infty+aN^{-b}$.
 
-### 5.2　二つの極限での閉じた式 ［厳密計算：N = 3〜40 で有理数演算により一致。一般の N に対する証明は未記述］
+### 5.2 Closed forms in two limits [Exact computation for N = 3–40 in rational arithmetic. No general proof given here.]
 
-**全結合（β = 0）**
+**All-to-all coupling (β = 0)**
 
 $$F_N(r,0)=-\frac{16(N-1)(N-2)\,\bigl[r^2-(2N-3)r-2(N+2)\bigr]}{(1+r)^3\,\bigl[(N-1)r+N+1\bigr]},\qquad
 x_c(N,0)=\frac{2N-3+\sqrt{4N^2-4N+25}}{2}.$$
 
-全ての $N$ で境界が存在し、$x_c\simeq2N-2$ と線形に伸びる（$N=3$ で $x_c=5$）。
+There is a threshold for each $N$, growing linearly as $x_c\simeq2N-2$ (at $N=3$ we have $x_c=5$).
 
-**短距離極限（β → ∞）**　$\eta=2^{-\beta}$ として
+**Short-range limit (β → ∞).** Set $\eta=2^{-\beta}$. Then
 
 $$\lim_{\beta\to\infty}2^{\beta}F_N(r,\beta)=\frac{32\,\bigl[(N-6)r^2+(4N-11)r+7(N-1)\bigr]}{(N-1)^2(1+r)^2(r+N-1)^2}.$$
 
-- $N=3,4,5$：正根 $x_c=\dfrac{4N-11+\sqrt{(4N-11)^2+28(N-1)(6-N)}}{2(6-N)}$、すなわち $7/3$、$4.7231\ldots$、$11.4462\ldots$。
-- $N\ge6$：分子の係数が全て正で、境界は存在しない。
+- For $N=3,4,5$ the positive root is $x_c=\dfrac{4N-11+\sqrt{(4N-11)^2+28(N-1)(6-N)}}{2(6-N)}$, giving $7/3$, $4.7231\ldots$ and $11.4462\ldots$ respectively.
+- For $N\ge6$ all numerator coefficients are positive, so no threshold exists.
 
-**対称性の回復の仕方（課題⑥）**　$\beta\to\infty$ で上り・下りの対称性が回復するのは、補題2(b) の二部グラフ対称性による。ただし回復は**振幅 $F_N\propto2^{-\beta}\to0$ を通じて**起こり、境界 $x_c(N,\beta)$ 自体は 0 にも無限大にも行かず有限の値に収束する（$N\le5$）。非対称の最低次は「最近接2本＋次近接1本」の三角形だけが担う。
+**Restoration of symmetry (question 6).** As $\beta\to\infty$, the bipartite symmetry in Lemma 2(b) restores uphill–downhill symmetry. This occurs **through the vanishing amplitude $F_N\propto2^{-\beta}\to0$**. The threshold $x_c(N,\beta)$ itself tends to a finite nonzero value for $N\le5$. Only triangles with two nearest-neighbor edges and one next-nearest-neighbor edge contribute to the lowest-order asymmetry.
 
-### 5.3　β 依存の表 ［数値］
+### 5.3 Dependence on β [Numerical]
 
-$x_c(N,\beta)$。「−」は正根なし。
+The table gives $x_c(N,\beta)$. A dash indicates no positive root.
 
 | $\beta$ ＼ $N$ | 3 | 4 | 5 | 6 | 7 | 8 | 10 | 13 | 16 | 20 | 30 | 40 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -235,36 +237,36 @@ $x_c(N,\beta)$。「−」は正根なし。
 | 5 | 2.336 | 4.557 | 10.97 | − | − | − | − | − | − | − | − | − |
 | 12 | 2.333 | 4.723 | 11.45 | − | − | − | − | − | − | − | − | − |
 
-- 調べた全ての $(N,\beta)$ で、正根は**ちょうど1個か0個**。存在は $c_N(\infty)>0$ と同値だった。
-- 境界が存在する最大の地点数 $N_{\max}(\beta)$：
+- Every pair $(N,\beta)$ examined had **either one positive root or none**. A root existed exactly when $c_N(\infty)>0$.
+- The next table gives the largest chain length with a threshold, $N_{\max}(\beta)$.
 
 | $\beta$ | 0.45 | 0.5 | 0.6 | 0.75 | 0.9 | 1 | 1.25 | 1.5 | 2 | 3 | $\ge4$ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | $N_{\max}$ | 123 | 75 | 39 | 22 | 15 | 13 | 10 | 8 | 7 | 6 | 5 |
 
-- $\beta=0.4$ では $N_{\max}$ は 160 と 320 の間、$\beta\le0.25$ では $N=640$ まで境界が存在し続ける。$\beta=0$ では無限。有限の臨界指数 $\beta^*>0$ があるかは未解決（§12）。
-- $N$ を固定したとき $x_c$ は $\beta$ について単調ではない（$N=4$：$\beta=0$ で 6.77、$\beta\simeq1.5$ で最小 2.995、$\beta\to\infty$ で 4.72）。
+- For $\beta=0.4$, $N_{\max}$ is between 160 and 320. For $\beta\le0.25$ the threshold persists through $N=640$. At $\beta=0$ the maximum size is infinite. The existence of a finite critical exponent $\beta^*>0$ remains open (§12).
+- At fixed $N$ the threshold $x_c$ need not vary monotonically with $\beta$. For $N=4$ the value at $\beta=0$ is 6.77, the minimum at $\beta\simeq1.5$ is 2.995 and the limit as $\beta\to\infty$ is 4.72.
 
 ---
 
-## 6　定理4：臨界発散則の普遍性（課題③④）
+## 6 Theorem 4. Universality of the critical divergence law (questions 3 and 4)
 
-**定理4 ［証明］**　$x_c>0$ を $c_N$ の単根とし、$J,d,\kappa>0$ を固定する。このとき $\varepsilon>0$ があって、$r\in(x_c-\varepsilon,x_c)$ に対し $\Gamma\to\infty$ へ発散する $\Delta\Phi_N$ の零点の枝 $\Gamma_*(r)$ がただ一つ存在し、そこで符号が変わり、
+**Theorem 4 [Proof].** Let $x_c>0$ be a simple root of $c_N$ and fix $J,d,\kappa>0$. Then there exists $\varepsilon>0$ such that for $r\in(x_c-\varepsilon,x_c)$ exactly one branch diverges as $\Gamma\to\infty$. This branch of zeros of $\Delta\Phi_N$, denoted by $\Gamma_*(r)$, is a sign-changing crossing and satisfies
 
 $$\boxed{\ \lim_{r\uparrow x_c}\frac{(x_c-r)\,\Gamma_*(r)}{\kappa}=1\ },\qquad
 \Gamma_*(r)=\frac{\kappa}{x_c-r}-\frac{C_N(a)\,J^2}{\kappa}+O(x_c-r),\qquad C_N(a):=-\frac{c^{(2)}_N(x_c;a)}{c_N'(x_c)} .$$
 
-$r>x_c$ 側には発散する零点の枝は存在しない。
+On the side $r>x_c$ no branch of zeros diverges.
 
-**証明**　$\epsilon=1/\Gamma$ と置き、$f(\epsilon,x):=-(J/d)\,\Gamma\mathcal D_N$ とする。補題2(c) より $f$ は $(0,x_c)$ の近傍で解析的、$\epsilon$ について偶で、$f(0,x)=c_N(x)$。$\partial_xf(0,x_c)=c_N'(x_c)\ne0$ なので、陰関数定理により零点集合は局所的に一本の曲線
+**Proof.** Put $\epsilon=1/\Gamma$ and define $f(\epsilon,x):=-(J/d)\,\Gamma\mathcal D_N$. By Lemma 2(c), $f$ is analytic near $(0,x_c)$ and even in $\epsilon$, with $f(0,x)=c_N(x)$. Since $\partial_xf(0,x_c)=c_N'(x_c)\ne0$, the implicit function theorem gives a single local zero curve
 
 $$x=h(\Gamma)=x_c+\frac{C_N(a)J^2}{\Gamma^2}+O(\Gamma^{-4})$$
 
-である。物理的な経路 $x=r+\kappa\epsilon$ との交点は $h-\kappa\epsilon-r=0$ の解で、左辺の $\epsilon$ 微分は $-\kappa+O(\epsilon)\ne0$。よって小さな $\delta=x_c-r>0$ ごとに近傍内の解はただ一つで、横断的、$\epsilon_*=\delta/\kappa+C_NJ^2\delta^2/\kappa^3+\cdots$。$\Gamma\to\infty$ となる零点列では $x\to r$ かつ $c_N(x)\to0$ が必要なので、発散する零点は必ずこの近傍に入る。$r>x_c$ では $h-\kappa\epsilon-r<0$ が小さな $\epsilon$ で成り立つ。∎
+Its intersections with the physical path $x=r+\kappa\epsilon$ solve $h-\kappa\epsilon-r=0$. Differentiating the left side with respect to $\epsilon$ gives $-\kappa+O(\epsilon)\ne0$. Thus each sufficiently small $\delta=x_c-r>0$ gives exactly one solution in the neighborhood, a transverse intersection with $\epsilon_*=\delta/\kappa+C_NJ^2\delta^2/\kappa^3+\cdots$. For a sequence of zeros with $\Gamma\to\infty$ we must have $x\to r$ and $c_N(x)\to0$, so any diverging branch eventually enters this neighborhood. For $r>x_c$ we have $h-\kappa\epsilon-r<0$ for small $\epsilon$. ∎
 
-**証明の要点は三つだけ**である：(i) $\kappa$ が $x$ を通してしか入らない（定理1）、(ii) 強ノイズ係数の根が単根、(iii) 補正が $1/\Gamma$ の偶数次から始まる（補題2）。(iii) が無ければ係数は $\kappa$ からずれる。依頼書の課題④の着想（「$x$ の構造と単根性から指数1と係数の普遍性を導く」）は正しく、欠けていたのは (iii) である。
+**Three facts drive the proof.** First, $\kappa$ enters only through $x$ (Theorem 1). Second, the strong-dephasing coefficient has a simple root. Third, the corrections start with an even power of $1/\Gamma$ (Lemma 2). Without the third fact, the prefactor could differ from $\kappa$. Question 4 correctly proposed deriving the exponent one and the universal prefactor from the structure in $x$ and the simple root. The third fact supplies the missing ingredient.
 
-**数値確認**（最も外側の交点について $(x_c-r)\Gamma_*/\kappa$、$x_c-r=10^{-1},\dots,10^{-5}$）
+**Numerical check.** At the outermost crossing, the table gives $(x_c-r)\Gamma_*/\kappa$ for $x_c-r=10^{-1},\dots,10^{-5}$.
 
 | $N$ | $d/J$ | $\kappa/J$ | $10^{-1}$ | $10^{-2}$ | $10^{-3}$ | $10^{-4}$ | $10^{-5}$ |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -276,60 +278,60 @@ $$x=h(\Gamma)=x_c+\frac{C_N(a)J^2}{\Gamma^2}+O(\Gamma^{-4})$$
 | 12 | 0.2 | 1 | 6.2688 | 2.3972 | 1.26503 | 1.03247 | 1.00334 |
 | 13 | 1 | 0.5 | 183.15 | 58.317 | 18.791 | 6.3037 | 2.3957 |
 
-括弧は発散枝がまだ現れていない $r$（別の交点の値）。$N=13$ は $|C_{13}|\simeq8.4\times10^4$ が大きく、極限値1に達するのは $x_c-r\ll\kappa^2/(|C_N|J^2)\simeq3\times10^{-6}$ になってからである。この場合も二次式 $x_c-r=\kappa/\Gamma-C_NJ^2/\Gamma^2$ の解は $2.395$ を与え、実測 $2.3957$ と合う。発散則は成り立つが、**漸近領域の広さは $N$ と $d/J$ に強く依存する**。$N=5$ の最終列 $0.99938$ は補正項の予測 $1-C_5\,\delta/k^2=1-5.567\times10^{-5}/0.09=0.99938$ と一致する。**下からではなく上から 1 に近づく場合がある**ことに注意（次節）。
+Parentheses mark values of $r$ where the diverging branch has yet to appear, so the entry refers to another crossing. For $N=13$ the coefficient $|C_{13}|\simeq8.4\times10^4$ is large. The value approaches one only when $x_c-r\ll\kappa^2/(|C_N|J^2)\simeq3\times10^{-6}$. Even here the quadratic approximation $x_c-r=\kappa/\Gamma-C_NJ^2/\Gamma^2$ gives $2.395$, close to the observed $2.3957$. The divergence law holds, but **the size of the asymptotic region depends strongly on $N$ and $d/J$**. For $N=5$ the last entry $0.99938$ agrees with the correction term's prediction $1-C_5\,\delta/k^2=1-5.567\times10^{-5}/0.09=0.99938$. **The approach to one can also be from above** (next section).
 
 ---
 
-## 7　有限の Γ で何が起こるか：強ノイズ境界 ≠ 真の境界（課題②、反例探索）
+## 7 Finite Γ and why the true cutoff can differ from the strong-dephasing threshold (question 2 and counterexamples)
 
-### 7.1　零点曲線とオーバーシュート係数
+### 7.1 Zero curve and overshoot coefficient
 
-$J=1$ の単位で、上り優勢の領域を $U_a=\{(\Gamma,x):\mathcal D_N>0\}$ とする。
+In units with $J=1$, denote the region where uphill transport wins by $U_a=\{(\Gamma,x):\mathcal D_N>0\}$.
 
-**観察 ［数値］**　$N=3\sim8$ と $N=10$、$a\in[0.03,100]$、$\Gamma\in[10^{-3},10^5]$、$x\in[10^{-3},10^{5}]$ の格子で、各 $\Gamma$ に対し $x$ 方向の符号変化は高々1回で、$U_a=\{x<h_a(\Gamma)\}$ と一本の曲線 $h_a$ で書けた。$x$ が大きい側は常に下り優勢。
+**Observation [Numerical].** We sampled $N=3\sim8$ and $N=10$ on a grid with $a\in[0.03,100]$, $\Gamma\in[10^{-3},10^5]$ and $x\in[10^{-3},10^{5}]$. For each $\Gamma$ there was at most one sign change as $x$ varied. We could write $U_a=\{x<h_a(\Gamma)\}$ using a single curve $h_a$. At large $x$ downhill transport always won.
 
-定理4 より $h_a(\Gamma)-x_c\simeq C_N(a)J^2/\Gamma^2$、$C_N(a)=A_N+B_Na^2$（補題2(c)）。$C_N>0$ のとき曲線は **$x_c$ を上回ってから** $x_c$ に戻る（オーバーシュート）。
+Theorem 4 gives $h_a(\Gamma)-x_c\simeq C_N(a)J^2/\Gamma^2$, with $C_N(a)=A_N+B_Na^2$ by Lemma 2(c). When $C_N>0$, the curve **rises above $x_c$** before returning to $x_c$. We call this an overshoot.
 
-![零点曲線 $h(\Gamma)$ と物理的な経路。左：$N=3$ は下から近づく。右：$N=4$、$d/J=3$ は $x_c$ を上回り、$r=3.30>x_c$ の経路が二度交わる。](fig_zero_curves.svg)
+![Zero curve $h(\Gamma)$ and physical paths. Left, $N=3$ approaches from below. Right, $N=4$ at $d/J=3$ overshoots $x_c$, so the path with $r=3.30>x_c$ crosses twice.](fig_zero_curves_en.svg)
 
-| $N$ | $x_c$ | $A_N$ | $B_N$ | オーバーシュート（$C_N>0$）の条件 |
+| $N$ | $x_c$ | $A_N$ | $B_N$ | Condition for overshoot ($C_N>0$) |
 |---:|---:|---:|---:|---|
-| 3 | 2.9150 | −1.2867 | −0.7050 | 起こらない |
+| 3 | 2.9150 | −1.2867 | −0.7050 | Never |
 | 4 | 3.2375 | −1.2801 | +1.4966 | $d/J>0.9248$ |
-| 5 | 3.5873 | +0.3919 | +5.1752 | 常に |
-| 6 | 3.9894 | +2.8899 | +9.8718 | 常に |
-| 7 | 4.4748 | +5.6793 | +14.215 | 常に |
-| 8 | 5.0920 | +7.9982 | +14.521 | 常に |
-| 9 | 5.9284 | +8.0559 | +0.5384 | 常に |
+| 5 | 3.5873 | +0.3919 | +5.1752 | Always |
+| 6 | 3.9894 | +2.8899 | +9.8718 | Always |
+| 7 | 4.4748 | +5.6793 | +14.215 | Always |
+| 8 | 5.0920 | +7.9982 | +14.521 | Always |
+| 9 | 5.9284 | +8.0559 | +0.5384 | Always |
 | 10 | 7.1690 | +0.3451 | −60.208 | $d/J<0.0757$ |
-| 11 | 9.3042 | −37.78 | −300.8 | 起こらない |
-| 12 | 14.303 | −268.8 | −1664 | 起こらない |
-| 13 | 56.923 | −12431 | −71108 | 起こらない |
+| 11 | 9.3042 | −37.78 | −300.8 | Never |
+| 12 | 14.303 | −268.8 | −1664 | Never |
+| 13 | 56.923 | −12431 | −71108 | Never |
 
-$N=3$ の値は厳密式 $C_3=-B(r_c)/A'(r_c)$（§9）と一致する。他は $\Gamma/J=3000$ での数値 ［数値］。
+The values for $N=3$ agree with the exact expression $C_3=-B(r_c)/A'(r_c)$ (§9). The others are numerical estimates at $\Gamma/J=3000$ [Numerical].
 
-### 7.2　真の境界
+### 7.2 The true cutoff
 
-**命題5**　$U_a=\{x<h_a(\Gamma)\}$ が成り立つ範囲で、逆転が存在する $r$ の集合は区間 $[0,r_{\mathrm{true}})$ で、
+**Proposition 5.** Wherever $U_a=\{x<h_a(\Gamma)\}$ holds, the set of ratios $r$ allowing a reversal is the interval $[0,r_{\mathrm{true}})$, with
 
 $$r_{\mathrm{true}}(a,\kappa)=\sup_{\Gamma>0}\Bigl[h_a(\Gamma)-\frac{\kappa}{\Gamma}\Bigr]\ \ge\ x_c ,$$
 
 $$r_{\mathrm{true}}=x_c\iff\kappa\ge\kappa_c(a):=\sup_{\Gamma}\Gamma\,[h_a(\Gamma)-x_c]_+ .$$
 
-（経路 $x=r+\kappa/\Gamma$ が $U_a$ に入るのは $h_a(\Gamma)-\kappa/\Gamma>r$ となる $\Gamma$ があるときに限るため。）
+Indeed, the path $x=r+\kappa/\Gamma$ enters $U_a$ exactly when $h_a(\Gamma)-\kappa/\Gamma>r$ for some $\Gamma$.
 
-- $\kappa\ge\kappa_c$ または $C_N\le0$ かつ $h\le x_c$：三地点と同じ型。境界は $x_c$ で、交点は無限遠へ逃げる。
-- $\kappa<\kappa_c$：境界は $r_{\mathrm{true}}>x_c$ で、**$d/J$ と $\kappa/J$ に依存**する。$r\uparrow r_{\mathrm{true}}$ で二つの交点が有限の $\Gamma_f$ で合体して消える。ここでは $\Delta\Phi=0$ と $\partial_\Gamma\Delta\Phi=0$ が同時に成り立ち、交点の間隔は $\propto(r_{\mathrm{true}}-r)^{1/2}$ で閉じる（発散はしない）。
-- $\kappa\to0$ の極限は $x_{\sup}(a)=\sup_\Gamma h_a(\Gamma)$。
+- If $\kappa\ge\kappa_c$, or if $C_N\le0$ and $h\le x_c$, the behavior is the same as for three sites. The cutoff is $x_c$ and the crossing escapes to infinity.
+- If $\kappa<\kappa_c$, the cutoff satisfies $r_{\mathrm{true}}>x_c$ and **depends on $d/J$ and $\kappa/J$**. As $r\uparrow r_{\mathrm{true}}$, two crossings coalesce at finite $\Gamma_f$ and disappear. At that point $\Delta\Phi=0$ and $\partial_\Gamma\Delta\Phi=0$ hold simultaneously. The separation shrinks as $\propto(r_{\mathrm{true}}-r)^{1/2}$ with no divergence.
+- As $\kappa\to0$, the limit is $x_{\sup}(a)=\sup_\Gamma h_a(\Gamma)$.
 
-**局所的には証明できる部分 ［証明］**　$C_N(a)>0$ なら、十分小さい全ての $\kappa$ に対して、$x_c$ より大きい $r$ で $\Delta\Phi>0$ となる有限の $\Gamma$ が存在する（定理4の展開が有効な大きな $\Gamma_0$ で $h(\Gamma_0)>x_c$ を取り、$\kappa<\Gamma_0(h(\Gamma_0)-x_c)$、$x_c<r<h(\Gamma_0)-\kappa/\Gamma_0$ とすればよい）。同じ $r$ で $\Gamma\to\infty$ では $\Delta\Phi<0$ なので、少なくとも一度は逆転する。
+**Local result [Proof].** If $C_N(a)>0$, then for every sufficiently small $\kappa$ we can exceed $x_c$ with a ratio $r$ such that $\Delta\Phi>0$ at a finite $\Gamma$. Choose a large $\Gamma_0$ where the expansion in Theorem 4 is valid and $h(\Gamma_0)>x_c$. Take $\kappa<\Gamma_0(h(\Gamma_0)-x_c)$ and $x_c<r<h(\Gamma_0)-\kappa/\Gamma_0$. At the same $r$, as $\Gamma\to\infty$ we have $\Delta\Phi<0$, so at least one reversal occurs.
 
-**数値 ［数値］**（$x_{\sup}$ とその位置、$\kappa_c$）
+**Numerical results.** The table gives $x_{\sup}$, its location and $\kappa_c$.
 
 | $N$ | $x_c$ | $a=0.1$ | $a=1$ | $a=10$ |
 |---:|---:|---|---|---|
-| 3 | 2.9150 | $x_c$（超えない） | $x_c$ | $x_c$ |
-| 4 | 3.2375 | $x_c$ | 3.2386（$\Gamma=9.5$）, $\kappa_c=0.012$ | 3.3578（$\Gamma=21$）, $\kappa_c=3.0$ |
+| 3 | 2.9150 | $x_c$ (no overshoot) | $x_c$ | $x_c$ |
+| 4 | 3.2375 | $x_c$ | 3.2386 ($\Gamma=9.5$), $\kappa_c=0.012$ | 3.3578 ($\Gamma=21$), $\kappa_c=3.0$ |
 | 5 | 3.5873 | 3.5952, $\kappa_c=0.045$ | 3.7405, $\kappa_c=0.63$ | 3.9770, $\kappa_c=9.1$ |
 | 6 | 3.9894 | 4.1300, $\kappa_c=0.47$ | 4.3177, $\kappa_c=1.3$ | 4.5806, $\kappa_c=14.6$ |
 | 7 | 4.4748 | 4.7626, $\kappa_c=0.89$ | 4.9138, $\kappa_c=1.8$ | 5.1592, $\kappa_c=18.4$ |
@@ -340,23 +342,23 @@ $$r_{\mathrm{true}}=x_c\iff\kappa\ge\kappa_c(a):=\sup_{\Gamma}\Gamma\,[h_a(\Gamm
 | 12 | 14.303 | $x_c$ | $x_c$ | $x_c$ |
 | 13 | 56.923 | $x_c$ | $x_c$ | $x_c$ |
 
-$\Gamma/J\in[0.1,10^4]$ の61点格子上の値（$x_{\sup}$ は黄金分割で精密化、$\kappa_c$ は格子上の最大値）。$N=10$ は $d/J<0.0757$ でだけ上回る（$a=0.03$ で $\sup h=7.1708$）。
+I used 61 grid points over $\Gamma/J\in[0.1,10^4]$, refined $x_{\sup}$ by golden-section search and used the grid maximum for $\kappa_c$. For $N=10$ overshoot occurs only when $d/J<0.0757$ (at $a=0.03$ we get $\sup h=7.1708$).
 
-### 7.3　厳密な反例（N = 4） ［厳密計算］
+### 7.3 Exact counterexample for N = 4 [Exact computation]
 
-$N=4$、$\beta=1$、$J=1$、$d=3$、$\kappa=1/20$、$r=33/10$。$x_c(4)$ は §5.1 の5次式のただ一つの正根で、5次式の値は $x=3$ で $-474112<0$、$x=33/10$ で $3237452251/20000>0$ だから $3<x_c(4)<33/10=r$。元のリンドブラッド方程式の定常解を有理数演算だけで解くと
+Take $N=4$, $\beta=1$, $J=1$, $d=3$, $\kappa=1/20$ and $r=33/10$. The value $x_c(4)$ is the unique positive root of the quintic in §5.1. At $x=3$ the quintic equals $-474112<0$ and at $x=33/10$ it equals $3237452251/20000>0$, so $3<x_c(4)<33/10=r$. Solving for the steady state of the original Lindblad equation solely in rational arithmetic gives the following results.
 
-| $\Gamma/J$ | $\Delta\Phi/J$（厳密値の小数表示） | 符号 |
+| $\Gamma/J$ | $\Delta\Phi/J$ (decimal representation of exact value) | Sign |
 |---:|---:|:---:|
 | $1/100$ | $-3.391825\times10^{-4}$ | − |
 | $15/2$ | $+7.653280\times10^{-7}$ | **+** |
 | $10^4$ | $-2.632016\times10^{-14}$ | − |
 
-符号は厳密な有理数の符号である（浮動小数は検算にのみ使用）。中間値の定理から、**$r>x_c$ であるのに少なくとも二度の逆転がある**。「$r\ge r_c$ なら全ての有限な $\Gamma$ で下り優勢」（結果Bの後半）は $N=4$ へ一般化できない。
+The signs are those of exact rational numbers. Floating-point calculations served only as checks. By the intermediate value theorem, **despite $r>x_c$ there are at least two reversals**. The claim that $r\ge r_c$ implies downhill dominance for every finite $\Gamma$ (second half of result B) does not generalize to $N=4$.
 
-同じ $(d,\kappa)$ での交点の追跡 ［数値］：
+Tracking the crossings at the same $(d,\kappa)$ gives the following numerical results.
 
-| $r$ | 交点の数 | $\Gamma_*/J$ |
+| $r$ | Crossings | $\Gamma_*/J$ |
 |---|:---:|---|
 | 3.0, 3.2, 3.2374 | 1 | 3.08, 4.15, 4.50 |
 | 3.24 | 2 | 4.53, 59.7 |
@@ -365,57 +367,57 @@ $N=4$、$\beta=1$、$J=1$、$d=3$、$\kappa=1/20$、$r=33/10$。$x_c(4)$ は §5
 | 3.32 | 2 | 6.67, 8.13 |
 | 3.325, 3.5 | 0 | — |
 
-合体点は $\Gamma_f/J=7.32039$、$r_{\mathrm{true}}=3.3221293$（40桁演算で $r_{\mathrm{true}}\mp10^{-6}$ の両側を確認）。
+The coalescence point is $\Gamma_f/J=7.32039$, $r_{\mathrm{true}}=3.3221293$. I checked both sides at $r_{\mathrm{true}}\mp10^{-6}$ using 40-digit arithmetic.
 
-### 7.4　交点が3個になる例（N = 5） ［数値］
+### 7.4 An example with three crossings (N = 5) [Numerical]
 
-$N=5$、$d/J=1$、$\kappa/J=0.3$、$x_c=3.587346$：
+Take $N=5$, $d/J=1$ and $\kappa/J=0.3$, giving $x_c=3.587346$.
 
-| $r$ | 交点の数 | $\Gamma_*/J$ |
+| $r$ | Crossings | $\Gamma_*/J$ |
 |---|:---:|---|
 | 3.0, 3.5, 3.577346 | 1 | 1.47, 2.26, 2.58 |
 | 3.584346 | **3** | 2.63, 23.6, 75.5 |
 | 3.586346 | **3** | 2.64, 19.0, 280 |
 | 3.588346 | 2 | 2.65, 16.6 |
 | 3.65 | 2 | 3.36, 5.33 |
-| 3.69 | 2 | （合体直前） |
+| 3.69 | 2 | Just before coalescence |
 | 3.70, 3.75 | 0 | — |
 
-$x_c$ の直下では、最も外側の交点だけが $\kappa/(x_c-r)$ で発散し、残る二つは有限にとどまって $r_{\mathrm{true}}\simeq3.69$ で合体する。定理4 の補正項から、$C_N>0$ では $\Gamma_*<\kappa/(x_c-r)$ となり、**結果C の下界は成り立たない**。
+Just below $x_c$, only the outermost crossing diverges as $\kappa/(x_c-r)$. The other two remain finite and coalesce at $r_{\mathrm{true}}\simeq3.69$. By the correction term in Theorem 4, when $C_N>0$ we have $\Gamma_*<\kappa/(x_c-r)$. Thus **the lower bound in result C fails**.
 
-### 7.5　原論文のパラメータでは ［数値］
+### 7.5 Parameters of the original paper [Numerical]
 
-Lawrence–Wang–Segal の数値（$J_{\max}=0.1$、$\gamma_l=\kappa=0.1$、$N\Delta=1$、$\alpha=\beta=1$）は $a=10/N$、$\kappa/J=1$ に当たる。
+The values used by Lawrence, Wang and Segal ($J_{\max}=0.1$, $\gamma_l=\kappa=0.1$, $N\Delta=1$, $\alpha=\beta=1$) correspond to $a=10/N$ and $\kappa/J=1$.
 
 | $N$ | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | $x_c$ | 2.9150 | 3.2375 | 3.5873 | 3.9894 | 4.4748 | 5.0920 | 5.9284 | 7.1690 | 9.3042 | 14.303 | 56.923 |
 | $r_{\mathrm{true}}$ | $x_c$ | $x_c$ | 3.6870 | 4.2170 | 4.7584 | 5.3246 | 5.9451 | $x_c$ | $x_c$ | $x_c$ | $x_c$ |
 
-$N=6$ では $r=4.1>x_c$ で $\Gamma=0.326$ と $1.013$（元の単位）の二度の逆転を、元のリンドブラッド方程式で直接確認した。全エネルギー差を固定（$Nd$ 一定）すると $a\propto1/N$ となるが、$x_c$ は $d$ に依存しないので強ノイズ境界は変わらず、変わるのは $r_{\mathrm{true}}$ だけである。なお原論文は下り勾配しか扱っておらず、上り・下りの比較自体は行っていない（§11）。
+For $N=6$ at $r=4.1>x_c$, I confirmed two reversals at $\Gamma=0.326$ and $1.013$ in the original units by solving the original Lindblad equation directly. Fixing the total energy difference (constant $Nd$) gives $a\propto1/N$. Since $x_c$ is independent of $d$, the strong-dephasing threshold is unchanged. Only $r_{\mathrm{true}}$ changes. The original paper considers downhill gradients alone and makes no comparison with uphill transport (§11).
 
 ---
 
-## 8　弱ノイズ極限と N ≥ 14 ［数値］
+## 8 Weak dephasing and N ≥ 14 [Numerical]
 
-### 8.1　Γ → 0（コヒーレント極限）
+### 8.1 Γ → 0 (coherent limit)
 
-物理的な経路の $\Gamma\to0$ では $x\to\infty$、$\Gamma x\to\kappa$ となり、純粋なシュレーディンガー発展に出口の損失だけが付いた問題になる（$H_{\mathrm{eff}}=H_s-\tfrac{i\kappa}{2}|N\rangle\langle N|$、$\langle t\rangle_s=\int_0^\infty\|e^{-iH_{\mathrm{eff}}t}|1\rangle\|^2dt$）。
+Along the physical path, $\Gamma\to0$ gives $x\to\infty$ and $\Gamma x\to\kappa$. This leaves Schrödinger evolution with only a loss term at the exit ($H_{\mathrm{eff}}=H_s-\tfrac{i\kappa}{2}|N\rangle\langle N|$, $\langle t\rangle_s=\int_0^\infty\|e^{-iH_{\mathrm{eff}}t}|1\rangle\|^2dt$).
 
-$\langle t\rangle_--\langle t\rangle_+$ の符号を、$N=3,\dots,16$ のそれぞれについて $d/J,\ \kappa/J\in[10^{-3},10^{3}]$ の $41\times41$ 対数格子（1681点）で調べた。**全ての点で下りが優勢**で、上りが勝つ点は一つも無かった。相対差 $|\langle t\rangle_--\langle t\rangle_+|/\langle t\rangle$ の最小値は $N=3$ で $1.8\times10^{-3}$、$N\ge5$ で $8\times10^{-3}$ 前後であり、零点の近くを通っている形跡もない。
+I tested the sign of $\langle t\rangle_--\langle t\rangle_+$ for each $N=3,\dots,16$ over $d/J,\ \kappa/J\in[10^{-3},10^{3}]$ on a logarithmic $41\times41$ grid (1,681 points). **Downhill transport won at every point.** The smallest relative difference $|\langle t\rangle_--\langle t\rangle_+|/\langle t\rangle$ for $N=3$ was $1.8\times10^{-3}$ and for $N\ge5$ was around $8\times10^{-3}$. There was no indication of near-zeros.
 
-したがって調べた範囲では次が成り立つ。
+The results within the range examined were as follows.
 
-- $N\le N_{\max}$、$r<x_c$：弱ノイズで下り、強ノイズで上り。**少なくとも一度は逆転する**（結果B 前半の一般化）。
-- $r_{\mathrm{true}}\le r$：全ての $\Gamma$ で下り優勢。
+- For $N\le N_{\max}$ and $r<x_c$, downhill transport wins at weak dephasing and uphill transport wins at strong dephasing. **At least one reversal occurs**, generalizing the first half of result B.
+- For $r_{\mathrm{true}}\le r$, downhill transport wins at all $\Gamma$.
 
-弱ノイズ側の符号は $N=3$ では証明済み（$P(0)>0$）だが、一般の $N$ では数値的事実である（§12）。
+The weak-dephasing sign is proved for $N=3$ ($P(0)>0$). For general $N$ the evidence here is numerical (§12).
 
-### 8.2　N ≥ 14
+### 8.2 N ≥ 14
 
-$N=14,16,20$、$d/J=0.3,\ 3$、$\kappa/J=1$ で物理的な経路に沿った交点を数えた。
+I counted intersections along physical paths for $N=14,16,20$, $d/J=0.3,\ 3$ and $\kappa/J=1$.
 
-| $N$ | $d/J$ | $r=0$ | $r=10$ | $r=100$ | $r=10^4$ | $x\to\infty$ の行が上りに変わる $\Gamma/J$ |
+| $N$ | $d/J$ | $r=0$ | $r=10$ | $r=100$ | $r=10^4$ | For $x\to\infty$, value of $\Gamma/J$ where uphill transport takes the lead |
 |---:|---:|:---:|:---:|:---:|:---:|---:|
 | 14 | 0.3 | 1 | 1 | 1 | 1 | 10.68 |
 | 14 | 3 | 1 | 1 | 1 | 1 | 64.55 |
@@ -424,119 +426,119 @@ $N=14,16,20$、$d/J=0.3,\ 3$、$\kappa/J=1$ で物理的な経路に沿った交
 | 20 | 0.3 | 1 | 1 | 1 | 1 | 3.58 |
 | 20 | 3 | 1 | 1 | 1 | 1 | 24.65 |
 
-（数字は交点の個数。いずれも下り→上りの一回。）$r=10^4$ でも逆転は消えない。$N\le13$ では $x$ の大きい側は全ての $\Gamma$ で下り優勢だったが、$N\ge14$ では $x\to\infty$ の極限 $\mathcal D_N(\Gamma,\infty)$ 自体が有限の $\Gamma_\infty(a)$ で符号を変え、上り優勢の領域 $U_a$ が $x$ 方向に無限に伸びる。これが「境界が存在しない」ことの有限 $\Gamma$ での姿である。
+The entries count crossings. Each case had one crossing from downhill to uphill dominance, with a reversal even at $r=10^4$. For $N\le13$ at large $x$, downhill transport won for every $\Gamma$. For $N\ge14$, as $x\to\infty$, the limiting function $\mathcal D_N(\Gamma,\infty)$ itself changes sign at a finite $\Gamma_\infty(a)$. Thus the region $U_a$ where uphill transport wins extends indefinitely along the $x$ axis. This is how the absence of a cutoff appears at finite $\Gamma$.
 
-なお $x\to\infty$ で $\mathcal D_N$ が有限の極限を持つのは、内側の $N-1$ 地点の準定常状態が勾配の向きによらず最大混合状態（純位相緩和は単位的）になり、$x$ に比例する主要項が上り・下りで打ち消すためである。
+As $x\to\infty$, the quantity $\mathcal D_N$ has a finite limit because the quasi-steady state of the inner $N-1$ sites becomes maximally mixed for either gradient direction (pure dephasing is unital). The leading terms proportional to $x$ therefore cancel between uphill and downhill transport.
 
 ---
 
-## 9　三地点の結果 A〜E の査読
+## 9 Review of three-site results A–E
 
-`verify_three_site.py` で、提供された `verify_rc.py` とは**別の定式化**（$\kappa$ を一切含まない簡約方程式 (R)）から導出し直した。
+In `verify_three_site.py` I rederived these results using **a different formulation** from the supplied `verify_rc.py`. I used the reduced equation (R), which has no explicit dependence on $\kappa$.
 
-| 結果 | 判定 | 根拠 |
+| Result | Assessment | Basis |
 |---|---|---|
-| A　強ノイズ極限 | **正しい** | 三角形和の一般式（定理3）の $N=3$ と厳密に一致。 |
-| B　$r_c=(9+2\sqrt{133})/11$ が全ての有限 $\Gamma$ に対する境界 | **正しい** | $T_--T_+$ の分子が $-\dfrac{a\,g\,(x+1)}{32}\,P(g,x,a)$、$P=g^6A(x)+g^4B(x)+g^2L(x)$ と**多項式として厳密に一致**。$B,L$ は $x=5/2+t$ で全係数が正。 |
-| C　$\Gamma_*>\kappa/(r_c-r)$ | **正しい**（$N=3$ に限る） | $x\ge r_c$ で $P>0$。 |
-| D　$(r_c-r)\Gamma_*/\kappa\to1$ | **正しい** | 定理4 の特別な場合。 |
-| E　$5/2\le r<r_c$ での一意性 | **正しい**。さらに全域 $0\le r<r_c$ でも反例なし | $P(g)$ の正根の数を $a,k\in[10^{-3},10^{3}]$、$0\le r<r_c$ の乱数 $2\times10^5$ 組で数え、全て1個。 |
+| A. Strong-dephasing limit | **Correct** | Exact agreement with the triangle sum in Theorem 3 at $N=3$. |
+| B. $r_c=(9+2\sqrt{133})/11$ is the cutoff for every finite $\Gamma$ | **Correct** | The numerator of $T_--T_+$ agrees **as an exact polynomial identity** with $-\dfrac{a\,g\,(x+1)}{32}\,P(g,x,a)$, where $P=g^6A(x)+g^4B(x)+g^2L(x)$. For $B,L$ every coefficient is positive after substituting $x=5/2+t$. |
+| C. $\Gamma_*>\kappa/(r_c-r)$ | **Correct** (only for $N=3$) | For $x\ge r_c$ we have $P>0$. |
+| D. $(r_c-r)\Gamma_*/\kappa\to1$ | **Correct** | Special case of Theorem 4. |
+| E. Uniqueness for $5/2\le r<r_c$ | **Correct**. No counterexample across the full range $0\le r<r_c$ either | Counted positive roots of $P(g)$ for parameters $a,k\in[10^{-3},10^{3}]$ and $0\le r<r_c$ in $2\times10^5$ random samples. Every case had exactly one. |
 
-証明の欠陥は見つからなかった。補足が二つある。
+I found no flaw in the proof. Two comments are worth adding.
 
-1. **なぜ三地点では強ノイズ根が真の境界になるか。**　$B(r_c)=a^2\,(4900.06)+8942.78>0$ が全ての $a$ で成り立ち、$C_3(a)=-B(r_c)/A'(r_c)=-1.2867-0.7050\,a^2<0$。零点曲線は必ず下から近づく。これは三地点に固有の性質で、$N\ge4$ では $B$ に当たる係数の符号が変わる（§7.1）。結果B の証明で $B,L$ の正値性が本質的な役割を果たしていたことの裏返しである。
-2. **$x=r+\kappa/\Gamma$ の恒等式は偶然ではない。**　定理1 から任意の N で成り立つ。三地点の $P$ が $g$ の偶数次しか含まないことも補題2(c) の帰結である。
+1. **Why is the strong-dephasing root the true cutoff for three sites?** We have $B(r_c)=a^2\,(4900.06)+8942.78>0$ for every $a$ and $C_3(a)=-B(r_c)/A'(r_c)=-1.2867-0.7050\,a^2<0$. The zero curve always approaches from below. This guarantee is specific to three sites. For $N\ge4$ the coefficient corresponding to $B$ can change sign (§7.1). This explains the essential role of positivity of $B,L$ in the proof of result B.
+2. **The identity involving $x=r+\kappa/\Gamma$ has a structural explanation.** It holds for every N by Theorem 1. The three-site polynomial $P$ contains only even powers of $g$ by Lemma 2(c).
 
 ---
 
-## 10　仮説ごとの判定
+## 10 Assessment of the hypotheses
 
-| 仮説（依頼書 §5） | 判定 | 内容 |
+| Hypothesis (§5 of the brief) | Assessment | Evidence |
 |---|---|---|
-| 任意の $N$ で消滅境界が存在する | **偽** ［厳密計算］ | $\beta=1$ では $N\le13$ のみ。$N_{\max}(\beta)$ は §5.3。 |
-| 境界は一つだけ | 強ノイズ根については**真**（調べた範囲）。再出現はなし | 正根は常に1個か0個。逆転する $r$ の集合は区間 $[0,r_{\mathrm{true}})$ で、分裂は見つからない ［数値］。 |
-| 強ノイズ極限から真の境界が決まる | **偽**（$N\ge4$） ［厳密計算］ | §7.3 の反例。 |
-| 交点は一つだけ | **偽**（$N\ge4$） ［数値＋局所的に証明］ | 2個・3個の例（§7.3、§7.4）。$N=3$ では全域で反例なし。 |
-| 臨界指数は1 | 発散する枝については**真** ［証明］ | ただし $\kappa<\kappa_c$ では逆転の消滅は合体型（間隔の指数 1/2、発散なし）。 |
-| 発散係数は $\kappa$ | **真** ［証明］ | 次の補正 $-C_N(a)J^2/\kappa$ は $N$ と $d/J$ に依存する。 |
-| 境界は $J,d,\kappa$ に依存しない | $x_c$ は**真** ［証明］、$r_{\mathrm{true}}$ は**偽**（$N\ge4$） | §7.2。 |
-| 地点数に対して単調変化する | $x_c(N)$ は**単調増加**、偶奇効果なし ［数値］ | オーバーシュート係数 $C_N$ は非単調（$N=5\sim9$ で正）。 |
-| 奇数閉ループがあれば逆転する | **偽** | $N=3$、$r\ge r_c$（結果B 自体が反例）。$\beta\to\infty$ 極限では $N\ge6$ で境界が無く逆に常に逆転する側に倒れる。 |
+| A finite cutoff exists for every $N$ | **False** [Exact computation] | For $\beta=1$ only $N\le13$ have a strong-dephasing threshold. See §5.3 for $N_{\max}(\beta)$. |
+| There is just one threshold | **True** for the strong-dephasing root when one exists in the tested range. No reappearance observed | There were either one or zero positive roots. The ratios $r$ allowing reversals formed an interval $[0,r_{\mathrm{true}})$ with no observed gaps [Numerical]. |
+| The strong-dephasing limit determines the true cutoff | **False** for $N\ge4$ [Exact computation] | Counterexample in §7.3. |
+| There is just one crossing | **False** for $N\ge4$ [Numerical and local proof] | Examples with two or three crossings (§§7.3 and 7.4). No counterexample for $N=3$ across the range. |
+| The critical exponent is one | **True** for the diverging branch [Proof] | For $\kappa<\kappa_c$, reversals disappear by coalescence, with separation exponent 1/2 and no divergence. |
+| The divergence prefactor is $\kappa$ | **True** [Proof] | The next correction $-C_N(a)J^2/\kappa$ depends on $N$ and $d/J$. |
+| The cutoff is independent of $J,d,\kappa$ | For $x_c$ **true** [Proof]. For $r_{\mathrm{true}}$ **false** when $N\ge4$ | §7.2. |
+| Monotone dependence on chain length | $x_c(N)$ **increases monotonically**, with no parity effect [Numerical] | The overshoot coefficient $C_N$ is nonmonotone (positive for $N=5\sim9$). |
+| An odd cycle guarantees reversal | **False** | $N=3$ with $r\ge r_c$ is a counterexample by result B itself. In the $\beta\to\infty$ limit, chains with $N\ge6$ have no cutoff and favor persistent reversal. |
 
-**依頼書 §4 の個別の問い**
+**Specific questions from §4 of the brief**
 
-- 「境界を有限次数の多項式の根として表現できるか」：できる。$\beta=1$ で $2N-3$ 次（$N\ge4$）。$N=4$ は根号で解けない。
-- 「偶数地点と奇数地点で異なる性質を示すか」：示さない。
-- 「逆転が存在する $r$ の集合が複数の区間に分裂する可能性」：見つからなかった。
-- 「$F_N=0$ の候補と真の境界を同一視してよいか」：よくない。同一視してよいのは $N=3$、および $N\ge4$ では $\kappa\ge\kappa_c(a)$ のときだけである。
-
----
-
-## 11　先行研究との関係
-
-原典を取得して照合した（取得できた範囲：Cao–Silbey 2009、Wu–Cao 2013、Kapetanović ら、Wu–Silbey–Cao PRL は PDF 全文。Lawrence–Wang–Segal 2026 と Lawrence ら 2025 は arXiv の HTML。Nevo ら 2026 は要約と部分読み）。
-
-**既に知られていること**
-
-- **定理1 の材料**　Cao & Silbey (2009) は平均捕捉時間 $\langle t\rangle=\sum_n\tau_n$ を定義し、二地点の式(4) で「$\Gamma=\Gamma^*+k_t/2$」、三地点鎖の式(7)、三角形の式(22) で $\langle t\rangle=N/k_t+\cdots$ の形を個別に示している。捕捉が位相緩和として働くことも同論文に記述がある。古典系では「再注入つき定常流束 $=1/$平均到達時間」は Hill の関係として知られる。**ただし、任意の $N$・任意の結合・地点依存ノイズに対する定理の形での記述、$x=r+\kappa/\Gamma$ という変数、それを使った符号問題の分解は見つからなかった。**
-- **定理3 の材料**　三次の三角形項は Cao–Silbey 式(24)、Wu–Cao 式(36)（三地点）と式(30)（一般の核、$k$ についての和を含意）にある。Cao–Silbey 式(22) は $\Delta$ の符号に依存する厳密な非対称 $|\langle t\rangle_+-\langle t\rangle_-|=2|\Delta J_{12}|/(J^2\Gamma)$ を与えており、**「三角形ループによる勾配の符号依存性」自体は既知**である。Wu–Cao は「$K^{(3)}$ は最近接結合の一次元鎖には現れない」とも述べている（補題2(b) の摂動論的な先例）。
-- **原論文**（Lawrence–Wang–Segal 2026）　モデルは本報告と同じ（$J_{\max}/|n-m|^\alpha$、$\alpha=1,3,5$、$L=\sqrt{\gamma_l}|1\rangle\langle N|$、$\eta=\gamma_l\rho_{NN}$）。エネルギーは**下り勾配のみ**（$N\Delta=1$）。全文検索で uphill / downhill / reversal / crossover / asymmetry に該当なし。式(8) は $J$ の二次までの古典ホッピング流束で $\Delta$ について偶、$\gamma_l$ を含まず、逆転の判定には使えない。
-
-**見つからなかったもの**（公開ウェブ・arXiv・著者公開 PDF の範囲。不在の証明ではない）
-
-- 出口ノイズ比の閾値による上り・下り逆転の分類、$r_c$、$\Gamma_*\sim\kappa/(r_c-r)$。
-- 地点依存ノイズ・捕捉つきの一般 $N$ の三角形和の閉じた式。
-- 二部グラフでの上り・下り流束の厳密な一致の一般的な記述。
-
-**新規性が期待できる点**（優先順）
-
-1. 強ノイズ境界が有限の地点数で消えること（$N_{\max}(\beta)$）と、二つの極限での閉じた式（§5）。
-2. 強ノイズ境界と真の境界の不一致、合体型の消滅、$r_{\mathrm{true}}=\sup[h-\kappa/\Gamma]$ と $\kappa_c$（§7）。
-3. 発散則の普遍性の証明と、その成立条件の同定（定理4）。
-4. 三地点の $r_c$ そのもの（既存報告のとおり、先取権は未確定）。
-
-1〜3 は「三地点の結果は一般化すると壊れる部分がある」という内容なので、三地点だけを報告するより論文としての主張が強くなる。
+- Can the threshold be expressed as the root of a polynomial of finite degree? Yes. For $\beta=1$ the degree is $2N-3$ ($N\ge4$). For $N=4$ there is no solution in radicals.
+- Do even and odd chain lengths behave differently? No difference appeared.
+- Can the set of ratios $r$ allowing a reversal split into several intervals? I found no such example.
+- Can we identify the candidate from $F_N=0$ with the true cutoff? This works for $N=3$. For $N\ge4$ it works only when $\kappa\ge\kappa_c(a)$.
 
 ---
 
-## 12　未解決の数学的問題
+## 11 Relation to prior work
 
-1. **$U_a=\{x<h_a(\Gamma)\}$ の証明。**　$x$ 方向の符号変化が高々1回であること。$N=3$ でも未証明（$N=3$ の全域一意性はこれと $h_a$ の単調性から従う）。
-2. **$c_N$ の正根が高々1個であることの証明**、および存在条件 $c_N(\infty)>0$ の閉じた式。
-3. **$N_{\max}(\beta)$ の解析形**と、$N_{\max}=\infty$ となる臨界指数 $\beta^*$ の有無（$0\le\beta^*<0.4$）。
-4. **§5.2 の二つの閉じた式の一般 $N$ に対する証明。**　鎖・完全グラフでは $u,\tau$ が陽に書けるので直接計算で示せるはずだが、書いていない。
-5. **弱ノイズ極限（$\Gamma=0$）で下りが優勢であることの証明**（§8.1 は $N\le16$ の数値）。純粋状態の生存確率の積分 $\int\|e^{-iH_{\mathrm{eff}}t}|1\rangle\|^2dt$ の勾配符号に対する単調性の問題に帰着する。
-6. **$C_N(a)=A_N+B_Na^2$ の厳密な式。**　$N=4$ の臨界値 $d/J=0.9248$ は代数的数のはずだが、数値でしか求めていない。五次の摂動か、完全な分子多項式 $P_4(g,x,a)$ の導出が要る。
-7. **$a\to\infty$ の極限曲線。**　$x_{\sup}(a)$ は $a\to\infty$ で収束するように見える（$N=4$：3.3553, 3.3558, 3.3579）。$\Gamma\sim d\gg J$ のスケーリング領域での閉じた記述。
-8. **$r_{\mathrm{true}}$ の上界。**　$\sup_{a}x_{\sup}(a)$ が有限かどうか、すなわち「どんな $d,\kappa$ でも逆転しない $r$」の最小値。
+I compared the original sources available to me. I read the full PDFs of Cao–Silbey (2009), Wu–Cao (2013), Kapetanović et al. and the Wu–Silbey–Cao PRL, and the arXiv HTML versions of Lawrence–Wang–Segal (2026) and Lawrence et al. (2025). For Nevo et al. (2026) I read the abstract and selected sections.
+
+**Established results**
+
+- **Ingredients of Theorem 1.** Cao & Silbey (2009) define the mean trapping time $\langle t\rangle=\sum_n\tau_n$. Their two-site equation (4) gives $\Gamma=\Gamma^*+k_t/2$, and equations (7) for a three-site chain and (22) for a triangle show the form $\langle t\rangle=N/k_t+\cdots$ in those cases. They also describe trapping as a source of dephasing. In classical systems, the identity “steady-state flux with reinjection $=1/$ mean first-passage time” is known as the Hill relation. **I found no theorem covering arbitrary $N$, arbitrary couplings and site-dependent noise, nor the variable $x=r+\kappa/\Gamma$ and its use in reducing the sign problem.**
+- **Ingredients of Theorem 3.** Third-order triangle terms appear in Cao–Silbey (24) and Wu–Cao (36) for three sites and (30) for the general kernel, with an implicit sum over $k$. Cao–Silbey (22) gives an exact asymmetry depending on the sign of $\Delta$, namely $|\langle t\rangle_+-\langle t\rangle_-|=2|\Delta J_{12}|/(J^2\Gamma)$. **The dependence on gradient sign due to triangular loops is therefore known.** Wu–Cao also note that $K^{(3)}$ is absent in one-dimensional nearest-neighbor chains, a perturbative precedent for Lemma 2(b).
+- **Original paper (Lawrence–Wang–Segal 2026).** It uses the same model as this report ($J_{\max}/|n-m|^\alpha$, $\alpha=1,3,5$, $L=\sqrt{\gamma_l}|1\rangle\langle N|$, $\eta=\gamma_l\rho_{NN}$) with **only a downhill gradient** ($N\Delta=1$). A full-text search gave no hits for uphill, downhill, reversal, crossover or asymmetry. Equation (8) is a classical hopping flux through second order in $J$. It is even in $\Delta$ and omits $\gamma_l$, so it cannot detect reversals.
+
+**Items I did not find** in public web sources, arXiv or author-posted PDFs. This search cannot establish absence.
+
+- A classification of uphill–downhill reversals by an exit noise threshold, $r_c$ or $\Gamma_*\sim\kappa/(r_c-r)$.
+- A closed triangle-sum formula for general $N$ with site-dependent noise and trapping.
+- A general statement of exact equality of uphill and downhill fluxes on bipartite graphs.
+
+**Potentially novel results in order of priority**
+
+1. Disappearance of the strong-dephasing threshold at a finite chain length ($N_{\max}(\beta)$) and closed forms in two limits (§5).
+2. The discrepancy between the strong-dephasing threshold and the true cutoff, disappearance by coalescence, $r_{\mathrm{true}}=\sup[h-\kappa/\Gamma]$ and $\kappa_c$ (§7).
+3. The proof of universality of the divergence law and the conditions under which it holds (Theorem 4).
+4. The three-site value of $r_c$ itself. As the earlier report states, priority remains uncertain.
+
+Items 1–3 show which three-site results break down upon generalization. They make a stronger case for a paper than reporting the three-site results alone.
 
 ---
 
-## 13　再現方法
+## 12 Open mathematical problems
 
-Python 3.13、NumPy 2.5、SymPy 1.14、mpmath 1.3 で実行した。SciPy・Matplotlib は不要。全て `generalN/` で実行する。
+1. **Prove $U_a=\{x<h_a(\Gamma)\}$.** Show that the sign changes at most once as $x$ varies. This remains open here even for $N=3$. For $N=3$, uniqueness across the full range would follow from this and monotonicity of $h_a$.
+2. **Prove that $c_N$ has at most one positive root** and obtain a closed form for the existence condition $c_N(\infty)>0$.
+3. **Find an analytical expression for $N_{\max}(\beta)$** and determine whether $N_{\max}=\infty$ occurs at a critical exponent $\beta^*$ ($0\le\beta^*<0.4$).
+4. **Prove both closed forms in §5.2 for general $N$.** Explicit formulas for $u,\tau$ on chains and complete graphs should allow direct calculation, but the proof remains unwritten.
+5. **Prove downhill dominance in the weak-dephasing limit ($\Gamma=0$).** Section 8.1 gives numerical evidence for $N\le16$. This reduces to monotonicity of the integrated pure-state survival probability $\int\|e^{-iH_{\mathrm{eff}}t}|1\rangle\|^2dt$ with respect to the gradient sign.
+6. **Obtain an exact expression for $C_N(a)=A_N+B_Na^2$.** For $N=4$ the critical value $d/J=0.9248$ should be algebraic, but I found it only numerically. One needs fifth-order perturbation theory or the full numerator polynomial $P_4(g,x,a)$.
+7. **Find the limiting curve as $a\to\infty$.** The quantity $x_{\sup}(a)$ appears to converge as $a\to\infty$ (for $N=4$ the values are 3.3553, 3.3558, 3.3579). Find a closed description in the scaling regime $\Gamma\sim d\gg J$.
+8. **Find an upper bound on $r_{\mathrm{true}}$.** Is $\sup_{a}x_{\sup}(a)$ finite? Equivalently, what is the smallest ratio that prevents a reversal for any $d,\kappa$, with that ratio denoted by $r$?
 
-| ファイル | 内容 | 所要時間の目安 |
+---
+
+## 13 Reproduction
+
+These runs used Python 3.13, NumPy 2.5, SymPy 1.14 and mpmath 1.3. SciPy and Matplotlib are unnecessary. Run everything in `generalN/`.
+
+| File | Purpose | Approximate runtime |
 |---|---|---|
-| `qtransport.py` | 中核：リンドブラッド全解（経路L）、簡約方程式（経路X）、任意の数型で組む実連立系（経路R）、三角形和公式、桁落ちしない差分ソルバ | — |
-| `verify_structure.py` | 定理1（一般のネットワーク）、補題2、定理3 の数値検証 | 1分 |
-| `verify_three_site.py` | 三地点 A〜E の独立な記号的再導出と一意性の乱数探索 | 2分 |
-| `exact_strong_noise.py` | $F_N$ の厳密な有理関数、境界多項式、シュトゥルム列による正根の数え上げ | $N\le13$ で1分、$N\le18$ で25分 |
-| `scan_beta_N.py` | $x_c(N,\beta)$ の表、二つの閉じた式の厳密確認、$N_{\max}(\beta)$ | 25分（`quick` で数分） |
-| `finite_gamma.py` | §7・§8 の全項目（厳密な反例、$C_N$、$r_{\mathrm{true}}$、交点の追跡、合体点、発散則、弱ノイズ極限、$N\ge14$） | 10分前後 |
-| `make_figure.py` | 図の生成（SVG） | 1分 |
-| `results/` | 上記の実行ログと `exact_strong_noise_beta1.json` | — |
+| `qtransport.py` | Core routines. Full Lindblad solution (route L), reduced equation (route X), real linear system with arbitrary number types (route R), triangle-sum formula and a difference solver that avoids cancellation | — |
+| `verify_structure.py` | Numerical tests of Theorem 1 on general networks, Lemma 2 and Theorem 3 | 1 min |
+| `verify_three_site.py` | Independent symbolic derivation of three-site results A–E and randomized tests of uniqueness | 2 min |
+| `exact_strong_noise.py` | Exact rational function for $F_N$, threshold polynomial and Sturm counts of positive roots | For $N\le13$, 1 min. For $N\le18$, 25 min |
+| `scan_beta_N.py` | Table of $x_c(N,\beta)$, exact checks of both closed forms and $N_{\max}(\beta)$ | 25 min (a few minutes with `quick`) |
+| `finite_gamma.py` | All of §§7–8, including the exact counterexample, $C_N$, $r_{\mathrm{true}}$, crossing tracking, coalescence points, divergence law, weak-dephasing limit and $N\ge14$ | About 10 min |
+| `make_figure.py` | Generate the SVG figure | 1 min |
+| `results/` | Logs of the above runs and `exact_strong_noise_beta1.json` | — |
 
-**数値計算上の注意（実際に踏んだ落とし穴）**
+**Numerical pitfalls encountered**
 
-- $T_-$ と $T_+$ を別々に解いて引くと、強ノイズ側で相対 $10^{-12}$ 以下の差を取ることになり、倍精度では符号が雑音になる（最初の走査で偽の零点が多数出た）。$T_--T_+=-\mathbf 1^{\mathsf T}M_-^{-1}(M_+-M_-)M_+^{-1}e_1$、$M_+-M_-=-2iC A_+^{-1}\Omega A_-^{-1}B$ という恒等式で直接計算すると解消する（60桁演算と $10^{-8}$ 以下で一致）。
-- それでも $x\gtrsim10^{7}$ では倍精度の符号が信頼できない（50桁演算で確認）。走査は $x\le10^{5}$ に限り、$x\to\infty$ の符号は三角形和公式の極限と多倍長で確認した。
-- 小さな行列を大量に解くため、BLAS を多スレッドのまま複数プロセスで走らせると極端に遅くなる（数十秒の計算が数十分になった）。`OPENBLAS_NUM_THREADS=1` で解消する。
-- 反例は必ず別の方法で再現した：厳密な有理数演算（§7.3）、40桁演算（合体点）、元のリンドブラッド方程式の直接解（§7.5）。
+- Solving separately for $T_-$ and $T_+$ and then subtracting can involve relative differences of $10^{-12}$ or less at strong dephasing. In double precision the sign becomes unreliable. The first scan produced many spurious zeros. Evaluating the difference directly via $T_--T_+=-\mathbf 1^{\mathsf T}M_-^{-1}(M_+-M_-)M_+^{-1}e_1$ and $M_+-M_-=-2iC A_+^{-1}\Omega A_-^{-1}B$ resolves this problem, with agreement to within $10^{-8}$ against 60-digit calculations.
+- Even then, signs in double precision are unreliable for $x\gtrsim10^{7}$, as confirmed using 50 digits. I restricted scans to $x\le10^{5}$ and checked signs as $x\to\infty$ using the triangle-sum limit and multiprecision calculations.
+- Solving many small matrices with several processes and multithreaded BLAS can be extremely slow. Calculations that should take tens of seconds took tens of minutes. Setting `OPENBLAS_NUM_THREADS=1` resolved the problem.
+- I always reproduced counterexamples independently, using exact rational arithmetic (§7.3), 40-digit arithmetic for coalescence points and direct solution of the original Lindblad equation (§7.5).
 
-**実行していないこと**
+**Checks outside this report**
 
-- $N>18$ の厳密な根の数え上げ（倍精度の符号判定のみ）。
-- $N\ge11$ の $(\Gamma,x)$ 全域の符号走査（全域走査は $N\le10$、$N=11\sim13$ は零点曲線 $h$ の追跡のみ）。
-- $\beta\ne1$ での有限 $\Gamma$ の構造（§7 は $\beta=1$ のみ）。
-- 定理3 の剰余項の定量的な評価（収束の速さは数値確認のみ）。
+- Exact root counts for $N>18$. I tested signs only in double precision.
+- A full sign scan for $N\ge11$ in the $(\Gamma,x)$ plane. Full scans covered $N\le10$. For $N=11\sim13$ I only tracked the zero curve $h$.
+- The finite-dephasing structure for $\beta\ne1$ at finite $\Gamma$. Section 7 considers only $\beta=1$.
+- A quantitative remainder estimate in Theorem 3. I checked the convergence rate only numerically.

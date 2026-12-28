@@ -1,30 +1,32 @@
 ---
-title: "厳密解の列和と有限サイズの残差"
-subtitle: "β = 1 の量子輸送逆転問題　｜　部分鎖の幅 m、内部地点数 n = N − 1"
-lang: ja
+title: "Column sums of the exact solution and finite-size residuals"
+subtitle: "Quantum transport reversal at β = 1 · Subchain width m and number of internal sites n = N − 1"
+lang: en
 ---
 
-# 結論と残る範囲
+**English** · [日本語](../../ja/generalN/delta_proof/report.md) · [Project overview](../../README.md) · [HTML](report.html)
 
-$a=d/J>0$、 $n=N-1$、 $\beta=1$ とする。[前報の判定量](../residual_proof/report.md) を $\Delta F=F(-a)-F(a)$ と書く。今回の結果は二つに分かれる。
+# Results and remaining range
 
-1. **端の誤差。** 厳密解の列和 $\delta$ が $1/\sqrt{\log m}$ で減ることを示し、その係数と全 $m\ge1852$ で有効な上界を得た。さらに、端の外側へ出る残差の第 3 項を全 $m\ge5000$ で評価した。
-2. **判定量の符号。** 上の列和の評価とは独立に、対角補正の内積と位置の重みを使って小勾配側を $an\le6.75$ に延ばした。従来の幅 $1024$ の証明書を新しい勾配区間に適用すると、全勾配を覆える範囲は [前回の $N\le3704$](../claude_residual_proof/report.md) から次の範囲に広がる。
+Set $a=d/J>0$, $n=N-1$ and $\beta=1$. Write the [criterion of the preceding report](../residual_proof/report.md) as $\Delta F=F(-a)-F(a)$. We obtain two results.
+
+1. **Edge errors.** We prove that the column sums $\delta$ of the exact solution decay as $1/\sqrt{\log m}$. We determine the coefficient and give upper bounds valid for all $m\ge1852$. We also bound the third term of the residual extending beyond the edge region for every $m\ge5000$.
+2. **Sign of the criterion.** Independently of the column-sum estimate, we extend the small-gradient range to $an\le6.75$ using the inner product of the diagonal correction and the position weights. Applying the existing width-$1024$ certificate to new gradient intervals extends coverage of all positive gradients from the [earlier range $N\le3704$](../claude_residual_proof/report.md) to
 
 $$
 \boxed{14\le N\le14034,\quad a>0\quad\Longrightarrow\quad
  \Delta F/a\ge0.01.}
 $$
 
-これは既報の解析補題と計算機援用証明を前提とする。全ての $N\ge14$ と全ての $a>0$ の組での証明は未完である。明示的な区間で覆えていない部分は
+This relies on the earlier analytical lemmas and computer-assisted proofs. The proof for every combination of $N\ge14$ and $a>0$ remains incomplete at this stage. The only range outside the explicit intervals is
 
 $$
 n\ge14034,\qquad 6.75/n<a<b(n)
 $$
 
-に限られる。ここで $b(n)$ は下表である。同時極限による非明示的な除外範囲もある。
+where $b(n)$ is given in the table below. The joint limit also excludes some cases without giving explicit intervals.
 
-| 内部地点数 $n$ | $b(n)$ |
+| Internal sites $n$ | $b(n)$ |
 |---|---:|
 | $14034\le n<16384$ | 0.000481 |
 | $16384\le n<20000$ | 0.000475 |
@@ -34,13 +36,13 @@ $$
 | $65536\le n<131072$ | 0.000435 |
 | $131072\le n$ | 0.000425 |
 
-**残る十分条件。** [二数列への帰着](../residual_proof/reduction.md) と同じ $m=\lfloor3.2/a\rfloor$ で、上の範囲では $m\ge6652$、 $n>(135/64)m>2m$、 $3.199<am\le3.2$。従って **$Q_m\le2.18$ を全 $m\ge6652$ で示せば足りる**。元の $P_n$ の上界は使わない。 $P_n\le2.58$ 自体の成否は未確定である。次の課題は、内側の $\Theta$ と一次項の重み付きノルムを対角補正込みで抑えることである。
+**Remaining sufficient condition.** Take $m=\lfloor3.2/a\rfloor$ as in the [reduction to two sequences](../residual_proof/reduction.md). In the range above, $m\ge6652$, $n>(135/64)m>2m$ and $3.199<am\le3.2$. Thus **it suffices to show $Q_m\le2.18$ for all $m\ge6652$**. We do not use the original bound on $P_n$. Whether $P_n\le2.58$ holds remains undecided. The next step is to bound the weighted norms of the interior $\Theta$ and the linear term, including the diagonal correction.
 
-この文書の本体は列和の評価である。別稿の [端の第 3 項](leak.md)、[小勾配の証明](small675.md)、[証明書の接続](coverage.md) も統合版に収録した。
+This report focuses on the column-sum estimate. The combined edition also includes the separate notes on the [third edge term](leak.md), [small-gradient proof](small675.md) and [combination of certificates](coverage.md).
 
-# 列和の有効評価
+# Explicit bounds on column sums
 
-[前報 §4](../claude_residual_proof/report.md) で観測された列和の減衰について、全ての整数 $m\ge1852$ に対して次を得る。対数は自然対数である。
+For the column-sum decay observed in [§4 of the preceding report](../claude_residual_proof/report.md), we obtain the following estimates for every integer $m\ge1852$. All logarithms are natural.
 
 $$
 \boxed{
@@ -50,17 +52,17 @@ $$
 }
 $$
 
-| 列和 | 全 $m\ge1852$ | 全 $m\ge5000$ | $\lim_{m\to\infty}\sqrt{\log m}\,\|\delta_s\|_2$ |
+| Column sum | All $m\ge1852$ | All $m\ge5000$ | $\lim_{m\to\infty}\sqrt{\log m}\,\|\delta_s\|_2$ |
 |---|---:|---:|---:|
 | $b$ | $<0.284$ | $<0.269$ | $(0.8160,0.8167)$ |
 | $d$ | $<0.090$ | $<0.085$ | $(0.2442,0.2446)$ |
 | $v$ | $<0.097$ | $<0.092$ | $(0.2724,0.2729)$ |
 
-右端の区間は極限の係数を囲む。有限幅の実測値からの外挿は使っていない。たとえば $m=4096$ で観測された $0.767$ は $b$ の極限係数を過小評価する。
+The rightmost intervals enclose the limiting coefficients. We compute them without extrapolating from measured values at finite widths. For example, the observed value $0.767$ at $m=4096$ underestimates the limiting coefficient for $b$.
 
-## 1　記号と主張の範囲
+## 1. Notation and scope
 
-[端の切り取り](../residual_proof/taper.md) と同じく $C_{ij}=1/|i-j|$（対角ゼロ）、 $t_i=1/i$、 $R_m=t^{\mathsf T}t$、 $R_\infty=\pi^2/6$ とする。プライムは反転である。[交換子方程式](../toeplitz_proof/report.md) の反対称解を $[C,A]=E_1-E_m,\ [C,B]=tt^{\mathsf T}-t't'^{\mathsf T}$ として
+As in the [edge tapering construction](../residual_proof/taper.md), set $C_{ij}=1/|i-j|$ with zero diagonal, $t_i=1/i$, $R_m=t^{\mathsf T}t$ and $R_\infty=\pi^2/6$. A prime denotes reflection. For the skew-symmetric solutions of the [commutator equations](../toeplitz_proof/report.md) $[C,A]=E_1-E_m,\ [C,B]=tt^{\mathsf T}-t't'^{\mathsf T}$, define
 
 $$
 \delta_b=A^{\mathsf T}\mathbf 1,\qquad
@@ -68,25 +70,25 @@ $$
 \delta_v=\tfrac12\delta_b+\delta_d .
 $$
 
-この列は切り取り前の厳密解から作る。 $m$ は幅で、端を二つ置くときの全長は $n\ge2m$ である。以下の評価だけでは [条件 II](../residual_proof/reduction.md) の $Q_m\le2.18$ は従わない。
+These vectors come from the exact solution before tapering. The width is $m$, and the full length with both ends in place is $n\ge2m$. These estimates alone do not imply $Q_m\le2.18$ in [condition II](../residual_proof/reduction.md).
 
-## 2　有限区間の逆行列の行和
+## 2. Row sums of the inverse on a finite interval
 
-ここでは $b$ の添字と区別するため行列の次数を $k$ と書く。 $0<z\le4$ を固定し、 $x=2-2\cos\theta$、
+Write $k$ for the matrix order to distinguish it from the subscript $b$. Fix $0<z\le4$, set $x=2-2\cos\theta$ and define
 
 $$
 w=\frac{\log x-\log z}{x-z},\qquad
 f=\frac1w=\int_0^1 x^s z^{1-s}\,ds .
 $$
 
-記号 $g$ のテプリッツ行列を $T_k(g)$、第 $j$ フーリエ係数を $g_j$ とする。 $W_k=T_k(w)$ とし、 $W_k^{-1}$ の左上成分を $r_k$、先頭行和を $\alpha_k$ とする。この節の $\alpha_k$ は切り取りの係数 $1/(2R_m)$ とは別の記号である。
+Let $T_k(g)$ denote the Toeplitz matrix with symbol $g$ and $g_j$ the Fourier coefficient of index $j$. Set $W_k=T_k(w)$. Denote the upper-left entry of $W_k^{-1}$ by $r_k$ and the first row sum by $\alpha_k$. The notation $\alpha_k$ in this section is distinct from the tapering coefficient $1/(2R_m)$.
 
 $$
 c(k)=\mathbf1^{\mathsf T}W_k^{-1}\mathbf1,\qquad
 D_k=z r_k/\alpha_k^2,\qquad c(0)=0.
 $$
 
-[偶成分の補題 §4](../residual_proof/Z_bounds.md) より $c(k)-c(k-1)=z/D_k$ は正で非増加である。任意の $k\ge2$ について以下が新しい上界となる。
+By [§4 of the even-component lemma](../residual_proof/Z_bounds.md), $c(k)-c(k-1)=z/D_k$ is positive and nonincreasing. For any $k\ge2$ we obtain the following new upper bound.
 
 $$
 \boxed{\quad
@@ -95,15 +97,15 @@ u=2H_{k-1}+\log z>0\quad\Longrightarrow\quad
 \quad} \tag{1}
 $$
 
-### 増分どうしの比較
+### Comparing increments
 
-$C_f(k)=\mathbf1^{\mathsf T}T_k(f)\mathbf1$ と置く。差 $C_f(k)-c(k)$ が $k$ について非減少であることを示す。この単調性を使うと、平均行和の評価を経ずに増分を直接抑えられる。
+Set $C_f(k)=\mathbf1^{\mathsf T}T_k(f)\mathbf1$. We show that the difference $C_f(k)-c(k)$ is nondecreasing in $k$. This monotonicity bounds the increment directly without first estimating the average row sum.
 
-まず $f$ を $f+\epsilon$ に置き換え、 $c(k)$ の $w$ も $1/(f+\epsilon)$ に置き換える。 $\epsilon>0$ である。両側無限の畳み込みの二次形式に対し、区間 $1,\ldots,k$ の成分を $1$ に固定し、外側の $\ell^2$ 列について最小化した値が、正則化後の $c(k)$ である。これはシュール補行列の公式である。
+First replace $f$ by $f+\epsilon$ and replace $w$ in $c(k)$ by $1/(f+\epsilon)$, where $\epsilon>0$. In the quadratic form of the doubly infinite convolution, fix the entries on $1,\ldots,k$ at $1$ and minimize over exterior $\ell^2$ sequences. The Schur complement formula gives the regularized $c(k)$ as the minimum.
 
-$j\ge1$ で $f_j\le0$、 $f_{j+1}\ge f_j$ である。実際、[第 I 部 §2.2](../toeplitz_proof/report.md) の積分表示から $-f_j$ は非負の幾何列の混合である。また $\sum_{j\ne0}|f_j|=f_0$ である。全エネルギーは $\epsilon\|u\|_2^2$ と $(-f_{j-i})(u_i-u_j)^2$ の全 $i<j$ についての和であり、各成分を $[0,1]$ に切り詰めても増えない。一意な最小化列は反転対称なので、外側の値を $u_{1-i}=u_{k+i}=v_i$、 $i\ge1$ と書ける。
+For $j\ge1$, $f_j\le0$ and $f_{j+1}\ge f_j$. Indeed, by the integral representation in [Part I, §2.2](../toeplitz_proof/report.md), $-f_j$ is a nonnegative mixture of geometric sequences. Also $\sum_{j\ne0}|f_j|=f_0$. The total energy is $\epsilon\|u\|_2^2$ plus the sum of $(-f_{j-i})(u_i-u_j)^2$ over all $i<j$. Clipping each entry to $[0,1]$ cannot increase the energy. The unique minimizer is reflection-symmetric, so its exterior values take the form $u_{1-i}=u_{k+i}=v_i$ for $i\ge1$.
 
-ゼロ延長からのエネルギー減少は
+The energy decrease relative to zero extension is
 
 $$
 2\max_{\substack{v\in\ell^2\\0\le v_i\le1}}
@@ -112,30 +114,29 @@ $$
 (F_k)_{ij}=f_{i-j}+\epsilon\mathbf1_{i=j}+f_{k+i+j-1}.
 $$
 
-差分 $\Delta$ を $k$ から $k+1$ への変化とすると $\Delta F_k$ は各成分が非負であり、望遠和から $\sum_{j\ge1}(\Delta F_k)_{ij}=-f_{k+i}=(\Delta h_k)_i$。従って各 $v$ について $v^{\mathsf T}\Delta F_k v\le (\Delta h_k)^{\mathsf T}v$。最大値も非減少である。 $1/(f+\epsilon)\le w$ と $w$ の可積分性により、固定した $k$ で $\epsilon\downarrow0$ とすれば所要の単調性を得る。ゆえに $k\ge2$ で
+Let $\Delta$ denote the difference from $k$ to $k+1$. Then $\Delta F_k$ is entrywise nonnegative and telescoping gives $\sum_{j\ge1}(\Delta F_k)_{ij}=-f_{k+i}=(\Delta h_k)_i$. Thus for every admissible $v$ we have $v^{\mathsf T}\Delta F_k v\le (\Delta h_k)^{\mathsf T}v$. The maximum is therefore nondecreasing. Since $1/(f+\epsilon)\le w$ and $w$ is integrable, taking $\epsilon\downarrow0$ at fixed $k$ gives the required monotonicity. Consequently for $k\ge2$,
 
 $$
 \frac{z}{D_k}\le C_f(k)-C_f(k-1)= f_0+2\sum_{j=1}^{k-1}f_j .
 $$
 
-### フーリエ係数の有限和
+### Finite sums of Fourier coefficients
 
-$g_j(s)$ を $x^s$ の第 $j$ 係数とする。 $0<s<1$ で $x^s\sin(\theta/2)\cos((j-1/2)\theta)$ の導関数を $0$ から $\pi$ まで積分すると
-$(j+s)g_j=(j-1-s)g_{j-1}$ を得る。帰納法で
+Let $g_j(s)$ denote the coefficient of index $j$ of $x^s$. For $0<s<1$, integrating the derivative of $x^s\sin(\theta/2)\cos((j-1/2)\theta)$ from $0$ to $\pi$ yields $(j+s)g_j=(j-1-s)g_{j-1}$. Induction gives
 
 $$
 g_0+2\sum_{j=1}^{k-1}g_j
 =g_0\prod_{j=1}^{k-1}\frac{j-s}{j+s}\le g_0 e^{-2sH_{k-1}} .
 $$
 
-また $(1-\rho e^{i\theta})^s$ にパーセバルの等式を使い、 $\rho\uparrow1$ とすれば
+Applying Parseval's identity to $(1-\rho e^{i\theta})^s$ and taking $\rho\uparrow1$ gives
 
 $$
 g_0(s)=\sum_{j\ge0}\binom{s}{j}^2
 \le 1+\zeta(2)s^2,
 $$
 
-と分かる。 $j\ge1$ で二項係数の絶対値は $(s/j)\prod_{l=1}^{j-1}(1-s/l)\le s/j$ である。上の増分を $z$ で割り $s$ で積分すると
+since for $j\ge1$ the absolute binomial coefficient is $(s/j)\prod_{l=1}^{j-1}(1-s/l)\le s/j$. Dividing the increment above by $z$ and integrating in $s$ gives
 
 $$
 \frac1{D_k}\le
@@ -143,13 +144,13 @@ $$
 \le\int_0^\infty(1+1.645s^2)e^{-us}ds ,
 $$
 
-これが (1) である。
+which proves (1).
 
-## 3　奇モードでの打ち消し
+## 3. Cancellation in odd modes
 
-$C$ の固有値を降順に $\lambda_i$、反転符号を $\sigma_i=(-1)^{i-1}$、実正規直交固有ベクトルを $v_i$ とする。 $p_i=v_i^{\mathsf T}e_1>0$、 $q_i=v_i^{\mathsf T}t/p_i$、 $z_i=e^{-\lambda_i}$。以降 $r_k,D_k$ などは $z=z_i$ で評価する。
+Order the eigenvalues $\lambda_i$ of $C$ from largest to smallest. Let $\sigma_i=(-1)^{i-1}$ denote the reflection parity and $v_i$ the real orthonormal eigenvectors. Set $p_i=v_i^{\mathsf T}e_1>0$, $q_i=v_i^{\mathsf T}t/p_i$ and $z_i=e^{-\lambda_i}$. In what follows evaluate $r_k,D_k$ and related quantities at $z=z_i$.
 
-奇モードは添字 $i$ が偶数のものである。[端の切り取り §3](../residual_proof/taper.md) と [偶成分の補題 (3),(4)](../residual_proof/Z_bounds.md) から、偶モードで両列の成分はゼロ、奇モードで
+Odd modes have even index $i$. By [§3 on edge tapering](../residual_proof/taper.md) and [equations (3) and (4) of the even-component lemma](../residual_proof/Z_bounds.md), both vectors vanish on even modes. On odd modes,
 
 $$
 v_i^{\mathsf T}\delta_b=p_i\alpha_{m+1},\qquad
@@ -157,7 +158,7 @@ v_i^{\mathsf T}\delta_d=-\frac{q_i^2}{R_m}p_i\alpha_{m+1},\qquad
 \frac{m}{m+1}(2-z_i/2)\le m q_i p_i^2\le 2-z_i/2 .
 $$
 
-$U=W_{m+2}^{-1}$、 $h=m+1$ とし、添字を $0,\ldots,h$ とする。奇モードでは $1/q_i=U_{00}-U_{0h}$ であり、 $r_{m+1}=U_{00}-U_{0h}^2/U_{00}\le1/q_i$。従って任意の実数 $b_0,d_0$ に対し
+Set $U=W_{m+2}^{-1}$ and $h=m+1$ with indices $0,\ldots,h$. For odd modes $1/q_i=U_{00}-U_{0h}$ and $r_{m+1}=U_{00}-U_{0h}^2/U_{00}\le1/q_i$. Thus for any real $b_0,d_0$ we have
 
 $$
 \begin{aligned}
@@ -171,37 +172,36 @@ $$
 \end{aligned} \tag{2}
 $$
 
-特に $v$ には $(b_0,d_0)=(1/2,1)$ を代入する。二列を別々に評価して足すと、この差の二乗が失われる。
+For $v$ in particular, substitute $(b_0,d_0)=(1/2,1)$. Bounding the two vectors separately and adding would lose the square of this difference.
 
-### 奇符号の端点係数
+### Endpoint coefficient for odd parity
 
-$q(z)=\exp\langle\log w\rangle$ と置く。これは [極限関数](../residual_proof/symbols.md) の $q(-\log z)$ で、平均は角度について取る。奇モードでは
+Set $q(z)=\exp\langle\log w\rangle$. This is $q(-\log z)$ from the [limiting functions](../residual_proof/symbols.md), with the average taken over the angle. For odd modes,
 
 $$
 \boxed{\quad \frac1{q(z_i)}\le\frac1{q_i}
 \le\frac1{q(z_i)}+\frac{1.34}{m}.\quad} \tag{3}
 $$
 
-右側は平均対数下界 $1/U_{00}\ge q(z_i)$ と [対角成分の補題 (3)](../residual_proof/diagonal.md) による。左側を示す。 $q_i$ は端点を $1,-1$ に固定した $W_{m+2}$ の最小エネルギーの半分である。一方、先頭を $1$ に固定した片側有限列のエネルギーの下限は $q(z_i)$ である（[極限の証明 §3](../residual_proof/symbols.md)）。
+The right inequality follows from the mean-logarithm lower bound $1/U_{00}\ge q(z_i)$ and [equation (3) of the diagonal lemma](../residual_proof/diagonal.md). To prove the left inequality, observe that $q_i$ is half the minimum energy of $W_{m+2}$ with endpoints fixed at $1,-1$. The infimum over finite one-sided sequences with first entry fixed at $1$ is $q(z_i)$ by [§3 of the proof of the limit](../residual_proof/symbols.md).
 
-任意のそのような片側有限列 $a$ をゼロ延長し、 $0\le j<h/2$ の部分を残して $h/2$ に関して奇に反転する。整数の中央点があればゼロにする。 $W$ は $\rho^{|i-j|}$、 $0<\rho<1$ の非負の混合である。各核で反転後のエネルギーの半分は
+Extend any such sequence $a$ by zero, retain the part $0\le j<h/2$ and reflect it oddly about $h/2$. Set any integer midpoint to zero. The matrix $W$ is a nonnegative mixture of kernels $\rho^{|i-j|}$ with $0<\rho<1$. For each kernel half the reflected energy is
 
 $$
 \sum_{i,j<h/2}a_i a_j\big(\rho^{|i-j|}-\rho^{h-i-j}\big)
 $$
 
-であり、これは元の全エネルギー以下である。実際、単位ベクトル $e_y$ のグラム核を $\rho^{|y-y'|}$ とし、中央の $e_{h/2}$ への成分を取り除くと、左右のベクトル群は直交する。元の二乗ノルムから中央方向と右半分を落としたのが上式である。このグラム表示は有限個の実数点を昇順に並べ、直前の単位ベクトルに $\rho^{\text{点間距離}}$ を掛けて新しい直交方向で長さを $1$ に補えば作れる。核を積分し $a$ の下限を取ると $q_i\le q(z_i)$ となる。
+which is at most the original total energy. Indeed, choose unit vectors $e_y$ with Gram kernel $\rho^{|y-y'|}$. Projecting away the component along the central vector $e_{h/2}$ makes the left and right families orthogonal. The preceding expression is what remains of the original squared norm after dropping the central direction and the right half. To construct this Gram representation, order any finite set of real points, multiply the preceding unit vector by $\rho^{\text{distance between points}}$ and add a component in a new orthogonal direction to restore length $1$. Integrating over the kernels and taking the infimum over $a$ yields $q_i\le q(z_i)$.
 
-## 4　全幅を覆う区間演算
+## 4. Interval arithmetic for all widths
 
-ここでは $t=\log m$、 $t_0=\log1852$ と書く。 $y_i=\theta_i/\pi$、 $z_i=4\sin^2(\theta_i/2)$ とすると、[偶成分の補題 §3](../residual_proof/Z_bounds.md) から
-$(i-1)/m\le y_i\le i/(m+1)$。奇モードでは $i\ge2$ なので $z_i\ge4/m^2$。 $H_m-\log m>0.575$ は $H_{500}-\log501>0.575$ と積分比較から得る。従って $\lambda=-\log z$ として
+Write $t=\log m$ and $t_0=\log1852$. With $y_i=\theta_i/\pi$ and $z_i=4\sin^2(\theta_i/2)$, [§3 of the even-component lemma](../residual_proof/Z_bounds.md) gives $(i-1)/m\le y_i\le i/(m+1)$. For odd modes $i\ge2$, hence $z_i\ge4/m^2$. The inequality $H_m-\log m>0.575$ follows from $H_{500}-\log501>0.575$ and integral comparison. Thus, setting $\lambda=-\log z$ gives
 
 $$
 u=2H_m-\lambda\ge u_0=\max(2.53,\,2t_0+1.15-\lambda).
 $$
 
-$(b_0,d_0)=(1,0),(0,1),(1/2,1)$ にそれぞれ $\sigma=1,1/2,1$ を対応させる。(1) より
+Match $(b_0,d_0)=(1,0),(0,1),(1/2,1)$ with $\sigma=1,1/2,1$, respectively. By (1),
 
 $$
 \frac{t+\sigma}{D_{m+1}}\le
@@ -209,34 +209,34 @@ $$
 \left(1+\frac{3.29}{u_0^2}\right)=J_\sigma(\lambda).
 $$
 
-従って (2) の各項で、 $(t+\sigma)$ を掛けた後に
+Thus to bound each summand in (2) after multiplying by $(t+\sigma)$, it suffices to bound the following expression from above.
 
 $$
 z(2-z/2)\,J_\sigma(\lambda)
 \left(\frac{b_0}{q_i}-\frac{d_0q_i}{R_m}\right)^2 \tag{4}
 $$
 
-を上から囲めばよい。 $q_i$ には (3) を用い、 $R_\infty-1/1852\le R_m\le R_\infty$ とする。
+For $q_i$ use (3) and take $R_\infty-1/1852\le R_m\le R_\infty$.
 
-[delta.py](delta.py) は [極限積分の検査](../residual_proof/limit.md) の内部積分を再利用して $q(z)$ を囲む。内側の分割パラメータは $96$、外側の分割は $M=8192$ 等分とした。 $y$ の各区間で $q(z)$ は非増加なので両端の区間の包絡を使う。丸めは Arb の区間演算で管理する。
+The script [delta.py](delta.py) reuses the inner integral from the [limiting integral check](../residual_proof/limit.md) to enclose $q(z)$. We used inner subdivision parameter $96$ and $M=8192$ equal outer subintervals. On each interval of $y$, $q(z)$ is nonincreasing, so take the interval hull of the two endpoint enclosures. Arb interval arithmetic controls rounding.
 
-各偶数 $i$ の寄与を $[(i-2)/m,i/m]$ に載せると、(2) の重み $1/m$ は積分測度の半分に当たる。区間内の $x$ について $x-1/m\le y_i\le x+2/m$ であるから、 $x$ の各セルで左に $\lceil M/1852\rceil$、右に $\lceil2M/1852\rceil$ セルまでの上界の最大値を用いる。 $m$ が奇数の場合に未使用の右端も非負の上界で覆う。
+Assign the contribution of each even $i$ to $[(i-2)/m,i/m]$. The weight $1/m$ in (2) then corresponds to half the integration measure. For $x$ in this interval, $x-1/m\le y_i\le x+2/m$. Thus for each $x$ cell use the maximum upper bound over neighboring cells up to $\lceil M/1852\rceil$ cells to the left and $\lceil2M/1852\rceil$ to the right. If $m$ is odd, cover the unused right end by a nonnegative upper bound as well.
 
-小さい角度 $0<y<1/1024$ では $z<1/20000$、 $\lambda>9.9$ となる。 $q_i\ge1/4$、 $q_i\le q(z)\le\phi(\lambda)\le1+\lambda$ であり、最後の二不等式は $\log\phi$ の凹性と $\langle\log x\rangle=0$ による。三通りとも括弧の絶対値は $1+\lambda$ 以下である。 $J_\sigma\le\lambda$ なので (4) は $2e^{-\lambda}(1+\lambda)^2\lambda<0.12$。 $J_\sigma$ を省いた場合は $0.012$ 未満である。いずれも $\lambda=9.9$ で検査できる。
+For small angles $0<y<1/1024$ we have $z<1/20000$ and $\lambda>9.9$. Also $q_i\ge1/4$ and $q_i\le q(z)\le\phi(\lambda)\le1+\lambda$, where the final two inequalities follow from concavity of $\log\phi$ and $\langle\log x\rangle=0$. In all three cases the absolute value of the expression in parentheses is at most $1+\lambda$. Since $J_\sigma\le\lambda$, expression (4) is bounded by $2e^{-\lambda}(1+\lambda)^2\lambda<0.12$. Omitting $J_\sigma$ gives a bound below $0.012$. Both can be checked at $\lambda=9.9$.
 
-検査結果の上側を丸めると、 $(t+\sigma)^{1/2}\|\delta_s\|_2$ は順に $0.827734,0.252333,0.280638$ 未満となる。冒頭の丸めた係数から幅別の上界も検査する。[計算記録](delta.txt)
+Rounding up the results gives strict upper bounds of $0.827734,0.252333,0.280638$ for $(t+\sigma)^{1/2}\|\delta_s\|_2$, respectively. We also check the width-dependent bounds from the rounded coefficients at the beginning. [Computation log](delta.txt)
 
-## 5　減衰率と極限係数
+## 5. Decay rate and limiting coefficients
 
-固定した $z>0$ について
+For fixed $z>0$,
 
 $$
 \frac{2\log k}{D_k}\longrightarrow 1 .
 $$
 
-実際、(1) が上極限を与える。同じ式を次数について足し、[偶成分の補題 §4](../residual_proof/Z_bounds.md) の $c(k)\ge kz/(2\log k+1.16)$ と挟めば $c(k)\sim kz/(2\log k)$。和では $k/(\log k)^2$ 項目までを増分の初項で抑え、残りは $\log j/\log k\to1$ を一様に使える。増分の単調性から $1/D_k\ge(c(2k)-c(k))/(kz)$ となり下極限も得る。以上の比較は $z\in[\eta,4]$、任意の $\eta>0$ で一様である。
+Indeed, (1) gives the upper limit. Summing the same estimate over orders and combining it with $c(k)\ge kz/(2\log k+1.16)$ from [§4 of the even-component lemma](../residual_proof/Z_bounds.md) gives $c(k)\sim kz/(2\log k)$. In that sum, bound the terms through $k/(\log k)^2$ by the first increment. For the rest, $\log j/\log k\to1$ holds uniformly. Monotonicity of the increments gives $1/D_k\ge(c(2k)-c(k))/(kz)$ and hence the lower limit. These comparisons are uniform on $z\in[\eta,4]$ for every $\eta>0$.
 
-(2) の等号側で $r_{m+1}q_i=1+U_{0h}/U_{00}$ はこの範囲で一様に $1$ に収束する。(3) から $q_i\to q(z_i)$ の差も一様にゼロになる。角度点は偶数添字だけなので密度は半分であり、 $z$ が小さい側は §4 の上界で一様に落とせる。従って $z=2-2\cos\theta$ として
+In the equality in (2), $r_{m+1}q_i=1+U_{0h}/U_{00}$ converges uniformly to $1$ on this range. By (3), the convergence $q_i\to q(z_i)$ is uniform as well. Only even indices occur, so the angular density is one half. The bound in §4 makes the contribution from small $z$ uniformly negligible. Thus, with $z=2-2\cos\theta$,
 
 $$
 \boxed{\quad
@@ -246,16 +246,16 @@ $$
 \quad} \tag{5}
 $$
 
-§4 の各角度セルを広げずに積分し、平方根を取った区間が冒頭の最終列である。交差項は $z(2-z/2)=2\sin^2\theta$ なので積分が直ちに計算でき、
+Integrating over the angular cells of §4 without widening them and taking square roots gives the intervals in the last column of the opening table. Since $z(2-z/2)=2\sin^2\theta$, we can integrate the cross term directly to obtain
 
 $$
 \lim_{m\to\infty}\log m\,\langle\delta_b,\delta_d\rangle
 =-\frac{1}{4R_\infty}.
 $$
 
-## 6　残差への適用
+## 6. Application to the residuals
 
-$L=m-1,\ f_i=(m-i)/L,\ F=\operatorname{diag}(f_i)$ とする。[前報 §4.2](../claude_residual_proof/report.md) の分離 $S-K=\Theta-P$、 $P_{ij}=\operatorname{sgn}(j-i)\delta_j$ に対し、 $d(M)=\sqrt{3/m}\,\|MF+FM^{\mathsf T}\|_F/2$ とする。 $P F+F P^{\mathsf T}$ の成分は符号を除き $f_j\delta_j-f_i\delta_i$ である。従って
+Let $L=m-1,\ f_i=(m-i)/L,\ F=\operatorname{diag}(f_i)$. For the decomposition $S-K=\Theta-P$, $P_{ij}=\operatorname{sgn}(j-i)\delta_j$ from [§4.2 of the preceding report](../claude_residual_proof/report.md), set $d(M)=\sqrt{3/m}\,\|MF+FM^{\mathsf T}\|_F/2$. Up to sign, the entries of $P F+F P^{\mathsf T}$ are $f_j\delta_j-f_i\delta_i$. Thus
 
 $$
 d(P)^2=\frac32\left(\|F\delta\|_2^2-\frac{(\sum_i f_i\delta_i)^2}{m}\right)
@@ -263,18 +263,17 @@ d(P)^2=\frac32\left(\|F\delta\|_2^2-\frac{(\sum_i f_i\delta_i)^2}{m}\right)
 |d(S-K)-d(\Theta)|\le d(P).
 $$
 
-不等式には反転で $\delta$ が奇、 $f$ が $1-f$ に移ることを用いた。これはノルム差の上界であり、 $\Theta$ との直交性は仮定していない。
+The inequality uses the odd parity of $\delta$ and the fact that reflection takes $f$ to $1-f$. This bounds a difference of norms without assuming orthogonality to $\Theta$.
 
-[端の切り取り (2)](../residual_proof/taper.md) の $i\le m<j$ の長方形における第 2 項を $T_{2,s}$ とすれば、同付録の評価により
+Let $T_{2,s}$ denote the second term on the rectangle $i\le m<j$ in [edge tapering formula (2)](../residual_proof/taper.md). The estimate in that appendix gives
 
 $$
 \sqrt m\,\|T_{2,s}\|_F\le\sqrt{\frac{m}{2L}}\,\|\delta_s\|_2 .
 $$
 
-全 $m\ge5000$ で右辺は $b,d,v$ の順に $0.191,0.061,0.066$ 未満となる。
+For all $m\ge5000$ the right-hand side is below $0.191,0.061,0.066$ for $b,d,v$, respectively.
 
-第 1 項も直接抑えられる。ここで $\alpha=1/(2R_m)$ とし、 $\ell_{b,i}=-\alpha\sum_{k\ge i}k^{-2}$、 $\ell_{d,i}=2\alpha/i+\ell_{b,i}$、 $\ell_v=\ell_d+\ell_b/2$。 $c_b=c_d=1,\ c_v=1/2$ とすると
-$|\ell_{s,i}-\ell_{s,i+1}|\le c_s\alpha/i^2$ である。 $r=m-i,\ q=j-m$ と置く。分子を $(1-f_i^2)(\ell_j-\ell_i)+f_i^2(\ell_j-\ell_{r+1})$ と書き、 $1/k^2\le1/(k-1/2)-1/(k+1/2)$ を足すと
+We can also bound the first term directly. Here set $\alpha=1/(2R_m)$, $\ell_{b,i}=-\alpha\sum_{k\ge i}k^{-2}$, $\ell_{d,i}=2\alpha/i+\ell_{b,i}$ and $\ell_v=\ell_d+\ell_b/2$. With $c_b=c_d=1,\ c_v=1/2$ we have $|\ell_{s,i}-\ell_{s,i+1}|\le c_s\alpha/i^2$. Set $r=m-i,\ q=j-m$. Write the numerator as $(1-f_i^2)(\ell_j-\ell_i)+f_i^2(\ell_j-\ell_{r+1})$ and sum the inequalities $1/k^2\le1/(k-1/2)-1/(k+1/2)$ to obtain
 
 $$
 |(T_{1,s})_{ij}|\le
@@ -284,30 +283,30 @@ $$
 \left(2+(2f_i-1)\frac{q}{q+r}\right).
 $$
 
-固定した $q$ で括弧を二乗し、 $r=0,\ldots,L$ について平均する。 $2f_i-1=2r/L-1$ は反転で符号が変わり $q/(q+r)$ は減少するため、 $r$ と $L-r$ を組にすると交差項の和は非正である。残る二乗分には $q/(q+r)\le1$ を用い、 $(2r/L-1)^2$ の平均は $(L+2)/(3L)$ である。中点則から $\sum_{j>m}(j-1/2)^{-2}\le1/m$ なので
+At fixed $q$ square the parentheses and average over $r=0,\ldots,L$. Since $2f_i-1=2r/L-1$ changes sign under reflection and $q/(q+r)$ decreases, pairing $r$ with $L-r$ makes the sum of the cross terms nonpositive. Use $q/(q+r)\le1$ for the remaining squares. The mean of $(2r/L-1)^2$ is $(L+2)/(3L)$. The midpoint rule gives $\sum_{j>m}(j-1/2)^{-2}\le1/m$, so
 
 $$
 \|T_{1,s}\|_F\le\frac{c_s\alpha}{L}
  \sqrt{4+\frac{L+2}{3L}} .
 $$
 
-これは片側の長方形の評価で、対角補正を施す前の値である。
+This bounds the rectangle at one end before diagonal correction.
 
-[第 3 項の評価](leak.md) と足し合わせる。全 $m\ge5000$ に対し、以下は $\sqrt m$ 倍したフロベニウスノルムの上界である。第 1 項には $\alpha<0.305$ を使った。
+Add the [third-term estimate](leak.md). For all $m\ge5000$ the following are upper bounds on the Frobenius norms multiplied by $\sqrt m$. For the first term we used $\alpha<0.305$.
 
-| 源 | 第 1 項 | 第 2 項（列和） | 第 3 項 | 長方形全体 |
+| Source | First term | Second term (column sums) | Third term | Entire rectangle |
 |---|---:|---:|---:|---:|
 | $b$ | .009 | .191 | .078 | .278 |
 | $d$ | .009 | .061 | .075 | .145 |
 | $v$ | .0045 | .066 | .075 | .146 |
 
-この表には転置側、両添字が $m$ を超える部分、 $1/\alpha$ による再規格化、隣接対角補正を含めていない。[端の補正](../residual_proof/edge.md) の $t_s$ にはそれらを組み込む必要がある。
+The table excludes the transpose, the region where both indices exceed $m$, renormalization by $1/\alpha$ and the nearest-neighbor diagonal correction. The bound on $t_s$ in the [edge correction](../residual_proof/edge.md) must include these contributions.
 
-## 7　内側で位置の重みを残すための評価
+## 7. Retaining the position weights in the interior
 
-ここまでで得た $\delta$ の上界を、内側の問題に接続する。以下は [極限の証明 §2, §5](../residual_proof/symbols.md) の近似を有限幅で使うための補題である。 $\lambda(\theta)=-\log(2-2\cos\theta)$、 $C=T_m(\lambda)$、 $|M|_*=\|M\|_F/\sqrt m$ とする。関数の $2$ ノルムには円周の確率測度を使う。
+We now relate the bound on $\delta$ to the interior problem. The following lemma lets us use the approximations in [§§2 and 5 of the proof of the limit](../residual_proof/symbols.md) at finite widths. Set $\lambda(\theta)=-\log(2-2\cos\theta)$, $C=T_m(\lambda)$ and $|M|_*=\|M\|_F/\sqrt m$. For the $2$-norm of a function use the probability measure on the circle.
 
-任意のリプシッツ関数 $\psi:[-\log4,\infty)\to\mathbb R$ に対して
+For every Lipschitz function $\psi:[-\log4,\infty)\to\mathbb R$,
 
 $$
 \left|\psi(C)-T_m(\psi\circ\lambda)\right|_*
@@ -316,9 +315,9 @@ $$
 \le\operatorname{Lip}(\psi)\sqrt{\frac{2H_m+2}{m}} .
 $$
 
-実際、 $v_i$ を $C$ の正規直交固有ベクトル、 $\widehat v_i$ をその係数を並べたフーリエ多項式とする。左辺の行列を $v_i$ に作用させた列は $(\psi(\lambda_i)-\psi(\lambda))\widehat v_i$ の有限個のフーリエ係数である。二乗和を全係数まで広げると、リプシッツ定数の二乗を除いて $\langle(\lambda_i-\lambda)^2|\widehat v_i|^2\rangle$ 以下になる。 $\langle\lambda|\widehat v_i|^2\rangle=\lambda_i$ と $\sum_i|\widehat v_i|^2=m$ から、全列での和は $m\langle\lambda^2\rangle-\|C\|_F^2$ となる。
+Indeed, let $v_i$ be orthonormal eigenvectors of $C$ and let $\widehat v_i$ be the Fourier polynomial with those entries as coefficients. Applying the matrix on the left to $v_i$ gives a finite set of Fourier coefficients of $(\psi(\lambda_i)-\psi(\lambda))\widehat v_i$. Extending the sum of squares to all coefficients gives an upper bound of $\langle(\lambda_i-\lambda)^2|\widehat v_i|^2\rangle$ times the squared Lipschitz constant. By $\langle\lambda|\widehat v_i|^2\rangle=\lambda_i$ and $\sum_i|\widehat v_i|^2=m$, the sum over all columns before this factor is $m\langle\lambda^2\rangle-\|C\|_F^2$.
 
-反転不変な行列 $M$ に対し
+For a reflection-invariant matrix $M$, write
 
 $$
 e_\psi(M)=|M-\psi(C)|_*+
@@ -326,7 +325,7 @@ e_\psi(M)=|M-\psi(C)|_*+
 \mu_j=\frac1m\sum_{i=1}^m f_i^j
 $$
 
-と書くと、次が成り立つ。
+Then the following estimates hold.
 
 $$
 \begin{aligned}
@@ -339,6 +338,6 @@ d(M)&\le\sqrt{3\mu_2}\,\|\psi\circ\lambda\|_2+
 \end{aligned}
 $$
 
-テプリッツ部分では各列の二乗和が記号の二乗積分以下である。第 2 式には $f_i^2 f_j^2\le(f_i^4+f_j^4)/2$ も使う。残りの行列 $E=M-T_m(\psi\circ\lambda)$ は反転不変であり、 $|EF|_*^2\le |E|_*^2/2$ は $f_i^2+(1-f_i)^2\le1$ から従う。これで両式を得る。
+For the Toeplitz part, the sum of squares in each column is at most the integral of the squared symbol. The second inequality also uses $f_i^2 f_j^2\le(f_i^4+f_j^4)/2$. The remainder $E=M-T_m(\psi\circ\lambda)$ is reflection-invariant, and $f_i^2+(1-f_i)^2\le1$ gives $|EF|_*^2\le |E|_*^2/2$. This proves both estimates.
 
-従って定数項には第 1 式を $\Theta$ に使い、§6 の $d(P)$ を加えられる。一次項には第 2 式を $[X,W]$ に使える。これで有限幅でも $1/3,1/5$ に近い重みを主要部に残せる。必要な精度で $|M-\psi(C)|_*$ と対角補正を抑える部分が残る。
+Thus for the constant term apply the first inequality to $\Theta$ and add $d(P)$ from §6. For the linear term apply the second inequality to $[X,W]$. This retains weights close to $1/3,1/5$ on the leading parts even at finite widths. It remains to bound $|M-\psi(C)|_*$ and the diagonal correction to the required accuracy.

@@ -47,6 +47,10 @@ def main():
     parts = []
     for name in sections:
         item = (here / (name + '.md')).read_text(encoding='utf-8-sig').strip()
+        # Switch between the two offline editions at the start of the report.
+        if name == 'report':
+            item = item.replace('/report.md) · [Project overview]', '/report.html) · [Project overview]', 1)
+            item = item.replace(' · [HTML](report.html)', '', 1)
         # Convert GitHub's backtick-delimited inline math to Pandoc math.
         item = re.sub(r'\$`([^`\n]+)`\$', r'$\1$', item)
         item = re.sub(r'\{\\rm ([^\}]+)\}', r'{\\mathrm{\1}}', item)
@@ -59,7 +63,7 @@ def main():
         parts.append(item)
     source = '\n\n'.join(parts) + '\n'
     doc = subprocess.run(['pandoc', '-f', 'markdown+tex_math_dollars', '--standalone',
-        '--mathml', '--toc', '--toc-depth=1', '--metadata=toc-title:目次',
+        '--mathml', '--toc', '--toc-depth=1', '--metadata=toc-title:Contents',
         '--include-in-header=../codex_proof/style.html', '--wrap=none'],
         cwd=here, input=source.encode('utf8'), stdout=subprocess.PIPE, check=True,
         creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))

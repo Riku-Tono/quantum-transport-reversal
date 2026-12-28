@@ -1,37 +1,39 @@
-# 地点数を固定した連続勾配の証明書
+# Certificates for continuous gradient intervals at fixed size
 
-この付録では [sizes.py](sizes.py) の二通りの検査を説明する。 $n=N-1,\ a=d/J,\ \beta=1$ とする。計算の出力と他の区間との接続は [本報告](report.md) に示す。
+**English** · [日本語](../../ja/generalN/residual_proof/finite_sizes.md) · [Project overview](../../README.md)
 
-| 呼び出し | 内部地点数 | 証明書の内容 |
+This appendix describes the two checks in [sizes.py](sizes.py). Let $n=N-1,\ a=d/J,\ \beta=1$. See the [main report](report.md) for the outputs and how the intervals fit together.
+
+| Call | Internal sites | Certificate |
 |---|---:|---|
-| `case(n,32)` | $13\le n\le540$ | $0<an\le32$ における $\Delta F/a$ の厳密な下界。各 $n$ で $0.01$ を超えることを検査する。 |
-| `case(n,0,True)` | $13\le n\le211$ | 主要項 $m$ と残差の係数の上界。 $[0.1,4]$ と $[4,\infty)$ の評価に使う。 |
+| `case(n,32)` | $13\le n\le540$ | For $0<an\le32$, a rigorous lower bound on $\Delta F/a$. We check for each $n$ that the bound exceeds $0.01$. |
+| `case(n,0,True)` | $13\le n\le211$ | The leading term $m$ and upper bounds on the residual coefficients, for use on $[0.1,4]$ and $[4,\infty)$. |
 
-後者の第 2 引数 0 は計算に使わない。両検査で同じ丸め誤差の証明を使う。以下の誤差評価には $13\le n\le1024$ の範囲を取るが、計算による結論を主張するのは表に示した地点数に限る。
+The second call ignores its second argument, 0. Both checks use the same proof of the rounding bounds. The error estimates below cover $13\le n\le1024$. We claim computational results only for the sizes in the table.
 
-## 1　判定量と二つの方向
+## 1  The criterion and two directions
 
-$X=\operatorname{diag}(1,\ldots,n),\ x=X-(n+1)I/2$ とし、 $C$ は対角ゼロ、非対角 $C_{ij}=1/|i-j|$ の実対称行列とする。 $K=C+ax,\ t_i=1/i,\ R=t^\mathsf T t,\ \alpha=1/(2R),\ T=tt^\mathsf T/R,\ E=e_1 e_1^\mathsf T$ と置く。反転行列 $J_0$ によって $Z'=J_0 Z J_0$、 $\bar Z=Z-(\operatorname{tr}Z/n)I$ と書く。 $\operatorname{off}$ は対角をゼロにする写像、以下の行列ノルムと内積は特記しない限りフロベニウスのものとする。
+Let $X=\operatorname{diag}(1,\ldots,n),\ x=X-(n+1)I/2$ and let $C$ be the real symmetric matrix with zero diagonal and off-diagonal entries $C_{ij}=1/|i-j|$. Set $K=C+ax,\ t_i=1/i,\ R=t^\mathsf T t,\ \alpha=1/(2R),\ T=tt^\mathsf T/R,\ E=e_1 e_1^\mathsf T$. With the reversal matrix $J_0$ write $Z'=J_0 Z J_0$ and $\bar Z=Z-(\operatorname{tr}Z/n)I$. The map $\operatorname{off}$ sets the diagonal to zero. Matrix norms and inner products are Frobenius unless otherwise specified.
 
 $$
  s_e=E+E',\qquad s_f=T+T',\qquad
  s_b=E'-E,\qquad s_d=T'-T,\qquad s_v=s_d+s_b/2 .
 $$
 
-$e,f$ は反転で偶、 $b,d,v$ は奇である。以下では添字と源を対応させ、例えば $s=e$ のとき $\bar s$ は $\bar s_e$ を表す。反対称行列 $A_s$ を選び
+The sources $e,f$ are even under reflection and $b,d,v$ are odd. We identify subscripts with the corresponding sources. For instance, when $s=e$ we use $\bar s$ to mean $\bar s_e$. Choose a skew-symmetric matrix $A_s$ satisfying
 
 $$ M_s=\bar s+[K,A_s],\qquad \operatorname{diag} M_s=0 $$
 
-とする。対角条件は $a$ に依存しない。 $K$ と可換な実対称行列の非対角部分全体への直交射影を $\Pi$ と書く。トレース 0 で $K$ と可換な実対称行列 $Y$ について $\langle Y,s\rangle=\langle\operatorname{off}Y,M_s\rangle$ であるため、 $\Pi M_s$ は $A_s$ の選択に依存しない。
+The diagonal condition is independent of $a$. Denote the orthogonal projection onto the space of off-diagonal parts of real symmetric matrices commuting with $K$ by $\Pi$. For any traceless real symmetric matrix commuting with $K$, say $Y$, we have $\langle Y,s\rangle=\langle\operatorname{off}Y,M_s\rangle$. Thus $\Pi M_s$ is independent of the choice of $A_s$.
 
-次の行列はそれぞれ $K$ または $K^2$ の非対角部分の倍数である。
+The following matrices are multiples of the off-diagonal parts of $K$ or $K^2$.
 
 $$ Q_b=Q_d=\alpha a C,\qquad Q_v=3\alpha a C/2,\qquad
  Q_e=Q_f=\frac{\alpha}{n-1}\operatorname{off}(K^2). $$
 
-$R_s=M_s-Q_s=R_{s,0}+aR_{s,1}$ と書く。 $A_s$ は $a$ と独立に選ぶ。 $x^2$ は対角行列なので非対角部分では $a$ の一次までで済む。 $A_v=A_d+A_b/2$ とする。
+Write $R_s=M_s-Q_s=R_{s,0}+aR_{s,1}$. Choose $A_s$ independently of $a$. Since $x^2$ is diagonal, the off-diagonal part is at most linear in $a$. Set $A_v=A_d+A_b/2$.
 
-[既報の有限勾配の証明 §1–2](../toeplitz_proof/finite.md) の式 (1), (2) により
+Equations (1) and (2) in [§§1–2 of the earlier finite-gradient proof](../toeplitz_proof/finite.md) give
 
 $$
 \begin{aligned}
@@ -43,19 +45,19 @@ $$
 \end{aligned}\tag{1}
 $$
 
-この等式はすべての $n\ge2$ に通用する。既報で $n$ に課された下限は主要項や残差の一様な数値評価に使う。ここでは $m$ を各 $n$ で有理数として直接計算する。既報で $K$ 方向だけを取り出した係数 $m_1$ と、ここで $K^2$ 方向も使った後の係数 $m$ は区別する。
+This identity holds for every $n\ge2$. The earlier lower bound on $n$ was used for uniform numerical bounds on the leading term and residuals. Here we compute $m$ directly as a rational number for each $n$. The earlier decomposition along $K$ alone had coefficient $m_1$. Including the direction from $K^2$ gives a different coefficient $m$.
 
-各 $A_s$ を源と同じ反転の偶奇に選ぶと、 $R_{s,0}$ は源と同じ偶奇、 $R_{s,1}$ は逆の偶奇となる。 $\Pi$ については反転との可換性を仮定しない。
+Choosing each $A_s$ with the same reflection parity as its source makes $R_{s,0}$ share that parity and $R_{s,1}$ have the opposite parity. We do not assume that $\Pi$ commutes with reflection.
 
-## 2　奇の源を厳密に解くための固有値差
+## 2  Eigenvalue gaps for solving the odd sources exactly
 
-小勾配の検査では $b,d$ に対して
+For the small-gradient check and sources $b,d$, we impose
 
 $$[C,A_s]=-\bar s\tag{2}$$
 
-を厳密に満たす反対称行列を使う。近似解から厳密解までの距離を評価するために、反転の偶奇が違う固有値の間隔を下から抑える。
+exactly on a skew-symmetric matrix. To bound the distance from an approximate solution to the exact one, we bound the gap between eigenvalues of opposite reflection parity from below.
 
-単位下シフトを $S$ とし、 $P=S-S^\mathsf T$ と置く。 $Y$ の下隣接成分を $Y_{i+1,i}=i$、上隣接成分を $-i$、他をゼロとする。 $t'=J_0t$ と書く。このとき直接積を取ると
+Let $S$ be the unit lower shift and $P=S-S^\mathsf T$. Define $Y$ by the subdiagonal $Y_{i+1,i}=i$, superdiagonal $-i$ and zeros elsewhere. Write $t'=J_0t$. Direct multiplication gives
 
 $$
 \begin{aligned}
@@ -65,9 +67,9 @@ $$
 \end{aligned}
 $$
 
-第二式では $i<j,\ j-i\ge2$ の内部項が $(j-i+1)/(j-i+1)-(j-1-i)/(j-i-1)=0$ と相殺する。端で欠ける項が最後の階数 2 の行列である。
+In the second identity the interior terms for $i<j,\ j-i\ge2$ cancel by $(j-i+1)/(j-i+1)-(j-1-i)/(j-i-1)=0$. The missing boundary terms give the final rank-two matrix.
 
-$C$ と $J_0$ は可換なので、実正規直交同時固有基底 $v_i$ が取れる。対応する固有値を $\lambda_i,\sigma_i$ とし、 $p_i=e_1^\mathsf Tv_i,\ L_i=t^\mathsf Tv_i,\ c_i=v_i^\mathsf T S v_i$ とする。第二式を $v_i$ で挟むと $n p_iL_i=1+c_i$。 $(S+S^\mathsf T)/2$ の固有値は正弦基底から $\cos(j\pi/(n+1))$、 $j=1,\ldots,n$ なので
+Since $C$ and $J_0$ commute, take a real orthonormal joint eigenbasis $v_i$. Denote the eigenvalues by $\lambda_i,\sigma_i$ and put $p_i=e_1^\mathsf Tv_i,\ L_i=t^\mathsf Tv_i,\ c_i=v_i^\mathsf T S v_i$. Evaluating the second identity on $v_i$ gives $n p_iL_i=1+c_i$. The sine basis gives the eigenvalues of $(S+S^\mathsf T)/2$ as $\cos(j\pi/(n+1))$ for $j=1,\ldots,n$. Thus
 
 $$
  n p_iL_i\ge1-\cos\frac{\pi}{n+1}
@@ -75,11 +77,11 @@ $$
  \ge \frac{2}{(n+1)^2}.
 $$
 
-従って $p_i\ne0,\ q_i=L_i/p_i>0$。 $\sigma_i=-\sigma_j$ のとき第一式から
+Hence $p_i\ne0,\ q_i=L_i/p_i>0$. When $\sigma_i=-\sigma_j$ the first identity gives
 
 $$ (\lambda_i-\lambda_j)v_i^\mathsf TPv_j=2p_i p_j(q_i+q_j). $$
 
-$\|P\|_{\mathrm{op}}\le2$、相加相乗平均より
+Using $\|P\|_{\mathrm{op}}\le2$ and the arithmetic–geometric mean inequality gives
 
 $$
  |\lambda_i-\lambda_j|
@@ -87,85 +89,85 @@ $$
  \ge\frac{4}{n(n+1)^2}>\frac4{(n+1)^3}.\tag{3}
 $$
 
-したがって実対称で反転が奇の行列 $Z$ に対し、 $[C,U]=-Z$ は実反対称で反転が奇の解を持ち、
+Thus for a real symmetric matrix $Z$ odd under reflection, $[C,U]=-Z$ has a real skew-symmetric solution odd under reflection with
 
 $$ \|U\|\le\frac{(n+1)^3}{4}\|Z\|. \tag{4} $$
 
-実際、同じ反転符号の成分はゼロにし、異なる符号の成分は $-Z_{ij}/(\lambda_i-\lambda_j)$ とすればよい。(4) は数値固有値の精度に依存しない。
+Indeed, set entries of equal parity to zero and entries of opposite parity to $-Z_{ij}/(\lambda_i-\lambda_j)$. Bound (4) is independent of numerical eigenvalue accuracy.
 
-## 3　整数化と積の検査
+## 3  Conversion to integers and verification of products
 
-### 整数行列の意味
+### Interpretation of integer matrices
 
-ここからは $B=2^{18},\ D=B^3=2^{54}$ とし、コード中の整数行列 $W$ が表す実行列を $W/D$ とする。 $C$ に対応する整数行列は $c=\lfloor DC\rfloor$ である。丸めの床は成分ごとに取り、負値にも同じ定義を使う。
+From now on set $B=2^{18},\ D=B^3=2^{54}$. The integer matrix $W$ in the code represents the real matrix $W/D$. For $C$ the corresponding integer matrix is $c=\lfloor DC\rfloor$. All floors are entrywise and apply equally to negative values.
 
-NumPy の固有分解、候補の組み立て、候補の対角補正は整数行列を提案するためにのみ使う。候補は反対称化と反転の偶奇の抽出を経て上三角だけを整数化し、転置を引いて反対称行列 $W$ にする。整数化前に有限性と成分絶対値 $<1.99$ を検査する。整数化後、反転の偶奇と次の三条件を検査する。
+NumPy eigendecomposition, candidate construction and diagonal correction serve only to propose integer matrices. We extract the skew-symmetric part and the required reflection parity, convert only the upper triangle to integers, and subtract its transpose to form a skew-symmetric matrix $W$. Before conversion we check finiteness and absolute entry values $<1.99$. After conversion we check reflection parity and the three conditions below.
 
 $$ |W_{ij}|\le2D,\qquad
  \max_j\sum_i|W_{ij}|\le6D,\qquad |(i-j)W_{ij}|\le8D .\tag{5} $$
 
-列和は各絶対値を 1024 で割って切り上げた後に足し、 $6D/1024$ と比較する。最後の条件は先に上限 $8D$ を $\max(1,|i-j|)$ で割ってから比較する。これで検査自体も符号付き 64 ビットに収まる。
+For the column sums divide each absolute value by 1024 and round up before summing and comparing with $6D/1024$. For the final condition first divide the bound $8D$ by $\max(1,|i-j|)$ and then compare. Thus the checks themselves fit in signed 64-bit integers.
 
-### 積の計算
+### Computing products
 
-`split` は成分 $v$ を $uB^2+wB+l$ に分解する。下二桁は絶対値 $B/2$ 以下、最上位は $2B$ 以下である。乗算に用いる二行列をこの形で表し、桁行列の積のうち $B^{4-k}$ の係数を $D_k$ と書く。 $0\le k\le4$。桁行列一組の内積で積の絶対値の和は高々 $1024(2B)^2=2^{48}$。すべて整数なので二進 64 ビット浮動小数点での積、部分和、最終和がいずれも厳密である。各内積を整数に戻してから同じ次数を足す。同次数には高々 3 組しかない。
+`split` decomposes an entry $v$ as $uB^2+wB+l$. The two low digits have absolute values at most $B/2$ and the high digit at most $2B$. Represent both factors this way and denote the coefficient of $B^{4-k}$ in the digit matrix products by $D_k$ for $0\le k\le4$. The sum of absolute products in one dot product of a pair of digit matrices is at most $1024(2B)^2=2^{48}$. Since all values are integers, the products, partial sums and final sum are exact in binary64 floating point. Convert each dot product back to an integer before combining terms of the same degree. At most 3 pairs contribute to each degree.
 
-`product` はこれらを
+`product` combines the terms in the order
 
 $$ D_0 B+D_1+
 \left\lfloor\frac{D_2+\left\lfloor(D_3+\lfloor D_4/B\rfloor)/B\right\rfloor}{B}\right\rfloor $$
 
-の順にまとめる。整数桁ごとに最下位の余りを落としてよいため、結果は厳密に $\lfloor cW/D\rfloor$ である。最上位の積についても $c$ の最上位桁は $B$ 以下、 $W$ の最上位桁の列絶対値和は (5) より $6B+1024$ 以下。従って $|D_0 B|$ は $B^2(6B+1024)<7D$ 以下で、後続の加算も 64 ビットに収まる。この議論は列和を $8D$ として使う場合にも $7D$ を $9D$ に変えれば成立する。
+Discarding the lowest remainder at each digit gives exactly $\lfloor cW/D\rfloor$. For the leading product, the highest digit of $c$ is at most $B$. By (5) the absolute column sum of the highest digit of $W$ is at most $6B+1024$. Thus $|D_0 B|$ is bounded by $B^2(6B+1024)<7D$, and the subsequent additions fit in 64 bits. The same argument applies with a column bound of $8D$ by replacing $7D$ with $9D$.
 
-### 交換子と源
+### Commutators and sources
 
-$T$ の整数化は $\lfloor D/R\rfloor$ を $ij$ で割って床を取り、 $E$ は正確に表す。偶の源では対角から $\lfloor2D/n\rfloor$ を引く。コードの整数行列 $s_{\rm int}$ と正しい $\bar s$ との成分誤差は $3/D$ 以下である。
+To convert $T$ to integers, divide $\lfloor D/R\rfloor$ by $ij$ and take the floor. Represent $E$ exactly. For even sources subtract $\lfloor2D/n\rfloor$ from the diagonal. The entrywise error between the code’s integer matrix $s_{\rm int}$ after scaling and the true $\bar s$ is at most $3/D$.
 
-$W$ の反対称性から $[C,W/D]=CW/D+(CW/D)^\mathsf T$。 $c/D$ の丸めと (5) による片側の積の成分誤差は $6/D$ 以下、積の最後の床で追加される誤差は $1/D$ 以下となる。従って
+Skew-symmetry of $W$ gives $[C,W/D]=CW/D+(CW/D)^\mathsf T$. Rounding $c/D$ and using (5) gives an entrywise error of at most $6/D$ for the one-sided product. The final floor adds at most $1/D$. Thus for
 
 $$
  Z=\bar s+[C,W/D],\qquad
  z=s_{\rm int}+\lfloor cW/D\rfloor+\lfloor cW/D\rfloor^\mathsf T
  $$
 
-に対して
+we have
 
 $$ \max_{ij}|Z_{ij}-z_{ij}/D|\le20/D,\qquad \|Z-z/D\|\le20n/D .\tag{6} $$
 
-ここで $z$ はコードが対角をゼロにする前の値である。
+Here $z$ denotes the value before the code sets the diagonal to zero.
 
-### $Q_s$ の丸め
+### Rounding $Q_s$
 
-奇の源 $b,d$ 用の整数行列 $Q$ は $\lfloor D\alpha C\rfloor$ であり、成分誤差は $1/D$ 以下。偶の源用の二行列 $Q^{[0]},Q^{[1]}$ はそれぞれ $\alpha\operatorname{off}(C^2)/(n-1)$、 $\alpha\{x,C\}/(n-1)$ を表す。後者は $Q_{ij}(i+j-n-1)/(n-1)$ の床から作るので成分誤差は $2/D$ 以下。 $R>3/2$ なので、床を取る前の分子も絶対値 $1024D/3$ 以下に収まる。
+For the odd sources $b,d$, the integer matrix $Q$ equals $\lfloor D\alpha C\rfloor$ with entrywise error at most $1/D$. The two matrices for even sources $Q^{[0]},Q^{[1]}$ represent $\alpha\operatorname{off}(C^2)/(n-1)$ and $\alpha\{x,C\}/(n-1)$, respectively. The latter uses the floor of $Q_{ij}(i+j-n-1)/(n-1)$, giving entrywise error at most $2/D$. Since $R>3/2$, the numerator before flooring has absolute value at most $1024D/3$.
 
-前者には、 $i<j,\ r=j-i$ のときの恒等式
+For the former, when $i<j,\ r=j-i$ we use the identity
 
 $$ (C^2)_{ij}
  =\frac{4H_{r-1}+2/r+H_{i-1}-H_{j-1}+H_{n-j}-H_{n-i}}{r} $$
 
-を使う。これは行列積の和を $i$ より左、 $i,j$ の間、 $j$ より右に分けて部分分数分解すると得られる。 $h_k=\sum_{\ell\le k}\lfloor D/\ell\rfloor$ の誤差は $k/D$ 以下。これを上の式に代入し、整数除算をした行列を $C_2$ とすると、 $C_2/D$ の成分誤差は $(6n+1)/D$ 以下となる。対角はゼロにする。 $H_n<8$ なので各調和数の和と差には 64 ビットで十分である。
+This follows by splitting the matrix-product sum into terms to the left of $i$, between $i,j$ and to the right of $j$ and taking partial fractions. The scaled error in $h_k=\sum_{\ell\le k}\lfloor D/\ell\rfloor$ is at most $k/D$. Substitute these values into the identity and perform integer division to form $C_2$. Then $C_2/D$ has entrywise error at most $(6n+1)/D$. Set the diagonal to zero. Since $H_n<8$, the sums and differences of harmonic numbers fit in 64 bits.
 
-$L=2^{30}$ として $u=\lfloor C_2/2^{24}\rfloor/L,\ v=\lfloor \lfloor D/R\rfloor/2^{24}\rfloor/L$ と書くとコードの結果は
+With $L=2^{30}$ and $u=\lfloor C_2/2^{24}\rfloor/L,\ v=\lfloor \lfloor D/R\rfloor/2^{24}\rfloor/L$ the code returns
 
 $$ Q^{[0]}/D=\frac1L\left\lfloor\frac{Luv}{2(n-1)}\right\rfloor . $$
 
-$|C_2|<4D$ を検査するため、積の分子は $4L^2=2^{62}$ 以下。 $|u|$ は成分ごとに 4 以下、 $|1/R-v|\le1/L$ である。従って成分誤差は
+The check $|C_2|<4D$ bounds the product numerator by $4L^2=2^{62}$. Entrywise $|u|$ is at most 4 and $|1/R-v|\le1/L$. Hence the entrywise error is bounded by
 
 $$ \frac1L+\frac{5/L+(6n+1)/D}{2(n-1)}<\frac2L .\tag{7} $$
 
-### ノルムを上から丸める方法
+### Rounding norms upward
 
-`norm(z)` は各成分の $|z_{ij}|/D$ を $2^{-18}$ 刻みで切り上げ、整数の二乗和に対し整数平方根に 1 を足してから $2^{18}$ で割る。これで $\|z/D\|$ の上界になる。まず $|z_{ij}|\le300D$ を検査するため、切り上げ後の整数の二乗は $(300\cdot2^{18})^2<2^{63}$ に収まる。続いてその最大値が $2^{62}/n$ 以下かを確認し、各行の二乗和を作る。行和どうしの加算は Python の任意精度整数を使う。`tiny(z)` は $n^2\max_{ij}|z_{ij}|^2<2^{63}$ を Python 整数で先に検査し、切り上げなしで全要素の二乗を整数で足し、同じく整数平方根に 1 を足して $D$ で割る。
+`norm(z)` rounds each $|z_{ij}|/D$ up to a multiple of $2^{-18}$, sums the squares of the resulting integers, adds 1 to the integer square root and divides by $2^{18}$. This bounds $\|z/D\|$ from above. The initial check $|z_{ij}|\le300D$ keeps each rounded integer square within $(300\cdot2^{18})^2<2^{63}$. We then confirm that the largest square is at most $2^{62}/n$ and sum the squares in each row. Row sums are combined using arbitrary-precision Python integers. `tiny(z)` first checks $n^2\max_{ij}|z_{ij}|^2<2^{63}$ in Python integers, sums all the integer squares without rounding, then adds 1 to the integer square root and divides by $D$.
 
-## 4　丸めた流れから厳密な流れへの補正
+## 4  Correcting rounded flows to exact flows
 
-### 対角だけを直す場合
+### Correcting only the diagonal
 
-偶の源には常にこの方法を使う。第 3 引数が真の場合は奇の源にも使う。整数行列 $z$ で対角の絶対値が $2^{16}$ 以下であることを検査したので、(6) より
+We always use this method for even sources and also for odd sources when the third argument is true. We check that the diagonal entries of the integer matrix $z$ have absolute value at most $2^{16}$. Thus (6) gives
 
 $$ |Z_{ii}|\le\eta,\qquad \eta=(2^{16}+20)/D . $$
 
-$\delta_i=\frac12\sum_{j\le i}Z_{jj}$ と置くとトレースから $\delta_0=\delta_n=0$。上隣接成分が $\delta_i$ だけの反対称行列 $Y$ は $[C,Y]_{ii}=-2(\delta_i-\delta_{i-1})$ を満たす。従って $A_s=W/D+Y$ は正確に対角条件を満たす。 $Z$ が反転で符号 $\sigma$ なら $\delta_{n-i}=-\sigma\delta_i$ であり、 $Y$ も同じ反転符号になる。
+Set $\delta_i=\frac12\sum_{j\le i}Z_{jj}$. The trace gives $\delta_0=\delta_n=0$. With superdiagonal $\delta_i$ and no other entries above the diagonal, the skew-symmetric matrix $Y$ satisfies $[C,Y]_{ii}=-2(\delta_i-\delta_{i-1})$. Hence $A_s=W/D+Y$ satisfies the diagonal condition exactly. If $Z$ has reflection sign $\sigma$, then $\delta_{n-i}=-\sigma\delta_i$ and $Y$ has the same reflection sign.
 
 $$
  \|Y\|\le n^{3/2}\eta,\qquad
@@ -173,47 +175,47 @@ $$
  \|[C,Y]\|\le32 n^{3/2}\eta .
 $$
 
-最後は $\|C\|_{\mathrm{op}}\le2H_{n-1}<16$ から従う。コードで $z$ の対角をゼロにした後、偶の源なら $z-Q^{[0]}$ と $((i-j)W_{ij})-Q^{[1]}$ を $D$ で割ったものを $R_{s,0}$ と $R_{s,1}$ の近似値とする。奇の源なら対応して $z$ と $((i-j)W_{ij})-Q$ を使う。定数係数と一次係数の各ノルム誤差は、それぞれ
+The last estimate follows from $\|C\|_{\mathrm{op}}\le2H_{n-1}<16$. After the code sets the diagonal of $z$ to zero, for even sources it takes $z-Q^{[0]}$ and $((i-j)W_{ij})-Q^{[1]}$ divided by $D$ as approximations of $R_{s,0}$ and $R_{s,1}$. For odd sources it uses $z$ and $((i-j)W_{ij})-Q$ respectively with the same scaling. The norm errors in the constant and linear coefficients are bounded respectively by
 
 $$
  20n/D+32n^{3/2}\eta+2n/L,\qquad n^{3/2}\eta+2n/D
 $$
 
-以下である。いずれも $n=1024$ で $5.8\times10^{-6}$ を下回る。奇の源 $v$ は $d+b/2$ を作るため、さらに $1.5$ 倍と半分の整数化の誤差 $n/D$ を見込んでも、コードの共通誤差
+At $n=1024$ both bounds are less than $5.8\times10^{-6}$. For the odd source $v$ we form $d+b/2$. Even allowing for a factor of $1.5$ and the integer halving error $n/D$, the common error bound in the code,
 
 $$ \varepsilon_0=10^{-5} $$
 
-に収まる。
+is sufficient.
 
-### 奇の源を厳密に消す場合
+### Canceling odd sources exactly
 
-小勾配側では $s=b,d$ に対して (6) の厳密な $Z$ が反転で奇である。(4) によって $[C,U_s]=-Z$ を満たす反対称行列を取ると
+For small gradients, when $s=b,d$ the exact $Z$ in (6) is odd under reflection. By (4) choose a skew-symmetric solution of $[C,U_s]=-Z$ satisfying
 
 $$ \|U_s\|\le\left(\operatorname{tiny}(z)+20n/D\right)(n+1)^3/4=:\xi_s . $$
 
-$A_s=W/D+U_s$ によって (2) が正確に成立する。その結果 $R_{s,0}=0$ となり、 $R_s=aV_s$ と書ける。 $V_s$ の近似値は $((i-j)W_{ij}-Q_{ij})/D$、ノルム誤差は $(n-1)\xi_s+\varepsilon_0=:\varepsilon_s$ 以下となる。これは $\|[x,U_s]\|\le(n-1)\|U_s\|$ による。 $v$ の近似値は $d$ のものと $b$ のものの半分の和であり、誤差には $\varepsilon_v=\varepsilon_d+\varepsilon_b/2+\varepsilon_0$ を使う。最後の項は半分にするときの整数除算も覆う。したがって $a$ がどれだけ小さくても、定数項の近似誤差を $a$ で割る必要がない。
+Then $A_s=W/D+U_s$ satisfies (2) exactly. Consequently $R_{s,0}=0$ and we can write $R_s=aV_s$. Approximate $V_s$ by $((i-j)W_{ij}-Q_{ij})/D$. The norm error is at most $(n-1)\xi_s+\varepsilon_0=:\varepsilon_s$ because $\|[x,U_s]\|\le(n-1)\|U_s\|$. The approximation for $v$ is that for $d$ plus half of that for $b$. We take the error bound $\varepsilon_v=\varepsilon_d+\varepsilon_b/2+\varepsilon_0$. The last term covers integer division by two. Thus however small $a$ becomes, there is no need to divide the approximation error of the constant term by $a$.
 
-## 5　勾配区間全体の検査
+## 5  Checking an entire gradient interval
 
 ### $0<an\le32$
 
-偶の源 $s$ と奇の源 $t$ に対して、 $k>0,\ \tau=\pm1$ とすると
+For an even source $s$ and odd source $t$, take $k>0,\ \tau=\pm1$. Then
 
 $$
  \tau\langle\Pi R_s,\Pi V_t\rangle
  \ge-\frac{\|nR_s-\tau kV_t\|^2}{4nk} .
 $$
 
-偏極公式で非負の平方を一つ捨て、残る平方に直交射影の縮小性を適用した。 $R_{s,0}$ と $V_t$ は偶で $R_{s,1}$ は奇だから
+We dropped one nonnegative square in the polarization identity and used contraction of the orthogonal projection on the remaining square. Since $R_{s,0}$ and $V_t$ are even and $R_{s,1}$ is odd,
 
 $$
  \|nR_s-\tau kV_t\|^2
  =\|nR_{s,0}-\tau kV_t\|^2+(an)^2\|R_{s,1}\|^2.
 $$
 
-右辺の最大値は $an=32$ で取る。ここで使う直交性は厳密な行列についてのものであり、整数に丸めた行列に対しては不要である。
+The maximum on the right occurs at $an=32$. Orthogonality here applies to the exact matrices. The rounded integer matrices need not be orthogonal.
 
-$R_{s,0},R_{s,1},V_t$ に対応する整数行列を $u,y,w$ と書き、
+For $R_{s,0},R_{s,1},V_t$ denote the corresponding integer matrices by $u,y,w$ and put
 
 $$
  P(s,t,k,\tau)=
@@ -221,7 +223,7 @@ $$
               +(n+32)\varepsilon_0+k\varepsilon_t\right)^2}{4nk}
 $$
 
-と置く。整数行列の各加算項は成分の絶対値が $100D$ 未満であることを先に検査する。合計の絶対値は $300D<2^{63}$ 未満に収まる。§4 の誤差を使った三角不等式と (1) により
+We first check that each summand in the integer matrix has absolute entries below $100D$. The sum then has absolute entries below $300D<2^{63}$. By the triangle inequality with the errors in §4 and by (1),
 
 $$
  \boxed{\displaystyle
@@ -229,15 +231,15 @@ $$
  \ge m-P(f,v,8,+1)-\frac12P(e,d,90,-1)} .
 $$
 
-特に第二項の組 $(e,d)$ の平方では $+90w$ になる。プログラムの $-d$ という引数はこの符号に対応する。各地点数について返り値が $1/100$ を超えることを有理数で検査する。
+In particular, for the pair $(e,d)$ in the second term the square contains $+90w$. The argument $-d$ in the program corresponds to this sign. For each size we check in rational arithmetic that the return value exceeds $1/100$.
 
-### $[0.1,4]$ とその先で使う係数
+### Coefficients for $[0.1,4]$ and beyond
 
-第 3 引数が真の場合、 $m$ とともに $s=f,v,e,d$ の順で二つずつの有理数 $(X_s,Y_s)$ を返す。これらは §4 で対角だけを補正した場合の
+When the third argument is true, the function returns $m$ and, in the order $s=f,v,e,d$, pairs of rational numbers $(X_s,Y_s)$. With the diagonal-only correction in §4 they guarantee
 
 $$ \|R_{s,0}\|\le X_s,\qquad \|R_{s,1}\|\le Y_s $$
 
-を保証する。§3 のノルム上界にそれぞれ $\varepsilon_0$ を足した値である。偶の源 $s$、奇の源 $t$ に対して
+They are the norm bounds of §3 plus $\varepsilon_0$ each. For an even source $s$ and odd source $t$, define
 
 $$
  P_{st}(a)=\frac12\left(
@@ -245,26 +247,26 @@ $$
  +X_sY_t+Y_sX_t\right)
 $$
 
-とすれば、偏極公式で重みを最適化して
+Optimizing the weight in the polarization identity gives
 
 $$
  \frac{|\langle\Pi R_s,\Pi R_t\rangle|}{a}\le P_{st}(a).
 $$
 
-実際 $\|R_s\|^2\le X_s^2+a^2Y_s^2$ であり、 $\Pi$ を取り去った後の交差項は偶奇性から $|\langle R_s,R_t\rangle|\le a(X_sY_t+Y_sX_t)$ である。上の平方根を $a$ で割った量は
+Indeed, $\|R_s\|^2\le X_s^2+a^2Y_s^2$ and, after removing $\Pi$, parity bounds the cross term by $|\langle R_s,R_t\rangle|\le a(X_sY_t+Y_sX_t)$. The square root above divided by $a$ equals
 
 $$ \sqrt{(X_sX_t/a)^2+(X_sY_t)^2+(Y_sX_t)^2+(aY_sY_t)^2} $$
 
-と同じである。これは非負の凸関数を成分とするベクトルのユークリッドノルムなので $a>0$ で凸である。従って $P_{fv}+P_{ed}/2$ は閉区間の両端の大きい方以下になる。平方根は端点で上向きに丸める。大勾配における射影の補正と各区間の具体的な下界は [本報告](report.md) を参照されたい。
+This is the Euclidean norm of a vector of nonnegative convex functions, hence convex for $a>0$. Thus $P_{fv}+P_{ed}/2$ is bounded by the larger of its two endpoint values on a closed interval. Round the square roots upward at the endpoints. See the [main report](report.md) for the large-gradient projection correction and explicit lower bounds on each interval.
 
-## 6　小勾配の検査の再現
+## 6  Reproducing the small-gradient check
 
-このフォルダーで次を実行する。Python と NumPy を使う。
+Run the following command in this directory with Python and NumPy.
 
 ~~~text
 python -X utf8 -B sizes.py 13 540 32
 ~~~
 
-出力は内部地点数、 $an$ の上端、下界を $10^5$ 倍して小数部分を切り捨てた整数である。第三列は表示用で、合否は丸める前の有理数で判定する。[小勾配の実行記録](sizes32.txt) は 528 件すべてを含み、第三列の最小値は $n=540$ の 19943 である。従ってこの記録では $0<an\le32$ の全域で $\Delta F/a\ge0.19943$ まで保証できる。
+The output gives the number of internal sites, the upper endpoint for $an$ and the lower bound multiplied by $10^5$ and rounded down to an integer. The third column is for display only. The decision uses the unrounded rational number. The [small-gradient record](sizes32.txt) contains all 528 cases. The minimum in the third column occurs at $n=540$ and equals 19943. The record thus guarantees, throughout $0<an\le32$, the bound $\Delta F/a\ge0.19943$.
 
-第 3 引数が真の場合の係数は [verify.py](verify.py) から呼び出す。[実行記録](verify.txt) では、 $13\le n\le211$ で $a=0.1,4$ における $m-P_{fv}-P_{ed}/2$ の下界がそれぞれ $0.32021,1.52230$。凸性から $[0.1,4]$ 全体の下界として $0.32021$ が使える。
+[verify.py](verify.py) calls the function with the third argument true to obtain the coefficients. The [record](verify.txt) shows that for $13\le n\le211$, at $a=0.1,4$ the lower bounds on $m-P_{fv}-P_{ed}/2$ are respectively $0.32021,1.52230$. By convexity the entire interval $[0.1,4]$ admits the lower bound $0.32021$.

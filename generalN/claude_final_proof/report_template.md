@@ -1,7 +1,7 @@
 ---
-title: "逆転消滅境界の不存在：残った領域 N ≥ 34、1/[20(N−1)³] < d/J < 0.3 への挑戦"
-subtitle: "F 判定の厳密な主要項・流れによる残差上界・計算機援用証明　｜　2026年12月27日　｜　担当：Claude"
-lang: ja
+title: "No finite cutoff for reversals? Investigating the remaining region N ≥ 34, 1/[20(N−1)³] < d/J < 0.3"
+subtitle: "Exact leading term in the F criterion, flow bounds on the residual and a computer-assisted proof · 27 December 2026 · Claude"
+lang: en
 header-includes: |
   <style>
   :root{color-scheme:light}
@@ -23,99 +23,101 @@ header-includes: |
   </style>
 ---
 
-## 0　結論の要約
+**English** · [日本語](../../ja/generalN/claude_final_proof/report.md) · [Project overview](../../README.md) · [HTML](report.html)
 
-**完全証明には届かなかった。** 残った領域 $N\ge34$、 $1/[20(N-1)^3]<d/J<0.3$ のうち、**地点数に上限を付けた範囲 $34\le N\le N_*$、 $N_*=NSTAR_VALUE$ を計算機援用で完全に証明した**。 $N>N_*$ は未証明のまま残る。反例は見つからなかった。
+## 0 Summary
 
-今回得たものを、証明の種類ごとに分けて書く。
+**The full proof remains open.** In the remaining region $N\ge34$ and $1/[20(N-1)^3]<d/J<0.3$, **a computer-assisted proof covers the entire range of chain lengths $34\le N\le N_*$ with $N_*=NSTAR_VALUE$**. The case $N>N_*$ remains unproved. I found no counterexample.
 
-**解析的に証明したこと**
+The results below are grouped by type of evidence.
 
-1. **出口ゼノン極限の変分形式（定理1・命題2）**　Codex の $F$ 判定は「内部ノイズ $g\to0$」の場合だが、**任意の固定した $g>0$ でも**同じ形の判定式 $\Delta F_g>0$ が成り立つ。その係数は半正定値の作用素 $\mathcal N_g=\operatorname{off}+g^{-2}\operatorname{ad}_K^2$ の二次形式で書け、下界（ディリクレ原理）と上界（トムソン原理）の両方が使える。
-2. **$K$ 方向の厳密な主要項（定理3）**　 $F(-a)-F(a)=m_1(n)\,a+\rho$ と分解でき、主要項は全ての $a$ で**厳密に $a$ に比例**する：
+**Analytical proofs**
+
+1. **Variational form of the exit Zeno limit (Theorem 1 and Proposition 2).** Codex's $F$ criterion applies when internal noise satisfies $g\to0$. **For any fixed $g>0$**, a criterion of the same form holds, namely $\Delta F_g>0$. Its coefficient has a quadratic-form representation using the positive semidefinite operator $\mathcal N_g=\operatorname{off}+g^{-2}\operatorname{ad}_K^2$. This yields both lower bounds (Dirichlet principle) and upper bounds (Thomson principle).
+2. **Exact leading term in the $K$ direction (Theorem 3).** We obtain the decomposition $F(-a)-F(a)=m_1(n)\,a+\rho$. For every $a$ the leading term is **exactly proportional to $a$**, with
    $$m_1(n)=\frac{u\,(4z+n-1)}{\|C\|_F^2},\qquad \lim_{n\to\infty}m_1(n)=\frac{6\zeta(3)}{\zeta(2)^2}=2.6655\ldots$$
-   $B$ 判定で問題になる小さな分母（暗状態、準位の縮退）は一切現れない。
-3. **残差の上界（定理4）**　残差 $\rho$ は、対角成分を保つ反対称行列（流れ）を一組与えるごとに、フロベニウスノルムだけで上から押さえられる。流れは $a$ に依存させなくてよいので、**一組の流れが $a$ の区間全体を覆う**。
+   This avoids all the small denominators associated with dark states and level degeneracies in the $B$ criterion.
+3. **Residual bound (Theorem 4).** Each set of antisymmetric matrices (flows) satisfying the diagonal constraint gives an upper bound on the residual $\rho$ using only Frobenius norms. The flows can be independent of $a$, so **one set covers an entire interval of $a$**.
 
-**計算機援用で証明したこと（整数・有理数演算）**
+**Computer-assisted proof using integer and rational arithmetic**
 
-4. **定理5**　 $13\le n=N-1\le152$ の全ての $n$ と、 $1/(20n^3)\le a\le2$ の全ての $a$ で $F(-a)>F(a)$。 $n\ge153$ では $a$ の上端を $0.3$ に絞って同じ証明を続けた（到達範囲は §5）。
-   既存の結果（強ノイズ側、 $a\ge2$、 $a\le1/(20n^3)$）と合わせると、**$14\le N\le N_*$ の全ての $J,d,\kappa>0$ で逆転の有限な消滅境界は存在しない**（定理6）。
+4. **Theorem 5.** In the range $13\le n=N-1\le152$, for every $n$ and throughout the interval $1/(20n^3)\le a\le2$, every $a$ satisfies $F(-a)>F(a)$. For $n\ge153$ I continued the same proof with the upper endpoint of $a$ reduced to $0.3$ (coverage in §5).
+   Combining this with the earlier strong-dephasing result and the cases $a\ge2$ and $a\le1/(20n^3)$ gives the following conclusion. **For $14\le N\le N_*$ and all $J,d,\kappa>0$ there is no finite cutoff for reversals** (Theorem 6).
 
-**数値で確認しただけのこと**
+**Numerical evidence only**
 
-5. $n\le2048$ の未証明領域の格子上で $[F(-a)-F(a)]/a$ は $2.13$ から $2.62$ の間にあり、符号が変わる気配はない（§7）。 $B(-a)>B(a)$ も全格子点で成り立つ。
-6. 既存証明（ChatGPT の強ノイズ側と $B$ 経路、Codex の小勾配領域と $F$ 極限）の中間不等式を独立に数値で検算し、**誤りは見つからなかった**（§1）。
+5. On the grid in the open region for $n\le2048$, the ratio $[F(-a)-F(a)]/a$ lies between $2.13$ and $2.62$, with no indication of a sign change (§7). The inequality $B(-a)>B(a)$ also holds at every grid point.
+6. I independently tested the intermediate inequalities in earlier proofs (ChatGPT's strong-dephasing argument and $B$ approach, Codex's small-gradient result and $F$ limit) numerically and **found no errors** (§1).
 
-**残った障害**（§8）　 $N>N_*$ では、定理4 に入れる流れを全ての $n$ について一様に構成する必要がある。切り詰めたテプリッツ行列 $C_n$ との交換子方程式を解くことに当たり、閉じた形の解を見つけられなかった。必要な補題は §8 に明示した。
+**Remaining obstacle (§8).** For $N>N_*$, Theorem 4 requires a uniform construction of flows for all $n$. This amounts to solving a commutator equation with the truncated Toeplitz matrix $C_n$. I could not find a closed-form solution. Section 8 states the missing lemma explicitly.
 
-以下、主張ごとに **［証明］［厳密計算］［数値］** の区別を付ける。
+I label the claims below as **[Proof]**, **[Exact computation]** or **[Numerical]**.
 
 ---
 
-## 1　設定と既存結果の査読
+## 1 Setup and review of earlier results
 
-### 1.1　記号
+### 1.1 Notation
 
-$\beta=1$、 $J$ を単位とし $a=d/J$、 $g=\Gamma/J$、 $k=\kappa/J$、出口のノイズ比を $r$ とする。Codex の記法に合わせ、出口を $0$、内部を $1,\dots,n$（ $n=N-1$）、入口を $n$ と数える。
+Take $\beta=1$ and use $J$ as the unit. Write $a=d/J$, $g=\Gamma/J$ and $k=\kappa/J$. Let the exit noise ratio be $r$. Following Codex's notation, label the exit $0$, the internal sites $1,\dots,n$ ($n=N-1$) and the entrance $n$.
 
 $$C_{ij}=\frac1{|i-j|}\ (i\ne j),\quad C_{ii}=0,\qquad X=\operatorname{diag}(1,\dots,n),\qquad K(h)=C+hX,\qquad t_i=\frac1i,\qquad R=t^{\mathsf T}t .$$
 
-$h=+a$ が下り、 $h=-a$ が上り。反転を $J_0$（ $i\mapsto n+1-i$）とし、
+Here $h=+a$ denotes downhill transport and $h=-a$ uphill transport. Write $J_0$ for reflection ($i\mapsto n+1-i$) and put
 
 $$\hat T=\frac{tt^{\mathsf T}}R,\qquad \hat T'=J_0\hat TJ_0,\qquad E_i=e_ie_i^{\mathsf T}$$
 
-と置く。 $\langle A,B\rangle=\operatorname{tr}(A^{\mathsf T}B)$、 $\operatorname{off}$ は対角成分を 0 にする写像、 $\operatorname{ad}_KZ=[K,Z]$。
+We use $\langle A,B\rangle=\operatorname{tr}(A^{\mathsf T}B)$, write $\operatorname{off}$ for the map that zeros the diagonal, and set $\operatorname{ad}_KZ=[K,Z]$.
 
-### 1.2　出発点にする既存の結果
+### 1.2 Earlier results used here
 
-| 記号 | 内容 | 出典 | 今回の検算 |
+| Label | Result | Source | Checks in this report |
 |---|---|---|---|
-| (S) | $N\ge14$ で $c_N(\infty)<0$。十分大きい全ての有限な $r$ で、強ノイズ側に上り優勢の点がある。 | ChatGPT `beta1_threshold_proof.html` §2 | 式(2) を別導出の三角形和と照合（ $N=14,20,40,80$）。 $n=800,1200,2000,4000$ で中間不等式(3) と §2.3 の評価を全て数値で確認。 |
-| (B) | 暗状態がなければ $B(-a)>B(a)$ で十分。 | 同 §3 | 経路 $g=(s-k)/r$ の極限式を元のリンドブラッド方程式で確認。 |
-| (L) | $a\ge2$、 $N\ge14$ で成立。 | 同 §5 | 未検算（今回の範囲外）。 $a\le2$ は定理5 が $N\le153$ で独立に覆う。 |
-| (F) | $g\downarrow0$、 $rg^2\to\infty$ で $\frac gn(\phi_+^{-1}-\phi_-^{-1})\to F(-a)-F(a)$。 | Codex `F_criterion.md` | 元のリンドブラッド方程式で確認。定理1 がこれを含む。 |
-| (W) | $n\ge30$、 $0<an^3\le1/20$ で $B(-a)>B(a)$。 | Codex `small_gradient.md` | 式(10) と負の寄与の上界を $n=30\sim512$ で数値確認。 |
+| (S) | For $N\ge14$ we have $c_N(\infty)<0$. For every sufficiently large finite $r$, uphill transport wins at some point in the strong-dephasing regime. | ChatGPT `beta1_threshold_proof.html` §2 | Compared (2) with an independently derived triangle sum ($N=14,20,40,80$). For $n=800,1200,2000,4000$, tested all intermediate inequalities (3) and all estimates in §2.3 numerically. |
+| (B) | In the absence of dark states, $B(-a)>B(a)$ suffices. | Same report, §3 | Checked the limiting formula along $g=(s-k)/r$ against the original Lindblad equation. |
+| (L) | The result holds for $a\ge2$ and $N\ge14$. | Same report, §5 | Outside the scope of these checks. The case $a\le2$ has independent coverage in Theorem 5 up to $N\le153$ within its stated gradient range. |
+| (F) | As $g\downarrow0$ with $rg^2\to\infty$, we have $\frac gn(\phi_+^{-1}-\phi_-^{-1})\to F(-a)-F(a)$. | Codex `F_criterion.md` | Checked against the original Lindblad equation. Theorem 1 includes this result. |
+| (W) | For $n\ge30$ and $0<an^3\le1/20$ we have $B(-a)>B(a)$. | Codex `small_gradient.md` | Numerically checked (10) and the upper bound on the negative contribution for $n=30\sim512$. |
 
-**検算の結果 ［数値］**（`audit_strong.py`、`audit_weak.py`、`check_lindblad.py`、出力は `results/`）
+**Results of the checks [Numerical]** (`audit_strong.py`, `audit_weak.py` and `check_lindblad.py`, output in `results/`)
 
-- (S)： $n\ge800$ の証明で使う四つの比較は、実際には $S/P\in[0.152,0.230]$（主張 $[0.124,0.25]$）、 $U'/P\in[0.120,0.152]$（主張 $[0,0.305]$）、 $T'/A'\ge0.521$（主張 $0.48$）、 $T'/Q\ge0.1197$（主張 $0.113$）。最終的な量は $(I_n+E_n)/n\approx-0.18\sim-0.20$ で、証明が保証する $-0.0008$ より二桁余裕がある。
-- (W)：最低固有値のモードの寄与は $1.16\sim1.22\,n^3$（主張 $\ge0.331n^3$）、逆向きの寄与は $0.0002\sim0.004\,n^3$（主張 $\le0.290n^3$）。逆向きの寄与は実際には $n^2$ のオーダーで、主張の上界は安全側に大きく取られている。
-- (F)： $N=8,10$ で $g=0.01$、 $r=g^{-4}$ のとき左辺は極限値と5桁一致。
+- (S). For $n\ge800$ the four comparisons in the proof gave $S/P\in[0.152,0.230]$ (claimed $[0.124,0.25]$), $U'/P\in[0.120,0.152]$ (claimed $[0,0.305]$), $T'/A'\ge0.521$ (claimed $0.48$) and $T'/Q\ge0.1197$ (claimed $0.113$). The final quantity was $(I_n+E_n)/n\approx-0.18\sim-0.20$, two orders of magnitude beyond the guarantee of $-0.0008$.
+- (W). The lowest eigenmode contributed $1.16\sim1.22\,n^3$ (claimed $\ge0.331n^3$), with the opposing contribution $0.0002\sim0.004\,n^3$ (claimed $\le0.290n^3$). The latter appears to be of order $n^2$, so the claimed upper bound is conservative.
+- (F). At $N=8,10$ with $g=0.01$ and $r=g^{-4}$, the left side agreed with the limit to five digits.
 
-査読として読んだ範囲では、極限操作の順序、不等式の向き、量化子の取り方に誤りは見つからなかった。**ただし (S) の $n\ge800$ の比較原理と (W) の摂動評価を一行ずつ再導出したわけではない**。今回の定理6 はこの二つを前提にしている。
+Within the scope reviewed I found no error in the order of limits, directions of inequalities or use of quantifiers. **I did not rederive the comparison principle for $n\ge800$ in (S) or the perturbation estimates in (W) line by line.** Theorem 6 relies on both.
 
 ---
 
-## 2　出口ゼノン極限：任意の内部ノイズでの判定式
+## 2 Exit Zeno limit and a criterion for arbitrary internal noise
 
-### 2.1　定理1 ［証明：Codex の厳密式 (3)(4) に基づく。極限は数値でも確認］
+### 2.1 Theorem 1 [Proof based on Codex's exact equations (3) and (4), with a numerical check of the limit]
 
-$h=\pm a$ とし、 $g>0$ を固定する。実対称行列の空間で
+Let $h=\pm a$ and fix $g>0$. On the space of real symmetric matrices set
 
 $$\mathcal N_{g,h}=\operatorname{off}+g^{-2}\operatorname{ad}_{K(h)}^2,\qquad
 G_{g,h}(S_1,S_2)=\bigl\langle S_1,\ \mathcal N_{g,h}^{+}S_2\bigr\rangle,\qquad
 F_g(h)=G_{g,h}\bigl(\hat T,\ \hat T-E_n\bigr)$$
 
-と置く（ $^+$ はスカラー行列に直交する空間での逆）。このとき、 $g$ を固定して $r\to\infty$ とすると
+where $^+$ denotes the inverse on the orthogonal complement of the scalar matrices. Then, with $g$ fixed as $r\to\infty$,
 
 $$\boxed{\ \lim_{r\to\infty}\frac gn\Bigl(\frac1{\phi_+}-\frac1{\phi_-}\Bigr)=F_g(-a)-F_g(a)=:\Delta F_g\ }$$
 
-したがって **ある $g>0$ で $\Delta F_g>0$ なら、その $g$ で十分大きい全ての有限な $r$ に対し下りが優勢**である。 $g\downarrow0$ の極限 $\Delta F_0$ が Codex の $F(-a)-F(a)$ に等しい。
+Thus **if some $g>0$ satisfies $\Delta F_g>0$, downhill transport wins at that $g$ for every sufficiently large finite $r$**. As $g\downarrow0$ the limit $\Delta F_0$ equals Codex's $F(-a)-F(a)$.
 
-**証明**　Codex `F_criterion.md` §3 の式 (3)、(4) は有限の $g,r$ で厳密である。 $\alpha=2/(k+(1+r)g)$ とすると、 $g$ 固定で $r\to\infty$ のとき $\alpha\to0$、 $M=(I+i\alpha K)^{-1}\to I$ となり、(3)(4) は
+**Proof.** Equations (3) and (4) in §3 of Codex's `F_criterion.md` are exact at finite $g,r$. Put $\alpha=2/(k+(1+r)g)$. Holding $g$ fixed as $r\to\infty$ gives $\alpha\to0$ and $M=(I+i\alpha K)^{-1}\to I$, so (3) and (4) converge to
 
 $$\frac ig[K,W]+\operatorname{off}W=E_n-\hat T,\qquad t^{\mathsf T}Wt=0 \tag{2.1}$$
 
-に収束する。(2.1) の斉次解は、 $W$ との内積の実部から $\operatorname{off}W=0$、すると $[K,W]=0$ と $K$ の非対角成分が全て非零であることから $W=cI$、第二式から $c=0$。有限次元の線形系が正則な系に収束するので、解も収束し、 $1/\phi=N/k+n/(2\alpha R)+g^{-1}(\operatorname{tr}W+o(1))$。上り・下りで最初の二項は共通である。
+For a solution of the homogeneous system (2.1), the real part of the inner product with $W$ gives $\operatorname{off}W=0$. Then $[K,W]=0$, together with the fact that every off-diagonal entry of $K$ is nonzero, gives $W=cI$. The second equation implies $c=0$. The finite-dimensional linear system converges to a nonsingular one, so the solutions converge as well, with $1/\phi=N/k+n/(2\alpha R)+g^{-1}(\operatorname{tr}W+o(1))$. The first two terms are the same uphill and downhill.
 
-$K$ が実対称、右辺が実対称なので $W=W_r+iW_i$（ $W_r$ 実対称、 $W_i$ 実反対称）と分けると、(2.1) の虚部から $W_i=-g^{-1}[K,W_r]$、実部に代入して
+Since $K$ and the right side are real symmetric, write $W=W_r+iW_i$ with $W_r$ real symmetric and $W_i$ real antisymmetric. The imaginary part of (2.1) gives $W_i=-g^{-1}[K,W_r]$. Substitution into the real part yields
 
 $$\bigl(\operatorname{off}+g^{-2}\operatorname{ad}_K^2\bigr)W_r=E_n-\hat T .$$
 
-$\operatorname{tr}W=\operatorname{tr}W_r$ と規格化 $t^{\mathsf T}W_rt=0$ から $\operatorname{tr}W/n=\langle I/n-\hat T,\ \mathcal N^+(E_n-\hat T)\rangle=G(\hat T,\hat T-E_n)$。∎
+Using $\operatorname{tr}W=\operatorname{tr}W_r$ and the normalization $t^{\mathsf T}W_rt=0$ gives $\operatorname{tr}W/n=\langle I/n-\hat T,\ \mathcal N^+(E_n-\hat T)\rangle=G(\hat T,\hat T-E_n)$. ∎
 
-**数値確認 ［数値］**（`check_lindblad.py`）　簡約方程式 (R)（前報告の定理1）で $x=10^5$ とした値と $\Delta F_g$：
+**Numerical check [Numerical]** (`check_lindblad.py`). The table compares the reduced equation (R) (Theorem 1 of the previous report) at $x=10^5$ with $\Delta F_g$.
 
 | $N$ | $a$ | $g$ | $\frac gn(T_+-T_-)$ at $x=10^5$ | $\Delta F_g$ |
 |---:|---:|---:|---:|---:|
@@ -124,25 +126,25 @@ $\operatorname{tr}W=\operatorname{tr}W_r$ と規格化 $t^{\mathsf T}W_rt=0$ か
 | 14 | 0.5 | 2 | 0.84641325 | 0.84646794 |
 | 16 | 0.05 | 1 | 0.09004943 | 0.09005639 |
 
-### 2.2　命題2：二つの変分原理 ［証明］
+### 2.2 Proposition 2. Two variational principles [Proof]
 
-$\operatorname{ad}_K$ はフロベニウス内積について自己共役なので、 $\mathcal N_g$ は実対称行列の空間で**半正定値**、核はスカラー行列だけである。トレース 0 の実対称行列 $S$ に対し
+Since $\operatorname{ad}_K$ is self-adjoint for the Frobenius inner product, $\mathcal N_g$ is **positive semidefinite** on the real symmetric matrices. Its kernel consists exactly of the scalar matrices. For any traceless real symmetric matrix $S$,
 
-$$G_g(S,S)=\sup_{W}\Bigl[2\langle W,S\rangle-\|\operatorname{off}W\|_F^2-g^{-2}\|[K,W]\|_F^2\Bigr] \quad\text{（ディリクレ原理）},$$
+$$G_g(S,S)=\sup_{W}\Bigl[2\langle W,S\rangle-\|\operatorname{off}W\|_F^2-g^{-2}\|[K,W]\|_F^2\Bigr] \quad\text{(Dirichlet principle)},$$
 
-$$G_g(S,S)=\inf\Bigl\{\|M\|_F^2+g^2\|A\|_F^2\ :\ M+[K,A]=S,\ \operatorname{diag}M=0,\ A^{\mathsf T}=-A\Bigr\}\quad\text{（トムソン原理）}.$$
+$$G_g(S,S)=\inf\Bigl\{\|M\|_F^2+g^2\|A\|_F^2\ :\ M+[K,A]=S,\ \operatorname{diag}M=0,\ A^{\mathsf T}=-A\Bigr\}\quad\text{(Thomson principle)}.$$
 
-後者は $\langle W,S\rangle=\langle\operatorname{off}W,M\rangle-\langle[K,W],A\rangle$ にコーシー・シュワルツを使えば従う。
+The second formula follows by applying Cauchy–Schwarz to $\langle W,S\rangle=\langle\operatorname{off}W,M\rangle-\langle[K,W],A\rangle$.
 
-$g\to0$ では前者の試験関数が $K$ と可換な行列（ $K$ の多項式）に限られ、後者の $A$ には費用が掛からなくなる。 $K$ の固有値は単純（Codex §2）なので、 $K$ の可換子環 $\mathcal C(K)$ への直交射影を $\mathcal P$ として
+As $g\to0$, the first principle restricts trial functions to matrices commuting with $K$ (polynomials in $K$). In the second principle, $A$ incurs no cost in the limit. The spectrum of $K$ is simple (Codex §2). For $K$ let the commutant be $\mathcal C(K)$ and the orthogonal projection onto it be $\mathcal P$. Then
 
 $$G_0(S_1,S_2)=\bigl\langle\mathcal PS_1,\ (\mathcal P\operatorname{off}\mathcal P)^{+}\mathcal PS_2\bigr\rangle,\qquad \langle Y,\mathcal P\operatorname{off}\mathcal PY\rangle=\|\operatorname{off}Y\|_F^2\quad(Y\in\mathcal C(K)).$$
 
-固有基底では $\mathcal P\operatorname{off}\mathcal P$ が Codex の $L=I-P^{\mathsf T}P$ に、 $\mathcal P\hat T$、 $\mathcal PE_n$ が $f$、 $b$ に対応する。以下 $G=G_0$ と書く。
+In the eigenbasis, $\mathcal P\operatorname{off}\mathcal P$ corresponds to Codex's $L=I-P^{\mathsf T}P$, while $\mathcal P\hat T$ and $\mathcal PE_n$ correspond to $f$ and $b$. Below we use $G=G_0$.
 
-### 2.3　 $g$ を動かしたときの符号 ［数値］
+### 2.3 Sign as $g$ varies [Numerical]
 
-$\Delta F_g/a$（`zeno.py`）。弱い側は一定で、 $g$ を上げると上り優勢に変わる。符号が変わる $g$ は $n$ とともに下がる。
+The table reports $\Delta F_g/a$ (`zeno.py`). The values are nearly constant for weak noise. Increasing $g$ eventually favors uphill transport. The value of $g$ at the sign change decreases as $n$ increases.
 
 | $n$ | $a$ | $g=10^{-6}$ | $0.1$ | $0.3$ | $1$ | $2$ | $3$ | $10$ |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -152,142 +154,142 @@ $\Delta F_g/a$（`zeno.py`）。弱い側は一定で、 $g$ を上げると上�
 | 64 | 0.1 | +2.31 | +2.26 | +1.92 | −0.15 | −4.80 | −10.1 | −34.1 |
 | 64 | $10^{-4}$ | +2.45 | +2.30 | +1.78 | −0.89 | −6.67 | −12.8 | −37.3 |
 
-大きな $n$ まで使える判定式は $g\to0$ の極限だと分かる。以下はこの極限を扱う。
+For large $n$ this suggests using the criterion in the limit $g\to0$. The rest of the report deals with that limit.
 
 ---
 
-## 3　 $K$ 方向の厳密な主要項
+## 3 Exact leading term in the $K$ direction
 
-### 3.1　偶奇分解 ［証明］
+### 3.1 Even–odd decomposition [Proof]
 
-$K(-a)=J_0K(a)J_0-a(n+1)I$ なので、上りの量は $K=K(a)$ の固有基底のまま、 $t$ と入口を反転したもので書ける： $F(-a)=G(\hat T',\hat T'-E_1)$、 $F(a)=G(\hat T,\hat T-E_n)$（ $G$ は $K(a)$ に対するもの）。反転について偶・奇の組合せ
+Because $K(-a)=J_0K(a)J_0-a(n+1)I$, we can express the uphill quantity in the eigenbasis of $K=K(a)$ by reflecting $t$ and the entrance. We obtain $F(-a)=G(\hat T',\hat T'-E_1)$ and $F(a)=G(\hat T,\hat T-E_n)$, where $G$ refers to $K(a)$. Use the combinations even and odd under reflection,
 
 $$s_f=\hat T'+\hat T,\qquad s_e=E_1+E_n,\qquad s_d=\hat T'-\hat T,\qquad s_v=s_d+\tfrac12(E_n-E_1)$$
 
-を使うと、双線形性だけから
+to obtain, by bilinearity alone,
 
 $$\boxed{\ \Delta F:=F(-a)-F(a)=G(s_f,s_v)-\tfrac12\,G(s_e,s_d)\ } \tag{3.1}$$
 
-どちらの項も「偶の源」と「奇の源」の組である。 $a=0$ では $\mathcal P$ が反転と可換になり、両方とも 0 になる。
+Each term pairs an even and an odd source. At $a=0$ the projection $\mathcal P$ commutes with reflection, so both vanish.
 
-### 3.2　定理3 ［証明］
+### 3.2 Theorem 3 [Proof]
 
-$Z=K-\frac{\operatorname{tr}K}nI\in\mathcal C(K)$ を取ると $\mathcal P\operatorname{off}\mathcal P\,Z=\mathcal PC$、 $\langle Z,\mathcal P\operatorname{off}\mathcal PZ\rangle=\|C\|_F^2$ である。源 $S$ に対し $\kappa_S=\langle Z,S\rangle$ と置くと
+Choose $Z=K-\frac{\operatorname{tr}K}nI\in\mathcal C(K)$. Then $\mathcal P\operatorname{off}\mathcal P\,Z=\mathcal PC$ and $\langle Z,\mathcal P\operatorname{off}\mathcal PZ\rangle=\|C\|_F^2$. For each source $S$ put $\kappa_S=\langle Z,S\rangle$. We have
 
 $$G(S,S')=\frac{\kappa_S\kappa_{S'}}{\|C\|_F^2}+G^{\perp}(S,S'), \tag{3.2}$$
 
-ここで $G^\perp$ は $Z$ に $\mathcal P\operatorname{off}\mathcal P$ 直交する方向だけの寄与で、**半正定値の対称双線形形式**である（シューア補行列）。 $\kappa$ は直接計算できる：
+Here $G^\perp$ gives the contribution from directions orthogonal to $Z$ with respect to $\mathcal P\operatorname{off}\mathcal P$. It is a **positive semidefinite symmetric bilinear form** by the Schur complement. Direct computation gives the following values of $\kappa$.
 
 $$u=\frac{t^{\mathsf T}Ct}{R},\qquad z=\frac{n+1}2-\frac{H_n}{R}\qquad\Bigl(H_n=\sum_{i\le n}\tfrac1i\Bigr),$$
 
 $$\kappa_f=2u,\qquad \kappa_e=0,\qquad \kappa_d=2az,\qquad \kappa_v=a\Bigl(2z+\frac{n-1}2\Bigr).$$
 
-（ $t^{\mathsf T}Xt=H_n$、 $t'^{\mathsf T}Xt'=(n+1)R-H_n$、 $K_{nn}-K_{11}=a(n-1)$、 $K_{11}+K_{nn}=2\operatorname{tr}K/n$ を使う。）(3.1) に代入して
+We used $t^{\mathsf T}Xt=H_n$, $t'^{\mathsf T}Xt'=(n+1)R-H_n$, $K_{nn}-K_{11}=a(n-1)$ and $K_{11}+K_{nn}=2\operatorname{tr}K/n$. Substitution into (3.1) gives
 
 $$\boxed{\ \Delta F=m_1(n)\,a+\rho,\qquad m_1(n)=\frac{u\,(4z+n-1)}{\|C\|_F^2},\qquad \rho=G^\perp(s_f,s_v)-\tfrac12G^\perp(s_e,s_d)\ } \tag{3.3}$$
 
-$m_1(n)>0$ は $n\ge2$ で自明（ $u>0$、 $4z+n-1=3n+1-4H_n/R>0$）。 $\|C\|_F^2=2nH^{(2)}_{n-1}-2H_{n-1}$、 $t^{\mathsf T}Ct\to4\zeta(3)$ から $m_1(n)\to6\zeta(3)/\zeta(2)^2=2.6655\ldots$。∎
+The inequality $m_1(n)>0$ is immediate for $n\ge2$ since $u>0$ and $4z+n-1=3n+1-4H_n/R>0$. From $\|C\|_F^2=2nH^{(2)}_{n-1}-2H_{n-1}$ and $t^{\mathsf T}Ct\to4\zeta(3)$ we obtain $m_1(n)\to6\zeta(3)/\zeta(2)^2=2.6655\ldots$. ∎
 
-主要項は Codex が `F_criterion.md` §5 で「正の寄与を一つ取り出す」として得た量と同じものである。そこでは「残りは混合項で、符号は決まらない」とされていた。(3.3) の要点は、**残り $\rho$ が半正定値形式 $G^\perp$ の偶奇の交差項だけで書ける**ことで、次節の上界が使える。
+The leading term equals the positive contribution identified in §5 of Codex's `F_criterion.md`. That analysis left mixed terms of undetermined sign. The key point of (3.3) is that **the remainder $\rho$ consists entirely of even–odd cross terms of the positive semidefinite form $G^\perp$**. This allows us to use the next section's bound.
 
-**なぜ $F$ 判定が扱いやすいか ［数値］**　 $B(\pm a)$ は固有ベクトルと $t$ の内積で割るため、未証明領域の中で $B(-a)$ が $10^6\sim10^{12}$ まで跳ね上がり、 $an^3\lesssim30$ では逆に相対差が $10^{-3}$ 以下になる。 $\Delta F/a$ は同じ領域で $2.1\sim2.6$ に収まり、主要項との差は最大でも 16% である（図）。
+**Why the $F$ criterion is easier to handle [Numerical].** Computing $B(\pm a)$ involves division by overlaps between eigenvectors and $t$. Within the open region, $B(-a)$ can jump to $10^6\sim10^{12}$, while for $an^3\lesssim30$ the relative difference can fall below $10^{-3}$. In the same region $\Delta F/a$ stays within $2.1\sim2.6$ and differs from the leading coefficient by at most 16% (figure).
 
-![$[F(-a)-F(a)]/a$（実線）、厳密な主要項 $m_1$（点線）、最適な流れによる下界（破線）。 $n=33,128,512$。浮動小数による図示。](fig_deltaF.svg)
+![$[F(-a)-F(a)]/a$ (solid), exact leading coefficient $m_1$ (dotted) and lower bound from optimal flows (dashed) for $n=33,128,512$. Floating-point illustration.](fig_deltaF.svg)
 
 ---
 
-## 4　流れによる残差の上界
+## 4 Bounding the residual with flows
 
-### 4.1　定理4 ［証明］
+### 4.1 Theorem 4 [Proof]
 
-実対称行列 $S$ と実反対称行列 $A$ が
+Suppose a real symmetric matrix $S$ and a real antisymmetric matrix $A$ satisfy
 
 $$\operatorname{diag}\bigl(S+[C,A]\bigr)=\mu\,\mathbf 1\quad(\mu=\operatorname{tr}S/n) \tag{4.1}$$
 
-を満たすとする（条件は $a$ を含まない。 $[X,A]$ の対角は常に 0 だからである）。このとき全ての実数 $\beta$ と全ての $a$ で
+This constraint is independent of $a$ because $[X,A]$ always has zero diagonal. Then for every real $\beta$ and every $a$,
 
 $$G^\perp(S,S)\ \le\ \bigl\|N\bigr\|_F^2,\qquad N=\operatorname{off}\bigl(S+[C,A]\bigr)+a\,[X,A]-\beta\,C . \tag{4.2}$$
 
-**証明**　 $Y\in\mathcal C(K)$ を $S$ のポテンシャル（ $\mathcal P\operatorname{off}Y=\mathcal PS-\mu I$、 $\operatorname{tr}Y=0$）、 $Y^\perp=Y-\alpha Z$ を $Z$ に直交する成分とする。 $G^\perp(S,S)=\|\operatorname{off}Y^\perp\|_F^2=\langle Y^\perp,S\rangle$ である。 $Y^\perp$ は $K$ と可換だから $\langle Y^\perp,[K,A]\rangle=\operatorname{tr}([Y^\perp,K]A)=0$。 $M=S+[K,A]-\mu I$ は (4.1) により対角が 0 なので
+**Proof.** Let $Y\in\mathcal C(K)$ be the potential of $S$ satisfying $\mathcal P\operatorname{off}Y=\mathcal PS-\mu I$ and $\operatorname{tr}Y=0$. Write $Y^\perp=Y-\alpha Z$ for the component orthogonal to $Z$. We have $G^\perp(S,S)=\|\operatorname{off}Y^\perp\|_F^2=\langle Y^\perp,S\rangle$. Since $Y^\perp$ commutes with $K$, we have $\langle Y^\perp,[K,A]\rangle=\operatorname{tr}([Y^\perp,K]A)=0$. By (4.1), $M=S+[K,A]-\mu I$ has zero diagonal, so
 
 $$G^\perp(S,S)=\langle Y^\perp,M\rangle=\langle\operatorname{off}Y^\perp,M\rangle=\langle\operatorname{off}Y^\perp,M-\beta C\rangle\le\|\operatorname{off}Y^\perp\|_F\,\|M-\beta C\|_F .$$
 
-三つ目の等号は $\langle\operatorname{off}Y^\perp,C\rangle=\langle Y^\perp,\mathcal P\operatorname{off}\mathcal PZ\rangle=0$ による。両辺を $\|\operatorname{off}Y^\perp\|_F$ で割ればよい。∎
+The third equality follows from $\langle\operatorname{off}Y^\perp,C\rangle=\langle Y^\perp,\mathcal P\operatorname{off}\mathcal PZ\rangle=0$. Divide both sides by $\|\operatorname{off}Y^\perp\|_F$. ∎
 
-(4.2) は源について線形なので、源の線形結合にもそのまま使える。四つの源 $s_f,s_v,s_e,s_d$ に流れ $A_f,A_v,A_e,A_d$ と数 $\beta_\bullet$ を選び、対応する行列を $N_f,N_v,N_e,N_d$ とする。半正定値形式の分極公式から、任意の $\epsilon,\epsilon'>0$ で
+The construction in (4.2) is linear in the source, so it applies directly to linear combinations of sources. For the four sources $s_f,s_v,s_e,s_d$ choose flows $A_f,A_v,A_e,A_d$ and scalars $\beta_\bullet$. Denote the corresponding matrices by $N_f,N_v,N_e,N_d$. The polarization identity for a positive semidefinite form gives, for any $\epsilon,\epsilon'>0$,
 
 $$G^\perp(s_f,s_v)\ge-\tfrac14G^\perp\bigl(\epsilon s_f-s_v/\epsilon\bigr),\qquad G^\perp(s_e,s_d)\le\tfrac14G^\perp\bigl(\epsilon's_e+s_d/\epsilon'\bigr),$$
 
-したがって (3.3) と合わせて
+Combining this with (3.3) yields
 
 $$\boxed{\ \Delta F\ \ge\ m_1a-\tfrac14\bigl\|\epsilon N_f-N_v/\epsilon\bigr\|_F^2-\tfrac18\bigl\|\epsilon'N_e+N_d/\epsilon'\bigr\|_F^2\ } \tag{4.3}$$
 
-### 4.2　区間全体を一度に覆う ［証明］
+### 4.2 Covering an entire interval at once [Proof]
 
-各 $N_\bullet$ は $a$ の一次式（ $\beta_\bullet$ も $a$ の一次式に取る）なので、 $\epsilon^2=\gamma a$、 $\epsilon'^2=\gamma'a$ と置くと、(4.3) の右辺に $8\gamma\gamma'a$ を掛けたものは**有理数係数の $a$ の4次多項式** $P(a)$ になる。区間 $[a_0,a_1]$ 上のバーンスタイン係数が全て正なら $P>0$、すなわち $\Delta F>0$ が区間全体で従う。さらに
+Each $N_\bullet$ is affine in $a$ (choose $\beta_\bullet$ affine in $a$ as well). Put $\epsilon^2=\gamma a$ and $\epsilon'^2=\gamma'a$. Multiplying the right side of (4.3) by $8\gamma\gamma'a$ gives **a quartic polynomial in $a$ with rational coefficients**, denoted by $P(a)$. If all Bernstein coefficients on $[a_0,a_1]$ are positive, then $P>0$ and hence $\Delta F>0$ throughout the interval. Moreover,
 
 $$\frac{\Delta F}{a}\ \ge\ \frac{\min_j b_j}{8\gamma\gamma'a_1^2}\qquad(a\in[a_0,a_1])$$
 
-が下界になる（ $b_j$ はバーンスタイン係数）。
+gives a lower bound, where $b_j$ are the Bernstein coefficients.
 
-### 4.3　流れの候補 ［数値は候補の生成だけに使う］
+### 4.3 Candidate flows [Numerics used only to generate candidates]
 
-最適な流れは $K(a^*)$ の固有分解から直接書ける：ポテンシャル $Y$ を求め、 $\operatorname{off}Y-S+\mu I=[K,A]$ を固有基底で解く。これを浮動小数で計算し、 $2^{-46}$ 刻みの有理数に丸める。丸めで崩れた (4.1) は、隣接成分 $A_{i,i+1}$ に補正 $\delta_i$ を足して**厳密に**回復する（ $-2(\delta_i-\delta_{i-1})$ が対角の残差に等しくなるよう順に決める）。以後の $[C,A]$、ノルム、内積、 $m_1$、バーンスタイン係数は全て Python の整数・`Fraction` で計算する。候補が悪ければ検査が通らないだけで、誤って通ることはない。
+The optimal flows follow directly from the eigendecomposition of $K(a^*)$. Find the potential $Y$ and solve $\operatorname{off}Y-S+\mu I=[K,A]$ in the eigenbasis. Compute this in floating point and round to rational multiples of $2^{-46}$. To restore (4.1) **exactly** after rounding, add to each adjacent entry $A_{i,i+1}$ a correction $\delta_i$, chosen successively so that $-2(\delta_i-\delta_{i-1})$ equals the diagonal residual. All subsequent calculations of $[C,A]$, norms, inner products, $m_1$ and Bernstein coefficients use Python integers and `Fraction`. A poor candidate can fail the check but cannot produce a false pass.
 
 ---
 
-## 5　計算機援用証明の結果
+## 5 Results of the computer-assisted proof
 
-**定理5 ［厳密計算］**　次の範囲の全ての $n$ と、表の区間の全ての $a$ で $F(-a)-F(a)>0$。
+**Theorem 5 [Exact computation].** For every $n$ in the table and every $a$ in the indicated interval, $F(-a)-F(a)>0$.
 
 CERT_TABLE_PLACEHOLDER
 
-連続して覆えた範囲は $N\le$ NSTAR_VALUE、すなわち $N_*=$ NSTAR_VALUE である。表にそれより大きい $n$ の行がある場合は、方法が大きな $n$ でも通ることを示すための単発の検査で、間の $n$ は検査していない。
+The consecutive range extends through $N\le$ NSTAR_VALUE, so $N_*=$ NSTAR_VALUE. Rows for larger $n$ are isolated tests to illustrate the method at larger $n$. Intervening values of $n$ have not been tested.
 
-「下界」は区間全体での $[F(-a)-F(a)]/a$ の厳密な下界の最小値（真の値は $2.0\sim2.6$）。区間の下端 $1/(20n^3)$ は (W) の上端に合わせた。 $a$ の上端を $2$ に取った範囲は、Codex の $0.3\le a<2$ の結果（`commutator_dual.md` ほか）とは別の方法による再証明になっている。
+The last column gives the smallest rigorous lower bound on $[F(-a)-F(a)]/a$ over the entire interval (actual values around $2.0\sim2.6$). The lower endpoint $1/(20n^3)$ matches the upper endpoint of (W). For rows where the upper endpoint of $a$ is $2$, this independently reproves Codex's result for $0.3\le a<2$ (`commutator_dual.md` and related files).
 
-$n\ge153$ で上端を $0.3$ に絞ったのは、 $K$ 方向だけを取り出す (4.3) の余裕が $a$ と $n$ の大きい側で $\sqrt n$ に比例して減るためである（ $a=2$ では $n\approx200$ で尽きる見込み。 $a=0.3$ では浮動小数の見積もりで $n\approx2700$ まで持つ）。 $K^2$ 方向も取り出せば解消するが（§8）、今回は実装していない。
+For $n\ge153$ I lowered the upper endpoint to $0.3$ because the margin in (4.3), which isolates only the $K$ direction, shrinks for large $a$ and $n$ in proportion to $\sqrt n$. At $a=2$ it appears likely to run out near $n\approx200$. At $a=0.3$ floating-point estimates suggest it lasts to $n\approx2700$. Isolating the $K^2$ direction as well should resolve this (§8), but I did not implement that extension.
 
-プログラムは `certify_F.py`。全ての判定は `assert` で行い、失敗すれば停止する。実行ログは `results/` にある。
+The program is `certify_F.py`. All decisions use `assert`, and any failure stops the run. The logs are in `results/`.
 
 ---
 
-## 6　統合
+## 6 Combining the results
 
-**定理6 ［証明＋厳密計算。既存の (S)(L)(W) を前提とする］**　 $\beta=1$、 $14\le N\le N_*$、 $J,d,\kappa>0$ とする。このとき十分大きい全ての有限な $r$ に対し、 $0<\Gamma_1<\Gamma_2<\infty$ で $\Delta\Phi(\Gamma_1,r)<0<\Delta\Phi(\Gamma_2,r)$ となるものが存在する。特に逆転が起こる $r$ の集合は上に有界でなく、**逆転の有限な消滅境界は存在しない**。
+**Theorem 6 [Proof and exact computation, assuming earlier results (S), (L) and (W)].** Let $\beta=1$, $14\le N\le N_*$ and $J,d,\kappa>0$. For every sufficiently large finite $r$, there exist $0<\Gamma_1<\Gamma_2<\infty$ with $\Delta\Phi(\Gamma_1,r)<0<\Delta\Phi(\Gamma_2,r)$. In particular, the set of ratios $r$ allowing a reversal is unbounded above. **There is no finite cutoff for reversals.**
 
-**証明**　強ノイズ側は (S)。弱ノイズ側は $a$ で場合を分ける。
+**Proof.** The strong-dephasing case follows from (S). For weak dephasing we split into cases by $a$.
 
-| $a=d/J$ | 下り優勢の点の根拠 |
+| $a=d/J$ | Reason downhill transport wins at some point |
 |---|---|
-| $a\ge2$ | (L)：ChatGPT §5 |
-| $1/(20n^3)\le a\le0.3$（ $n\le152$ では $\le2$） | 定理5 と定理1（ $g_1=r^{-1/4}$） |
-| $0.3\le a<2$、 $n\ge153$ | Codex（`commutator_dual.md`、`mode_lower.md`、`modes_proof.md`） |
-| $0<a\le1/(20n^3)$、 $n\ge30$ | (W)：Codex `small_gradient.md` |
-| $N\le33$ の全ての $a$ | ChatGPT §4（ $N\le24$）、Codex `finite_proof.md`（ $25\le N\le33$） |
+| $a\ge2$ | (L) ChatGPT §5 |
+| $1/(20n^3)\le a\le0.3$ (for $n\le152$ the upper limit extends to $\le2$) | Theorems 5 and 1 ($g_1=r^{-1/4}$) |
+| $0.3\le a<2$, $n\ge153$ | Codex (`commutator_dual.md`, `mode_lower.md`, `modes_proof.md`) |
+| $0<a\le1/(20n^3)$, $n\ge30$ | (W) Codex `small_gradient.md` |
+| For $N\le33$, all $a$ | ChatGPT §4 ($N\le24$), Codex `finite_proof.md` ($25\le N\le33$) |
 
-$\Delta F>0$ なら定理1 により $g_1=r^{-1/4}$ で十分大きい全ての $r$ に対し $\phi_+<\phi_-$。同じ $r$ で $g_2$ を十分大きく取れば (S) により $\phi_+>\phi_-$。定常解は $g>0$ で一意で流束は $g$ の連続関数だから、間に符号の変わる点がある。∎
+If $\Delta F>0$, Theorem 1 at $g_1=r^{-1/4}$ gives, for every sufficiently large $r$, the inequality $\phi_+<\phi_-$. At the same $r$, taking $g_2$ sufficiently large gives $\phi_+>\phi_-$ by (S). The steady state is unique for $g>0$ and the flux varies continuously with $g$, so the difference changes sign in between. ∎
 
-### 命題ごとの判定
+### Status by case
 
-| 地点数 | 勾配 | 判定 | 根拠 |
+| Sites | Gradient | Status | Basis |
 |---|---|---|---|
-| $14\le N\le24$ | 任意 | 成立 | ChatGPT。 $1/(20n^3)\le a\le2$ は定理5 が独立に再証明 |
-| $25\le N\le33$ | 任意 | 成立 | Codex。同上 |
-| $N\ge34$ | $a\ge2$ | 成立 | ChatGPT |
-| $N\ge34$ | $0.3\le a<2$ | 成立 | Codex。 $N\le153$ は定理5 が独立に再証明 |
-| $N\ge34$ | $0<a\le1/[20(N-1)^3]$ | 成立 | Codex |
-| $34\le N\le N_*$ | $1/[20(N-1)^3]<a<0.3$ | **成立（今回）** | 定理5 ［厳密計算］ |
-| $N>N_*$ | $1/[20(N-1)^3]<a<0.3$ | **未証明** | $n\le2048$ の格子では $\Delta F/a\ge2.13$ ［数値］。反例なし |
-| 全称命題（ $\forall N\ge14$） | 任意 | **未証明** | 上の行が残る |
+| $14\le N\le24$ | Any | Proved | ChatGPT. Theorem 5 independently reproves $1/(20n^3)\le a\le2$ |
+| $25\le N\le33$ | Any | Proved | Codex. Same independent check as above |
+| $N\ge34$ | $a\ge2$ | Proved | ChatGPT |
+| $N\ge34$ | $0.3\le a<2$ | Proved | Codex. Theorem 5 independently reproves this for $N\le153$ |
+| $N\ge34$ | $0<a\le1/[20(N-1)^3]$ | Proved | Codex |
+| $34\le N\le N_*$ | $1/[20(N-1)^3]<a<0.3$ | **Proved here** | Theorem 5 [Exact computation] |
+| $N>N_*$ | $1/[20(N-1)^3]<a<0.3$ | **Open** | On the grid up to $n\le2048$, $\Delta F/a\ge2.13$ [Numerical]. No counterexample found |
+| Universal statement ($\forall N\ge14$) | Any | **Open** | The preceding row remains unresolved |
 
 ---
 
-## 7　数値による観察と反例探索 ［数値］
+## 7 Numerical observations and counterexample search [Numerical]
 
-`scan_numeric.py`。各 $n$ について $a\in[1/(20n^3),0.3]$ の対数等間隔28点。
+The script `scan_numeric.py` samples, for each $n$, 28 logarithmically spaced points in $a\in[1/(20n^3),0.3]$.
 
-| $n$ | $m_1$ | $\min\Delta F/a$ | $\max\Delta F/a$ | 最適な流れでの (4.3) の最小値 | $\min\,[B(-a)-B(a)]/B(a)$ |
+| $n$ | $m_1$ | $\min\Delta F/a$ | $\max\Delta F/a$ | Minimum of (4.3) with optimal flows | $\min\,[B(-a)-B(a)]/B(a)$ |
 |---:|---:|---:|---:|---:|---:|
 | 33 | 2.3756 | 2.1316 | 2.3280 | 2.005 | $2.0\times10^{-3}$ |
 | 64 | 2.4891 | 2.1751 | 2.4449 | 1.972 | $1.1\times10^{-3}$ |
@@ -297,82 +299,82 @@ $\Delta F>0$ なら定理1 により $g_1=r^{-1/4}$ で十分大きい全ての 
 | 1024 | 2.6471 | 2.2313 | 2.6093 | 0.979 | $6.8\times10^{-5}$ |
 | 2048 | 2.6554 | 2.2350 | 2.6180 | 0.378 | $3.4\times10^{-5}$ |
 
-- $\Delta F/a$ の最小は常に $a=0.3$、最大は小さい $a$ の側。 $n\to\infty$ でそれぞれ $2.24$ 前後、 $2.63$ 前後に近づくように見える（ $m_1\to2.6655$）。
-- $B(-a)>B(a)$ も全ての格子点で成り立つ。相対差の最小は常に下端 $a=1/(20n^3)$ で、 $\approx0.07/n$。
-- 下りの暗状態は無い（ $\min_j|t^{\mathsf T}v_j|>0$）。
-- **反例は見つからなかった。** 元の命題を否定するには、十分大きい全ての $r$ と全ての $g$ で上りが優勢でなければならない。 $g\to0$ の三つの経路（ $B$、 $F_c$、 $F$）と有限の $g$（§2.3）のどれでも、調べた範囲では弱い側に下り優勢の点がある。
+- The minimum of $\Delta F/a$ always occurs at $a=0.3$ and the maximum at small $a$. As $n\to\infty$, they appear to approach about $2.24$ and $2.63$ respectively ($m_1\to2.6655$).
+- The inequality $B(-a)>B(a)$ also holds at every grid point. The smallest relative difference always occurs at the lower endpoint $a=1/(20n^3)$ and is $\approx0.07/n$.
+- No downhill dark states appeared ($\min_j|t^{\mathsf T}v_j|>0$).
+- **I found no counterexample.** To disprove the original claim, uphill transport would have to win for all sufficiently large $r$ and every $g$. For the three paths as $g\to0$ ($B$, $F_c$ and $F$), and for finite $g$ (§2.3), I found points favoring downhill transport at weak noise throughout the range examined.
 
-**$B$ 判定が荒れる理由**（`explore2.py`）　 $an^3\gg1$ では、 $K(a)$ の帯の底のモードが勾配で入口側に局在する。これらのモードは $p_j^2=v_j(1)^2\approx2.38\,a$、 $L_j^2=(t^{\mathsf T}v_j)^2\approx0.42\,a$ という共通の値を持ち（連続極限のビリアル等式 $\psi'(0)^2-\psi'(1)^2=4an^3$ に対応）、反対側の端との重なり $R_j$ は長距離結合で生じる冪的な裾だけで決まる。そのため $p_j^2/R_j^2\approx256\,(an^3)^2$ 程度の項が多数並び、 $R_j$ が零を横切る $a$ の近くで $B(-a)$ が発散する。 $F$ 判定は重なりで割らないので、この振る舞いを受けない。
+**Why the $B$ criterion fluctuates sharply** (`explore2.py`). For $an^3\gg1$ the gradient localizes modes near the bottom of the band of $K(a)$ toward the entrance. These modes share the values $p_j^2=v_j(1)^2\approx2.38\,a$ and $L_j^2=(t^{\mathsf T}v_j)^2\approx0.42\,a$, corresponding to the continuum virial identity $\psi'(0)^2-\psi'(1)^2=4an^3$. Their overlap with the opposite end, $R_j$, comes entirely from the power-law tails induced by long-range coupling. Many terms thus have size $p_j^2/R_j^2\approx256\,(an^3)^2$. When $R_j$ crosses zero, the nearby values of $a$ lead to a divergence of $B(-a)$. The $F$ criterion avoids division by overlaps and is unaffected.
 
 ---
 
-## 8　残った障害と、次に必要な補題
+## 8 Remaining obstacles and the next lemmas
 
-### 8.1　何が足りないか
+### 8.1 What is missing?
 
-定理4 は「流れを与えれば不等式が出る」形なので、 $N>N_*$ に必要なのは次の補題だけである。
+Theorem 4 supplies an inequality whenever we supply flows. For $N>N_*$ only the following lemma is needed.
 
-> **補題（未証明）**　全ての $n\ge n_0$ と $0<a<0.3$ に対し、(4.1) を満たす反対称行列 $A_f,A_v,A_e,A_d$ と数 $\beta_\bullet,\epsilon,\epsilon'$ で
+> **Lemma (unproved).** For every $n\ge n_0$ and $0<a<0.3$, there exist antisymmetric matrices $A_f,A_v,A_e,A_d$ satisfying (4.1) and scalars $\beta_\bullet,\epsilon,\epsilon'$ such that
 > $$\tfrac14\bigl\|\epsilon N_f-N_v/\epsilon\bigr\|_F^2+\tfrac18\bigl\|\epsilon'N_e+N_d/\epsilon'\bigr\|_F^2<m_1(n)\,a$$
-> を満たすものが存在する。
+> holds.
 
-最適な流れでの大きさ ［数値］：小さい $a$ では $G^\perp(s_f,s_f)\approx0.30/n$、 $G^\perp(s_e,s_e)\approx1.33/n$、 $G^\perp(s_d,s_d)\approx0.045\,na^2$、 $G^\perp(E_n-E_1,E_n-E_1)\approx1.36\,na^2$。偶の源は $1/n$、奇の源は $na^2$ で、積が $a^2$ になり主要項と比べられる。余裕は残差の二乗で6倍から10倍ある。
+**Sizes with optimal flows [Numerical].** For small $a$ we find $G^\perp(s_f,s_f)\approx0.30/n$, $G^\perp(s_e,s_e)\approx1.33/n$, $G^\perp(s_d,s_d)\approx0.045\,na^2$ and $G^\perp(E_n-E_1,E_n-E_1)\approx1.36\,na^2$. The even sources scale as $1/n$ and the odd sources as $na^2$. Their product scales as $a^2$, which allows comparison with the leading term. The squared residual has a margin of a factor of six to ten.
 
-### 8.2　障害の正体
+### 8.2 The nature of the obstacles
 
-**(i) 奇の源には交換子方程式の厳密な解が要る。**　奇の源 $S_o$ で $\|N\|_F=O(a)$ を得るには、 $\operatorname{off}(S_o+[C,A])$ を（小さくではなく）**0 に**しなければならない。 $a\to0$ で $\|N\|^2/a$ が発散するからである。有限の $n$ では数値解を丸めた誤差 $10^{-12}$ 程度が $a\ge1/(20n^3)$ に対して無視できたが、一般の $n$ では $[C_n,A]=-S_o$ の厳密解を式で与える必要がある。切り詰めたテプリッツ行列の逆問題（ウィーナー・ホップ型）で、閉じた解を見つけられなかった。使える厳密な等式は
+**(i) Odd sources require an exact solution of the commutator equation.** For an odd source $S_o$, to obtain $\|N\|_F=O(a)$ we need $\operatorname{off}(S_o+[C,A])$ to be **exactly zero**. Otherwise, as $a\to0$ the ratio $\|N\|^2/a$ diverges. For the finite values of $n$ tested, rounding errors of order $10^{-12}$ were negligible for $a\ge1/(20n^3)$. For general $n$ we need an explicit exact solution of $[C_n,A]=-S_o$. This is an inverse problem for a truncated Toeplitz matrix, of Wiener–Hopf type. I could not find a closed-form solution. The following exact identities are available.
 
 $$[C,S_k-S_k^{\mathsf T}]=\sum_{m=1}^{k}\bigl(e_mc_{m-k}^{\mathsf T}+c_{m-k}e_m^{\mathsf T}-c_{n+m}e_{n-k+m}^{\mathsf T}-e_{n-k+m}c_{n+m}^{\mathsf T}\bigr),\qquad [C,X]=\Sigma,\qquad [C,\Sigma]=\eta\mathbf 1^{\mathsf T}+\mathbf 1\eta^{\mathsf T}$$
 
-（ $S_k$ は $k$ 段のシフト、 $c_x$ は格子の外の点 $x$ との結合ベクトル、 $\Sigma_{ij}=\operatorname{sgn}(j-i)$、 $\eta_i=H_{i-1}-H_{n-i}$）である。後の二つは $\beta=1$ に固有の関係で、 $W=X$ が源 $g^{-2}(\eta\mathbf 1^{\mathsf T}+\mathbf 1\eta^{\mathsf T}-a|i-j|)$ に対する (2.1) 型方程式の厳密解になることを意味する。しかし $E_n-E_1$ と $\hat T'-\hat T$ はこれらの線形結合では書けない。
+Here $S_k$ denotes a shift by $k$ steps, $c_x$ is the coupling vector to a point $x$ outside the lattice, $\Sigma_{ij}=\operatorname{sgn}(j-i)$ and $\eta_i=H_{i-1}-H_{n-i}$. The last two relations are specific to $\beta=1$. They imply that $W=X$ solves an equation of type (2.1) exactly for the source $g^{-2}(\eta\mathbf 1^{\mathsf T}+\mathbf 1\eta^{\mathsf T}-a|i-j|)$. However, neither $E_n-E_1$ nor $\hat T'-\hat T$ is a linear combination of these sources.
 
-**(ii) 大きな $a$ と大きな $n$ では $K^2$ 方向も取り出す必要がある。**　 $G^\perp(s_f,s_f)$、 $G^\perp(s_e,s_e)$ には $a^2n$ に比例する成分があり（ワニエ・シュタルク局在したモードの間の拡散に当たる）、 $K$ 方向だけの (4.3) は $a=0.3$ で $n\approx2700$ を超えると負になる見込みである（ $n=2048$ で $0.38a$）。 $\operatorname{off}(K^2)$ を加えた2次元のガレルキン部分空間にすれば、 $n=512$、 $a\le0.3$ で残差のコーシー・シュワルツ上界は $0.27a$ 以下に下がる（`explore4.py`）。こちらは技術的な拡張で、原理的な障害ではない。
+**(ii) For large $a$ and large $n$ we must isolate the $K^2$ direction as well.** Both $G^\perp(s_f,s_f)$ and $G^\perp(s_e,s_e)$ contain a component proportional to $a^2n$, corresponding to diffusion between Wannier–Stark localized modes. With only the $K$ direction, (4.3) at $a=0.3$ appears likely to become negative beyond $n\approx2700$ (at $n=2048$ it gives $0.38a$). Adding $\operatorname{off}(K^2)$ to form a two-dimensional Galerkin subspace reduces the Cauchy–Schwarz bound on the residual for $n=512$ and $a\le0.3$ to at most $0.27a$ (`explore4.py`). This extension seems technically feasible.
 
-### 8.3　見通し ［数値］
+### 8.3 Outlook [Numerical]
 
-流れを「内部はテプリッツ型（奇の源）または位置に比例するテプリッツ型（偶の源）、両端の幅 $m$ の帯だけ自由」という形に制限しても、(4.3) はほとんど悪くならない（`ansatz_test.py`）：
+Restricting the flows to a Toeplitz form in the interior for odd sources, or a Toeplitz form proportional to position for even sources, barely weakens (4.3) when only the bands of width $m$ at the two ends are left free (`ansatz_test.py`).
 
-| $n$ | $a$ | $m=0$ | $m=2$ | $m=4$ | $m=8$ | 制限なし |
+| $n$ | $a$ | $m=0$ | $m=2$ | $m=4$ | $m=8$ | Unrestricted |
 |---:|---:|---:|---:|---:|---:|---:|
 | 32 | 0.03 | +1.28 | +2.17 | +2.17 | +2.17 | 2.20 |
 | 64 | 0.03 | +1.25 | +2.22 | +2.23 | +2.23 | 2.29 |
 | 32 | $10^{-4}$ | −268 | −2.7 | +1.43 | +2.17 | 2.19 |
 | 64 | $10^{-4}$ | −272 | −2.9 | +1.21 | +2.21 | 2.29 |
 
-（数字は (4.3) の右辺を $a$ で割ったもの。）$a\gtrsim10^{-2}$ では端の帯が幅2でも足りる。これは Codex が $0.3\le a\le0.9$ で使った「有限の頭部＋尾部の一様評価」と同じ型の証明が、 $F$ 判定でも組めることを示唆する。小さい $a$ で帯の幅が要るのは (i) の現れである。
+The entries give the right side of (4.3) divided by $a$. For $a\gtrsim10^{-2}$ even an edge width of two suffices. This suggests adapting Codex's finite initial segment and uniform tail bound for $0.3\le a\le0.9$ to the $F$ criterion. The need for wider bands at small $a$ reflects obstacle (i).
 
-**次に必要な補題（優先順）**
+**Next lemmas in order of priority**
 
-1. $a=0$ のテプリッツ行列 $C_n$ について、 $[C_n,A]=E_1-E_n$ と $[C_n,A]=\hat T-\hat T'$ の解 $A$ の $\|[X,A]\|_F^2\le c\,n$ 型の評価。 $C_n$ の記号 $-\log(2-2\cos\theta)$ のウィーナー・ホップ分解から、端の点と $t$ のスペクトル密度を求めれば得られるはずである。
-2. $\lim_{a\to0}\Delta F/a>0$ の全ての $n$ に対する証明。1 と偶の源のポテンシャルの評価から従う。
-3. $an$ が大きい側での、 $K^2$ 方向を加えた形の (4.3) と、端の帯＋テプリッツ型の流れによる一様評価。
+1. At $a=0$, for the Toeplitz matrix $C_n$ and the two equations $[C_n,A]=E_1-E_n$ and $[C_n,A]=\hat T-\hat T'$, bound their solutions $A$ by an estimate of the form $\|[X,A]\|_F^2\le c\,n$. For $C_n$ the symbol is $-\log(2-2\cos\theta)$. Its Wiener–Hopf factorization should give the spectral densities at the endpoint and for $t$, from which the bound should follow.
+2. Prove $\lim_{a\to0}\Delta F/a>0$ for every $n$. This should follow from item 1 and estimates on the potentials of the even sources.
+3. For large $an$, extend (4.3) to include the $K^2$ direction and obtain a uniform estimate using flows with edge bands and a Toeplitz interior.
 
 ---
 
-## 9　再現方法
+## 9 Reproduction
 
-Python 3.13、NumPy 2.5 で実行した。SciPy・Matplotlib・python-flint は使わない。全て `generalN/claude_final_proof/` で実行する。
+These runs used Python 3.13 and NumPy 2.5 and required no SciPy, Matplotlib or python-flint. Run everything in `generalN/claude_final_proof/`.
 
-| ファイル | 内容 | 種別 |
+| File | Purpose | Type |
 |---|---|---|
-| `certify_F.py` | 定理5 の証明書。`python certify_F.py n_min n_max [step] [a_hi]` | 厳密計算 |
-| `core.py` | $G_g$、 $\Delta F_g$、 $m_1$ の浮動小数計算 | 数値 |
-| `check_lindblad.py` | 定理1 と (F) を元の方程式（`../qtransport.py`）で照合 | 数値 |
-| `audit_strong.py` | (S) の式(2) と $n\ge800$ の中間不等式の検算 | 数値 |
-| `audit_weak.py` | (B) の極限式、(W) の評価、暗状態の不在 | 数値 |
-| `scan_numeric.py` | §7 の表（ $n\le2048$） | 数値 |
-| `zeno.py` | §2.3 の表 | 数値 |
-| `ansatz_test.py` | §8.3 の表 | 数値 |
-| `make_figure.py` | 図 | 数値 |
-| `explore1.py`〜`explore4.py`、`proto_flow.py`、`proto_flow2.py` | 探索に使った途中のスクリプト（ $B$ と $F_c$ の走査、モード別の分解、ガレルキン部分空間、流れの試作） | 数値 |
-| `results/` | 実行ログ | — |
+| `certify_F.py` | Certificates for Theorem 5. `python certify_F.py n_min n_max [step] [a_hi]` | Exact |
+| `core.py` | Floating-point evaluation of $G_g$, $\Delta F_g$ and $m_1$ | Numerical |
+| `check_lindblad.py` | Test Theorem 1 and (F) against the original equations (`../qtransport.py`) | Numerical |
+| `audit_strong.py` | Test (S), equation (2), and the intermediate inequalities for $n\ge800$ | Numerical |
+| `audit_weak.py` | Limiting formula in (B), estimates in (W) and absence of dark states | Numerical |
+| `scan_numeric.py` | Table in §7 ($n\le2048$) | Numerical |
+| `zeno.py` | Table in §2.3 | Numerical |
+| `ansatz_test.py` | Table in §8.3 | Numerical |
+| `make_figure.py` | Figure | Numerical |
+| `explore1.py` through `explore4.py`, `proto_flow.py`, `proto_flow2.py` | Exploratory scripts (scanning $B$ and $F_c$, mode decomposition, Galerkin subspaces and prototype flows) | Numerical |
+| `results/` | Run logs | — |
 
-`certify_F.py` は最適化オプション `-O` を付けずに実行する。所要時間は1プロセスで $n=33$ が 0.2 秒、 $n=100$ が 5 秒、 $n=150$ が 20 秒（ $n^{3.3}$ 程度で増える）。
+Run `certify_F.py` without the optimization flag `-O`. Single-process runtimes for $n=33$ are 0.2 seconds, for $n=100$ 5 seconds and for $n=150$ 20 seconds (roughly $n^{3.3}$ growth).
 
-## 10　実行していないこと・前提にしていること
+## 10 Scope and assumptions
 
-- 定理6 は (S)（特に $n\ge800$ の比較原理）、(L)、(W) を前提にしている。これらは数値で検算しただけで、一行ずつの再導出はしていない。
-- 定理5 の下端より小さい $a$（ $a<1/(20n^3)$）は、今回の方法では覆っていない。
-- $K^2$ 方向を加えた証明書は実装していない。
-- $N>N_*$ の証明、§8 の補題の証明。
-- 証明支援系による形式化、第三者の査読。
+- Theorem 6 assumes (S) (especially the comparison principle for $n\ge800$), (L) and (W). Checks of earlier work here were numerical and did not rederive the arguments line by line.
+- The present method does not cover $a$ below the lower endpoint of Theorem 5 ($a<1/(20n^3)$).
+- I did not implement certificates with the additional $K^2$ direction.
+- The proof for $N>N_*$ and the lemma in §8 are still missing.
+- There has been no formalization in a proof assistant or third-party review.

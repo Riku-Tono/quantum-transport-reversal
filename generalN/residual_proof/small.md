@@ -1,8 +1,10 @@
-# 小勾配の一様評価
+# A uniform small-gradient bound
 
-## 1　主張
+**English** · [日本語](../../ja/generalN/residual_proof/small.md) · [Project overview](../../README.md)
 
-本報告と同じ記号で $n\ge500$ とする。任意の $a>0$ について次の片側評価が成立する。
+## 1  Statement
+
+Use the notation of the main report and assume $n\ge500$. The following one-sided bound holds for every $a>0$.
 
 $$
 \boxed{\quad
@@ -12,7 +14,7 @@ $$
 \quad} \tag{1}
 $$
 
-特に $0<an\le 9/4$ なら右辺は $2.574$ 未満。一方
+In particular, if $0<an\le 9/4$ the right-hand side is less than $2.574$. On the other hand,
 
 $$
 m_1=\frac{u(3n+1-4H_n/R)}{\|C\|_F^2}>
@@ -20,57 +22,57 @@ m_1=\frac{u(3n+1-4H_n/R)}{\|C\|_F^2}>
 \sum_{i\le500}\frac{H_{i-1}}{i^2}>2.60 .
 $$
 
-ここで $u=t^{\mathsf T}Ct/R$、 $R=\sum_{i=1}^n i^{-2}$、 $H_j=\sum_{i=1}^j1/i$。 $Ru=4\sum_{i\le n} H_{i-1}/i^2$ と $\|C\|_F^2=2nR-2H_n$ を使った。従ってこの範囲では $\Delta F/a>0.026$。
+Here $u=t^{\mathsf T}Ct/R$, $R=\sum_{i=1}^n i^{-2}$ and $H_j=\sum_{i=1}^j1/i$. We used $Ru=4\sum_{i\le n} H_{i-1}/i^2$ and $\|C\|_F^2=2nR-2H_n$. Thus $\Delta F/a>0.026$ throughout this range.
 
-## 2　対角と非対角を分ける
+## 2  Separating the diagonal and off-diagonal entries
 
-以下、 $|M|_*=\|M\|_F/\sqrt n$ と書く。前報第 I 部の厳密な解 $A,B$ を用い、
+Write $|M|_*=\|M\|_F/\sqrt n$. Using the exact solutions $A,B$ from Part I of the previous report, set
 $$
 V_b=[X,A],\qquad V_d=[X,B/R],\qquad V_v=V_d+V_b/2 .
 $$
-とする。奇の源の代表元は $M_d=aV_d,\ M_v=aV_v$。偶の源については [偶成分の補題](Z_bounds.md) の §7 を適用する。そこでの対角補正前の定数項を $n$ 倍したものは
+The representatives of the odd sources are $M_d=aV_d,\ M_v=aV_v$. For the even sources apply §7 of the [even-component lemma](Z_bounds.md). The constant terms before the diagonal correction, multiplied by $n$, are
 $$
 L_e=\frac n{n-1}Z_A-2I,\qquad
 L_f=\frac n{R(n+1)}Z_B-2I .
 $$
-$C$ の固有基底では対角が [対角成分の補題](diagonal.md) の $e^*,f^*$ に一致する。
+In the eigenbasis of $C$ the diagonals coincide with $e^*,f^*$ in the [diagonal lemma](diagonal.md).
 
-非対角を具体的に調べる。この節のみ、成分表示は $C$ の固有基底を用いる。偶成分の補題 §2 の記号で $\delta=\lambda_i-\lambda_j,\ P_i=p_i/x_i,\ L_i=\ell_i/x_i$ と置く。 $i\ne j$ で同じ反転符号のとき
+We now examine the off-diagonal entries. In this section only, we give entries in the eigenbasis of $C$. In the notation of §2 of the even-component lemma, put $\delta=\lambda_i-\lambda_j,\ P_i=p_i/x_i,\ L_i=\ell_i/x_i$. When $i\ne j$ and the reflection parities agree,
 $$
  (V_b)_{ij}=-2x_i x_j\left(\frac{P_i-P_j}{\delta}\right)^2,\qquad
  (V_d)_{ij}=\frac{2x_i x_j}{R}\left(\frac{L_i-L_j}{\delta}\right)^2. \tag{2}
 $$
-異符号では両方ともゼロとなる。
+Both entries vanish for opposite parities.
 
-導出を記す。 $h=e_1,t$ に対してそれぞれ $U=A,B$ とし、 $m=W_*h,\ g=Gh,\ W_*=(n+1)I/2-X$ と書く。 $U_{ik}=2h_i h_k/(\lambda_i-\lambda_k)$ と $(W_*)_{ik}=x_i x_k/(\lambda_i-\lambda_k)^2$ を $UW_*-W_*U$ に代入すれば
+To derive these identities, for $h=e_1,t$ take $U=A,B$ respectively and write $m=W_*h,\ g=Gh,\ W_*=(n+1)I/2-X$. Substituting $U_{ik}=2h_i h_k/(\lambda_i-\lambda_k)$ and $(W_*)_{ik}=x_i x_k/(\lambda_i-\lambda_k)^2$ into $UW_*-W_*U$ gives
 $$
  [X,U]_{ij}
  =\frac{2(h_i m_j-h_j m_i)}{\delta}
  +\frac{2(x_i h_j-x_j h_i)}{\delta^2}
                  \left(\frac{g_j}{x_j}-\frac{g_i}{x_i}\right).
 $$
-例えば $s=\lambda_i-\lambda_k,\ t_0=\lambda_j-\lambda_k$ として
-$1/(s t_0^2)=1/(\delta t_0^2)+(1/s-1/t_0)/\delta^2$。
-$W_*e_1=(n-1)e_1/2,\ Ge_1=\mathbf1-e_1$、また
+For instance, with $s=\lambda_i-\lambda_k,\ t_0=\lambda_j-\lambda_k$ we have
+$1/(s t_0^2)=1/(\delta t_0^2)+(1/s-1/t_0)/\delta^2$.
+Substituting $W_*e_1=(n-1)e_1/2,\ Ge_1=\mathbf1-e_1$ and
 $W_*t=(n+1)t/2-\mathbf1,\ Gt=(C-H_n I)\mathbf1-\eta+t$
-を代入すると (2) が従う。
+gives (2).
 
-(2) の成分の符号は順に $Z_A,Z_B/R$ と同じである。絶対値は各々の対応する成分の絶対値の
+The signs of the entries in (2) agree with the corresponding entries of $Z_A,Z_B/R$, respectively. Their absolute values are at most those of the corresponding entries multiplied by
 $$
  \frac{\tanh(|\delta|/2)}{|\delta|}\le\min\left(\frac12,\frac1{|\delta|}\right)
 $$
-倍以下。実際、 $P,L$ の同符号内の対数勾配は $0$ 以上 $1$ 以下なので
-$|P_i-P_j|/(P_i+P_j)\le\tanh(|\delta|/2)$ であり、 $L$ も同様である。
+Indeed, within each parity class the logarithmic slopes of $P,L$ lie between $0$ and $1$. Hence
+$|P_i-P_j|/(P_i+P_j)\le\tanh(|\delta|/2)$, and likewise for $L$.
 
-非対角の二乗和を $n$ で割った量について、偶成分の補題の表を外側に丸める。
+For the sum of squared off-diagonal entries divided by $n$, we round the table in the even-component lemma outward.
 
-| 行列 | $\lvert\delta\rvert\le3$ | $\lvert\delta\rvert>3$ |
+| Matrix | $\lvert\delta\rvert\le3$ | $\lvert\delta\rvert>3$ |
 |---|---:|---:|
 | $Z_A$ | .076 | .752 |
 | $Z_B/R$ | .183 | .294 |
 
-従って $V_b,V_d$ の非対角の寄与はそれぞれ $.103,.079$ 未満である。
-$V_b,V_d$ の非対角成分が逆符号であること、対角成分の補題 §1 を使うと
+Thus the off-diagonal contributions for $V_b,V_d$ are below $.103,.079$, respectively.
+The opposite signs of the off-diagonal entries of $V_b,V_d$ and §1 of the diagonal lemma give
 $$
 \begin{aligned}
  |V_d-.30C|_*^2 &< .405+.079<.70^2,\\
@@ -78,7 +80,7 @@ $$
  |V_d|_*^2&<.695+.079,\qquad |V_b|_*^2<2.27+.103 .
 \end{aligned} \tag{3}
 $$
-さらに
+Furthermore,
 $$
 \begin{aligned}
  |L_e+3V_d-.90C|_*^2
@@ -89,42 +91,42 @@ $$
  (\sqrt{.294}+.25\sqrt{.752})^2 < 3.11 .
 \end{aligned} \tag{4}
 $$
-最初は $Z_A$ と $V_d$ が逆符号である。次は $nZ_B/(R(n+1))-1.5V_d$ の各非対角成分が $0$ 以上 $Z_B/R$ の対応成分以下になる。その後に $-.75V_b$ の寄与を加えた。
+In the first estimate $Z_A$ and $V_d$ have opposite signs. In the second, each off-diagonal entry of $nZ_B/(R(n+1))-1.5V_d$ lies between $0$ and the corresponding entry of $Z_B/R$. We then add the contribution of $-.75V_b$.
 
-## 3　地点基底での補正と偏極
+## 3  Correction in the site basis and polarization
 
-ここから $\operatorname{diag}$ と $\operatorname{off}$ は地点基底に戻す。偶成分の補題 §7 の補正行列を $Y_s$ とし、
+From here on $\operatorname{diag}$ and $\operatorname{off}$ again refer to the site basis. Denote the correction matrix of §7 of the even-component lemma by $Y_s$ and put
 $$
  B_s=L_s+n[C,Y_s],\qquad
  W_s=[X,\{x,U_s\}/(n+\varepsilon_s)+Y_s],
  \quad (U_e,U_f)=(A,B/R),\quad
  (\varepsilon_e,\varepsilon_f)=(-1,1).
 $$
-このとき $nM_s=B_s+an W_s$ である。(4) の左辺の行列を $D_s$ とすると、 $C,V_b,V_d$ の地点対角はゼロなので、 $D_s$ の対角は $L_s$ の対角と等しい。補題 §7 の (13) から
+Then $nM_s=B_s+an W_s$. Denote the matrices on the left of (4) by $D_s$. Since $C,V_b,V_d$ have zero diagonal in the site basis, the diagonal of $D_s$ equals that of $L_s$. Equation (13) of §7 of the lemma gives
 $$
  \|D_s+n[C,Y_s]\|_F\le\|\operatorname{off}D_s\|_F+
     \frac{\pi}{2\sqrt2}\|\operatorname{diag}D_s\|_2
  \le\sqrt{1+\pi^2/8}\,\|D_s\|_F.
 $$
-この係数の二乗は $2.235$ 未満。従って
+The square of this factor is less than $2.235$. Hence
 $$
  |B_f-1.5V_v-1.105C|_*<2.634,\qquad
  |B_e+3V_d-.90C|_*<3.625.
 $$
-第一式には (4) の丸め前の右辺が $3.104$ 未満であることを使った。
+The first inequality uses the unrounded upper bound in (4), which is below $3.104$.
 
-また $|W_s|_*$ は $|[X,U_s]|_*$ に次の量を加えた値以下である。
+Also, $|W_s|_*$ is at most $|[X,U_s]|_*$ plus the following quantity.
 $$
  \frac{\sqrt2}{n+\varepsilon_s}
  \left(\frac12+\frac{1+\varepsilon_s}{2R}
           +\sqrt{n/8}\,|[X,U_s]|_*\right).
 $$
-これは偶成分の補題 §7 の (12) と $|x_i+x_j|\le n-1$ による。(3) から $|W_f|_*<.906,\ |W_e|_*<1.585$。
+This follows from (12) in §7 of the even-component lemma and $|x_i+x_j|\le n-1$. By (3), $|W_f|_*<.906,\ |W_e|_*<1.585$.
 
-$\Pi_\perp$ を可換行列の非対角部分への射影から $C$ 方向を除いた射影とする。 $\Pi_\perp C=0$ である。偏極公式で非負の平方を捨てると
+Let $\Pi_\perp$ be the projection onto the space of off-diagonal parts of commuting matrices with the $C$ direction removed. Then $\Pi_\perp C=0$. Dropping a nonnegative square in the polarization identity gives
 $$
 -\frac{\rho}{a}\le
  \frac{|\Pi_\perp(nM_f-2.8V_v)|_*^2}{4\cdot2.8}
  +\frac{|\Pi_\perp(nM_e+5.5V_d)|_*^2}{8\cdot5.5}.
 $$
-第一項は $B_f-1.5V_v-1.105C$ に $-1.3(V_v-.45C)$ を加え、第二項は $B_e+3V_d-.90C$ に $2.5(V_d-.30C)$ を加えてよい。これらは反転で偶、 $W_e,W_f$ は奇である。射影前に直交性を使うことで (1) が得られる。
+In the first term we may add $B_f-1.5V_v-1.105C$ and $-1.3(V_v-.45C)$, and in the second we may add $B_e+3V_d-.90C$ and $2.5(V_d-.30C)$. These sums are even under reflection and $W_e,W_f$ are odd. Applying orthogonality before projection yields (1).

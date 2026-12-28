@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>三地点量子輸送で逆転が消える境界</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  :root{color-scheme:light}body{font:17px/1.9 system-ui,"Noto Sans CJK JP",sans-serif;max-width:54rem;margin:0 auto;padding:3rem 5%;color:#152b3c;background:#fff}
+  header{margin:0;text-align:left;padding:1.5em 0 1em;border-top:7px solid #107378}
+  h1{font-size:clamp(1.55rem,4vw,2.3rem);margin:0}h2{font-size:1.46em;border-top:1px solid #b7cbd1;padding-top:1em;color:#134765;margin:2.2em 0 .7em}
+  h3{font-size:1.13em;color:#21686c}a{color:#035b85;text-underline-offset:3px}li{margin-bottom:.7em}ol,ul{padding-left:1.6em}.subtitle{color:#537181}
+  .lead{padding:.55rem 1.4rem;background:#ecf8f6;border-left:4px solid #087478}math{font-size:1.08em}math[display=block]{display:block;overflow-x:auto;margin:1.35em 0;padding:.24em 0}code{color:#005955}
+  @media(max-width:600px){body{font-size:16px;padding:1.3em 5%}.lead{padding:.25em .7em}}
+  @media print{body{font-size:10.5pt;padding:0}h2,h3{break-after:avoid}li,math,.lead{break-inside:avoid}math[display=block]{overflow:visible}}
+  </style>
+</head>
+<body><p style="font:normal 14px/1.5 system-ui,sans-serif"><a href="../../verification/transport_prior_art.html" hreflang="en">English</a> · <strong>日本語</strong> · <a href="../README.md">研究概要</a> · <a href="../../verification/">検算コードのフォルダ</a></p>
+
+<header id="title-block-header">
+<h1 class="title">三地点量子輸送で逆転が消える境界</h1>
+<p class="subtitle">先行研究の照合と厳密な検算　｜　2026年12月27日</p>
+</header>
+<div class="lead">
+<p><strong>調査結果</strong>　調べた公開文献では、次の値を「上りと下りの定常流束の優劣が逆転しなくなる境界」として明示した論文も、同じ内容を別の変数で示した定理も見つからなかった。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>c</mi></msub><mo>=</mo><mfrac><mrow><mn>9</mn><mo>+</mo><mn>2</mn><msqrt><mn>133</mn></msqrt></mrow><mn>11</mn></mfrac><mo>=</mo><mn>2.9150113808492356</mn><mi>…</mi></mrow><annotation encoding="application/x-tex">r_c=\frac{9+2\sqrt{133}}{11}=2.9150113808492356\ldots</annotation></semantics></math></p>
+<p>三角形の経路干渉を扱う一般式は2009年と2013年に公表されている。この式から今回の条件で強ノイズ側の候補値を再構成できる。新規性を検討する際に最も重要な点は、<strong>この候補値が全ての正の位相緩和率にわたる厳密な境界でもある</strong>という主張である。先取権は未確定。</p>
+</div>
+<h2 id="同じ結果と見なす条件">1　同じ結果と見なす条件</h2>
+<p>単一粒子の基底を
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">|</mo><mn>3</mn><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">|1\rangle,|2\rangle,|3\rangle</annotation></semantics></math>
+とし、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℏ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\hbar=1</annotation></semantics></math>
+とする。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">s=+1</annotation></semantics></math>
+が上り、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">s=-1</annotation></semantics></math>
+が下り。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>κ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">J,d,\kappa&gt;0</annotation></semantics></math>
+を固定する。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>s</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>J</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>J</mi><mi>/</mi><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>J</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>s</mi><mi>d</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>J</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>J</mi><mi>/</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>J</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>s</mi><mi>d</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Γ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>Γ</mi><mn>2</mn></msub><mo>,</mo><msub><mi>Γ</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Γ</mi><mo>,</mo><mi>Γ</mi><mo>,</mo><mi>r</mi><mi>Γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>r</mi><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">H_s=\begin{pmatrix}0&amp;J&amp;J/2\\J&amp;sd&amp;J\\J/2&amp;J&amp;2sd\end{pmatrix},\qquad
+(\Gamma_1,\Gamma_2,\Gamma_3)=(\Gamma,\Gamma,r\Gamma),\quad r\ge0.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>ρ</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>−</mi><mi>i</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>H</mi><mi>s</mi></msub><mo>,</mo><mi>ρ</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>Γ</mi><mi>i</mi></msub><mi>𝒟</mi><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>i</mi><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="prefix">⟨</mo><mi>i</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>ρ</mi><mo>+</mo><mi>κ</mi><mi>𝒟</mi><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">|</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="prefix">⟨</mo><mn>3</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>ρ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\dot\rho=-i[H_s,\rho]+\sum_i\Gamma_i\mathcal D[|i\rangle\langle i|]\rho+\kappa\mathcal D[|1\rangle\langle3|]\rho,</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒟</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>L</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>ρ</mi><mo>=</mo><mi>L</mi><mi>ρ</mi><msup><mi>L</mi><mo>†</mo></msup><mo>−</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false" form="prefix">{</mo><msup><mi>L</mi><mo>†</mo></msup><mi>L</mi><mo>,</mo><mi>ρ</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Φ</mi><mi>s</mi></msub><mo>=</mo><mi>κ</mi><msubsup><mi>ρ</mi><mn>33</mn><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal D[L]\rho=L\rho L^\dagger-\tfrac12\{L^\dagger L,\rho\},\qquad \Phi_s=\kappa\rho^{\mathrm{ss}}_{33}.</annotation></semantics></math></p>
+<p>入口と出口はどちらの坂でも同じ。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+は出口と入口の局所純位相緩和率の比。変える量は共通の大きさ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Gamma&gt;0</annotation></semantics></math>
+であり、「逆転」とは
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>Φ</mi><mo>=</mo><msub><mi>Φ</mi><mo>+</mo></msub><mo>−</mo><msub><mi>Φ</mi><mo>−</mo></msub></mrow><annotation encoding="application/x-tex">\Delta\Phi=\Phi_+-\Phi_-</annotation></semantics></math>
+の符号が変わることをいう。流れる方向は固定される。</p>
+<p>地点間のコヒーレンスに対しては、純位相緩和による減衰率が
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Γ</mi><mi>i</mi></msub><mo>+</mo><msub><mi>Γ</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(\Gamma_i+\Gamma_j)/2</annotation></semantics></math>
+になる。出口に触れる成分にはさらに
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\kappa/2</annotation></semantics></math>
+が加わる。純位相緩和だけの比
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">q=(1+r)/2</annotation></semantics></math>
+を使えば、同じ境界は</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><msup><mi>r</mi><mn>2</mn></msup><mo>−</mo><mn>18</mn><mi>r</mi><mo>−</mo><mn>41</mn><mo>=</mo><mn>0</mn><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><mn>11</mn><msup><mi>q</mi><mn>2</mn></msup><mo>−</mo><mn>20</mn><mi>q</mi><mo>−</mo><mn>3</mn><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>q</mi><mi>c</mi></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mo>+</mo><msqrt><mn>133</mn></msqrt></mrow><mn>11</mn></mfrac><mo>≃</mo><mn>1.95750569</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">11r^2-18r-41=0\quad\Longleftrightarrow\quad
+11q^2-20q-3=0,\qquad q_c=\frac{10+\sqrt{133}}{11}\simeq1.95750569.</annotation></semantics></math></p>
+<p>この換算をしないと、論文ごとの「緩和率」の定義の差が数値の違いに見える。</p>
+<h2 id="最も近い一次文献">2　最も近い一次文献</h2>
+<h3 id="一般式の出所">一般式の出所</h3>
+<ol type="1">
+<li><a
+href="https://web.mit.edu/jianshucaogroup/pdfdir/jp9032589.pdf#page=9">Cao
+&amp; Silbey, 2009, <em>Optimization of Exciton Trapping in Energy
+Transfer Processes</em></a>（J. Phys. Chem. A 113, 13825）。§V.A
+式(22)では二地点が等エネルギー、初期分布は二地点で等分、純位相緩和は一様。平均捕捉時間に
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mo>+</mo><msub><mi>J</mi><mn>12</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">(\Delta+J_{12})^2</annotation></semantics></math>
+が入り、離調の符号が効く。<a
+href="https://web.mit.edu/jianshucaogroup/pdfdir/jp9032589.pdf#page=10">§V.B
+式(23)–(24)</a>では三角形の結合積による速度補正も導く。これは今回の強ノイズ展開の直接の先例である。</li>
+<li><a
+href="https://web.mit.edu/jianshucaogroup/pdfdir/JCP-139-044102-2013.pdf#page=9">Wu
+&amp; Cao, 2013, <em>Higher-order kinetic expansion of quantum
+dissipative dynamics</em></a>（J. Chem. Phys. 139, 044102）。§V.A
+式(35)–(36)で、二次の遷移速度と三角形の三次の干渉補正を複素減衰率で表す。著者も式(36)と文献29との一致を明記している。次節の計算で用いたのはこの形。出口ノイズ比による逆転消失の分類は確認できない。</li>
+</ol>
+<h3 id="同じ問いに見えやすい研究">同じ問いに見えやすい研究</h3>
+<ol start="3" type="1">
+<li><a href="https://arxiv.org/html/1602.08244v2">Kapetanović,
+Rodríguez-Rosario &amp; Frauenheim, <em>Dephasing-Controlled Particle
+Transport Devices</em></a>
+の§III.4・図5（HTML版）では、三角形状の回路で電流の向きを変え、抵抗を比較する。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>=</mo><mn>0.2259</mn></mrow><annotation encoding="application/x-tex">\Delta=0.2259</annotation></semantics></math>
+は一様な位相緩和を掃引して抵抗比が1になる点である。今回の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>c</mi></msub><annotation encoding="application/x-tex">r_c</annotation></semantics></math>
+は、掃引中に交点が存在するかどうかを分ける別の変数である。</li>
+<li><a href="https://arxiv.org/html/2508.09371v2#S3">Lawrence ほか,
+2026, <em>Discovery of energy landscapes towards optimized quantum
+transport</em></a> の§III.1
+式(15)では、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mn>1</mn></msub><mo>=</mo><msub><mi>ε</mi><mn>3</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon_1=\varepsilon_3=0</annotation></semantics></math>
+として中央のエネルギーを変える。直接結合によりその符号に対する対称性が破れる。ここでの解析はコヒーレント極限である。</li>
+<li><a href="https://arxiv.org/html/2604.23005v1#S3.SS1">Lawrence, Wang
+&amp; Segal, 2026, <em>Design Principles for Enhanced Quantum Transport
+with Site-Dependent Noise</em></a> が指定の原論文。§II.1
+の局所射影、再注入、流束の定義を採用した。§III.1の三地点の図1は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Γ</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Gamma_1=0</annotation></semantics></math>
+を固定する。長距離結合の解析式(8)は全ての結合を等しく置き、表示した
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>J</mi><mn>2</mn></msup><annotation encoding="application/x-tex">J^2</annotation></semantics></math>
+項は傾斜の符号に依存しない。一般モデルには今回の設定も含められるが、この式の精度では逆転は判定できない。</li>
+<li><a href="https://arxiv.org/html/2605.08918v1#S3.SS2">Nevo ほか,
+2026, <em>Quantum Transport in Disordered Spin Networks</em></a>
+は文献55・56で上記のLawrenceらの両論文を引用する。§III.2
+式(16)に三地点の厳密な定常流束がある。階層的な結合
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>≫</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">J\gg\epsilon</annotation></semantics></math>
+と単一の緩和率を用いた設定である。</li>
+</ol>
+<h3 id="隣接分野との照合">隣接分野との照合</h3>
+<ul>
+<li><a href="https://arxiv.org/pdf/1407.0924#page=7">Contreras-Pulido
+ほか, 2014, 式(6)</a>
+では直列三重量子ドットで、緩和ありとなしの電流を比較する。臨界量はドレイン結合。</li>
+<li><a href="https://arxiv.org/pdf/0705.2934#page=4">Emary, 2007</a>
+は三角形の量子ドットの磁束、暗状態、位相緩和を扱う。<a
+href="https://arxiv.org/html/2605.19001v1">Singh ほか, 2026</a>
+は直列ドットの集団測定で、共通検出器の寄与がある。</li>
+<li><a
+href="https://www.frontiersin.org/journals/physics/articles/10.3389/fphy.2024.1474018/full">Jacob
+ほか, 2024</a> は線形ポテンシャル中の輸送最適化を調べる。<a
+href="https://arxiv.org/abs/2209.11718">傾斜した強相互作用系</a>や<a
+href="https://arxiv.org/abs/2207.02693">不均一なXX鎖の整流</a>は相互作用や駆動浴の設定が異なる。</li>
+</ul>
+<h2
+id="既存の一般式からどこまで出るか">3　既存の一般式からどこまで出るか</h2>
+<p><strong>ここからは今回の導出。</strong> Wu &amp; Cao
+の式(35)–(36)で、速度行列の非対角要素の符号を反転して遷移速度とする。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>Γ</mi><mo accent="true">̃</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>γ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>E</mi><mi>i</mi></msub><mo>−</mo><msub><mi>E</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tilde\Gamma_{ij}=\gamma_{ij}+i(E_i-E_j)</annotation></semantics></math>
+の実部に各対の減衰率を入れる。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math>
+固定で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">\Gamma\to\infty</annotation></semantics></math>
+としたとき、出口の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\kappa/2</annotation></semantics></math>
+は傾斜に奇な先頭項の次の次数から効く。</p>
+<p>辺の順を
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>12</mn><mo>,</mo><mn>23</mn><mo>,</mo><mn>13</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(12,23,13)</annotation></semantics></math>、速度の単位を
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>J</mi><mn>2</mn></msup><mi>/</mi><mi>Γ</mi></mrow><annotation encoding="application/x-tex">J^2/\Gamma</annotation></semantics></math>
+とする。定数項と傾斜に奇な先頭項を抜き出すと、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>s</mi><mi>J</mi><mi>d</mi><mi>/</mi><msup><mi>Γ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">u=sJd/\Gamma^2</annotation></semantics></math>
+に対して</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><msub><mi>c</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mfrac><mn>2</mn><mi>q</mi></mfrac><mo>,</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>q</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>u</mi><mspace width="0.167em"></mspace><mi>h</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">(a_1,b_1,c_1)=\left(2,\frac2q,\frac1{2q}\right)+u\,h,</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mfrac><mn>1</mn><msup><mi>q</mi><mn>3</mn></msup></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><mn>2</mn><msup><mi>q</mi><mn>2</mn></msup><mo>+</mo><mi>q</mi><mo>+</mo><mn>3</mn><mo>,</mo><mspace width="0.222em"></mspace><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>q</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">h=\frac{1}{q^3}\left(-3(q+1),\ 2q^2+q+3,\ -(q-1)(2q+3)\right).</annotation></semantics></math></p>
+<p>三本の実対称な遷移速度が
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><msub><mi>c</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">a_1,b_1,c_1</annotation></semantics></math>
+のとき、地点3を吸収点とした地点1からの平均到達時間の逆数は</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mn>1</mn></msub><msub><mi>b</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><msub><mi>c</mi><mn>1</mn></msub><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub><msub><mi>a</mi><mn>1</mn></msub></mrow><mrow><mn>2</mn><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">F=\frac{a_1b_1+b_1c_1+c_1a_1}{2a_1+b_1}.</annotation></semantics></math></p>
+<p>これは二つの非吸収地点での平均到達時間の連立方程式を解けば得られる。有限の捕捉速度では物理単位の平均時間に
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mi>κ</mi></mrow><annotation encoding="application/x-tex">3/\kappa</annotation></semantics></math>
+が加わるが、固定した
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\kappa&gt;0</annotation></semantics></math>
+で先頭の流束差は変わらない。よって</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>lim</mo><mrow><mi>Γ</mi><mo>→</mo><mi>∞</mi></mrow></munder><mfrac><mrow><msup><mi>Γ</mi><mn>3</mn></msup><mi>Δ</mi><mi>Φ</mi></mrow><mrow><mi>d</mi><msup><mi>J</mi><mn>3</mn></msup></mrow></mfrac><mo>=</mo><mn>2</mn><mi>F</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mfrac><mrow><mn>11</mn><msup><mi>q</mi><mn>2</mn></msup><mo>−</mo><mn>20</mn><mi>q</mi><mo>−</mo><mn>3</mn></mrow><mrow><mn>2</mn><msup><mi>q</mi><mn>3</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>q</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mi>−</mi><mfrac><mrow><mn>11</mn><msup><mi>r</mi><mn>2</mn></msup><mo>−</mo><mn>18</mn><mi>r</mi><mo>−</mo><mn>41</mn></mrow><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\lim_{\Gamma\to\infty}\frac{\Gamma^3\Delta\Phi}{dJ^3}
+=2F&#39;(0)=-\frac{11q^2-20q-3}{2q^3(2q+1)}
+=-\frac{11r^2-18r-41}{(1+r)^3(2+r)}.</annotation></semantics></math></p>
+<p>この強ノイズ係数だけで
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>c</mi></msub><annotation encoding="application/x-tex">r_c</annotation></semantics></math>
+の候補が出る。ただし
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msub><mi>r</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">r=r_c</annotation></semantics></math>
+では係数がゼロになる。さらに
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><msub><mi>r</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">r&gt;r_c</annotation></semantics></math>
+であっても、中間域で二度交差する可能性は極限だけから排除できない。そこで次節では近似を外す。</p>
+<h2
+id="全ての正の緩和率に対する符号証明">4　全ての正の緩和率に対する符号証明</h2>
+<div class="lead">
+<p><strong>このモデルでの定理</strong>　固定した任意の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>κ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">J,d,\kappa&gt;0</annotation></semantics></math>
+について、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><msub><mi>r</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">0\le r&lt;r_c</annotation></semantics></math>
+なら、十分小さな正の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Γ</mi><annotation encoding="application/x-tex">\Gamma</annotation></semantics></math>
+では下り優勢、十分大きな
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Γ</mi><annotation encoding="application/x-tex">\Gamma</annotation></semantics></math>
+では上り優勢となる。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><msub><mi>r</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">r\ge r_c</annotation></semantics></math>
+なら全ての有限な
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Gamma&gt;0</annotation></semantics></math>
+で下りが厳密に優勢である。</p>
+</div>
+<p><strong>分母の確認。</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>d</mi><mi>/</mi><mi>J</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>k</mi><mo>=</mo><mi>κ</mi><mi>/</mi><mi>J</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>g</mi><mo>=</mo><mi>Γ</mi><mi>/</mi><mi>J</mi></mrow><annotation encoding="application/x-tex">a=d/J,\ k=\kappa/J,\ g=\Gamma/J</annotation></semantics></math>
+とする。再注入の利得項だけを除いた無次元生成子の負を
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒜</mi><annotation encoding="application/x-tex">\mathcal A</annotation></semantics></math>
+と書く。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Re</mo><mo>tr</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>X</mi><mo>†</mo></msup><mi>𝒜</mi><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{Re}\operatorname{tr}(X^\dagger\mathcal A X)</annotation></semantics></math>
+は非対角成分に対する純位相緩和と出口の行・列に対する吸収の非負な二乗和。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g&gt;0</annotation></semantics></math>
+では
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r=0</annotation></semantics></math>
+でも全ての非対角成分に正の減衰がある。したがって
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒜</mi><mi>X</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathcal AX=0</annotation></semantics></math>
+なら
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+は対角で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>33</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">X_{33}=0</annotation></semantics></math>
+となる。さらに
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>H</mi><mi>s</mi></msub><mo>,</mo><mi>X</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">[H_s,X]=0</annotation></semantics></math>
+と結合グラフの連結性から
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">X=0</annotation></semantics></math>
+である。</p>
+<p>再注入を戻すと定常解は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝒜</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">|</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="prefix">⟨</mo><mn>1</mn><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal A^{-1}|1\rangle\langle1|</annotation></semantics></math>
+の定数倍に限られる。有限次元のトレース保存リンドブラッド発展には定常密度行列が存在する（時間平均の集積点を取ればよい）。従って規格化した実連立系は可逆である。この議論は傾斜ゼロも含み、傾斜の符号を連続的に変えても行列式の符号は変わらない。</p>
+<p><strong>計算可能な恒等式。</strong> 対角三成分、順に
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>,</mo><mn>13</mn><mo>,</mo><mn>23</mn></mrow><annotation encoding="application/x-tex">12,13,23</annotation></semantics></math>
+の実部・虚部を未知数に取る。規格化、負の生成子の対角成分の最初の二本、非対角成分の実部・虚部を並べた係数行列を
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M(a)</annotation></semantics></math>
+とする。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>16</mn><mo>det</mo><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(a)=16\det M(a)</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W(a)</annotation></semantics></math>
+は第3列を右辺
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><annotation encoding="application/x-tex">(1,0,\ldots,0)^T</annotation></semantics></math>
+に置換した行列式の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">16k</annotation></semantics></math>
+倍。クラメルの公式で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Φ</mi><mo>+</mo></msub><mi>/</mi><mi>J</mi><mo>=</mo><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Phi_+/J=W(a)/D(a)</annotation></semantics></math>
+となり、下りでは
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+を
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">-a</annotation></semantics></math>
+に換える。前段から
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D(a)D(-a)&gt;0</annotation></semantics></math>
+である。</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>r</mi><mo>+</mo><mi>k</mi><mi>/</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">x=r+k/g</annotation></semantics></math>
+と置くと、行列式の展開から次の恒等式を得る。添付コードは両辺の差を有理数係数でゼロと検証する。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>Δ</mi><mi>Φ</mi></mrow><mi>J</mi></mfrac><mo>=</mo><mfrac><mrow><mi>−</mi><mn>8</mn><mi>a</mi><msup><mi>k</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mo>+</mo><mi>k</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mspace width="0.167em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>g</mi><mn>6</mn></msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msup><mi>g</mi><mn>4</mn></msup><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msup><mi>g</mi><mn>2</mn></msup><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\frac{\Delta\Phi}{J}
+=\frac{-8ak^2[(1+r)g+k]}{D(a)D(-a)}\,P(g),\qquad
+P(g)=g^6 A(x)+g^4 B(x)+g^2 L(x),</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>11</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>18</mn><mi>x</mi><mo>−</mo><mn>41</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">A(x)=2(x+1)^2(x+2)(11x^2-18x-41),</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo></mtd><mtd columnalign="left" style="text-align: left"><msup><mi>a</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>540</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>456</mn><mi>x</mi><mo>−</mo><mn>2404</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>+</mi><mn>39</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>168</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>51</mn><mi>x</mi><mo>−</mo><mn>258</mn><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+B(x)=(x+1)\big[&amp;a^2(16x^3+540x^2-456x-2404)\\
+&amp;+39x^3+168x^2+51x-258\big],
+\end{aligned}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo></mtd><mtd columnalign="left" style="text-align: left"><msup><mi>a</mi><mn>4</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>128</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1424</mn><mi>x</mi><mo>−</mo><mn>3280</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>+</mi><msup><mi>a</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>300</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>480</mn><mi>x</mi><mo>+</mo><mn>84</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>27</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>135</mn><mi>x</mi><mo>+</mo><mn>162</mn><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+L(x)=2\big[&amp;a^4(128x^2+1424x-3280)\\
+&amp;+a^2(300x^2+480x+84)+27x^2+135x+162\big].
+\end{aligned}</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>2</mn><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x=5/2+t</annotation></semantics></math>
+として展開すると、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>,</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">B,L</annotation></semantics></math>
+は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">a,t</annotation></semantics></math>
+の多項式として非ゼロ係数が全て正で正の定数項を持つ。従って
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>5</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x\ge5/2</annotation></semantics></math>
+で厳密に正。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><msub><mi>r</mi><mi>c</mi></msub><mo>&gt;</mo><mn>5</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x\ge r_c&gt;5/2</annotation></semantics></math>
+なら
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A\ge0</annotation></semantics></math>
+も成立するので
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P&gt;0</annotation></semantics></math>、すなわち下り優勢である。</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><msub><mi>r</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">r\ge r_c</annotation></semantics></math>
+なら常に
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><msub><mi>r</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">x&gt;r_c</annotation></semantics></math>
+である。等号
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msub><mi>r</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">r=r_c</annotation></semantics></math>
+でも有限の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g&gt;0</annotation></semantics></math>
+で結論は変わらない。</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><msub><mi>r</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">0\le r&lt;r_c</annotation></semantics></math>
+なら
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">g\to0^+</annotation></semantics></math>
+で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">x\to\infty</annotation></semantics></math>
+のため下り優勢。一方、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">g\to\infty</annotation></semantics></math>
+で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>/</mi><msup><mi>g</mi><mn>6</mn></msup><mo>→</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P/g^6\to A(r)&lt;0</annotation></semantics></math>
+のため上り優勢。連続性から少なくとも一つの符号反転がある。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g=0</annotation></semantics></math>
+の定常解を仮定する必要はない。</li>
+</ul>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(a)</annotation></semantics></math>
+の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+に関する最高次項は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>k</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>g</mi><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">4k(1+r)^3(2+r)g^5</annotation></semantics></math>。この結果を恒等式に入れると、前節の極限が元のリンドブラッド方程式からも厳密に再現される。</p>
+<h2 id="交点が消える仕組み">5　交点が消える仕組み</h2>
+<p>上の証明から、どの交点でも
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><msub><mi>r</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">x&lt;r_c</annotation></semantics></math>
+が必要であり、次が従う。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mspace width="1.0em"></mspace><msub><mi>Γ</mi><mo>*</mo></msub><mo>&gt;</mo><mfrac><mi>κ</mi><mrow><msub><mi>r</mi><mi>c</mi></msub><mo>−</mo><mi>r</mi></mrow></mfrac><mspace width="1.0em"></mspace></mrow></menclose><annotation encoding="application/x-tex">\boxed{\quad \Gamma_*&gt;\frac{\kappa}{r_c-r}\quad}</annotation></semantics></math></p>
+<p>例として
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2.90</mn></mrow><annotation encoding="application/x-tex">r=2.90</annotation></semantics></math>
+では
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Γ</mi><mo>*</mo></msub><mi>/</mi><mi>κ</mi><mo>&gt;</mo><mn>66.6</mn></mrow><annotation encoding="application/x-tex">\Gamma_*/\kappa&gt;66.6</annotation></semantics></math>
+となる。有限範囲の計算で交点が見えなくても、逆転の消失を結論できない。</p>
+<p>さらに
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>2</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><msub><mi>r</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">5/2\le r&lt;r_c</annotation></semantics></math>
+なら正の交点は一つだけである。実際、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(g)</annotation></semantics></math>
+の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>g</mi><mn>0</mn></msup><annotation encoding="application/x-tex">g^0</annotation></semantics></math>
+から
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>g</mi><mn>5</mn></msup><annotation encoding="application/x-tex">g^5</annotation></semantics></math>
+までの係数は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>2</mn><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">r=5/2+t</annotation></semantics></math>
+と置くと
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">a,k,t</annotation></semantics></math>
+の多項式として非ゼロ係数が全て正で、各次数に
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+を含まない項がある。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>g</mi><mn>6</mn></msup><annotation encoding="application/x-tex">g^6</annotation></semantics></math>
+の係数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A(r)</annotation></semantics></math>
+は負。デカルトの符号法則により正根はただ一つとなる。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mn>5</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">r&lt;5/2</annotation></semantics></math>
+全域の一意性はこの議論の対象外である。</p>
+<p>交点に沿って
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>↑</mo><msub><mi>r</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">r\uparrow r_c</annotation></semantics></math>
+とすると、下限から
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">g\to\infty</annotation></semantics></math>、かつ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><msub><mi>r</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">r&lt;x&lt;r_c</annotation></semantics></math>
+なので
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><msub><mi>r</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">x\to r_c</annotation></semantics></math>。交点方程式は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mi>g</mi><mn>2</mn></msup><mo>−</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mi>g</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">A(x)=-B(x)/g^2-L(x)/g^4</annotation></semantics></math>
+であり、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>r</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A&#39;(r_c)&gt;0</annotation></semantics></math>
+より
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>c</mi></msub><mo>−</mo><mi>x</mi><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>g</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r_c-x=O(g^{-2})</annotation></semantics></math>。したがって固定した
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>κ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">J,d,\kappa&gt;0</annotation></semantics></math>
+に対し</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><munder><mo>lim</mo><mrow><mi>r</mi><mo>↑</mo><msub><mi>r</mi><mi>c</mi></msub></mrow></munder><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>r</mi><mi>c</mi></msub><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msub><mi>Γ</mi><mo>*</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>κ</mi></mfrac><mo>=</mo><mn>1</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{\lim_{r\uparrow r_c}\frac{(r_c-r)\,\Gamma_*(r)}{\kappa}=1.}</annotation></semantics></math></p>
+<p>つまり閾値では交点が無限大へ逃げる。この節も今回の計算結果である。任意の地点数や端間結合、熱浴の種類に対して同じ定数や消失則が成り立つとはしていない。</p>
+<h2 id="調査の範囲と再現方法">6　調査の範囲と再現方法</h2>
+<p><strong>検索の切り口。</strong>
+定数の根号表記、近似値、二次多項式、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+への換算を照合した。語句検索では “site-dependent dephasing”,
+“rectification reversal”, “trimer”, “three-site loop”,
+“Haken–Strobl–Reineker”, “trapping time”, “triple quantum dots”,
+“uphill/downhill”, “critical ratio”
+を組み合わせた。指定の原論文に近い研究、一般式の引用元、原論文を引用した研究を調べ、モデル・緩和の規約・比較量・極限の順で比較した。</p>
+<p><strong>限界。</strong>
+公開ウェブ、arXiv、著者公開PDF、出版社の公開情報で確認できた範囲に限る。指定論文の数式照合には
+arXiv v1
+を使った。全ての出版社版や補足資料、学位論文、引用データベースを網羅した調査ではない。とりわけ未索引の式や異なる物理モデル内に埋もれた同値関係は検索で見落とし得る。文献の不在や世界初は証明できない。</p>
+<p><strong>再現。</strong> 添付の独立スクリプト
+<code>verify_rc.py</code> を Python 3.12、SymPy 1.14 で実行した。端末で
+<code>python verify_rc.py</code>
+を実行すると、一般式からの極限、定常系の恒等式、係数の符号、単根性、二つの方法の一致を確認する。数値サンプリングを証明の根拠にしていない。文献調査の網羅性はコードによる検証対象外である。</p>
+</body>
+</html>

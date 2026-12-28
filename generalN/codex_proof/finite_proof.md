@@ -1,10 +1,12 @@
-# 地点数を固定したときの多項式証明
+# Polynomial proofs for fixed chain lengths
 
-この章で使う正値判定は、有限個の勾配値での大小比較からの推定を含まない。次数の上限を証明し、多項式そのものを整数演算で復元する。
+**English** · [日本語](../../ja/generalN/codex_proof/finite_proof.md) · [Project overview](../../README.md)
 
-## 1　25〜30地点の弱ノイズ側
+To certify positivity, we prove a degree bound and reconstruct the polynomial itself using integer arithmetic. No inference from comparisons at finitely many gradients is needed.
 
-元の追加報告 §3.2 の $A(h)$ は $H(h)$ の固有ベクトルの入口成分と出口成分の比の二乗和、$B(h)$ は内部行列 $K(h)$ について入口成分と $t$ との内積の比の二乗和である。$h=a$ は下り、$h=-a$ は上りを表す。暗状態がなければ、任意の固定した有限の $r\ge0$ に対し、$g\downarrow0$ で
+## 1. Weak dephasing for 25–30 sites
+
+In §3.2 of the original supplement, $A(h)$ is the sum over eigenvectors of $H(h)$ of the squared ratio of entrance to exit components. For the internal matrix $K(h)$, $B(h)$ is the sum of squared ratios of the entrance component to the inner product with $t$. The downhill case uses $h=a$ and the uphill case $h=-a$. In the absence of dark states, for any fixed finite $r\ge0$, as $g\downarrow0$ we have
 
 $$
  \frac1{\phi_+}-\frac1{\phi_-}
@@ -12,22 +14,21 @@ $$
  \frac{A(-a)-A(a)}{k}+\frac{k}{4}\{B(-a)-B(a)\}.
 $$
 
-コード `weak_bernstein.py` は各項の符号を分けて調べる。$(M,v,b)=(H,e_0,e_n)$ または $(K,t,e_n)$ とし、$D_0=\operatorname{lcm}(1,\ldots,n)$ を $M$、および $K$ 側の $t$ に掛ける。$B$ は正の定数倍だけ変化する。サイズを $m$、$O=[v,Mv,\ldots,M^{m-1}v]$、$D=\det O$ とする。
-$D\ne0$ なら $q=\operatorname{adj}(O)b$、$Q(x)=\sum_{j=0}^{m-1}q_jx^j$ として $Q(M)v=D b$。固有基底で対角化すれば求める二乗和は
+The script `weak_bernstein.py` checks the signs of the two terms separately. Take $(M,v,b)=(H,e_0,e_n)$ or $(K,t,e_n)$. Multiply $M$, and also $t$ in the $K$ case, by $D_0=\operatorname{lcm}(1,\ldots,n)$. This scales $B$ by a positive constant only. For size $m$ set $O=[v,Mv,\ldots,M^{m-1}v]$ and $D=\det O$. When $D\ne0$, define $q=\operatorname{adj}(O)b$ and $Q(x)=\sum_{j=0}^{m-1}q_jx^j$. Then $Q(M)v=D b$. Diagonalizing in the eigenbasis gives the desired sum of squares as
 
 $$\frac{P}{D^2},\qquad P=\operatorname{tr}Q(M)^2 .$$
 
-トレースは特性多項式とニュートン恒等式で計算する。$p=n(n-1)/2$ とすれば $D$ の次数は $p$ 以下、$P$ の次数は $H$ 側で $2p+2$、$K$ 側で $2p$ 以下である。実際、$Q(M)=O_M(b)\operatorname{adj} O$ の各成分は $O$ の一行を $O_M(b)$ の一行に置き換えた行列式である。$K$ 側では第 $j$ 列は高々 $j$ 次。$H$ 側では、入口側ではなく出口 $e_0$ から出発するので、第 0 列以外の第 $j$ 列は最初に対角以外の遷移を少なくとも一度要し、高々 $j-1$ 次である。行を置き換えると次数の増加は高々 1 である。
+Compute the trace from the characteristic polynomial and Newton's identities. With $p=n(n-1)/2$, the degree of $D$ is at most $p$. The degree of $P$ is at most $2p+2$ for $H$ and $2p$ for $K$. Indeed, each entry of $Q(M)=O_M(b)\operatorname{adj} O$ is the determinant obtained by replacing a row of $O$ with a row of $O_M(b)$. For $K$, column $j$ has degree at most $j$. For $H$ the starting vector is the exit $e_0$. Every column $j$ other than column 0 therefore requires at least one off-diagonal transition at the outset, giving degree at most $j-1$. Replacing a row can increase the degree by at most 1.
 
-従って、整数の $h\ge0$ の標本から $D,P$ を厳密に補間できる。下りには暗状態がないのでここで $D$ はゼロにならない。次の奇数次数の係数を取り出し、$z=a^2$ の多項式にする。
+Thus we can interpolate $D,P$ exactly from integer samples $h\ge0$. Since the downhill system has no dark states, $D$ never vanishes at these points. Extract the odd-degree coefficients to form the following polynomial in $z=a^2$.
 
 $$
  Q_{\mathrm{sign}}(a^2)=\frac{P(-a)D(a)^2-P(a)D(-a)^2}{2a}.
 $$
 
-これは $P(-a)D(a)^2$ の奇数べきの係数を順に並べればよい。上りで $D(-a)=0$ の場合は、元の追加報告 §3.1 の暗状態の議論を用いる。両方の行列について同じ判定が使えるのは、$H$ の出口成分ゼロの固有ベクトルが $t$ と直交する $K$ の固有ベクトルに対応するからである。
+Simply take the coefficients of the odd powers in $P(-a)D(a)^2$ in order. If $D(-a)=0$ uphill, use the dark-state argument in §3.1 of the original supplement. The same test works for both matrices because an eigenvector of $H$ with zero exit component corresponds to an eigenvector of $K$ orthogonal to $t$.
 
-| $N$ | $A$ の次数 | $A$ の区間数 | $B$ の次数 | $B$ の区間数 |
+| $N$ | Degree for $A$ | Intervals for $A$ | Degree for $B$ | Intervals for $B$ |
 |---:|---:|---:|---:|---:|
 |25|552|44|551|30|
 |26|600|44|599|31|
@@ -36,13 +37,13 @@ $$
 |29|756|51|755|35|
 |30|812|53|811|36|
 
-表の次数は $Q_{\mathrm{sign}}$ のもの。全行で両方の多項式が $z\ge0$ で正だった。
+The degrees in the table refer to $Q_{\mathrm{sign}}$. In every row both polynomials were positive for $z\ge0$.
 
-## 2　31〜33地点の弱ノイズ側
+## 2. Weak dephasing for 31–33 sites
 
-「弱い内部ノイズと強い出口ノイズを組み合わせた十分条件」で導いた $F(-a)-F(a)$ を使う。以下はその判定式の独立した整数計算法である。
+We use $F(-a)-F(a)$ derived in the sufficient condition combining weak internal and strong exit noise. The following is an independent integer calculation of that criterion.
 
-$K=D_0 K(a)$、$t_L=D_0t$、$t_R$ はその反転とし、$R=t_L^\mathsf Tt_L$ とする。$b_L=e_n,\ b_R=e_1$ を単位ベクトルとする。$1\le i,j\le n-1$ に対して
+Set $K=D_0 K(a)$ and $t_L=D_0t$. Let $t_R$ be its reflection and set $R=t_L^\mathsf Tt_L$. Take unit vectors $b_L=e_n,\ b_R=e_1$. For $1\le i,j\le n-1$ define
 
 $$
 \begin{aligned}
@@ -52,33 +53,30 @@ $$
 \end{aligned}
 $$
 
-$G$ は $K,\ldots,K^{n-1}$ の非対角部分のグラム行列である。固有値は単純で、$K$ と可換な対角行列はスカラー行列だけであるため正定値である。実際、次数 $n-1$ 以下の多項式が相異なる $n$ 点で定数なら恒等的に定数になる。定数項を除いたこれらのべきは、固有基底で定数ベクトルを除いた空間の基底を与える。前章の $L$ の二次形式をこの基底で表したものが $G$ で、$x_\nu,y_\nu$ は対応する線形汎関数を $nR$ 倍した座標である。従って
+The matrix $G$ is the Gram matrix of the off-diagonal parts of $K,\ldots,K^{n-1}$. It is positive definite because the eigenvalues are simple and only scalar diagonal matrices commute with $K$. Indeed, a polynomial of degree at most $n-1$ that takes the same value at $n$ distinct points is constant. Modulo constants, these powers give a basis in the eigenbasis after removing the constant vector. In this basis $G$ represents the quadratic form of $L$ from the preceding chapter, and $x_\nu,y_\nu$ give the coordinates of the corresponding linear functionals multiplied by $nR$. Hence
 
 $$
  D_\nu=\det\begin{pmatrix}G&x_\nu-y_\nu\\ x_\nu^\mathsf T&0\end{pmatrix},
  \qquad D_L-D_R=(nR)^2\det(G)[F(-a)-F(a)] .
 $$
 
-ここで順序反転と単位行列の定数倍の加算によって $K(-a)$ を $K(a)$ と同じ固有基底で扱えた。$a\mapsto -a$ による基底変換は、定数を除けば対角 1 の三角変換なので $\det G$ は偶関数である。
+Reversing the order and adding a scalar multiple of the identity lets us treat $K(-a)$ in the same eigenbasis as $K(a)$. Modulo constants, the change of basis under $a\mapsto -a$ is triangular with unit diagonal, so $\det G$ is even.
 
-$G_{ij}$ の次数は高々 $i+j-2$（非対角に少なくとも一回移る）、$x_{\nu,i},y_{\nu,i}$ は高々 $i$ である。よって $m=(n-1)(n-2)/2$ として $D_\nu$ は高々 $2m+2$ 次。差は奇関数なので $(D_L-D_R)/(2a)$ は $a^2$ の高々 $m$ 次多項式となる。`exact_F.py` は $a=1,\ldots,m+1$ で復元し、さらに $a=m+2$ で照合する。
+Each $G_{ij}$ has degree at most $i+j-2$, since it requires at least one off-diagonal transition. The entries $x_{\nu,i},y_{\nu,i}$ have degree at most $i$. Hence, setting $m=(n-1)(n-2)/2$, the degree of $D_\nu$ is at most $2m+2$. Since the difference is odd, $(D_L-D_R)/(2a)$ is a polynomial in $a^2$ of degree at most $m$. The script `exact_F.py` reconstructs it at $a=1,\ldots,m+1$ and cross-checks at $a=m+2$.
 
-| $N$ | 多項式の次数 | 正値を確認した区間数 | 最大分割深さ |
+| $N$ | Polynomial degree | Intervals certified positive | Maximum subdivision depth |
 |---:|---:|---:|---:|
-|25（照合）|253|7|6|
+|25 (cross-check)|253|7|6|
 |31|406|8|7|
 |32|435|8|7|
 |33|465|8|7|
 
-## 3　区間を埋めるための整数判定
+## 3. Integer certification over entire intervals
 
-$Q(z)=\sum_{i=0}^m q_i z^i$ に対し、$w=z/(1+z)$ と置く。
-$m!(1-w)^mQ(w/(1-w))$ のバーンスタイン係数は $q_i i!(m-i)!$ である。全係数が正なら $0\le w\le1$ で正。混合符号なら中点で二分し、ド・カステリョー法による係数を両方の子区間で調べる。共通の正の定数で割った後の切り捨てと、各平均の切り捨ては、符号のある整数でも必ず下側に丸めている。平均は各引数の単調増加関数なので、再帰後の係数も真の係数の下界である。表の全ての区間で下界が正になった。丸めのせいで正と誤判定することはない。
+For $Q(z)=\sum_{i=0}^m q_i z^i$ set $w=z/(1+z)$. The Bernstein coefficients of $m!(1-w)^mQ(w/(1-w))$ are $q_i i!(m-i)!$. Positivity of every coefficient proves positivity on $0\le w\le1$. For mixed signs bisect at the midpoint and check the coefficients on both child intervals using de Casteljau's algorithm. When dividing by a common positive constant or taking each average, always round downward, including for signed integers. Each average increases monotonically in its arguments, so the coefficients after recursion remain lower bounds on the true coefficients. All the lower bounds became positive over the intervals listed in the tables. Rounding cannot produce a false positive.
 
-## 4　25〜33地点の強ノイズ側
+## 4. Strong dephasing for 25–33 sites
 
-`strong_r.py` は元の追加報告 §1 の三重和 (1) を直接用いる。$q=(1+r)/2$、$\widehat L$ を同報告の接地ラプラシアンとし、
-$M=qD_0^2\widehat L/2$ とする。整数 $q\ge1$ では整数行列になり、$q>0$ なら正定値である。二本の右辺 $e_1,\mathbf1$ に $\operatorname{adj}(M)$ を掛け、三重和に代入すると、実装の出力は
-$q\det(M)^2 c_N(r)/D_0$ である。これは $q$ の高々 $2n+1$ 次の多項式であり、余分な標本で次数の上限も確認する。$q=(1+r)/2$ を代入し正の共通分母を払うと、各 $N=25,\ldots,33$ で次数 $2N-3$、定数項を含む全係数が負となった。よって全ての有限な $r\ge0$ で強ノイズ側が上り優勢である。
+The script `strong_r.py` uses the triple sum (1) in §1 of the original supplement directly. Let $q=(1+r)/2$, take $\widehat L$ to be the grounded Laplacian of that report and set $M=qD_0^2\widehat L/2$. This matrix has integer entries for integers $q\ge1$ and is positive definite for $q>0$. Multiply the two right-hand sides $e_1,\mathbf1$ by $\operatorname{adj}(M)$ and substitute into the triple sum. The implementation returns $q\det(M)^2 c_N(r)/D_0$. This is a polynomial in $q$ of degree at most $2n+1$, with extra samples used to cross-check the degree bound. Substituting $q=(1+r)/2$ and clearing the positive common denominator gives a polynomial of degree $2N-3$ for each $N=25,\ldots,33$. Every coefficient, including the constant term, is negative. Thus uphill transport dominates at strong dephasing for every finite $r\ge0$.
 
-25〜30地点では弱ノイズ側も全ての有限な $r\ge0$ に対して判定済みである。31〜33地点でこの章から得られる逆転の保証は、十分大きい全ての有限な $r$ に対するものである。
+For 25–30 sites we have also checked weak dephasing at every finite $r\ge0$. For 31–33 sites this chapter guarantees reversal at every sufficiently large finite $r$.

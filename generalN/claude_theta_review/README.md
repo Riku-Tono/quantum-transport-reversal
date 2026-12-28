@@ -1,19 +1,21 @@
-# theta_proof の査読（2026-12-28）
+# Review of theta_proof (28 December 2026)
 
-[../theta_proof](../theta_proof/report.md) の証明（β = 1、N ≥ 14、全ての正の勾配で ΔF/a ≥ 0.01）を査読した記録。
-結論は [report.md](report.md) の §0（[HTML 版](report.html)）。既存のファイルは変更していない。
+**English** · [日本語](../../ja/generalN/claude_theta_review/README.md) · [Project overview](../../README.md)
 
-スクリプトはすべて浮動小数の実験で、証明ではない。主張された上界と実際の行列の値を比べるために使う。
+This directory records the review of [../theta_proof](../theta_proof/report.md), which proves ΔF/a ≥ 0.01 for β = 1, N ≥ 14 and every positive gradient.
+See §0 of [report.md](report.md) for the conclusions ([HTML version](report.html)). The review left existing files unchanged.
 
-| ファイル | 内容 | 記録 |
+All scripts are floating-point experiments. They compare the proposed bounds with values from the matrices themselves and cannot serve as proofs.
+
+| File | Purpose | Output |
 |---|---|---|
-| [width.py](width.py) | 幅 m の厳密解から theta.md、alt.md、weighted_v.md、correction.md、finish.md (2) の表の量を測る。`--lev` で奇符号の関数をレビンソン法で求め、`--sym` で極限記号のテプリッツ行列と比べる | results/width_6652.txt、width_6652_sym.txt、width_8192_sym.txt |
-| [chain_check.py](chain_check.py) | 鎖全体で残差と射影を作り、二方向を除いた分解、edge.md (1)、finish.md (3) と §4 を照合する | results/chain_check.txt |
-| [symbols.py](symbols.py) | 極限記号 q、β、D_s、Y_s、Q_0 の独立の求積。joint.md §1 の表を照合する | results/symbols.txt、slopes.txt |
-| [assemble.py](assemble.py) | finish.py の合算を mpmath で書き直したもの。幅を増やしたときの下界、各入力への感度、M(n) > 2.219 | results/assemble.txt、assemble_measured.txt |
-| [small_check.py](small_check.py) | delta_proof/small675.md の各式を鎖全体の行列で確かめる | results/small_check.txt |
+| [width.py](width.py) | Measure the tabulated quantities in theta.md, alt.md, weighted_v.md, correction.md and finish.md (2) from the exact solution at width m. Use `--lev` to compute odd-sign functions with the Levinson algorithm and `--sym` to compare with Toeplitz matrices of the limiting symbols | results/width_6652.txt, width_6652_sym.txt, width_8192_sym.txt |
+| [chain_check.py](chain_check.py) | Construct full-chain residuals and projections. Check the decomposition after removing two directions, edge.md (1), finish.md (3) and §4 | results/chain_check.txt |
+| [symbols.py](symbols.py) | Independently integrate the limiting symbols q, β, D_s, Y_s and Q_0 and compare with the table in joint.md §1 | results/symbols.txt, slopes.txt |
+| [assemble.py](assemble.py) | Reimplement the combined estimate from finish.py in mpmath. Check the lower bound as width increases, sensitivity to each input, and M(n) > 2.219 | results/assemble.txt, assemble_measured.txt |
+| [small_check.py](small_check.py) | Test the formulas in delta_proof/small675.md on full-chain matrices | results/small_check.txt |
 
-results/aux_lemmas.txt と results/formula7.txt は既報の補助補題の数値確認、results/direct_band.txt は
-[../claude_residual_proof/direct.py](../claude_residual_proof/direct.py) による帯の内側での ΔF/a の直接計算である。
+The files results/aux_lemmas.txt and results/formula7.txt record numerical checks of earlier auxiliary lemmas. The file results/direct_band.txt gives
+direct evaluations of ΔF/a inside the band using [../claude_residual_proof/direct.py](../claude_residual_proof/direct.py).
 
-`width.py` と `chain_check.py` は [../claude_residual_proof/common.py](../claude_residual_proof/common.py) を読み込む。
+Both `width.py` and `chain_check.py` import [../claude_residual_proof/common.py](../claude_residual_proof/common.py).

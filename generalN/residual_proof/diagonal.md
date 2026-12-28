@@ -1,9 +1,11 @@
-# 勾配の一次係数の対角成分を評価する補題
+# A lemma bounding the diagonal entries of the linear coefficient in the gradient
 
-## 1　結論
+**English** · [日本語](../../ja/generalN/residual_proof/diagonal.md) · [Project overview](../../README.md)
 
-$n\ge500$ とする。記号 $C,X,A,B,R,t,G,W$ と固有ベクトル $v_i$ は『toeplitz_proof/report.md』第 I 部に従う。特に $B$ は規格化前である。
-以下はすべて **$C$ の固有基底での対角成分** に関する主張である。
+## 1  Conclusions
+
+Assume $n\ge500$. We use the notation $C,X,A,B,R,t,G,W$ and eigenvectors $v_i$ of Part I of `toeplitz_proof/report.md`. In particular, $B$ is unnormalized.
+All statements below concern **diagonal entries in the eigenbasis of $C$**.
 
 $$
 \begin{gathered}
@@ -16,9 +18,9 @@ d_i=v_i^{\mathsf T}[X,B/R]v_i,\quad v_i^*=a_i/2+d_i,\qquad
 \end{gathered}
 $$
 
-ここでの $a_i$ は行列の対角成分で、勾配の変数とは異なる。添字を省いて書くと、次の一様評価が成り立つ。
+Here $a_i$ is a diagonal entry of a matrix, distinct from the gradient variable. Suppressing indices, we obtain the following uniform bounds.
 
-| $h$ | $\mathbb E h^2$ の上界 |
+| $h$ | Upper bound on $\mathbb E h^2$ |
 |---|---:|
 | $d-.30\lambda$ | .405 |
 | $v^*-.45\lambda$ | .634 |
@@ -28,12 +30,12 @@ $$
 | $a$ | 2.27 |
 | $f^*-1.78\lambda$ | .65 |
 
-小数は有限小数で表した有理数。ノルムの二乗を $n$ で割っている。対角以外の成分はこの表に含めていない。
+The terminating decimals denote exact rational numbers. The norms are squared and divided by $n$. The table excludes off-diagonal entries.
 
-## 2　対角成分の同時表示
+## 2  A simultaneous representation of the diagonal entries
 
-$S$ を下シフト、 $c_i=v_i^{\mathsf T}Sv_i$、 $m=n+1$、
-$w_{ik}=v_i^{\mathsf T}(mI/2-X)v_k$ と置く。第 I 部 §2、§3、§4 の結果より、
+Let $S$ be the lower shift and put $c_i=v_i^{\mathsf T}Sv_i$, $m=n+1$ and
+$w_{ik}=v_i^{\mathsf T}(mI/2-X)v_k$. By §§2–4 of Part I,
 
 $$
 p_i>0,\quad l_i=q_i p_i>0,\quad
@@ -43,16 +45,16 @@ u_i=v_i^{\mathsf T}\mathbf 1\ge0,\quad
 nq_i p_i^2=1+c_i .
 $$
 
-反転符号を $\sigma_i=\pm1$ とする。第 I 部の拡大区間 $0,\ldots,m$ 上の行列 $W=W(\lambda)$ とその逆行列 $L=W^{-1}$ で
+Let $\sigma_i=\pm1$ denote the reflection parity. On the extended interval $0,\ldots,m$ of Part I, using the matrix $W=W(\lambda)$ and its inverse $L=W^{-1}$, write
 
 $$
 z=e^{-\lambda},\quad r=L_{00},\quad
 H_\sigma=r+\sigma L_{0m},\quad q_\sigma=1/H_\sigma
 $$
 
-と書く。 $q_i=q_{\sigma_i}(\lambda_i)$、 $\bar q_i=q_{-\sigma_i}(\lambda_i)$ とし、各行 $i$ の式では $r$ も $\lambda_i$ で取る。
-$\delta_{ik}=\lambda_i-\lambda_k$ とする。
-以下の和はすべて $\sigma_k=-\sigma_i$ のみについて取る。 $w_{ik}$ はそれ以外でゼロである。
+Set $q_i=q_{\sigma_i}(\lambda_i)$ and $\bar q_i=q_{-\sigma_i}(\lambda_i)$. In each row $i$, evaluate $r$ at $\lambda_i$ as well.
+Let $\delta_{ik}=\lambda_i-\lambda_k$.
+All sums below run only over $\sigma_k=-\sigma_i$. The other entries of $w_{ik}$ vanish.
 
 $$
 \theta_i=2p_i\sum_k w_{ik}p_k
@@ -61,7 +63,7 @@ $$
 b_i=\frac{q_i\theta_i}{\bar q_i(1+c_i)}.
 $$
 
-**重要な点**は差商の両端で **同じ反転符号** $-\sigma_i$ を取ったことである。 $\varepsilon=\varepsilon_i,\ c=c_i,\ b=b_i$ とすると
+**The key point** is that both endpoints of the divided difference use **the same reflection parity** $-\sigma_i$. With $\varepsilon=\varepsilon_i,\ c=c_i,\ b=b_i$ we have
 
 $$
 \begin{aligned}
@@ -72,9 +74,9 @@ f_i^*+2=\frac{2(1+c)}{r(1-\varepsilon)R}.
 \end{aligned} \tag{1}
 $$
 
-実際、第 I 部の $Q$ は $C$ の固有基底で $\operatorname{diag}(q_i)$。 $P=S-S^{\mathsf T}$ として
-$\{Q,A\}=\{Q^{-1},B\}=P$ を $X$ と交換し、第 $i$ 対角を取る。 $[X,P]=S+S^{\mathsf T}$、
-$A_{ik}=2p_ip_k/\delta_{ik}$、 $B_{ik}=2l_il_k/\delta_{ik}$ なので
+Indeed, the matrix $Q$ of Part I in the eigenbasis of $C$ is $\operatorname{diag}(q_i)$. Put $P=S-S^{\mathsf T}$.
+Take the commutator of $\{Q,A\}=\{Q^{-1},B\}=P$ with $X$ and extract diagonal entry $i$. Since $[X,P]=S+S^{\mathsf T}$,
+$A_{ik}=2p_ip_k/\delta_{ik}$ and $B_{ik}=2l_il_k/\delta_{ik}$, we have
 
 $$
  q_i a_i=c_i+2p_i\sum_k w_{ik}p_k\frac{q_i-q_k}{\delta_{ik}},
@@ -82,22 +84,22 @@ $$
  q_i^{-1}R d_i=c_i+2l_i\sum_k w_{ik}l_k\frac{q_i^{-1}-q_k^{-1}}{\delta_{ik}} .
 $$
 
-ここで $a_i=4p_i\sum_k w_{ik}p_k/\delta_{ik}$、 $R d_i=4l_i\sum_k w_{ik}l_k/\delta_{ik}$ を使い、分子を $\bar q_i$ または $\bar q_i^{-1}$ で分割すれば
+Using $a_i=4p_i\sum_k w_{ik}p_k/\delta_{ik}$ and $R d_i=4l_i\sum_k w_{ik}l_k/\delta_{ik}$, split the numerators at $\bar q_i$ and $\bar q_i^{-1}$, respectively, to get
 
 $$
  \tfrac12(q_i+\bar q_i)a_i=c_i+\theta_i,\qquad
  rR d_i=c_i-(q_i/\bar q_i)\theta_i.
 $$
 
-$q_i^{-1}=r(1-\varepsilon_i)$ と合わせると (1) を得る。
+Combining this with $q_i^{-1}=r(1-\varepsilon_i)$ gives (1).
 
-$z_i=\exp(-\lambda_i)$ と書くと
+Writing $z_i=\exp(-\lambda_i)$, we have
 
 $$
 \frac{n}{n+1}(2-z_i/2)\le 1+c_i\le 2-z_i/2. \tag{2}
 $$
 
-これも確認しておく。 $x=2-2\cos t$、 $w(x)=(\log x+\lambda)/(x-z)$ として円周上の平均を $\langle\cdot\rangle$ で表す。 $v_i$ のフーリエ多項式を $V$ とすると $(z_i-x)V$ は第 I 部 §2.1 の差分列の多項式で、その両端係数は $p_i,\sigma_i p_i$。この差分列は両端を固定した $W$ の二次形式の最小化ベクトルであるため
+To verify this, put $x=2-2\cos t$ and $w(x)=(\log x+\lambda)/(x-z)$ and denote the mean over the circle by $\langle\cdot\rangle$. If $v_i$ has Fourier polynomial $V$, then $(z_i-x)V$ is the polynomial of the difference sequence of Part I, §2.1, with endpoint coefficients $p_i,\sigma_i p_i$. This sequence minimizes the quadratic form of $W$ with the endpoints fixed. Hence
 
 $$
 2p_i^2 q'_{\sigma_i}(\lambda_i)
@@ -105,11 +107,11 @@ $$
  =2-2c_i-z_i .
 $$
 
-最後は $(x-z)^2\partial_\lambda w=x-z-z\log(x/z)$ と $\langle\log(x/z_i)|V|^2\rangle=0$ を用いた。 $0\le q'_\sigma\le q_\sigma$ と $nq_i p_i^2=1+c_i$ から (2) が従う。
+The last equality uses $(x-z)^2\partial_\lambda w=x-z-z\log(x/z)$ and $\langle\log(x/z_i)|V|^2\rangle=0$. Equation (2) follows from $0\le q'_\sigma\le q_\sigma$ and $nq_i p_i^2=1+c_i$.
 
-## 3　同じ符号の関数の導関数
+## 3  Derivatives for fixed reflection parity
 
-ここでは $\lambda\in[-\log4,2\log n]$。第 I 部 §2 で定めた $W_j=W_{0j}$ について
+Here $\lambda\in[-\log4,2\log n]$. For $W_j=W_{0j}$ as defined in Part I, §2,
 
 $$
 W_j=\int_0^\infty\frac{e^{-jy}}{z+2\cosh y-2}\,dy,\qquad
@@ -117,8 +119,8 @@ W_0=\frac{\arccos(z/2-1)}{\sqrt{z(4-z)}},\quad
 W_1=(1-z/2)W_0-\lambda/2 .
 $$
 
-$z=4$ は連続値。 $\gamma=\sqrt z\,W_0\ge1$ で、 $z\le.01$ なら $\gamma\ge1.5$。これは $\gamma=\arccos(\sqrt z/2)/\sqrt{1-z/4}$ から分かる。
-第 I 部 §2.2 の両端の評価を使う。 $m\sqrt z\ge1$、 $W_m\le1/(mz)$ より
+At $z=4$ take the continuous extension. We have $\gamma=\sqrt z\,W_0\ge1$, and for $z\le.01$ we have $\gamma\ge1.5$. This follows from $\gamma=\arccos(\sqrt z/2)/\sqrt{1-z/4}$.
+We use the endpoint estimates in Part I, §2.2. By $m\sqrt z\ge1$ and $W_m\le1/(mz)$,
 
 $$
  |L_{0m}|\le\frac{W_m}{W_0(W_0-W_m)}
@@ -126,39 +128,39 @@ $$
  \le1.34/m. \tag{3}
 $$
 
-最後の評価は $z\le.01$ なら $\gamma\ge1.5$、それ以外なら $m\sqrt z>50$ から従う。
+The last estimate follows from $z\le.01$ implying $\gamma\ge1.5$, and otherwise from $m\sqrt z>50$.
 
-$\lambda$ に関する導関数をダッシュで表す。以下の二つを示す。
+A prime denotes differentiation with respect to $\lambda$. We prove two estimates.
 
 $$
  0\le q'_\sigma\le .72 q_\sigma,\qquad q'_\sigma\le 2.5 . \tag{4}
 $$
 
-$U$ を両端の係数が $(1,\sigma)/\sqrt2$ である次数 $m$ 以下の多項式の中で $\|U\|_W^2=\langle w|U|^2\rangle$ を最小化するものとする。 $q_\sigma=\|U\|_W^2$、
-$q'_\sigma=\langle h w |U|^2\rangle$ である。 $xw=\phi(\lambda+\log x)$、
-$\phi(y)=y/(1-e^{-y})$ とすると
+Let $U$ minimize the norm below among polynomials with endpoint coefficients $(1,\sigma)/\sqrt2$ and degree at most $m$, where $\|U\|_W^2=\langle w|U|^2\rangle$. We have $q_\sigma=\|U\|_W^2$ and
+$q'_\sigma=\langle h w |U|^2\rangle$. With $xw=\phi(\lambda+\log x)$ and
+$\phi(y)=y/(1-e^{-y})$, we obtain
 
 $$
  h=\partial_\lambda\log w=\frac1{\lambda+\log x}-\frac1{\exp(\lambda+\log x)-1},\qquad
  h_0=\frac1{\lambda+\log4}-\frac1{\exp(\lambda+\log4)-1}\le h\le1 .
 $$
 
-$h$ は $x$ に関して非増加。微分した符号は $|2\sinh(y/2)|\ge|y|$ に帰着する。 $0<h_0\le1/2$ である。
+The function $h$ is nonincreasing in $x$. The sign of the derivative reduces to $|2\sinh(y/2)|\ge|y|$. Also $0<h_0\le1/2$.
 
-### 3.1　下界と試行値
+### 3.1  Lower bound and trial values
 
-$1/r$ は定数項を $1$ とする多項式での $\|\cdot\|_W^2$ の最小値なので、第 I 部 §2.2 の平均対数の議論で
+Since $1/r$ is the minimum over polynomials with constant coefficient $1$ of the squared norm $\|\cdot\|_W^2$, the mean logarithm argument of Part I, §2.2 gives
 
 $$
  r\le \exp\langle\log(1/w)\rangle,\qquad q_\sigma\ge 1/(r+1.34/m). \tag{5}
 $$
 
-$x\mapsto 1/w=\int_0^1 x^s z^{1-s}\,ds$ は増加する。従って $\langle\log(1/w)\rangle$ を $[0,\pi]$ の等分割の右端和で上から抑えられる。
+The function $x\mapsto 1/w=\int_0^1 x^s z^{1-s}\,ds$ is increasing. Thus we can bound $\langle\log(1/w)\rangle$ above by the right-endpoint sum on a uniform partition of $[0,\pi]$.
 
-$\xi=e^{it}$、 $v\in[0,1]$ とし、試行多項式を
-$V=(1-v\xi+\sigma\xi^{m-1}(\xi-v))/\sqrt2$ とする。
-$T=\|V\|_W^2$、 $T'=\langle hw|V|^2\rangle$（ $v$ を固定した微分）と書く。
-$t_*=(1+v^2)W_0-2vW_1$ と置けば
+For $\xi=e^{it}$ and $v\in[0,1]$ take the trial polynomial
+$V=(1-v\xi+\sigma\xi^{m-1}(\xi-v))/\sqrt2$.
+Write $T=\|V\|_W^2$ and $T'=\langle hw|V|^2\rangle$, differentiating with $v$ held fixed.
+Setting $t_*=(1+v^2)W_0-2vW_1$ gives
 
 $$
  T=t_*+\sigma E,\qquad
@@ -167,42 +169,42 @@ $$
  0\le E'\le E\le\frac{(1-v)^2/(n-1)+2/(n-1)^3}{z}.
 $$
 
-最後は $(e^{-y}-v)^2\le(1-v)^2+y^2$ を用いた。 $v=1$ なら
-$E=1/n-zW_n\le1/n$、 $t_*=\lambda+zW_0$、 $t_*'\le1$ である。
-$W_0'=(1+(2-z)W_0)/(4-z)$、 $W_1'=(1-z/2)W_0'+zW_0/2-1/2$。 $z=4$ で $W_0=1/2,\ W_0'=1/3$ を用いる。
+The final bound uses $(e^{-y}-v)^2\le(1-v)^2+y^2$. For $v=1$ we have
+$E=1/n-zW_n\le1/n$, $t_*=\lambda+zW_0$ and $t_*'\le1$.
+We use $W_0'=(1+(2-z)W_0)/(4-z)$ and $W_1'=(1-z/2)W_0'+zW_0/2-1/2$. At $z=4$ we take $W_0=1/2,\ W_0'=1/3$.
 
-### 3.2　二つの導関数上界
+### 3.2  Two upper bounds for the derivative
 
-$D=V-U$ と置くと最小性から $D\perp_W U$ で、 $\|D\|_W^2=T-q_\sigma$ である。
-正規化した $V,U$ の内積は $\sqrt{q_\sigma/T}$。従って
+Put $D=V-U$. By minimality, $D\perp_W U$ and $\|D\|_W^2=T-q_\sigma$.
+The inner product of the normalized vectors $V,U$ is $\sqrt{q_\sigma/T}$. Therefore
 
 $$
  \frac{q'_\sigma}{q_\sigma}\le
  \frac{T'}{T}+(1-h_0)\sqrt{1-q_\sigma/T}. \tag{6}
 $$
 
-実際、二つの単位ベクトルへの階数 1 射影の差の二つの非零固有値は $\pm\sqrt{1-q_\sigma/T}$（一致する場合は両方ゼロ）。これに $0\le h-h_0\le1-h_0$ を掛けてトレースを取ればよい。
-また、 $U=V-D$ を用いて二次形式を展開し、交差項を $h-h_0$ と定数 $h_0$ とに分けると
+Indeed, the two nonzero eigenvalues of the difference of the rank-one projections onto these unit vectors are $\pm\sqrt{1-q_\sigma/T}$ (both zero if the projections coincide). Multiply by $0\le h-h_0\le1-h_0$ and take the trace.
+Alternatively, expand the quadratic form using $U=V-D$ and split the cross term into contributions from $h-h_0$ and the constant $h_0$ to obtain
 
 $$
  q'_\sigma\le T'+2\sqrt{(1-h_0)(T'-h_0 T)(T-q_\sigma)}
              +(1-2h_0)(T-q_\sigma). \tag{7}
 $$
 
-これは $(h-h_0)^2\le(1-h_0)(h-h_0)$ と $\langle V,D\rangle_W=T-q_\sigma$ による。
+This uses $(h-h_0)^2\le(1-h_0)(h-h_0)$ and $\langle V,D\rangle_W=T-q_\sigma$.
 
-### 3.3　区間の検算
+### 3.3  Interval checks
 
-同梱の diagonal.py の slopes は $-\log4$ から幅 $1/150$ で $20$ までを覆う。各左端 $\lambda_0$ で $\lambda_0<4$ なら $v=W_1/W_0$、それ以外で $v=1$ を固定する。(5) の右端和は 256 等分。 $r$ は $\lambda$ が増すと非増加で、 $m^{-1}\le\min(1/500,\sqrt{z(\lambda_0)})$ なので左端の下界を区間全体に使える。
-$T$ は非減少、 $T,T'$ の上界は左端での上界に $\exp(1/150)$ を掛ければよい。 $T'\le T$ に加え $W''\le W'$ が成立するためで、後者は
-$w=\int_0^\infty db/((x+b)(z+b))$ で $\lambda$ 微分後の被積分関数の対数微分が $(z-b)/(z+b)\le1$ であることから分かる。
-$h_0$ の下界は右端で取る。(6)、(7) を全区間で外向き丸めにより検査すると、順に $.687$ 未満、 $2.40$ 未満である。
+The function `slopes` in the accompanying `diagonal.py` starts at $-\log4$ with step $1/150$ and covers the range up to $20$. At each left endpoint $\lambda_0$, if $\lambda_0<4$ we fix $v=W_1/W_0$, otherwise $v=1$. The right-endpoint sum in (5) uses 256 equal subintervals. Since $r$ is nonincreasing as $\lambda$ increases and $m^{-1}\le\min(1/500,\sqrt{z(\lambda_0)})$, the lower bound at the left endpoint works on the entire interval.
+The quantity $T$ is nondecreasing. To bound $T,T'$ above, multiply their left-endpoint upper bounds by $\exp(1/150)$. In addition to $T'\le T$, we have $W''\le W'$. The latter follows from the representation
+$w=\int_0^\infty db/((x+b)(z+b))$, since after differentiation with respect to $\lambda$ the integrand has logarithmic derivative $(z-b)/(z+b)\le1$.
+Take the lower bound on $h_0$ at the right endpoint. Outward rounding on every interval gives upper bounds in (6) and (7) strictly below $.687$ and $2.40$ respectively.
 
-### 3.4　 $\lambda\ge20$ の解析評価
+### 3.4  Analytical estimates for $\lambda\ge20$
 
-$Y=-\log x$ とすると $\langle Y\rangle=0,\ \langle Y^2\rangle=2\zeta(2)<3.29$。後者はフーリエ係数の二乗和による。
-$y\le .65$ で $\log(1-y)\ge-y-y^2$。微分と端点の値から確認できる。
-$\phi(s)\ge s$、 $(\log\phi)'\le1$ より
+With $Y=-\log x$ we have $\langle Y\rangle=0,\ \langle Y^2\rangle=2\zeta(2)<3.29$. The second moment follows by summing squared Fourier coefficients.
+For $y\le .65$ we have $\log(1-y)\ge-y-y^2$, as can be checked from the derivative and endpoint values.
+Since $\phi(s)\ge s$ and $(\log\phi)'\le1$,
 
 $$
 \begin{aligned}
@@ -213,22 +215,22 @@ $$
 \end{aligned}
 $$
 
-最後は $s\ge1$ で $\Pr(Y>s)=(2/\pi)\arcsin(e^{-s/2}/2)\le .34e^{-s/2}$ を積分した。
-これと (5)、 $1/m\le e^{-\lambda/2}$ および $\langle\log x\rangle=0$ から
+The last line follows by integrating, for $s\ge1$, the bound $\Pr(Y>s)=(2/\pi)\arcsin(e^{-s/2}/2)\le .34e^{-s/2}$.
+Combining this with (5), $1/m\le e^{-\lambda/2}$ and $\langle\log x\rangle=0$ gives
 
 $$
  q_\sigma\ge\lambda-3.29/\lambda-.68\lambda e^{-.325\lambda}-1.34\lambda^2 e^{-\lambda/2}
  >\lambda-.22 .
 $$
 
-実際、 $1/r\ge\lambda-\delta>0$ なら $q_\sigma\ge(\lambda-\delta)/(1+1.34(\lambda-\delta)/m)$ とできる。
-$v=1$ で $T\le \lambda+.001,\ T'\le1.001$ となる。 $zW_0\le2\sqrt z$ を用いた。
-$W'$ ノルムの三角不等式から $q'_\sigma\le(\sqrt{1.001}+\sqrt{.221})^2<2.5$。これで (4) が従う。
+Indeed, if $1/r\ge\lambda-\delta>0$ we can take $q_\sigma\ge(\lambda-\delta)/(1+1.34(\lambda-\delta)/m)$.
+With $v=1$ we obtain $T\le \lambda+.001,\ T'\le1.001$ using $zW_0\le2\sqrt z$.
+The triangle inequality for the $W'$ norm gives $q'_\sigma\le(\sqrt{1.001}+\sqrt{.221})^2<2.5$. This proves (4).
 
-## 4　共通の変数 $b_i$ の区間
+## 4  An interval for the common variable $b_i$
 
-$y_i=\lambda_i+\log4$、 $D_i=|\varepsilon_i|$ とする。
-$h\ge h_0$ から $q_\sigma(\lambda)/\phi(\lambda+\log4)$ は非減少である。よって同一符号の差商は
+Let $y_i=\lambda_i+\log4$ and $D_i=|\varepsilon_i|$.
+By $h\ge h_0$ the ratio $q_\sigma(\lambda)/\phi(\lambda+\log4)$ is nondecreasing. The divided difference at fixed parity therefore satisfies
 
 $$
  \frac{\bar q_i-q_k}{\lambda_i-\lambda_k}
@@ -237,10 +239,10 @@ $$
  \ge \bar q_i\frac{y_i-1+e^{-y_i}}{y_i^2}.
 $$
 
-右端は $y_i=0$ で $1/2$ の連続値を用いる。二つ目は $y_k\ge0$ と $\phi$ の凸性による。 $y\ge0$ で $\phi''\ge0$ は $(y-2)e^y+y+2\ge0$ から従う。
-また (4) から差商の上界は $2.5$ と $.72(\bar q_i+q_k)/2$ の小さい方。後者は対数平均が算術平均以下であることを使う。
+On the right, use the continuous extension at $y_i=0$, namely $1/2$. The second inequality uses $y_k\ge0$ and convexity of $\phi$. For $y\ge0$ the inequality $\phi''\ge0$ follows from $(y-2)e^y+y+2\ge0$.
+By (4) the divided difference is also bounded above by the smaller of $2.5$ and $.72(\bar q_i+q_k)/2$. The latter uses the fact that the logarithmic mean is at most the arithmetic mean.
 
-$wp,wl$ の式を正の重みについて用いると
+Applying the identities for $wp,wl$ to the positive weights gives
 
 $$
  (1-1/n)\frac{y_i-1+e^{-y_i}}{y_i^2}
@@ -248,35 +250,35 @@ $$
  \min\left\{2.5\,r(1+D_i),\ .72\frac{1+D_i/n}{1-D_i}\right\}. \tag{8}
 $$
 
-例えば算術平均の上界を代入すると中間式は
-$.72((n-1)+(n+1)q_i/\bar q_i)/(2n)$ である。左端の関数は
-$\int_0^1 (1-t)e^{-ty_i}\,dt$ に比例するので $y_i$ に関し非増加である。
+For example, substituting the arithmetic mean bound gives the intermediate expression
+$.72((n-1)+(n+1)q_i/\bar q_i)/(2n)$. The function on the left is
+proportional to $\int_0^1 (1-t)e^{-ty_i}\,dt$, so it is nonincreasing in $y_i$.
 
-## 5　固有値の総和を全サイズで囲む
+## 5  Bounding sums over eigenvalues for every size
 
-ここでは添字 $i$ を固有値の降順に取る。 $z_i=4\sin^2(\pi s_i/2)$ とすると、
-『codex_proof/small_gradient.md』§1 のディリクレ・ノイマン比較から
+Index the eigenvalues by $i$ in descending order. Write $z_i=4\sin^2(\pi s_i/2)$. Then
+the Dirichlet–Neumann comparison in §1 of `codex_proof/small_gradient.md` gives
 
 $$
  (i-1)/n\le s_i\le i/(n+1),\qquad
  \lambda_1\le2\log n.
 $$
 
-$x\in[(i-1)/n,i/n]$ に対して $s_i\in[x-1/500,x+1/500]$ であり、 $i\ge2$ なら $s_i\ge x/2$。 $i=1$ も $\pi s_1\ge\sqrt{z_1}\ge1/n$ から $s_i\ge x/4$。従って各二乗の平均は、 $[0,1]$ を分割し、各小区間で許される全ての $s_i$ について上界を取り、その上界に区間長を掛けて加えればよい。
+For $x\in[(i-1)/n,i/n]$ we have $s_i\in[x-1/500,x+1/500]$, and for $i\ge2$ we have $s_i\ge x/2$. Even for $i=1$ the inequality $\pi s_1\ge\sqrt{z_1}\ge1/n$ gives $s_i\ge x/4$. Thus to bound the mean of each square, partition $[0,1]$, take an upper bound over every admissible $s_i$ on each subinterval, multiply by its length and sum.
 
-diagonal.py の integrate では分割点を $j/2000\ (1\le j\le2000)$ と $1/(2000\cdot 2^j)\ (1\le j\le15)$ に取る。bounds は許される $s_i$ の区間を、対応する $\lambda_i$ の幅が $.12$ 程度以下になるまで必要に応じて二分する。
-各区間で $r$ は (5) の上界と $1/r\le W_0-W_1^2/W_0$ による下界で囲む。後者は定数項を 1 に固定した試行多項式 $1-(W_1/W_0)\xi$ による。どちらも $z$ に対して $r$ の上界・下界として非減少である。
-(3) と $m^{-1}\le\min(1/500,\sqrt z)$ から $D_i$ を上から囲み、(2)、(8) を適用する。
-(1) と表の各線形結合は $b,c$ を一方ずつ固定すると他方の一次式になるため、二乗の上界にはこの二変数の長方形の四隅だけを使えばよい。他は区間演算で囲む。
+The function `integrate` in `diagonal.py` takes partition points $j/2000\ (1\le j\le2000)$ and $1/(2000\cdot 2^j)\ (1\le j\le15)$. The function `bounds` bisects the allowed interval of $s_i$ as needed until the corresponding interval for $\lambda_i$ has width at most about $.12$.
+On each interval we enclose $r$ using the upper bound from (5) and the lower bound from $1/r\le W_0-W_1^2/W_0$. The latter uses the trial polynomial with constant coefficient 1 given by $1-(W_1/W_0)\xi$. Both bounds are nondecreasing in $z$ as estimates for $r$.
+Using (3) and $m^{-1}\le\min(1/500,\sqrt z)$, bound $D_i$ above, then apply (2) and (8).
+In (1) and each linear combination in the table, fixing either variable in $b,c$ leaves an affine expression in the other. The four corners of their rectangle therefore suffice to bound the square above. Use interval arithmetic for the remaining quantities.
 
-最初の分割点 $\delta=1/(2000\cdot2^{15})$ より小さい部分は、 $Y=2\log(2/x)$ と置くと $\lambda_i\le Y$。
-$1/r\le\lambda_i+z_i W_0\le Y+2$、 $r\le4$、
-$D_i\le1.34(2\log n+2)/n<.04$、 $b_i<.76$。
-従って (1) から $|a_i|\le11,\ |d_i|\le1.54(Y+2)$、 $|e_i^*|\le18.64$、 $|f_i^*|\le2.55(Y+2)+2$。検査する七つの式は全て絶対値で $7(Y+2)$ 以下となるので、二乗の積分は $49\delta(Z^2+4Z+8)<.002$。ここで $Z=2\log(2/\delta)+2$ である。
+Below the first partition point $\delta=1/(2000\cdot2^{15})$, put $Y=2\log(2/x)$ so that $\lambda_i\le Y$. We have
+$1/r\le\lambda_i+z_i W_0\le Y+2$, $r\le4$,
+$D_i\le1.34(2\log n+2)/n<.04$, $b_i<.76$.
+Thus (1) gives $|a_i|\le11,\ |d_i|\le1.54(Y+2)$, $|e_i^*|\le18.64$ and $|f_i^*|\le2.55(Y+2)+2$. The absolute values of all seven expressions under test are at most $7(Y+2)$, so the integral of each square is at most $49\delta(Z^2+4Z+8)<.002$, where $Z=2\log(2/\delta)+2$.
 
-以上の計算で得られる上界を示す。
+The calculation yields the following upper bounds.
 
-| $h$ | $\mathbb E h^2$ の上界 |
+| $h$ | Upper bound on $\mathbb E h^2$ |
 |---|---:|
 | $d$ | .695 |
 | $v^*$ | 1.30 |
@@ -286,7 +288,7 @@ $D_i\le1.34(2\log n+2)/n<.04$、 $b_i<.76$。
 | $a$ | 2.27 |
 | $f^*-1.78\lambda$ | .65 |
 
-最後に $\lambda$ 方向の係数を移す。 $H_n=\sum_{i\le n}1/i$ であり
+Finally adjust the coefficients in the $\lambda$ direction. We have $H_n=\sum_{i\le n}1/i$ and
 
 $$
 \begin{aligned}
@@ -298,10 +300,9 @@ $$
 \end{aligned}
 $$
 
-二行目は $\langle C,[X,A]\rangle=-\langle X,[C,A]\rangle$ と $B$ の対応式で確認できる。 $H_{500}<6.8,\ R_{500}>1.6429,\ \zeta(2)<1.645,\ \zeta(3)<1.2021$、 $H_n/n$ の単調性を用いた。上の数値定数は最初の 500 項と積分比較で確認できる。
-二乗を展開して $\lambda$ の係数を変えれば §1 の表が得られる。
+The second line follows from $\langle C,[X,A]\rangle=-\langle X,[C,A]\rangle$ and the corresponding identity for $B$. We used $H_{500}<6.8,\ R_{500}>1.6429,\ \zeta(2)<1.645,\ \zeta(3)<1.2021$ and the monotonicity of $H_n/n$. The first 500 terms and integral comparisons verify the numerical constants above.
+Expanding the squares and changing the coefficient of $\lambda$ gives the table in §1.
 
-## 6　実行
+## 6  Running the check
 
-同じフォルダーで python -X utf8 -B diagonal.py を実行する。python-flint の Arb 区間演算を 112 ビット精度で用いる。最終判定には assert を使うため最適化オプションを付けない。実測した固有値や対角成分は証明に用いない。
-
+Run `python -X utf8 -B diagonal.py` in this directory. It uses Arb interval arithmetic from python-flint at 112-bit precision. Leave optimization off because the final tests use `assert`. The proof uses no numerically measured eigenvalues or diagonal entries.

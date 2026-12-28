@@ -1,18 +1,20 @@
-# 上り側の下界を $0.3\le a\le0.9$ まで延ばす
+# Extending the uphill lower bound to $0.3\le a\le0.9$
 
-$\beta=1$、$a=d/J$、$n=N-1\ge24$ とする。上りに暗状態がないとき、元の追加報告 §3.2 の $B$ について、次の下界を有理数演算で証明した。
+**English** · [日本語](../../ja/generalN/codex_proof/mode_lower.md) · [Project overview](../../README.md)
 
-| 内部の地点数 $n$ | $a^2(B(-a)/n^2-1)$ の厳密な下界 | 検査で得た最小の下界の概数 |
+Assume $\beta=1$, $a=d/J$ and $n=N-1\ge24$. In the absence of uphill dark states, rational arithmetic proves the following lower bounds for $B$ of §3.2 of the original supplement.
+
+| Internal sites $n$ | Strict lower bound for $a^2(B(-a)/n^2-1)$ | Approximate minimum bound found |
 |---|---:|---:|
-| 24～63 | $>5.8$ | 5.98809 |
-| 64～127 | $>4.55$ | 4.60012 |
-| 128以上 | $>3.86$ | 3.88906 |
+| 24–63 | $>5.8$ | 5.98809 |
+| 64–127 | $>4.55$ | 4.60012 |
+| 128 or more | $>3.86$ | 3.88906 |
 
-以下の計算では連続な勾配区間と全ての対象整数 $n$ を覆う。上りに暗状態があれば元の追加報告 §3.1 を適用できる。
+The calculation covers the continuous gradient intervals and all indicated integers $n$. If an uphill dark state exists, §3.1 of the original supplement applies.
 
-## 1　四つの固有ベクトルで十分
+## 1. Four eigenvectors suffice
 
-内部ハミルトニアン $K(a)$ の対角は $a,2a,\ldots,na$、非対角は $1/|i-j|$。固有値を $a-\delta$、固有ベクトルを $(1,-z_1,\ldots,-z_{n-1})^\mathsf T$ とすると、固有方程式は
+The internal Hamiltonian $K(a)$ has diagonal $a,2a,\ldots,na$ and off-diagonal entries $1/|i-j|$. For eigenvalue $a-\delta$ and eigenvector $(1,-z_1,\ldots,-z_{n-1})^\mathsf T$, the eigenvalue equation reads
 
 $$
 \delta-\sum_{j=1}^{n-1}z_j/j=0,\qquad
@@ -21,21 +23,21 @@ $$
 \tag{1}
 $$
 
-$K(-a)$ は $K(a)$ の行と列を反転し $a(n+1)I$ を引いた行列。したがって互いに異なる四つの $\delta$ に対応する解を構成すれば、
+To obtain $K(-a)$ reverse the rows and columns of $K(a)$ and subtract $a(n+1)I$. Thus constructing solutions for four distinct values of $\delta$ gives
 
 $$
 W=\sum_{i=1}^{n-1}\frac{n z_i}{n-i},\qquad
-\frac{B(-a)}{n^2}\ \ge \sum_{\text{四つの解}}\frac1{(1-W)^2}.
+\frac{B(-a)}{n^2}\ \ge \sum_{\text{four solutions}}\frac1{(1-W)^2}.
 \tag{2}
 $$
 
-この式では固有ベクトルの規格化定数は比で消える。$W=1$ は出口との結合が消える暗状態に当たる。
+The eigenvector normalization cancels in the ratio. The case $W=1$ corresponds to a dark state with zero coupling to the exit.
 
-## 2　区間と頭部の囲い込み
+## 2. Intervals and enclosure of the leading block
 
-$m=\min(n-1,63)$ とし、頭部 $x=(\delta,z_1,\ldots,z_m)$、尾部 $p_i=i^2 z_i$（$i>m$）とする。$n\le64$ で尾部が空でも同じ評価を適用できる。$a=a_0+\epsilon,\ |\epsilon|\le w$ とし、(1) の左辺のうち頭部に対応する $m+1$ 本を $F(x,p,a)$ と書く。
+Set $m=\min(n-1,63)$ and split the variables into a leading block $x=(\delta,z_1,\ldots,z_m)$ and a tail $p_i=i^2 z_i$ for $i>m$. The same estimate applies when $n\le64$ and the tail is empty. Set $a=a_0+\epsilon,\ |\epsilon|\le w$ and write $F(x,p,a)$ for the $m+1$ left-hand sides in (1) corresponding to the leading block.
 
-NumPy で中心 $x^0$、一次の変化 $y$、前処理行列 $B_0$ の候補を作り、全てを $10^{-12}$ 刻みの有理数に丸める。ここでは $B_0$ を行列にのみ用い、滞在時間の係数 $B(-a)$ と区別する。$J=F_x(x^0,0,a_0)$、$d=(0,1z^0_1,\ldots,mz^0_m)^\mathsf T$ とすると、コードは次を整数演算で検査する。
+Use NumPy to generate a candidate center $x^0$, first-order variation $y$ and preconditioner $B_0$, then round them all to rational multiples of $10^{-12}$. Here $B_0$ denotes the matrix, distinct from the residence-time coefficient $B(-a)$. With $J=F_x(x^0,0,a_0)$ and $d=(0,1z^0_1,\ldots,mz^0_m)^\mathsf T$, the script checks the following by integer arithmetic.
 
 $$
 \|I-B_0J\|_\infty\le10^{-7},\qquad
@@ -44,16 +46,16 @@ $$
 \tag{3}
 $$
 
-行列のノルムは絶対行和の最大値であり、各成分の絶対値の最大に次元を掛けたもので上から評価している。(3) により $B_0$ は正則である。
+The matrix norm is the maximum absolute row sum, bounded above by the dimension times the largest absolute entry. Equation (3) implies that $B_0$ is invertible.
 
-各 $\epsilon$ に対し
+For each $\epsilon$ construct the box
 
 $$
 |x-x^0-\epsilon y|\le r,\qquad l\le p_i\le u
 \qquad\text{(4)}
 $$
 
-を満たす箱を作る。$r$ はこの補題の各成分の半径であり、出口ノイズ比を意味しない。$s_j=w|y_j|+r_j$ とする。頭部には連続写像 $x'=x-B_0 F(x,p,a)$ を使う。$J$ の一次項を消去すると残る非線形項は $(i\epsilon+\delta-\delta^0)(z_i-z_i^0)$ である。尾部からの寄与の絶対値は $\max(|l|,|u|)G_j$ 以下で、尾部を考慮するとき $m=63$ では
+Here $r$ gives the componentwise radii in this lemma. The exit noise ratio plays no role. Let $s_j=w|y_j|+r_j$. For the leading block use the continuous map $x'=x-B_0 F(x,p,a)$. After canceling the linear term involving $J$, the remaining nonlinear term is $(i\epsilon+\delta-\delta^0)(z_i-z_i^0)$. The absolute tail contribution is at most $\max(|l|,|u|)G_j$. For $m=63$, when including the tail, use
 
 $$
 G_0\ge\sum_{k>m} k^{-3},\qquad
@@ -62,25 +64,25 @@ G_j\ge\sum_{k>m}\frac1{k^2(k-j)}
 \quad(1\le j\le m).
 $$
 
-ここで $H_m^{(s)}=\sum_{j=1}^m j^{-s},\ H_m=H_m^{(1)}$。$n<64$ では $G=0$ とする。従って
+Here $H_m^{(s)}=\sum_{j=1}^m j^{-s},\ H_m=H_m^{(1)}$. For $n<64$ set $G=0$. Thus defining
 
 $$
 b_j=10^{-9}(1+w)+\max(|l|,|u|)G_j+
 \begin{cases}0&j=0,\\(wj+s_0)s_j&j>0,\end{cases}
 $$
 
-とすれば、次の成分別の検査で頭部の包含が従う。
+reduces inclusion for the leading block to the following componentwise check.
 
 $$
 |x'-x^0-\epsilon y|\le 10^{-7}\|r\|_\infty\mathbf1+|B_0|b\le r.
 \tag{5}
 $$
 
-コードでは $b_j$ も上向きに丸めている。
+The code also rounds $b_j$ upward.
 
-## 3　尾部の全地点数に対する評価
+## 3. Bounding the tail for every chain length
 
-$i>63$ での更新は
+For $i>63$ use the update
 
 $$
 p'_i=\frac{1-\sum_{j\le63}z_j/(1-j/i)-\sum_{j>63,\ j\ne i} i p_j/(j^2|i-j|)}
@@ -88,15 +90,15 @@ p'_i=\frac{1-\sum_{j\le63}z_j/(1-j/i)-\sum_{j>63,\ j\ne i} i p_j/(j^2|i-j|)}
 \tag{6}
 $$
 
-第2の和の係数行和は $0.098$ 未満である。実際、$64\le i<300$ は全行和
+The row sum of the coefficients in the second sum is less than $0.098$. For $64\le i<300$ we start with the full row sum
 
 $$
 \frac{3H_{i-1}}i +2H_{i-1}^{(2)}+\frac2{i^2}-\zeta(2)
 $$
 
-から $j\le63$ の寄与を引いて検査する。全行和は $j<i$ と $j>i$ に分けて部分分数に分解すれば得られる。$i\ge300$ は $H_{i-1}/i$ の単調減少と $i/(i-j)>1$（$j\le63$）により $3H_{299}/300+\zeta(2)+2/300^2-H_{63}^{(2)}<0.098$ で一括して覆う。従って第2の和は $[0.098\min(0,l),0.098\max(0,u)]$ に入る。
+and subtract the contribution from $j\le63$. The full sum follows by partial fraction decomposition separately for $j<i$ and $j>i$. For all $i\ge300$ use the monotone decrease of $H_{i-1}/i$ and $i/(i-j)>1$ for $j\le63$ to obtain the common bound $3H_{299}/300+\zeta(2)+2/300^2-H_{63}^{(2)}<0.098$. Hence the second sum lies in $[0.098\min(0,l),0.098\max(0,u)]$.
 
-第1の和では、符号が異なる成分の相殺を保つため、任意の実ベクトル $v$ と $i\ge L>m$ についての恒等式
+For the first sum we preserve cancellation between components of opposite signs by using the following identity for any real vector $v$ and $i\ge L>m$.
 
 $$
 \sum_{j=1}^m\frac{v_j}{1-j/i}=
@@ -105,40 +107,40 @@ $$
 \tag{7}
 $$
 
-を使う。$h=0$ の項は定数で、他の項はそれぞれゼロと $i=L$ における値を端点とする区間に入る。$v_j=z_j^0,\ L=64$ としてこの囲い込みを行い、さらに $\pm\sum_{j=1}^m 64s_j/(64-j)$ を加えれば第1の和の範囲が得られる。分母の範囲は
+The term with $h=0$ is constant. Each other term lies between zero and its value at $i=L$. Form this enclosure with $v_j=z_j^0,\ L=64$ and add $\pm\sum_{j=1}^m 64s_j/(64-j)$ to bound the first sum. The denominator lies in
 
 $$
 [d_0,d_1]=\left[a_0-w+\frac{\min(0,\delta^0-s_0)}{64},
  a_0+w+\frac{\max(0,\delta^0+s_0)}{64}\right].
 $$
 
-分子の上下界を $L_0,U_0$ とすると、検査は $d_0>0,\ L_0\ge\max(d_0 l,d_1 l),\ U_0\le\min(d_0u,d_1u)$。従って $p'_i\in[l,u]$ が従う。
+Writing the bounds on the numerator as $L_0,U_0$, we check $d_0>0,\ L_0\ge\max(d_0 l,d_1 l),\ U_0\le\min(d_0u,d_1u)$. This gives $p'_i\in[l,u]$.
 
-(5) と (6) により各有限次元で連続写像が閉じた箱を自身に写すため、ブラウワーの不動点定理から (1) の解が存在する。四つの箱に対し $[\delta^0-s_0,\delta^0+s_0]$ が互いに交わらないことも検査する。
+By (5) and (6), in every finite dimension the continuous map takes the closed box into itself. Brouwer's fixed-point theorem gives a solution of (1). We also check that the intervals $[\delta^0-s_0,\delta^0+s_0]$ for the four boxes are pairwise disjoint.
 
-## 4　$W$ と区間の被覆
+## 4. Bounding $W$ and covering the intervals
 
-頭部は $n\le127$ では $z_j^0,\ y_j$ をそれぞれ $n/(n-j)$ で重み付けして足し、一次の和の絶対値に $w$ を掛け、さらに半径の和 $\sum n r_j/(n-j)$ を加減して評価する。$n\ge128$ の全域は (7) を $L=128$ として定数の和と一次の和に個別に適用し、半径の和を $n=128$ で上から評価する。
+For $n\le127$ compute the sums of $z_j^0,\ y_j$ separately with weights $n/(n-j)$. Multiply the absolute value of the linear sum by $w$ and include the sum of radii $\sum n r_j/(n-j)$ on either side. To cover all $n\ge128$ apply (7) with $L=128$ separately to the constant and linear sums and bound the sum of radii from above at $n=128$.
 
-尾部は $[l,u]$ に次の非負量を掛けて評価する。
+For the tail multiply $[l,u]$ by the following nonnegative quantity.
 
 $$
 \theta_n=\sum_{j=64}^{n-1}\frac{n}{j^2(n-j)}
 =H_{n-1}^{(2)}-H_{63}^{(2)}+\frac{H_{n-1}-H_{63}+H_{n-64}}n.
 $$
 
-$64\le n\le127$ では直接計算し、$n\ge128$ では
+Compute it directly for $64\le n\le127$. For $n\ge128$ use
 
 $$
 \zeta(2)-1/127-H_{63}^{(2)}\le\theta_n
 \le\zeta(2)-H_{63}^{(2)}+2H_{127}/128
 $$
 
-とする。$\zeta(2),\zeta(3)$ の評価は1024項までの有理数和と積分余項で行う。各モードで $W\in[W_-,W_+]$ と評価したとき、(2) 右辺の対応する項は $1/\max(1-W_-,W_+-1)^2$ 以上である。得られた四項の下界の和から 1 を引いた値が正なら、勾配の下端 $(a_0-w)^2$ を掛けて主張の量の下界を得る。
+Bound $\zeta(2),\zeta(3)$ by rational sums through 1024 terms and integral remainders. For each mode, an enclosure $W\in[W_-,W_+]$ gives a lower bound $1/\max(1-W_-,W_+-1)^2$ on the corresponding term on the right of (2). Sum the four lower bounds and subtract 1. If the result is positive, multiply by the squared lower gradient endpoint $(a_0-w)^2$ to obtain a lower bound for the claimed quantity.
 
-| 対象 | 勾配区間と分割幅 |
+| Chain range | Gradient intervals and subdivision widths |
 |---|---|
-| $24\le n\le63$ | $[0.3,0.4]$ は 0.02、$[0.4,0.6]$ は 0.04、$[0.6,0.9]$ は 0.05 |
-| $n\ge64$ | $[0.3,0.34]$ は 0.008、$[0.34,0.4]$ は 0.015、$[0.4,0.5]$ は 0.025、$[0.5,0.9]$ は 0.05 |
+| $24\le n\le63$ | $[0.3,0.4]$ at 0.02, $[0.4,0.6]$ at 0.04, $[0.6,0.9]$ at 0.05 |
+| $n\ge64$ | $[0.3,0.34]$ at 0.008, $[0.34,0.4]$ at 0.015, $[0.4,0.5]$ at 0.025, $[0.5,0.9]$ at 0.05 |
 
-検証プログラムは `mode_lower.py`。NumPy と python-flint を使い、Python の最適化を無効にして実行する。数値計算は候補の生成だけに用い、(3)、(5)、(6) の包含、固有値の分離、下界と閾値の大小、全区間の被覆は整数・有理数で判定する。
+Run `mode_lower.py` with NumPy and python-flint and Python optimization disabled. Numerical calculations only generate candidates. The checks of the enclosures in (3), (5) and (6), separation of the eigenvalues, comparison of the lower bound with the threshold and coverage of every interval all use integer and rational arithmetic.

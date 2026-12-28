@@ -1,19 +1,21 @@
 ---
-title: "主要項を残差が打ち消せるか"
-subtitle: "β = 1 の逆転判定　｜　小勾配の一様評価、両端の補正、同時極限"
-lang: ja
+title: "Can the residual cancel the leading term?"
+subtitle: "The reversal criterion at β = 1 | Uniform small-gradient bounds, corrections at both ends and the joint limit"
+lang: en
 ---
 
-# 結論
+**English** · [日本語](../../ja/generalN/residual_proof/report.md) · [Project overview](../../README.md) · [HTML](report.html)
 
-$a=d/J>0,\ n=N-1,\ \beta=1$ とする。調べる量は
+# Conclusions
+
+Let $a=d/J>0,\ n=N-1,\ \beta=1$. We study
 
 $$
  \Delta F=F(-a)-F(a)=m_1(n)a+\rho,\qquad
  m_1(n)\longrightarrow\frac{6\zeta(3)}{\zeta(2)^2}=2.6655\ldots .
 $$
 
-**任意の $n\ge13$ と任意の $a>0$ の組についての証明は未完である。** 一方、残差が大きくなると懸念された同時極限では、極限の取り方に制限を付けずに次を示せる。
+**The proof for every pair of values $n\ge13$ and $a>0$ remains incomplete at this stage.** In the joint limit, where the residual might have become large, we obtain the following bounds without restricting the path to the limit.
 
 $$
  \boxed{\quad\limsup_{\substack{n\to\infty\\a\downarrow0}}\frac{|\rho|}{a}<0.833,
@@ -21,66 +23,66 @@ $$
  \liminf_{\substack{n\to\infty\\a\downarrow0}}\frac{\Delta F}{a}>1.832.\quad}
 $$
 
-証明は [同時極限の定理](joint.md) にまとめた。 $an\to\infty$ の場合も含む。[前報](../toeplitz_proof/report.md) の $O(a(1+an))$ のうち $an$ による増大を取り除き、主要項との大小を比較できた。
+The [joint limit theorem](joint.md) gives the proof, including the case $an\to\infty$. Removing the growth in the [previous report’s](../toeplitz_proof/report.md) bound $O(a(1+an))$ due to $an$ allows direct comparison with the leading term.
 
-## 数値で端点を指定できる定理
+## Theorem with explicit endpoints
 
-下表のいずれかの条件の下で、**$\Delta F/a\ge0.01$**、従って $\rho\ge-(m_1(n)-0.01)a$ が成立する。勾配の区間内には有理数と無理数の両方を含む。
+Under any one of the conditions below, **$\Delta F/a\ge0.01$** and hence $\rho\ge-(m_1(n)-0.01)a$. The gradient intervals include both rational and irrational values.
 
-| 総地点数 $N$ | 勾配 $a=d/J$ |
+| Total sites $N$ | Gradient $a=d/J$ |
 |---|---|
-| $14\le N\le3516$ | すべての $a>0$ |
+| $14\le N\le3516$ | All $a>0$ |
 | $N\ge14$ | $0<a\le 9/[4(N-1)]$ |
 | $N\ge14$ | $a\ge0.00064$ |
 | $N\ge4097$ | $a\ge0.00062$ |
 | $N\ge8193$ | $a\ge0.00055$ |
 | $N\ge16385$ | $a\ge0.00050$ |
 
-この表と同時極限を合わせれば、**地点数に依存しないある $\epsilon>0$ が存在して、全 $N\ge14,\ 0<a<\epsilon$ で $\Delta F>0$** となる。実際、同時極限から $n\ge n_0$ に対して共通の下端近傍があり、それより小さい有限個の $n$ は表の第 2 行で扱える。ただし、この $\epsilon$ の明示的な下界は得ていない。
+Combining the table with the joint limit gives **a size-independent $\epsilon>0$ such that, for all $N\ge14,\ 0<a<\epsilon$, we have $\Delta F>0$**. Indeed, the joint limit gives a common neighborhood of zero for $n\ge n_0$, and the second row covers the finitely many smaller values of $n$. We have no explicit lower bound for this $\epsilon$.
 
-## 未証明の範囲
+## Range left open
 
-$n\ge3516$ に対し $b(n)$ を $3516\le n<4096$ なら $.00064$、 $4096\le n<8192$ なら $.00062$、 $8192\le n<16384$ なら $.00055$、それ以降は $.00050$ とする。反例があるなら
+For $n\ge3516$, define $b(n)$ as follows. For $3516\le n<4096$ use $.00064$, for $4096\le n<8192$ use $.00062$, for $8192\le n<16384$ use $.00055$ and thereafter use $.00050$. Any counterexample must satisfy
 
 $$
  \boxed{\qquad n\ge3516,\qquad 9/(4n)<a<b(n),\qquad a\ge\epsilon .\qquad}
 $$
 
-最初の候補は $N=3517$ の $9/14064<a<0.00064$。ここで示した区間は現時点の証明の限界であり、物理的な閾値とは限らない。残る課題は、端の補正の有限サイズ誤差を数値定数で評価し、明示的な区間と同時極限の間をつなぐことである。例えば、固定した $a=.0003$ に対し $n$ だけを増やしても同時極限の仮定を満たさない。
+The first possibility occurs at $N=3517$ with $9/14064<a<0.00064$. These intervals describe the reach of the present proof and need not correspond to physical thresholds. The remaining task is to bound the finite-size errors of the edge corrections with explicit constants and close the gap between the explicit intervals and the joint limit. For instance, fixing $a=.0003$ and increasing only $n$ fails to meet the hypotheses of the joint limit.
 
-[二つの数列への帰着](reduction.md) によれば、残る帯を覆うには $P_n\le2.58$ を $n\ge3516$ で、 $Q_m\le2.18$ を $m\ge5000$ で示せば十分である。両数列の上極限は順に $1.63,\ 1.62$ 未満と示せる。違反する添字はあっても有限個であるが、その上限は分からない。いずれも十分条件である。
+The [reduction to two sequences](reduction.md) shows that it suffices to prove $P_n\le2.58$ for $n\ge3516$ and $Q_m\le2.18$ for $m\ge5000$ to cover the remaining band. The respective upper limits of the sequences are strictly below $1.63,\ 1.62$. Only finitely many indices can violate the bounds, but we have no upper bound on those indices. Both conditions are sufficient.
 
-# 1　判定量と二つの分解
+# 1  The criterion and two decompositions
 
-$X=\operatorname{diag}(1,\ldots,n),\ x=X-(n+1)I/2$ とする。 $C$ は対角ゼロ、非対角 $C_{ij}=1/|i-j|$。 $K=C+ax$ と置く。 $t_i=1/i,\ R=t^{\mathsf T}t,\ T=tt^{\mathsf T}/R,\ E_i=e_i e_i^{\mathsf T}$ とし、プライムは地点の順序の反転を表す。
+Let $X=\operatorname{diag}(1,\ldots,n),\ x=X-(n+1)I/2$. The matrix $C$ has zero diagonal and off-diagonal entries $C_{ij}=1/|i-j|$. Set $K=C+ax$. Write $t_i=1/i,\ R=t^{\mathsf T}t,\ T=tt^{\mathsf T}/R,\ E_i=e_i e_i^{\mathsf T}$ and use a prime to denote reversal of the site order.
 
-$V$ を $K$ の実正規直交固有基底、 $P_{ij}=V_{ij}^2,\ f_j=(t^{\mathsf T}V_{\cdot j})^2/R,\ b_j=P_{nj}$ とする。
+Let $V$ be a real orthonormal eigenbasis of $K$ and put $P_{ij}=V_{ij}^2,\ f_j=(t^{\mathsf T}V_{\cdot j})^2/R,\ b_j=P_{nj}$. We have
 $$
  F(a)= f^{\mathsf T}(I-P^{\mathsf T}P)^+(f-b)
 $$
-であり、 $+$ は定数方向を除いた逆を表す。 $K$ の中心化はこの値を変えない。実対称行列 $S$ のトレース成分を除いたものを $\bar S$ と書く。反対称行列 $A_S$ を選び
+where $+$ denotes the inverse on the orthogonal complement of the constant vector. Centering $K$ leaves this value unchanged. For a real symmetric matrix $S$, write $\bar S$ for its traceless part. Choose a skew-symmetric matrix $A_S$ so that
 $$
  M_S=\bar S+[K,A_S],\qquad \operatorname{diag}M_S=0
 $$
-とする。このような流れは隣接成分を用いた累積和で必ず作れる。 $\Pi$ を $K$ と可換な実対称行列の非対角部分の空間への直交射影とする。可換行列と $[K,A_S]$ との内積はゼロなので $\Pi M_S$ は流れの選択に依存しない。
+Such a flow can always be constructed by placing cumulative sums on the adjacent diagonals. Let $\Pi$ denote the orthogonal projection onto the space of off-diagonal parts of real symmetric matrices commuting with $K$. Every such commuting matrix is orthogonal to $[K,A_S]$, so $\Pi M_S$ is independent of the choice of flow. Define
 
 $$
  s_f=T+T',\quad s_e=E_1+E_n,\quad s_b=E_n-E_1,\quad
  s_d=T'-T,\quad s_v=s_d+s_b/2 .
 $$
 
-$G(S,W)=\langle\Pi M_S,\Pi M_W\rangle_F$ とすれば、[前報の変分形式](../claude_final_proof/report.md) §2–4 から
+With $G(S,W)=\langle\Pi M_S,\Pi M_W\rangle_F$, the [earlier variational formulation](../claude_final_proof/report.md), §§2–4, gives
 $$
  \Delta F=G(s_f,s_v)-G(s_e,s_d)/2 .
 $$
-この式を直接確認する。線形写像 $\mathcal B q=\operatorname{off}(V\operatorname{diag}(q)V^{\mathsf T})$ を取れば
+To see this directly, take the linear map $\mathcal B q=\operatorname{off}(V\operatorname{diag}(q)V^{\mathsf T})$. Then
 $$
  \mathcal B^*\mathcal B=I-P^{\mathsf T}P,\qquad
  \mathcal B^*M_S=\operatorname{diag}(V^{\mathsf T}\bar S V).
 $$
-第二式は $M_S$ が対角ゼロで、 $K$ の固有基底における $[K,A_S]$ の対角もゼロであることによる。 $K$ は単純スペクトルであるから $\mathcal B$ の像への射影は $\Pi=\mathcal B(\mathcal B^*\mathcal B)^+\mathcal B^*$ である。従って $F(a)=G(T,T-E_n)$ となる。反転して $F(-a)=G(T',T'-E_1)$ を得る。二つの差を展開すれば上の式になる。以下では源を添字 $e,f,b,d,v$ で略記する。
+The second identity follows because $M_S$ has zero diagonal and, in the eigenbasis of $K$, so does $[K,A_S]$. Since $K$ has simple spectrum, the projection onto the range of $\mathcal B$ is $\Pi=\mathcal B(\mathcal B^*\mathcal B)^+\mathcal B^*$. Hence $F(a)=G(T,T-E_n)$. Reversing the order gives $F(-a)=G(T',T'-E_1)$. Expanding the difference proves the formula above. We abbreviate the sources by the subscripts $e,f,b,d,v$ below.
 
-**$C$ 方向。** $C=\operatorname{off}K$ であり、 $\Pi$ の像から $C$ 方向を除いた射影を $\Pi_\perp$ とする。 $u=t^{\mathsf T}Ct/R,\ H_n=\sum_{j=1}^n1/j$ なら
+**The $C$ direction.** We have $C=\operatorname{off}K$. Denote the projection obtained by removing from the range of $\Pi$ the direction $C$ by $\Pi_\perp$. With $u=t^{\mathsf T}Ct/R,\ H_n=\sum_{j=1}^n1/j$ we obtain
 $$
  \begin{aligned}
  m_1(n)&=\frac{u(3n+1-4H_n/R)}{\|C\|_F^2},\\
@@ -88,18 +90,18 @@ $$
           -\tfrac12\langle\Pi_\perp M_e,\Pi_\perp M_d\rangle .
  \end{aligned}
 $$
-実際 $\langle C,M_S\rangle=\langle K,\bar S\rangle$ であり、 $S=s_f,s_e,s_v$ について順に
+Indeed, $\langle C,M_S\rangle=\langle K,\bar S\rangle$, and for $S=s_f,s_e,s_v$ the respective values are
 $$
  2u,\quad 0,\quad a\left(n+1-2H_n/R+(n-1)/2\right)
 $$
-を得る。これを $C$ への直交射影に代入すると $m_1(n)$ が出る。この形を小勾配で使う。
+Substitution into the orthogonal projection onto $C$ gives $m_1(n)$. We use this decomposition for small gradients.
 
-**$C$ と $\operatorname{off}(K^2)$ の二方向。** $\alpha=1/(2R)$ とし、
+**The two directions $C$ and $\operatorname{off}(K^2)$.** Set $\alpha=1/(2R)$ and define
 $$
  Q_b=Q_d=\alpha a C,\quad Q_v=3\alpha a C/2,\qquad
  Q_e=Q_f=\frac{\alpha}{n-1}\operatorname{off}(K^2),\qquad R_s=M_s-Q_s .
 $$
-全ての $Q_s$ は射影の像に入る。展開して [前報の式 (1),(2)](../toeplitz_proof/finite.md) を使うと
+Each $Q_s$ lies in the range of the projection. Expansion using [equations (1) and (2) of the previous report](../toeplitz_proof/finite.md) gives
 $$
  \begin{aligned}
  \Delta F&= M(n)a+\langle\Pi R_f,\Pi R_v\rangle
@@ -108,55 +110,55 @@ $$
         \longrightarrow \frac{5\zeta(3)}{\zeta(2)^2}.
  \end{aligned}\tag{1}
 $$
-$M(n)$ と $m_1(n)$ は異なる。元の残差に戻すときは $(M(n)-m_1(n))a$ も含める。
+The coefficients $M(n)$ and $m_1(n)$ differ. To recover the original residual, include $(M(n)-m_1(n))a$.
 
-# 2　小勾配からの評価
+# 2  Small-gradient bounds
 
-[小勾配の証明](small.md) で $n\ge500$ に対し
+For the range specified in the [small-gradient proof](small.md), namely $n\ge500$, we obtain
 $$
  -\rho/a\le
  \frac{(2.634+1.3\cdot .86)^2+(.906an)^2}{11.2}
  +\frac{(3.625+2.5\cdot .70)^2+(1.585an)^2}{44}
 $$
-を得る。 $an\le9/4$ では右辺は $2.574$ 未満、 $m_1(n)>2.60$。この評価の要点は、 $C$ の固有基底で二つの位置交換子の非対角成分が互いに逆符号となること、対角成分を共通の変数で評価できることの二つである。[対角成分の上界](diagonal.md) と [非対角成分と対角補正の上界](Z_bounds.md) に分けて証明した。
+For $an\le9/4$ the right-hand side is less than $2.574$ and $m_1(n)>2.60$. Two observations are crucial. In the eigenbasis of $C$ the off-diagonal entries of the two position commutators have opposite signs, and a common variable controls the diagonal entries. We give separate bounds for the [diagonal entries](diagonal.md) and for the [off-diagonal entries and diagonal correction](Z_bounds.md).
 
-さらに $13\le n\le540$ では [有限サイズの証明](finite_sizes.md) を実行した。反転符号の違う固有値の差に下界を与え、近似した反対称行列を厳密解へ補正する。この手順で $0<an\le32$ 全体を証明した。記録における $\Delta F/a$ の下界は最小でも $0.19943$ である。
+For $13\le n\le540$ we also carried out the [finite-size proof](finite_sizes.md). A lower bound on the gap between eigenvalues of opposite reflection parity allows us to correct approximate skew-symmetric matrices to exact solutions. This covers all of $0<an\le32$. The smallest recorded lower bound on $\Delta F/a$ is $0.19943$.
 
-# 3　大勾配の上限を外す
+# 3  Removing the upper cutoff on the gradient
 
-(1) の $R_s=R_{s,0}+aR_{s,1}$ に対し $\|R_{s,0}\|\le X_s,\ \|R_{s,1}\|\le Y_s$ とする。ここでは前報の流れ、または有限サイズの付録の第 3 引数を真とした流れを用いる。 $R_{s,0}$ は源と同じ反転符号、 $R_{s,1}$ は逆の符号を持つ。
+For $R_s=R_{s,0}+aR_{s,1}$ in (1), suppose $\|R_{s,0}\|\le X_s,\ \|R_{s,1}\|\le Y_s$. We use either the flows from the previous report or those in the finite-size appendix with the third argument set to true. The term $R_{s,0}$ has the same reflection parity as the source and $R_{s,1}$ has the opposite parity.
 
-**射影の補題。** 対角ゼロの実対称行列の空間で
+**Projection lemma.** In the space of real symmetric matrices with zero diagonal, consider the subspace
 $$
  \mathcal H_\infty=\left\{\left(\frac{h_i-h_j}{(i-j)|i-j|}\right)_{i\ne j}
                                   :h\in\mathbb R^n\right\}
 $$
-への直交射影を $\Pi_\infty$ とする。全ての $a>0$ について
+Denote the orthogonal projection onto it by $\Pi_\infty$. For every $a>0$,
 $$
  \|\Pi-\Pi_\infty\|_{\rm op}\le 4\zeta(2)/a < 6.58/a . \tag{2}
 $$
-実際、 $[K,\operatorname{diag}(h)+U]=0$ かつ $U$ が対角ゼロなら
+Indeed, if $[K,\operatorname{diag}(h)+U]=0$ and $U$ has zero diagonal, then
 $$
  a U_{ij}=\frac{h_i-h_j}{(i-j)|i-j|}-\frac{[C,U]_{ij}}{i-j}\quad(i\ne j).
 $$
-$C$ の各行の二乗和は $2\zeta(2)$ 以下。従って
-$\sum_{i\ne j}|(CU)_{ij}/(i-j)|^2\le (2\zeta(2))^2\|U\|_F^2$。
-$UC$ も同様で、 $(I-\Pi_\infty)\Pi$ の作用素ノルムは $4\zeta(2)/a$ 以下である。 $K$ は [既報 §2](../codex_proof/F_criterion.md) により単純スペクトルを持つ。可換な対角行列はスカラーだけなので両空間の次元は $n-1$。二つの正規直交基底の内積行列の最小特異値を $\sigma$ とすれば、両方向の射影誤差はともに $\sqrt{1-\sigma^2}$ である。射影の差の二乗が $\Pi$ の像と核に関してブロック対角となることから (2) を得る。
+The sum of squares in each row of $C$ is at most $2\zeta(2)$. Hence
+$\sum_{i\ne j}|(CU)_{ij}/(i-j)|^2\le (2\zeta(2))^2\|U\|_F^2$.
+The same bound holds for $UC$, so the operator norm of $(I-\Pi_\infty)\Pi$ is at most $4\zeta(2)/a$. The matrix $K$ has simple spectrum by [§2 of the earlier report](../codex_proof/F_criterion.md). Only scalar diagonal matrices commute with it, so both spaces have dimension $n-1$. If $\sigma$ is the smallest singular value of the matrix of inner products between two orthonormal bases, the projection errors in the two directions both equal $\sqrt{1-\sigma^2}$. The square of the difference of the projections is block diagonal with respect to the range and kernel of $\Pi$, giving (2).
 
-$\mathcal H_\infty$ は反転不変なので、偶と奇の組 $s,t$ で $\langle R_{s,1},\Pi_\infty R_{t,1}\rangle=0$。ここに (2) を使う。また $R_{s,0},R_{t,0}$ は互いに直交するので $2\Pi-I$ が等長であることからその射影内積には $1/2$ が付く。従って $a\ge4$ では
+Since $\mathcal H_\infty$ is reflection invariant, for a pair $s,t$ of opposite parity we have $\langle R_{s,1},\Pi_\infty R_{t,1}\rangle=0$. Apply (2) here. Also, $R_{s,0},R_{t,0}$ are orthogonal, so the isometry $2\Pi-I$ gives a factor of $1/2$ in the bound on their projected inner product. Thus for $a\ge4$,
 $$
  \frac{|\langle\Pi R_s,\Pi R_t\rangle|}{a}
  \le X_sX_t/8+X_sY_t+Y_sX_t+6.58\,Y_sY_t . \tag{3}
 $$
-この上界に勾配は残らない。
+This upper bound is independent of the gradient.
 
-$n\ge212$ では前報の $f,v,e,d$ の順に $(X_s,Y_s)=(.469,.314),(.422,.131),(1.406,.470),(.259,.250)$ と $M(n)>2.16$ を使用し、 $\Delta F/a>1.02$ を得た。 $13\le n\le211$ では各 $n$ の係数で $\Delta F/a>1.17$。中間の $0.10\le a\le4$ では、 $n\ge212$ に前報の区間証明を再実行し、 $13\le n\le211$ は有限サイズの付録の係数で確認した。
+For $n\ge212$ we used the previous report’s bounds, in the order $f,v,e,d$, namely $(X_s,Y_s)=(.469,.314),(.422,.131),(1.406,.470),(.259,.250)$ and $M(n)>2.16$, obtaining $\Delta F/a>1.02$. For $13\le n\le211$ the coefficients for each $n$ give $\Delta F/a>1.17$. In the intermediate range $0.10\le a\le4$, for $n\ge212$ we reran the previous interval proof, and for $13\le n\le211$ we used the coefficients in the finite-size appendix.
 
-# 4　有限幅の補正と区間の接続
+# 4  Finite-width corrections and interval coverage
 
-小さい正の勾配では、両端に幅 $m$ の反対称行列を加える。[端の行列の証明](edge.md) は有限個の成分を計算し、残りの無限和に部分和変換を適用している。 $m$ は鎖の長さの上限ではない。下表の各行はその下限以上の全ての $n$ に適用できる。右端の勾配は一つ上の行と接続する。
+For small positive gradients, we add skew-symmetric matrices of width $m$ at both ends. The [proof for the edge matrices](edge.md) computes finitely many entries and applies summation by parts to the remaining infinite sums. The width $m$ imposes no upper bound on the chain length. Each row below applies to all $n$ at or above its lower bound. Each right endpoint meets the interval in the row above.
 
-| $n$ の下限 | 幅 $m$ | 勾配の左端 | 勾配の右端 |
+| Lower bound on $n$ | Width $m$ | Left gradient endpoint | Right gradient endpoint |
 |---:|---:|---:|---:|
 | 320 | 160 | .01 | .10 |
 | 540 | 270 | .0035 | .01 |
@@ -175,18 +177,18 @@ $n\ge212$ では前報の $f,v,e,d$ の順に $(X_s,Y_s)=(.469,.314),(.422,.131)
 | 8192 | 1024 | .00055 | .00062 |
 | 16384 | 1024 | .00050 | .00055 |
 
-各区間で (1) の右辺を $a$ で割った値の下界は $.01$ 以上。小勾配側と重なる条件は $n\le540$ で $32/n$、 $n>540$ で $9/(4n)$ が、適用できる左端の最小値以上であること。[接続検査](check.py) で $13\le n\le3515$ を全件確認する。最後は $3515\times.00064=2.2496\le2.25$、次は $3516\times.00064=2.25024>2.25$ である。
+On each interval, the lower bound for the right-hand side of (1) divided by $a$ is at least $.01$. To overlap the small-gradient range, the upper endpoint for $n\le540$, namely $32/n$, or for $n>540$, namely $9/(4n)$, must reach the smallest applicable left endpoint. The [coverage check](check.py) verifies all $13\le n\le3515$. The last case gives $3515\times.00064=2.2496\le2.25$, whereas the next gives $3516\times.00064=2.25024>2.25$.
 
-# 5　勾配とサイズに依存しない評価
+# 5  A bound independent of gradient and size
 
-$1/n\le a\le1/2$ とする。端の幅を $\lfloor1/a\rfloor$ と変えると [端の切り取りの解析](taper.md) から (1) の各残差ノルムは $O(\sqrt a)$ となる。従ってこの領域で $\rho=O(a)$。 $an\le1$ には前報第 I 部の $O(a(1+an))$ が使え、 $a\ge1/2$ には §3 の導出で $X_sX_t/8$ を $X_sX_t$ に置き換えた評価が使える。主要係数の差も有界なので
+Suppose $1/n\le a\le1/2$. Taking the edge width to be $\lfloor1/a\rfloor$, the [analysis of the edge taper](taper.md) gives $O(\sqrt a)$ for each residual norm in (1). Hence $\rho=O(a)$ in this region. For $an\le1$ we use the bound $O(a(1+an))$ from Part I of the previous report. For $a\ge1/2$ the argument in §3 works with $X_sX_t/8$ replaced by $X_sX_t$. The difference of the leading coefficients is also bounded, so
 $$
  \sup_{n\ge13,\ a>0}|\rho|/a<\infty .
 $$
-この有限性だけから符号は出ない。同時極限で定数を評価するには、 $an\le6.4$ で鎖全体の流れと $C$ 方向、 $an>6.4$ で幅 $\lfloor3.2/a\rfloor$ の流れと $C,\operatorname{off}(K^2)$ の二方向を使う。[極限でのテプリッツ近似](symbols.md) と [積分の区間評価](limit.md) を合わせた [同時極限の証明](joint.md) が冒頭の $0.833$ と $1.832$ を与える。
+Finiteness alone does not determine the sign. To estimate the constant in the joint limit, for $an\le6.4$ we use a flow on the whole chain and the $C$ direction. For $an>6.4$ we use a flow of width $\lfloor3.2/a\rfloor$ and the two directions $C,\operatorname{off}(K^2)$. The [joint limit proof](joint.md) combines the [limiting Toeplitz approximation](symbols.md) and the [interval bounds for the integrals](limit.md) to obtain the constants $0.833$ and $1.832$ stated at the outset.
 
-# 6　物理的な結論と検証範囲
+# 6  Physical implications and scope of verification
 
-[出口ゼノン極限の既報](../codex_proof/F_criterion.md) により、 $\Delta F>0$ なら $g=\Gamma/J=r^{-1/4}$ を選んで十分大きい有限の出口ノイズ比 $r$ で下り優勢になる。[強ノイズ側の既報](../beta1_threshold_proof.html) §2 を合わせれば、同じ $r$ で内部ノイズを大きくして上り優勢にできる。よって冒頭で証明した領域では任意の $J,d,\kappa>0$（ただし $a=d/J$ は該当する条件を満たす）に対し、逆転の有限な消滅境界は存在しない。この接続は既報の二つの結果を前提にしており、本稿では元の定常方程式からの再証明は行っていない。 $\Delta F>0$ は十分条件であり、未証明の帯で逆転が消えるという主張はしていない。
+By the [earlier result on the exit-site Zeno limit](../codex_proof/F_criterion.md), if $\Delta F>0$ then choosing $g=\Gamma/J=r^{-1/4}$ makes downhill transport dominant for all sufficiently large finite exit noise ratios $r$. By [§2 of the strong-noise analysis](../beta1_threshold_proof.html), at the same $r$ we can increase the internal noise until uphill transport dominates. Thus throughout the ranges proved at the outset, for any $J,d,\kappa>0$ with $a=d/J$ satisfying the relevant conditions, there is no finite cutoff for reversals. This inference assumes the two earlier results. We do not rederive them here from the original steady-state equations. The condition $\Delta F>0$ is sufficient. We make no claim that reversals disappear in the unresolved band.
 
-本稿は解析計算と区間計算を組み合わせた証明である。形式証明支援系による確認や第三者査読は受けていない。手順と各検査の出力は [再現手順](README.md) に示した。
+The proof combines analysis with interval arithmetic. It has not undergone verification in a proof assistant or external peer review. The [reproduction guide](README.md) lists the procedure and outputs of each check.

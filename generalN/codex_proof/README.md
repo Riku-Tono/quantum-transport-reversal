@@ -1,40 +1,42 @@
-# β=1 の追加検証
+# Additional checks for β = 1
 
-ここでは初期の部分証明を扱います。その後の[全範囲の証明](../theta_proof/report.md)と[検討報告](../claude_theta_review/report.md)も参照してください。
+**English** · [日本語](../../ja/generalN/codex_proof/README.md) · [Project overview](../../README.md)
 
-[結論と証明を開く](report.html) · [結論の Markdown](overview.md) · [前の報告書](../beta1_threshold_proof.html)
+This directory contains the initial partial proof. See also the later [proof for the full range](../theta_proof/report.md) and [review](../claude_theta_review/report.md).
 
-## 再現方法
+[Results and proofs](report.html) · [Overview in Markdown](overview.md) · [Earlier report](../beta1_threshold_proof.html)
 
-このフォルダーを作業場所にする。Python 3.13、NumPy 2.5.5、python-flint 0.9.0 で検査した。整数・有理数の検査には Python の assert を使うため、最適化オプションは付けない。標準の環境に依存パッケージがない場合は次で準備できる。
+## Reproduction
+
+Run these commands in this directory. We used Python 3.13, NumPy 2.5.5 and python-flint 0.9.0. Leave Python optimization disabled because the integer and rational checks rely on assertions. To install missing packages, run
 
 ```powershell
 python -m pip install -r requirements.txt
 ```
 
-以下のプログラムは独立して実行できる。`exact_F.py` と `strong_r.py` は同じフォルダーの `weak_bernstein.py` から関数を読み込む。時間のかかるものは地点数を一つずつ指定してもよい。
+Each program below can run independently. Both `exact_F.py` and `strong_r.py` import functions from `weak_bernstein.py` in the same directory. For longer calculations, you can specify one chain length at a time.
 
-| 目的 | コマンド | 今回の出力 |
+| Purpose | Command | Recorded output |
 |---|---|---|
-| 25〜30地点の両係数 | `python weak_bernstein.py 25 30 AB` | [A](exact_A.txt) · [B](exact_B.txt) |
-| 新しい十分条件の整数証明 | `python exact_F.py 31 33` | [31〜33](exact_F.txt) |
-| 別経路の照合 | `python exact_F.py 25 25` | [25](exact_F_25.txt) |
-| 全ての出口ノイズ比での強ノイズ側 | `python strong_r.py 25 33` | [25〜32](strong_r.txt) · [33](strong_r_33.txt) |
-| 強ノイズの一般結果の計算部分 | `python strong_limit_original.py` | [元の報告書のコードを再実行](strong_limit.txt) |
-| 0.3〜0.9 の下り上界 | `python upper_dual.py` | [上界](upper_dual.txt) |
-| 0.3〜0.9 の上り下界 | `python mode_lower.py` | [下界](mode_lower.txt) |
-| 0.9〜2 の比較 | `python certify_modes.py` | [区間の判定](bounds_log.txt) |
-| 小勾配の証明に使う定数 | `python check_small_gradient.py` | [定数](small_log.txt) |
-| 新しい極限の数値照合 | `python verify_F.py` | [数値例](check_F.txt) |
+| Both coefficients for 25–30 sites | `python weak_bernstein.py 25 30 AB` | [A](exact_A.txt) · [B](exact_B.txt) |
+| Integer proof of the new sufficient condition | `python exact_F.py 31 33` | [31–33](exact_F.txt) |
+| Cross-check by another method | `python exact_F.py 25 25` | [25](exact_F_25.txt) |
+| Strong dephasing at all exit noise ratios | `python strong_r.py 25 33` | [25–32](strong_r.txt) · [33](strong_r_33.txt) |
+| Computational part of the general strong-dephasing result | `python strong_limit_original.py` | [Rerun of the original code](strong_limit.txt) |
+| Downhill upper bound for 0.3–0.9 | `python upper_dual.py` | [Upper bound](upper_dual.txt) |
+| Uphill lower bound for 0.3–0.9 | `python mode_lower.py` | [Lower bound](mode_lower.txt) |
+| Comparison for 0.9–2 | `python certify_modes.py` | [Interval checks](bounds_log.txt) |
+| Constants in the small-gradient proof | `python check_small_gradient.py` | [Constants](small_log.txt) |
+| Numerical check of the new limit | `python verify_F.py` | [Examples](check_F.txt) |
 
-多項式の出力では地点数、対象、次数、（区間数、最大の深さ）、秒数の順に記録した。時間は実行環境で変わる。出力中の小数は表示用。区間演算で浮動小数点の候補が不適切な場合は検査が停止する。数値照合専用の `verify_F.py` は証明の判定には使わない。
+The polynomial output lists the number of sites, target quantity, degree, pair (number of intervals, maximum depth) and elapsed seconds. Timings depend on the system. Decimals in the output are for display. The interval check stops if a floating-point candidate is unsuitable. The numerical cross-check `verify_F.py` plays no role in certifying the proof.
 
-## 各証明のファイル
+## Proof files
 
-- [小勾配の解析](small_gradient.md)
-- [0.3〜0.9 の下り側](commutator_dual.md) · [上り側](mode_lower.md)
-- [0.9〜2 の比較](modes_proof.md)
-- [内部と出口のノイズの同時極限](F_criterion.md)
-- [有限サイズの整数証明](finite_proof.md)
+- [Small-gradient analysis](small_gradient.md)
+- [Downhill bound for 0.3–0.9](commutator_dual.md) · [Uphill bound](mode_lower.md)
+- [Comparison for 0.9–2](modes_proof.md)
+- [Joint limit of internal and exit noise](F_criterion.md)
+- [Integer proof for finite sizes](finite_proof.md)
 
-`strong_limit_original.py` は前の追加報告書に収録された `strong_limit.py` と同じ内容。前提となるモデルの詳細は [元の報告書](../report.md)、強ノイズ側と吸収系の式は [前の追加報告](../beta1_threshold_proof.html) にある。
+The file `strong_limit_original.py` is identical to `strong_limit.py` in the preceding supplementary report. The [original report](../report.md) describes the model, and the [preceding supplement](../beta1_threshold_proof.html) gives the formulas for strong dephasing and the absorbing system.
