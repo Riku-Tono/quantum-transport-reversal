@@ -1,0 +1,12 @@
+m=64 b: [X,U] の同符号非対角と 符号·2x_i x_j (H_i-H_j)^2/Delta^2 の差 1.43e-12   異符号の最大 1.15e-12   符号一定: True
+      parity even: 0 <= log(H_j/H_i)/Delta <= 1: min 0.6571 max 0.8389
+      parity odd: 0 <= log(H_j/H_i)/Delta <= 1: min 0.5554 max 0.7560
+m=64 d: [X,U] の同符号非対角と 符号·2x_i x_j (H_i-H_j)^2/Delta^2 の差 1.65e-13   異符号の最大 1.47e-13   符号一定: True
+      parity even: 0 <= log(H_j/H_i)/Delta <= 1: min 0.2440 max 0.4741
+      parity odd: 0 <= log(H_j/H_i)/Delta <= 1: min 0.1611 max 0.3229
+m=512 b: [X,U] の同符号非対角と 符号·2x_i x_j (H_i-H_j)^2/Delta^2 の差 5.40e-11   異符号の最大 3.37e-11   符号一定: True
+      parity even: 0 <= log(H_j/H_i)/Delta <= 1: min 0.6185 max 0.8294
+      parity odd: 0 <= log(H_j/H_i)/Delta <= 1: min 0.5020 max 0.7658
+m=512 d: [X,U] の同符号非対角と 符号·2x_i x_j (H_i-H_j)^2/Delta^2 の差 6.37e-12   異符号の最大 3.60e-12   符号一定: True
+      parity even: 0 <= log(H_j/H_i)/Delta <= 1: min 0.2342 max 0.5126
+      parity odd: 0 <= log(H_j/H_i)/Delta <= 1: min 0.1706 max 0.3764

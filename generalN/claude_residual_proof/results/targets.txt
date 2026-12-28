@@ -1,0 +1,4 @@
+with position weight, an <= 6.4: 2.28408035709338
+without position weight, an <= 5.5: 2.42609481558346   (an = 6.4 would give 2.67027389731088 )
+measured n = 3516: 1.0096033404287323
+PASS

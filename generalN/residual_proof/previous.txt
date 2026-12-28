@@ -1,0 +1,36 @@
+PASS: infinite tails, corner D, y, bulk q
+PASS: residual f < .50 .41
+PASS: residual v < .43 .14
+PASS: residual e < 1.44 .57
+PASS: residual d < .265 .26
+PASS: cost/a at 11/100 = 1234800215829/585200000000 < 53/25
+PASS: cost/a at 19 = 833655927/404320000 < 53/25
+PASS: Delta F / a > 0.03 for n >= 186, 0.11 <= a <= 19
+PASS: residual f < .469 .314
+PASS: residual v < .422 .131
+PASS: residual e < 1.406 .470
+PASS: residual d < .259 .250
+PASS: cost/a at 1/10 = 22592567593/10640000000 < 213/100
+PASS: cost/a at 19 = 3253089296647/2021600000000 < 213/100
+PASS: Delta F / a > 0.03 for n >= 212, 0.10 <= a <= 19
+PASS: residual f < .419 .296
+PASS: residual v < .420 .118
+PASS: residual e < 1.355 .447
+PASS: residual d < .254 .244
+PASS: cost/a at 9/100 = 25676493443/12000000000 < 107/50
+PASS: cost/a at 19 = 14913039/10000000 < 107/50
+PASS: Delta F / a > 0.03 for n >= 320, 0.09 <= a <= 19
+PASS: residual f < .350 .269
+PASS: residual v < .418 .098
+PASS: residual e < 1.286 .414
+PASS: residual d < .251 .235
+PASS: cost/a at 2/25 = 12619768511/6000000000 < 217/100
+PASS: cost/a at 19 = 1562579761/1140000000 < 217/100
+PASS: Delta F / a > 0.03 for n >= 768, 0.08 <= a <= 19
+PASS: residual f < .296 .245
+PASS: residual v < .418 .083
+PASS: residual e < 1.231 .386
+PASS: residual d < .250 .228
+PASS: cost/a at 7/100 = 180313483957/84000000000 < 109/50
+PASS: cost/a at 19 = 742521409/570000000 < 109/50
+PASS: Delta F / a > 0.03 for n >= 3072, 0.07 <= a <= 19

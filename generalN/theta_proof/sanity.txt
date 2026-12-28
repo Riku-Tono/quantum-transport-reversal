@@ -1,0 +1,7 @@
+m 4 max abs error 7.77e-16
+m 7 max abs error 2.76e-15
+m 13 max abs error 1.21e-14
+m 32 max abs error 5.08e-14
+m 65 max abs error 1.43e-13
+m 128 max abs error 2.9e-13
+PASS (identity checks only)

@@ -1,0 +1,12 @@
+m=256 (j <= 2048)
+  b: |delta|_2=0.3150 (x sqrt(log m) = 0.742)   second=0.2083 (bound 0.2228)   third=0.0714 (bound (3): 0.5878)   |[X,W]|_*=1.1653  sqrt(5)|F[X,W]F|_*=1.1617
+  d: |delta|_2=0.0994 (x sqrt(log m) = 0.234)   second=0.0658 (bound 0.0703)   third=0.0424 (bound (3): 0.1063)   |[X,W]|_*=0.2107  sqrt(5)|F[X,W]F|_*=0.2046
+m=1024 (j <= 8192)
+  b: |delta|_2=0.2875 (x sqrt(log m) = 0.757)   second=0.1902 (bound 0.2033)   third=0.0455 (bound (3): 0.5856)   |[X,W]|_*=1.1687  sqrt(5)|F[X,W]F|_*=1.1677
+  d: |delta|_2=0.0898 (x sqrt(log m) = 0.236)   second=0.0594 (bound 0.0635)   third=0.0307 (bound (3): 0.1078)   |[X,W]|_*=0.2150  sqrt(5)|F[X,W]F|_*=0.2128
+m=2048 (j <= 16384)
+  b: |delta|_2=0.2761 (x sqrt(log m) = 0.762)   second=0.1826 (bound 0.1952)   third=0.0358 (bound (3): 0.5853)   |[X,W]|_*=1.1692  sqrt(5)|F[X,W]F|_*=1.1687
+  d: |delta|_2=0.0859 (x sqrt(log m) = 0.237)   second=0.0568 (bound 0.0608)   third=0.0251 (bound (3): 0.1081)   |[X,W]|_*=0.2159  sqrt(5)|F[X,W]F|_*=0.2146
+m=4096 (j <= 32768)
+  b: |delta|_2=0.2659 (x sqrt(log m) = 0.767)   second=0.1759 (bound 0.1881)   third=0.0280 (bound (3): 0.5851)   |[X,W]|_*=1.1695  sqrt(5)|F[X,W]F|_*=1.1692
+  d: |delta|_2=0.0825 (x sqrt(log m) = 0.238)   second=0.0546 (bound 0.0583)   third=0.0202 (bound (3): 0.1083)   |[X,W]|_*=0.2164  sqrt(5)|F[X,W]F|_*=0.2157

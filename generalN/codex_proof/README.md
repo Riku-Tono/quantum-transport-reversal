@@ -1,5 +1,7 @@
 # β=1 の追加検証
 
+ここでは初期の部分証明を扱います。その後の[全範囲の証明](../theta_proof/report.md)と[検討報告](../claude_theta_review/report.md)も参照してください。
+
 [結論と証明を開く](report.html) · [結論の Markdown](overview.md) · [前の報告書](../beta1_threshold_proof.html)
 
 ## 再現方法

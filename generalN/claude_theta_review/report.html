@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>全地点数・全勾配の証明（theta_proof）の査読</title>
+  <style>
+
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+white-space: pre-wrap;
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+border: none;
+border-top: 1px solid #1a1a1a;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">全地点数・全勾配の証明（theta_proof）の査読</h1>
+<p class="subtitle">論理の点検、検算の再実行、実際の行列との突き合わせ　｜　β
+= 1, n = N − 1, a = d/J</p>
+</header>
+<h1 id="結論">0　結論</h1>
+<p>査読の対象は <a href="../theta_proof/report.md">theta_proof/report.md</a> の主張</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>14</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>a</mi><mo>&gt;</mo><mn>0</mn><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mfrac><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>a</mi></mfrac><mo>≥</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">
+ N\ge14,\quad a&gt;0\quad\Longrightarrow\quad \frac{F(-a)-F(a)}{a}\ge0.01
+</annotation></semantics></math></p>
+<p>であり、特に今回新しく覆われた帯</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>14034</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mi>n</mi><mo>&gt;</mo><mn>6.75</mn><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mn>0.000481</mn><mspace width="2.0em"></mspace><mo>⇒</mo><mspace width="2.0em"></mspace><mi mathvariant="normal">Δ</mi><mi>F</mi><mi>/</mi><mi>a</mi><mo>&gt;</mo><mn>0.33</mn></mrow><annotation encoding="application/x-tex">
+ n\ge14034,\qquad an&gt;6.75,\qquad 0&lt;a&lt;0.000481\qquad\Longrightarrow\qquad \Delta F/a&gt;0.33
+</annotation></semantics></math></p>
+<p>の証明（<a href="../theta_proof/finish.md">finish.md</a>、<a href="../theta_proof/theta.md">theta.md</a>、<a href="../theta_proof/weighted_v.md">weighted_v.md</a>、<a href="../theta_proof/correction.md">correction.md</a>、<a href="../theta_proof/alt.md">alt.md</a>）である。</p>
+<p><strong>査読した範囲では、証明を崩す誤り、論理の穴、反例は一つも見つからなかった。</strong>
+新しい五つの文書は式を一行ずつ追い、検算コードは本文の式と対応することを確かめ、表に載っている上界はすべて実際の行列から測った値と比べた。測った値が上界を超えた箇所はない。</p>
+<p>確認の強さは次の三つに分かれる。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>区分</th>
+<th>内容</th>
+<th>節</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>論理を追って確認した</td>
+<td>場合分けの網羅、finish.md の全節、theta.md
+の全節、alt.md、correction.md、weighted_v.md の §1 と
+§3–5、五本の検算コードと本文の対応、各上界が幅
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+について悪化しないこと</td>
+<td>§3</td>
+</tr>
+<tr>
+<td>再実行して記録と一致した</td>
+<td>今回の 6 件（check.py）と既報の 11 件（previous.py）</td>
+<td>§2</td>
+</tr>
+<tr>
+<td>実際の行列と突き合わせて矛盾が無かった（浮動小数、証明ではない）</td>
+<td>幅
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>6652</mn></mrow><annotation encoding="application/x-tex">m=6652</annotation></semantics></math>
+と
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8192</mn><annotation encoding="application/x-tex">8192</annotation></semantics></math>
+での表の全項目、鎖全体での残差の式と符号、極限記号の積分定数、小勾配側の各式、帯の内側での
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>F</mi><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">\Delta F/a</annotation></semantics></math></td>
+<td>§4</td>
+</tr>
+</tbody>
+</table>
+<p>「完全決着」と言い切る前に残る留保は三つある。いずれも今回の証明の誤りではなく、検証の範囲の限界である。</p>
+<ol type="1">
+<li><strong>既報の解析補題の証明そのものは、今回も全部は追い直していない。</strong>
+使われている補題の主張は数値で確かめたが（§4.4）、証明の再点検は <a href="../residual_proof/Z_bounds.md">Z_bounds.md</a>、<a href="../residual_proof/diagonal.md">diagonal.md</a>、<a href="../toeplitz_proof/report.md">第 I 部</a> の §2
+などで未了である。一覧は §7。</li>
+<li><strong>「全ての
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>6652</mn></mrow><annotation encoding="application/x-tex">m\ge6652</annotation></semantics></math>」の一様性のうち、上界が
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+について増えないという部分は、コードではなく文章で主張されている。</strong>
+各式を調べた限り正しい（§3.6）。検算コードに入れておくほうが安全である。</li>
+<li><strong>形式証明支援系と外部の査読は受けていない。</strong>
+報告書自身が明記しているとおりである。</li>
+</ol>
+<p>数値で見るかぎり、定理は余裕を持って成り立っている。帯の内側で定義から直接計算した
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>F</mi><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">\Delta F/a</annotation></semantics></math>
+は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.48</mn><annotation encoding="application/x-tex">2.48</annotation></semantics></math>
+から
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.50</mn><annotation encoding="application/x-tex">2.50</annotation></semantics></math>
+で、証明の下界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.33</mn><annotation encoding="application/x-tex">0.33</annotation></semantics></math>
+の 7 倍ほどある。</p>
+<h1 id="査読の方法">1　査読の方法</h1>
+<p>依頼は「本当に穴がないか」の確認なので、結論を成立させる向きではなく、崩れる箇所を探す向きで調べた。</p>
+<ul>
+<li><strong>独立に作り直す。</strong>
+残差、候補行列、極限記号は、証明側のコードを使わずに定義から作り直した。同じ量を二通りの定義（<a href="../residual_proof/reduction.md">reduction.md</a> §3 の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mi>s</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">[</mo><mi>C</mi><mo>,</mo><msub><mi>H</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">D^s+[C,H_s]</annotation></semantics></math>
+と、finish.md の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">off</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>+</mo><mo stretchy="false" form="prefix">[</mo><mi>C</mi><mo>,</mo><msub><mi mathvariant="script">𝒯</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mo stretchy="false" form="prefix">[</mo><mi>C</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{off}(E+[C,\mathcal T_s]+[C,Y(h)])</annotation></semantics></math>）で作って一致を見た箇所もある。</li>
+<li><strong>上界は実測値と並べる。</strong> 「全ての
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>6652</mn></mrow><annotation encoding="application/x-tex">m\ge6652</annotation></semantics></math>
+で成り立つ」とされる上界は、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>6652</mn></mrow><annotation encoding="application/x-tex">m=6652</annotation></semantics></math>
+と
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8192</mn><annotation encoding="application/x-tex">8192</annotation></semantics></math>
+の厳密解から測った値と比べた。超過が一つでもあればその表は誤りである。超過が無いことは証明にはならない。</li>
+<li><strong>符号と係数は鎖全体で確かめる。</strong>
+偏極のあとに符号を残す内積（finish.md
+§4）は、鎖全体で実際の残差を作り、主要式と誤差の上界の両方を確かめた。</li>
+<li><strong>検算コードは本文と照合する。</strong>
+区間演算のコードが本文と違う式を検査していないかを読んで確かめた。</li>
+</ul>
+<p>区間演算と有理数演算の内部（Arb
+の丸め、整数化の誤差評価）は再実装していない。再実行して記録と一致することだけを確かめた。式を追った部分は私一人の読みであり、読み落としの可能性は残る。</p>
+<h1 id="検算の再実行">2　検算の再実行</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>コマンド</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python -X utf8 -B check.py</code>（theta_proof）</td>
+<td>alt、weighted_v、correction、theta、finish、sanity の 6 件が PASS
+し、保存済みの出力と行ごとに一致</td>
+</tr>
+<tr>
+<td><code>python -X utf8 -B previous.py</code>（theta_proof）</td>
+<td>residual_proof の 7 件と delta_proof の 4
+件が保存済みの出力と一致し、PASS</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../theta_proof/finish.py">finish.py</a>
+の合算は、区間演算を使わずに mpmath の 50 桁で書き直した（<a href="assemble.py">assemble.py</a>、<a href="results/assemble.txt">記録</a>）。同じ入力から</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">ノルム積の和</mtext><mo>=</mo><mn>3.05325</mn><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">混合項の損失</mtext><mo>=</mo><mn>0.71720</mn><mo>,</mo><mspace width="2.0em"></mspace><mn>2.219</mn><mo>−</mo><mfrac><mrow><mn>3.05325</mn><mo>+</mo><mn>0.71720</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>0.33378</mn></mrow><annotation encoding="application/x-tex">
+ \text{ノルム積の和}=3.05325,\qquad \text{混合項の損失}=0.71720,\qquad
+ 2.219-\frac{3.05325+0.71720}{2}=0.33378
+</annotation></semantics></math></p>
+<p>となり、finish.txt と一致した。主要係数の下界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>2.219</mn></mrow><annotation encoding="application/x-tex">M(n)&gt;2.219</annotation></semantics></math>（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>10000</mn></mrow><annotation encoding="application/x-tex">n\ge10000</annotation></semantics></math>）は有理数で確かめた。値は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.21908</mn><annotation encoding="application/x-tex">2.21908</annotation></semantics></math>
+で、余裕は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">8\times10^{-5}</annotation></semantics></math>
+しかないが成り立つ。</p>
+<h1 id="論理の点検">3　論理の点検</h1>
+<h2 id="場合分けは全ての組を覆っているか">3.1　場合分けは全ての組を覆っているか</h2>
+<p><a href="../theta_proof/report.md">theta_proof/report.md</a>
+の表の四行について、勾配の区間が切れ目なくつながることを確かめた。</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>14034</mn></mrow><annotation encoding="application/x-tex">n\ge14034</annotation></semantics></math>
+では、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≤</mo><mn>6.75</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">a\le6.75/n</annotation></semantics></math>（小勾配）、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.75</mn><mi>/</mi><mi>n</mi><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mn>0.000481</mn></mrow><annotation encoding="application/x-tex">6.75/n&lt;a&lt;0.000481</annotation></semantics></math>（今回）、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mn>0.000481</mn></mrow><annotation encoding="application/x-tex">a\ge0.000481</annotation></semantics></math>（幅
+1024 の証明書）の三つで全ての
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math>
+を覆う。三つ目は <a href="../delta_proof/coverage.md">coverage.md</a>
+の表の最初の 5 行（下限
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12000</mn><annotation encoding="application/x-tex">12000</annotation></semantics></math>
+から
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>14000</mn><annotation encoding="application/x-tex">14000</annotation></semantics></math>）が
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0.000481</mn><mo>,</mo><mn>0.00055</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.000481,0.00055]</annotation></semantics></math>
+を覆い、それより上は <a href="../residual_proof/report.md">既報の表</a>
+の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>8193</mn></mrow><annotation encoding="application/x-tex">N\ge8193</annotation></semantics></math>
+と
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>16385</mn></mrow><annotation encoding="application/x-tex">N\ge16385</annotation></semantics></math>
+の行が覆う。</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mn>14033</mn></mrow><annotation encoding="application/x-tex">13\le n\le14033</annotation></semantics></math>
+は <a href="../delta_proof/coverage.md">coverage.md</a> §2
+のとおり、各行の左端
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+に対する
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mn>6.75</mn><mi>/</mi><mi>u</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor6.75/u\rfloor</annotation></semantics></math>
+が次の行の下限以上で、隙間は無い。</li>
+<li>今回の帯では
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mn>3.2</mn><mi>/</mi><mi>a</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">m=\lfloor3.2/a\rfloor</annotation></semantics></math>
+から
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>6652</mn></mrow><annotation encoding="application/x-tex">m\ge6652</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.199</mn><mo>&lt;</mo><mi>a</mi><mi>m</mi><mo>≤</mo><mn>3.2</mn></mrow><annotation encoding="application/x-tex">3.199&lt;am\le3.2</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mo stretchy="false" form="prefix">(</mo><mn>135</mn><mi>/</mi><mn>64</mn><mo stretchy="false" form="postfix">)</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n&gt;(135/64)m</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>0.475</mn></mrow><annotation encoding="application/x-tex">m/(n-1)&lt;0.475</annotation></semantics></math>
+が従う。四つとも確かめた。</li>
+</ul>
+<h2 id="finish.md両端の合算">3.2　finish.md（両端の合算）</h2>
+<p>最終の不等式は</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>F</mi></mrow><mi>a</mi></mfrac><mspace width="0.222em"></mspace><mo>≥</mo><mspace width="0.222em"></mspace><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mfrac><msub><mi>C</mi><mo>*</mo></msub><mn>2</mn></mfrac><mo>−</mo><mfrac><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>R</mi><mi>f</mi></msub><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>R</mi><mi>v</mi></msub><mo stretchy="false" form="postfix">∥</mo><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><msub><mi>R</mi><mi>e</mi></msub><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>R</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">∥</mo><mi>/</mi><mn>2</mn></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+ \frac{\Delta F}{a}\ \ge\ M(n)+\frac{C_*}{2}-\frac{\|R_f\|\|R_v\|+\|R_e\|\|R_d\|/2}{2a}
+</annotation></semantics></math></p>
+<p>で、直交射影
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Π</mi><annotation encoding="application/x-tex">\Pi</annotation></semantics></math>
+に対して
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">Π</mi><mo>−</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">2\Pi-I</annotation></semantics></math>
+が等長であることだけを使う。次を一つずつ確かめた。</p>
+<ul>
+<li><strong>偏極と偶奇。</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi>s</mi><mo>,</mo><mn>0</mn></mrow></msub><annotation encoding="application/x-tex">R_{s,0}</annotation></semantics></math>
+は源と同じ反転の偶奇、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi>s</mi><mo>,</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">R_{s,1}</annotation></semantics></math>
+は逆の偶奇を持つ。従って
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>R</mi><mi>s</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>R</mi><mrow><mi>s</mi><mo>,</mo><mn>0</mn></mrow></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">∥</mo><msub><mi>R</mi><mrow><mi>s</mi><mo>,</mo><mn>1</mn></mrow></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|R_s\|^2=\|R_{s,0}\|^2+a^2\|R_{s,1}\|^2</annotation></semantics></math>
+で、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mo>*</mo></msub><annotation encoding="application/x-tex">C_*</annotation></semantics></math>
+には定数項と一次項の交差だけが残る。</li>
+<li><strong>規格化。</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><mo>=</mo><mi>m</mi><msub><mi>α</mi><mi>m</mi></msub><msub><mi>A</mi><mrow><mi>s</mi><mo>,</mo><mn>0</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\widehat A_s=m\alpha_mA_{s,0}</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>B</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><mo>=</mo><msub><mi>α</mi><mi>m</mi></msub><msub><mi>B</mi><mrow><mi>s</mi><mo>,</mo><mn>0</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\widehat B_s=\alpha_mB_{s,0}</annotation></semantics></math>
+と、鎖全体の係数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>n</mi></msub><annotation encoding="application/x-tex">\alpha_n</annotation></semantics></math>
+との比
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>=</mo><msub><mi>α</mi><mi>n</mi></msub><mi>/</mi><msub><mi>α</mi><mi>m</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\xi=\alpha_n/\alpha_m\le1</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><msub><mi>α</mi><mi>n</mi></msub><mi>/</mi><msub><mi>α</mi><mi>∞</mi></msub><mo>&lt;</mo><mn>1.0001</mn></mrow><annotation encoding="application/x-tex">\theta=\alpha_n/\alpha_\infty&lt;1.0001</annotation></semantics></math>
+の入り方。偶の交差項が
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn><msub><mi>r</mi><mo>*</mo></msub><mi>ξ</mi><mi>θ</mi><mo stretchy="false" form="prefix">⟨</mo><mi>Q</mi><mo>,</mo><mover><mi>A</mi><mo accent="true">̂</mo></mover><msub><mo stretchy="false" form="postfix">⟩</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">-4r_*\xi\theta\langle Q,\widehat A\rangle_*</annotation></semantics></math>
+になること。</li>
+<li><strong>式 (1)。</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><annotation encoding="application/x-tex">\widehat A_s</annotation></semantics></math>
+が切り取りの恒等式から
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">off</mi><mo>⁡</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mi>/</mi><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">{</mo><mi mathvariant="script">ℒ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>M</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>2</mn><msub><mi>D</mi><mn>1</mn></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mn>2</mn></msub><mo>−</mo><msubsup><mi>D</mi><mn>2</mn><mo>′</mo></msubsup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>L</mi><mo stretchy="false" form="postfix">}</mo><mo>+</mo><mi>m</mi><mo stretchy="false" form="prefix">[</mo><mi>C</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">]</mo><mn>0</mn></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{off}\big((m/L)\{\mathcal L(M_s)+2D_1-(D_2-D_2&#39;)/L\}+m[C,Y(h)]_0\big)</annotation></semantics></math>
+になること。</li>
+<li><strong>差商の有限幅誤差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>d</mi><mi>s</mi><mo>*</mo></msubsup><annotation encoding="application/x-tex">d_s^*</annotation></semantics></math>。</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mn>1</mn></msub><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>2</mn><msub><mi>τ</mi><mi>s</mi></msub><msub><mi>α</mi><mi>m</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">|(D_1)_{ij}|\le2\tau_s\alpha_m/(ij)</annotation></semantics></math>
+と
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mn>2</mn></msub><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><mi>c</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>4</mn><msub><mi>τ</mi><mi>s</mi></msub><msub><mi>α</mi><mi>m</mi></msub><mi>/</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">|(D_2)_{ij}-c|\le4\tau_s\alpha_m/j</annotation></semantics></math>
+を、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">b,d,v</annotation></semantics></math>
+それぞれについて前進差と対角の微分から導き直した。</li>
+<li><strong>§2 の三つの内積。</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>Q</mi><mo>,</mo><mi mathvariant="script">ℒ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">⟩</mo><mo>*</mo></msub><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>Q</mi><mo>,</mo><msub><mi>T</mi><mi>s</mi></msub><msub><mo stretchy="false" form="postfix">⟩</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\langle Q,\mathcal L(T_s)\rangle_*=\langle Q,T_s\rangle_*</annotation></semantics></math>、重み
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\nu_j</annotation></semantics></math>
+に対する
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>μ</mi><mn>2</mn></msub><mo>−</mo><msub><mi>ν</mi><mi>j</mi></msub><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mi>/</mi><mn>2</mn><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mi>/</mi><mi>m</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">0\le\mu_2-\nu_j\le(m/2L)\min(j/m,1)</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub><msub><mi>f</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>f</mi><mi>i</mi></msub><mo>+</mo><msub><mi>f</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msubsup><mi>f</mi><mi>i</mi><mn>3</mn></msubsup><mo>+</mo><msubsup><mi>f</mi><mi>j</mi><mn>3</mn></msubsup></mrow><annotation encoding="application/x-tex">f_if_j(f_i+f_j)\le f_i^3+f_j^3</annotation></semantics></math>
+から出る係数の範囲
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>2</mn><msub><mi>μ</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,2\mu_3]</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mo>*</mo></msub><annotation encoding="application/x-tex">z_*</annotation></semantics></math>
+の式も積分比較から導き直した。</li>
+<li><strong>§3 の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><msup><mi>Y</mi><mo>*</mo></msup><mo>,</mo><mi>E</mi><mo>,</mo><msup><mi>J</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">X,Y^*,E,J^*</annotation></semantics></math>。</strong>
+二つの正方形が重ならないこと、他方の端から入る部分が
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mi>s</mi></msup><annotation encoding="application/x-tex">D^s</annotation></semantics></math>
+だけでノルムが
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>s</mi></msub><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">c_s/m</annotation></semantics></math>
+以下であること、外側で三角不等式を使うこと。</li>
+<li><strong>§4 の打ち消し。</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>d</mi><mo>+</mo><mi>b</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">v=d+b/2</annotation></semantics></math>
+を代入すると四つの内積が
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn><mo stretchy="false" form="prefix">⟨</mo><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>d</mi></msub><mo>,</mo><msub><mover><mi>B</mi><mo accent="true">̂</mo></mover><mi>d</mi></msub><msub><mo stretchy="false" form="postfix">⟩</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">-4\langle\widehat A_d,\widehat B_d\rangle_*</annotation></semantics></math>
+だけになる。相手が
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>B</mi><mo accent="true">̂</mo></mover><mi>b</mi></msub><mo>+</mo><msub><mover><mi>B</mi><mo accent="true">̂</mo></mover><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">\widehat B_b+\widehat B_d</annotation></semantics></math>
+になることも確かめた。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>A</mi></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q_A&lt;0</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>B</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_B&gt;0</annotation></semantics></math>
+のとき上界の向きが正しいことも確認した。</li>
+</ul>
+<p>いずれも本文のとおりで、誤りは無かった。§4.2
+で同じ内容を鎖全体の数値でも確かめている。</p>
+<h2 id="theta.md内側の定数項">3.3　theta.md（内側の定数項）</h2>
+<p>最も込み入った文書なので、節ごとに追った。</p>
+<ul>
+<li><strong>§1。</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>s</mi></msub><annotation encoding="application/x-tex">K_s</annotation></semantics></math>
+の固有基底での非対角
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mrow><mi>s</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>ϵ</mi><mi>s</mi></msub><mn>2</mn><msub><mi>x</mi><mi>i</mi></msub><msub><mi>h</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>H</mi><mi>j</mi></msub><mo>−</mo><msub><mi>H</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">O_{s,ij}=\epsilon_s2x_ih_j(H_j-H_i)/\Delta</annotation></semantics></math>、近い対の上界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi>s</mi></msub><annotation encoding="application/x-tex">N_s</annotation></semantics></math>、遠い対を一方向の和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+に替えたときの残り
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>s</mi></msub><annotation encoding="application/x-tex">B_s</annotation></semantics></math>、奇ブロックが列和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mi>s</mi></msub><annotation encoding="application/x-tex">\delta_s</annotation></semantics></math>
+で書けること。定数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.501</mn><annotation encoding="application/x-tex">0.501</annotation></semantics></math>
+は同符号の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msubsup><mi>h</mi><mi>i</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\sum h_i^2</annotation></semantics></math>
+が
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>±</mo><msub><mi>H</mi><mi>m</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>R</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/2\pm H_m/((m+1)R_m)</annotation></semantics></math>
+であることから出る。</li>
+<li><strong>§2。</strong> 増分
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≤</mo><msub><mi>a</mi><mo>*</mo></msub><mi>t</mi></mrow><annotation encoding="application/x-tex">D\le a_*t</annotation></semantics></math>
+の改良（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≥</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">z\ge1/4</annotation></semantics></math>
+で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3.08</mn><annotation encoding="application/x-tex">3.08</annotation></semantics></math>）は、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(b)</annotation></semantics></math>
+の最初の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><mi>b</mi><mi>/</mi><mn>8</mn><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil b/8\rceil</annotation></semantics></math>
+項に最小行和、残りに列和の評価 (1) を使う。代入して
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>6652</mn></mrow><annotation encoding="application/x-tex">m=6652</annotation></semantics></math>
+で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3.0724</mn><annotation encoding="application/x-tex">3.0724</annotation></semantics></math>
+を得た。平均による相殺の式 (2) は、二次式が
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>≤</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">\Delta\le G</annotation></semantics></math>
+でも
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+以上になる条件
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn><mi>G</mi></mrow><annotation encoding="application/x-tex">d\ge2G</annotation></semantics></math>
+と、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≥</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">D\ge d</annotation></semantics></math>（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>d</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">u=d+2</annotation></semantics></math>
+と (1)
+から出る）を使う。両方とも確かめた。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+について増加することから
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mi>a</mi><mo>*</mo></msub><mi>t</mi></mrow><annotation encoding="application/x-tex">D=a_*t</annotation></semantics></math>
+に替える操作も正しい。</li>
+<li><strong>§3。</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">b,d</annotation></semantics></math>
+で階数 1 の項と近い対が同符号なので交差項が非正になること。</li>
+<li><strong>§4。</strong> 対角の誤差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>γ</mi><mi>s</mi></msub><annotation encoding="application/x-tex">\gamma_s</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>k</mi><mi>s</mi><mo>′</mo></msubsup><annotation encoding="application/x-tex">k_s&#39;</annotation></semantics></math>
+の上下界、圧縮の誤差。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+の二乗と四乗の平均の上界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>633</mn></mrow><annotation encoding="application/x-tex">13,\ 633</annotation></semantics></math>
+は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>j</mi></msup><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^1(1-2\log x)^jdx</annotation></semantics></math>
+の値と一致する。</li>
+<li><strong>§5。</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>F</mi><mn>2</mn></msup><mo>=</mo><mi>I</mi><mi>/</mi><mn>4</mn><mo>+</mo><mi>W</mi><mo>+</mo><msup><mi>W</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">F^2=I/4+W+W^2</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="prefix">[</mo><mi>C</mi><mo>,</mo><msup><mi>W</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup><mo>=</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>6</mn><msup><mi>L</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\|[C,W^2]\|_F^2=m(m-2)(m+1)/(6L^3)</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>x</mi><mo>+</mo><mi mathvariant="sans-serif">𝖳</mi></msubsup><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mi>/</mi><mn>4</mn><mo>+</mo><msup><mi>W</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><msub><mi>p</mi><mo>+</mo></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x_+^{\mathsf T}(I/4+W^2)p_+=1/2</annotation></semantics></math>
+を導き直した。</li>
+</ul>
+<p><strong>最終の不等式に入るのは theta.md の表のうち第 2 数値列
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>M</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d(M_s)</annotation></semantics></math>
+と第 3 数値列だけである。</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="normal">Θ</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d(\Theta_s)</annotation></semantics></math>
+の列と <a href="../theta_proof/alt.md">alt.md</a>（列和の階数 1
+近似、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>J</mi><mo>+</mo><mo>′</mo></msubsup><annotation encoding="application/x-tex">J&#39;_+</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>o</mi><mi>s</mi><mo>′</mo></msubsup><annotation encoding="application/x-tex">o&#39;_s</annotation></semantics></math>）は
+finish.md
+に入らない。従ってこの部分は独立の結果であり、仮に誤りがあっても最終結論には影響しない。両方とも誤りは見つからなかった。</p>
+<h2 id="alt.mdcorrection.mdweighted_v.md">3.4　alt.md、correction.md、weighted_v.md</h2>
+<ul>
+<li><strong>alt.md。</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℰ</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>δ</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mover><mi>η</mi><mo accent="true">̃</mo></mover><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>−</mo><mn>2</mn><mo stretchy="false" form="prefix">⟨</mo><mi>η</mi><mo>,</mo><mover><mi>η</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\mathcal E=\|\delta\|^2+\|\widetilde\eta\|^2-2\langle\eta,\widetilde\eta\rangle</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>P</mi><mo>−</mo><mn mathvariant="bold">𝟏</mn><msup><mover><mi>η</mi><mo accent="true">̃</mo></mover><mi mathvariant="sans-serif">𝖳</mi></msup><msubsup><mo stretchy="false" form="prefix">|</mo><mo>*</mo><mn>2</mn></msubsup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mi>/</mi><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mi mathvariant="script">ℰ</mi><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mover><mi>η</mi><mo accent="true">̃</mo></mover><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">|P-\mathbf1\widetilde\eta^{\mathsf T}|_*^2=(L/m)\mathcal E+\|\widetilde\eta\|^2/m</annotation></semantics></math>、差商の上界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><msub><mi>a</mi><mi>j</mi></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>−</mo><msub><mi>a</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">a_ia_j+(a_i-a_j)^2/12</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℰ</mi><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mi>/</mi><mn>6</mn><mo stretchy="false" form="postfix">)</mo><mi>A</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mi>/</mi><mn>12</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>H</mi><mi>L</mi></msub><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal E\le(2/L)\{(5/6)A+(M/12)(1+H_LA)\}</annotation></semantics></math>
+を導き直した。</li>
+<li><strong>correction.md。</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">∥</mo><mi>d</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi mathvariant="script">𝒪</mi><mi>V</mi><mo>,</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>C</mi><mi>m</mi></msub><mo>,</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">-2\|d\|^2=\langle\mathcal OV,[C_m,Y(y)]\rangle</annotation></semantics></math>
+と
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>d</mi><mo stretchy="false" form="postfix">∥</mo><mo>≤</mo><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mi>π</mi><mn>2</mn></msup><mi>/</mi><mn>8</mn></mrow></msqrt><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">∥</mo><mi mathvariant="script">𝒪</mi><mi>V</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\|d\|\le\sqrt{1+\pi^2/8}\,\|\mathcal OV\|</annotation></semantics></math>、差分の分解
+(2) の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><msub><mi>β</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_i,\beta_i</annotation></semantics></math>、上界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>s</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.83</mn><mo>,</mo><mn>0.208</mn><mo>,</mo><mn>0.35</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A_s=(0.83,0.208,0.35)</annotation></semantics></math>
+と
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>s</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1.916</mn><mo>,</mo><mn>0.70</mn><mo>,</mo><mn>0.78</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B_s=(1.916,0.70,0.78)</annotation></semantics></math>、合成列の展開
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub><msub><mi>f</mi><mi>j</mi></msub><mo>=</mo><msubsup><mi>g</mi><mi>k</mi><mn>2</mn></msubsup><mo>+</mo><msub><mi>g</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>t</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>L</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msup><mi>L</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f_if_j=g_k^2+g_k(2t-p)/L-t(p-t)/L^2</annotation></semantics></math>
+と係数の和を確かめた。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>v</mi></msub><annotation encoding="application/x-tex">A_v</annotation></semantics></math>
+は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+と
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+の符号が逆であることを使わないと
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.35</mn><annotation encoding="application/x-tex">0.35</annotation></semantics></math>
+に入らない。本文はそれを使っている。</li>
+<li><strong>weighted_v.md。</strong> §1
+の近い対（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi mathvariant="normal">Φ</mi></mrow><annotation encoding="application/x-tex">\log\Phi</annotation></semantics></math>
+の凹性を使う勾配の改良）、§3 の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mo>−</mo></msub><mo>≤</mo><mi>Q</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mi>r</mi><mo>≤</mo><msub><mi>q</mi><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">q_-\le Q\le1/r\le q_+</annotation></semantics></math>
+と
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>q</mi><mi>σ</mi></msub><mo>−</mo><mi>Q</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>2</mn><mi>s</mi><msup><mi>Q</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>s</mi><mi>Q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">|q_\sigma-Q|\le2sQ^2/(1-2sQ)</annotation></semantics></math>、五階微分が一階微分に
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>30</mn><mi>v</mi><mo>+</mo><mn>120</mn><msup><mi>v</mi><mn>2</mn></msup><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>0.875</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">1-30v+120v^2\in[-0.875,1]</annotation></semantics></math>
+を掛けたものになること（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v=u(1-u)</annotation></semantics></math>）、中心差分の誤差、二次モーメントの式、§4
+の対角誤差の式、§5 の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msub><mover><mi>v</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>≤</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\sum_i\|(z_i-x)\widehat v_i\|^2\le6</annotation></semantics></math>
+を導き直した。§2
+の数値定数（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mo>′</mo></msup><mo>&lt;</mo><mn>1.1</mn></mrow><annotation encoding="application/x-tex">q&#39;&lt;1.1</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msup><mi>q</mi><mo>″</mo></msup><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mn>0.18</mn></mrow><annotation encoding="application/x-tex">|q&#39;&#39;|&lt;0.18</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msubsup><mi>Y</mi><mi>s</mi><mo>′</mo></msubsup><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msub><mi>A</mi><mi>s</mi></msub><mo>+</mo><msub><mi>B</mi><mi>s</mi></msub><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">|Y_s&#39;|\le A_s+B_se^{-\lambda}</annotation></semantics></math>）は独立の求積で確かめた（<a href="results/slopes.txt">記録</a>）。</li>
+</ul>
+<h2 id="検算コードと本文の対応">3.5　検算コードと本文の対応</h2>
+<p><a href="../theta_proof/finish.py">finish.py</a>、<a href="../theta_proof/theta.py">theta.py</a>、<a href="../theta_proof/alt.py">alt.py</a>、<a href="../theta_proof/correction.py">correction.py</a>、<a href="../theta_proof/weighted_v.py">weighted_v.py</a>
+を読み、検査している式が本文の式と同じであること、区間の両端の取り方が上界の向きになっていることを確かめた。食い違いは無かった。</p>
+<h2 id="幅-m-についての単調性">3.6　幅
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+についての単調性</h2>
+<p>各コードは
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>6652</mn></mrow><annotation encoding="application/x-tex">m=6652</annotation></semantics></math>（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mn>6652</mn></mrow><annotation encoding="application/x-tex">t=\log6652</annotation></semantics></math>）だけで評価し、「<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+が増えても上界は増えない」ことは本文が主張している。該当する式を列挙して確かめた。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>文書</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+に依存する式</th>
+<th>単調性の理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>theta.md §2</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>/</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">D/t</annotation></semantics></math>
+の上界、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mo>*</mo></msub><mi>t</mi><mo stretchy="false" form="prefix">[</mo><mi>⋯</mi><mo stretchy="false" form="postfix">]</mo><mi>/</mi><msubsup><mi>d</mi><mn>0</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">a_*t[\cdots]/d_0^2</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>I</mi><mo>′</mo></msup><annotation encoding="application/x-tex">I&#39;</annotation></semantics></math>
+の上界</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>t</mi><mo>−</mo><mi>c</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">t/(2t-c)^2</annotation></semantics></math>
+は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>t</mi><mo>+</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">2t+c&gt;0</annotation></semantics></math>
+で減少。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>I</mi><mo>′</mo></msup><annotation encoding="application/x-tex">I&#39;</annotation></semantics></math>
+は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+について増加し、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mo>*</mo></msub><annotation encoding="application/x-tex">R_*</annotation></semantics></math>
+は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mo>*</mo></msub><mi>/</mi><mn>2</mn><mo>,</mo><mspace width="0.167em"></mspace><msub><mi>a</mi><mo>*</mo></msub><msub><mi>t</mi><mn>0</mn></msub><mi>/</mi><msub><mi>d</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\max(a_*/2,\,a_*t_0/d_0(t_0))</annotation></semantics></math>
+以下</td>
+</tr>
+<tr>
+<td>theta.md §4–5</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>γ</mi><mi>s</mi></msub><annotation encoding="application/x-tex">\gamma_s</annotation></semantics></math>、圧縮の誤差、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>M</mi><mi>s</mi><mo>*</mo></msubsup><mi>/</mi><msqrt><mi>m</mi></msqrt></mrow><annotation encoding="application/x-tex">M_s^*/\sqrt m</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>M</mi><mi>s</mi><mo>*</mo></msubsup><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">M_s^*/m</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">1/m</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>t</mi><mi>/</mi><mi>m</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{t/m}</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>/</mi><msqrt><mi>m</mi></msqrt></mrow><annotation encoding="application/x-tex">t/\sqrt m</annotation></semantics></math>
+はこの範囲で減少</td>
+</tr>
+<tr>
+<td>alt.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h(x)</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>H</mi><mi>L</mi></msub><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">(1+H_LA)/L</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+について増加。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>m</mi><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">\log m/m</annotation></semantics></math>
+は減少</td>
+</tr>
+<tr>
+<td>weighted_v.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>2</mn></msub><mo>,</mo><msub><mi>e</mi><mn>1</mn></msub><mo>,</mo><msub><mi>e</mi><mn>2</mn></msub><mo>,</mo><mi>η</mi></mrow><annotation encoding="application/x-tex">M_2,e_1,e_2,\eta</annotation></semantics></math>、対角誤差</td>
+<td>いずれも
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">1/m</annotation></semantics></math>
+または
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">t/m</annotation></semantics></math>
+に比例する項の和。セルごとに
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>6652</mn><mo>,</mo><msup><mi>e</mi><mrow><mi>λ</mi><mi>/</mi><mn>2</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">m\ge\max(6652,e^{\lambda/2})</annotation></semantics></math>
+の最小値で評価している</td>
+</tr>
+<tr>
+<td>correction.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mi>/</mi><mi>L</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>o</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">(m/L)o_s</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><msub><mi>B</mi><mi>s</mi></msub><mi>/</mi><msup><mi>L</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">mB_s/L^2</annotation></semantics></math>
+など</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">m/L</annotation></semantics></math>
+は減少</td>
+</tr>
+<tr>
+<td>finish.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>d</mi><mi>s</mi><mo>*</mo></msubsup><mo>,</mo><msub><mi>z</mi><mo>*</mo></msub><mo>,</mo><mi>g</mi><mo>,</mo><mi>ℓ</mi><mo>,</mo><mi>j</mi><mo>,</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">d^*_s,z_*,g,\ell,j,W</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>m</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">(\log m)^2/m</annotation></semantics></math>
+などはこの範囲で減少。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>A</mi></msub><mo>,</mo><msub><mi>q</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">q_A,q_B</annotation></semantics></math>
+は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+とともに増加</td>
+</tr>
+</tbody>
+</table>
+<p>合算も
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+を増やして計算した（<a href="assemble.py">assemble.py</a>）。下界は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>6652</mn></mrow><annotation encoding="application/x-tex">m=6652</annotation></semantics></math>
+で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.334</mn><annotation encoding="application/x-tex">0.334</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>4</mn></msup><annotation encoding="application/x-tex">10^4</annotation></semantics></math>
+で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.369</mn><annotation encoding="application/x-tex">0.369</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>6</mn></msup><annotation encoding="application/x-tex">10^6</annotation></semantics></math>
+で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.522</mn><annotation encoding="application/x-tex">0.522</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>15</mn></msup><annotation encoding="application/x-tex">10^{15}</annotation></semantics></math>
+で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.543</mn><annotation encoding="application/x-tex">0.543</annotation></semantics></math>
+と増える。<strong>単調性の主張に誤りは見つからなかった。</strong>
+ただし検算コードはこの点を検査していない（§6 の指摘 1）。</p>
+<h1 id="実際の行列との突き合わせ">4　実際の行列との突き合わせ</h1>
+<p>この節の値は倍精度の計算で、丸めを管理していない。証明には使えない。主張された上界に反する値が出ないかを調べるためのものである。</p>
+<h2 id="幅-m6652-での表の全項目">4.1　幅
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>6652</mn></mrow><annotation encoding="application/x-tex">m=6652</annotation></semantics></math>
+での表の全項目</h2>
+<p>幅
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+の鎖の厳密解
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>B</mi><mi>/</mi><msub><mi>R</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">A,\ B/R_m</annotation></semantics></math>
+を固有分解で作り、各文書の表の量を定義から測った（<a href="width.py">width.py</a>、<a href="results/width_6652.txt">記録</a>、<a href="results/width_6652_sym.txt">記号との比較</a>）。各欄は「実測 /
+上界」で、順に
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">b,d,v</annotation></semantics></math>
+である。</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr>
+<th>文書</th>
+<th>量</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>theta.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>M</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d(M_s)</annotation></semantics></math></td>
+<td style="text-align: right;">1.343 / 1.611</td>
+<td style="text-align: right;">.5335 / .714</td>
+<td style="text-align: right;">.3729 / .635</td>
+</tr>
+<tr>
+<td>theta.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="normal">Θ</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d(\Theta_s)</annotation></semantics></math></td>
+<td style="text-align: right;">1.319 / 1.522</td>
+<td style="text-align: right;">.5274 / .697</td>
+<td style="text-align: right;">.3629 / .631</td>
+</tr>
+<tr>
+<td>theta.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi mathvariant="script">ℒ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>M</mi><mi>s</mi></msub><mo>−</mo><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\lvert\mathcal L(M_s-T_s)\rvert_*</annotation></semantics></math></td>
+<td style="text-align: right;">.2963 / .738</td>
+<td style="text-align: right;">.0927 / .327</td>
+<td style="text-align: right;">.1003 / .384</td>
+</tr>
+<tr>
+<td>theta.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>O</mi><mi>s</mi></msub><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\lvert O_s\rvert_*</annotation></semantics></math></td>
+<td style="text-align: right;">.2965 / .427</td>
+<td style="text-align: right;">.0930 / .170</td>
+<td style="text-align: right;">.1005 / .182</td>
+</tr>
+<tr>
+<td>theta.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mo>+</mo></msub><annotation encoding="application/x-tex">J_+</annotation></semantics></math></td>
+<td style="text-align: right;">.2940 / .377</td>
+<td style="text-align: right;">.0922 / .139</td>
+<td style="text-align: right;">.0995 / .143</td>
+</tr>
+<tr>
+<td>theta.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>J</mi><mo>+</mo><mo>′</mo></msubsup><annotation encoding="application/x-tex">J&#39;_+</annotation></semantics></math></td>
+<td style="text-align: right;">.0408 / .174</td>
+<td style="text-align: right;">.0143 / .075</td>
+<td style="text-align: right;">.0144 / .074</td>
+</tr>
+<tr>
+<td>theta.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>O</mi><mi>s</mi></msub><mo>−</mo><msub><mi>U</mi><mi>s</mi></msub><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\lvert O_s-U_s\rvert_*</annotation></semantics></math></td>
+<td style="text-align: right;">.0563 / .262</td>
+<td style="text-align: right;">.0187 / .122</td>
+<td style="text-align: right;">.0202 / .181</td>
+</tr>
+<tr>
+<td>alt.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>δ</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub><annotation encoding="application/x-tex">\lVert\delta_s\rVert_2</annotation></semantics></math></td>
+<td style="text-align: right;">.2594 / .265</td>
+<td style="text-align: right;">.0803 / .083</td>
+<td style="text-align: right;">.0875 / .090</td>
+</tr>
+<tr>
+<td>alt.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="true" form="prefix">‖</mo><mi>η</mi><mo>−</mo><mover><mi>η</mi><mo accent="true">̃</mo></mover><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub><annotation encoding="application/x-tex">\lVert\eta-\widetilde\eta\rVert_2</annotation></semantics></math></td>
+<td style="text-align: right;">.0001 / .0067</td>
+<td style="text-align: right;">.0002 / .0056</td>
+<td style="text-align: right;">.0001 / .0089</td>
+</tr>
+<tr>
+<td>alt.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>P</mi><mo>−</mo><mn mathvariant="bold">𝟏</mn><msup><mover><mi>η</mi><mo accent="true">̃</mo></mover><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\lvert P-\mathbf1\widetilde\eta^{\mathsf T}\rvert_*</annotation></semantics></math></td>
+<td style="text-align: right;">.0045 / .0075</td>
+<td style="text-align: right;">.0012 / .0057</td>
+<td style="text-align: right;">.0023 / .0090</td>
+</tr>
+<tr>
+<td>alt.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo>−</mo><mn mathvariant="bold">𝟏</mn><msup><mover><mi>η</mi><mo accent="true">̃</mo></mover><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d(P-\mathbf1\widetilde\eta^{\mathsf T})</annotation></semantics></math></td>
+<td style="text-align: right;">.0047 / .0092</td>
+<td style="text-align: right;">.0014 / .0070</td>
+<td style="text-align: right;">.0022 / .0111</td>
+</tr>
+<tr>
+<td>weighted_v.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi mathvariant="script">𝒪</mi><msub><mi>V</mi><mi>s</mi></msub><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\lvert\mathcal OV_s\rvert_*</annotation></semantics></math></td>
+<td style="text-align: right;">.0269 / .057</td>
+<td style="text-align: right;">.0087 / .035</td>
+<td style="text-align: right;">.0100 / .045</td>
+</tr>
+<tr>
+<td>weighted_v.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>V</mi><mi>s</mi></msub><mo>−</mo><msub><mi>T</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>F</mi><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\lvert F(V_s-T_m(Y_s))F\rvert_*</annotation></semantics></math></td>
+<td style="text-align: right;">.0117 / .118</td>
+<td style="text-align: right;">.0038 / .074</td>
+<td style="text-align: right;">.0042 / .099</td>
+</tr>
+<tr>
+<td>weighted_v.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>F</mi><msub><mi>V</mi><mi>s</mi></msub><mi>F</mi><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\lvert FV_sF\rvert_*</annotation></semantics></math></td>
+<td style="text-align: right;">.5230 / .642</td>
+<td style="text-align: right;">.0967 / .172</td>
+<td style="text-align: right;">.2146 / .314</td>
+</tr>
+<tr>
+<td>weighted_v.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>V</mi><mi>s</mi></msub><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\lvert V_s\rvert_*</annotation></semantics></math></td>
+<td style="text-align: right;">1.170 / 1.338</td>
+<td style="text-align: right;">.2167 / .323</td>
+<td style="text-align: right;">.4800 / .620</td>
+</tr>
+<tr>
+<td>weighted_v.md</td>
+<td>対角の誤差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>D</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub><mi>/</mi><msqrt><mi>m</mi></msqrt></mrow><annotation encoding="application/x-tex">\lVert D_s\rVert_2/\sqrt m</annotation></semantics></math></td>
+<td style="text-align: right;">.0002 / .019</td>
+<td style="text-align: right;">.0001 / .059</td>
+<td style="text-align: right;">.0001 / .062</td>
+</tr>
+<tr>
+<td>correction.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>m</mi></msqrt><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">‖</mo><mi>q</mi><mo stretchy="true" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">\sqrt m\,\lVert q\rVert</annotation></semantics></math></td>
+<td style="text-align: right;">.0040 / .071</td>
+<td style="text-align: right;">.0009 / .0397</td>
+<td style="text-align: right;">.0016 / .0521</td>
+</tr>
+<tr>
+<td>correction.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>m</mi></msqrt><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">‖</mo><mi mathvariant="normal">off</mi><mi>D</mi><mo stretchy="true" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">\sqrt m\,\lVert\operatorname{off}D\rVert</annotation></semantics></math></td>
+<td style="text-align: right;">.0066 / .158</td>
+<td style="text-align: right;">.0013 / .0882</td>
+<td style="text-align: right;">.0026 / .116</td>
+</tr>
+<tr>
+<td>correction.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">]</mo><mn>0</mn></msub><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\lvert[X,Y(h)]_0\rvert_*</annotation></semantics></math></td>
+<td style="text-align: right;">.0001 / .0078</td>
+<td style="text-align: right;">.00003 / .002</td>
+<td style="text-align: right;">.00001 / .0036</td>
+</tr>
+<tr>
+<td>finish.md (2)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\lvert\widehat A_s\rvert_*</annotation></semantics></math></td>
+<td style="text-align: right;">1.550 / 2.044</td>
+<td style="text-align: right;">.6153 / .938</td>
+<td style="text-align: right;">.4304 / .887</td>
+</tr>
+<tr>
+<td>finish.md (2)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>B</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\lvert\widehat B_s\rvert_*</annotation></semantics></math></td>
+<td style="text-align: right;">.5230 / .6498</td>
+<td style="text-align: right;">.0967 / .174</td>
+<td style="text-align: right;">.2146 / .3176</td>
+</tr>
+<tr>
+<td>finish.md (2)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>m</mi></msqrt><mspace width="0.167em"></mspace><msub><mi>α</mi><mi>m</mi></msub><msub><mrow><mo stretchy="true" form="prefix">‖</mo><mi>A</mi><mo>−</mo><msub><mi>A</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">\sqrt m\,\alpha_m\lVert A-A_0\rVert_F</annotation></semantics></math></td>
+<td style="text-align: right;">.2916 / .402</td>
+<td style="text-align: right;">.0988 / .210</td>
+<td style="text-align: right;">.0983 / .213</td>
+</tr>
+<tr>
+<td>finish.md (2)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><mo>−</mo><mi mathvariant="script">ℒ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\lvert\widehat A_s-\mathcal L(T_s)\rvert_*</annotation></semantics></math></td>
+<td style="text-align: right;">.2939 / .922</td>
+<td style="text-align: right;">.0910 / .441</td>
+<td style="text-align: right;">.0994 / .538</td>
+</tr>
+</tbody>
+</table>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">b+d</annotation></semantics></math>
+の列（weighted_v.md）も順に
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>.0221</mn><mi>/</mi><mn>.067</mn></mrow><annotation encoding="application/x-tex">.0221/.067</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>.0094</mn><mi>/</mi><mn>.145</mn></mrow><annotation encoding="application/x-tex">.0094/.145</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>.4686</mn><mi>/</mi><mn>.766</mn></mrow><annotation encoding="application/x-tex">.4686/.766</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.048</mn><mi>/</mi><mn>1.593</mn></mrow><annotation encoding="application/x-tex">1.048/1.593</annotation></semantics></math>
+で上界の内側である。符号を残す内積は次のとおり。</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th>量</th>
+<th style="text-align: right;">実測</th>
+<th style="text-align: right;">証明が使う片側の値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>Q</mi><mo>,</mo><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>b</mi></msub><msub><mo stretchy="false" form="postfix">⟩</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\langle Q,\widehat A_b\rangle_*</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.4186</mn></mrow><annotation encoding="application/x-tex">-0.4186</annotation></semantics></math></td>
+<td style="text-align: right;">下界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2.919</mn></mrow><annotation encoding="application/x-tex">-2.919</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>Q</mi><mo>,</mo><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>d</mi></msub><msub><mo stretchy="false" form="postfix">⟩</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\langle Q,\widehat A_d\rangle_*</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.7115</mn></mrow><annotation encoding="application/x-tex">+0.7115</annotation></semantics></math></td>
+<td style="text-align: right;">下界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.447</mn></mrow><annotation encoding="application/x-tex">-0.447</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>Q</mi><mo>,</mo><msub><mover><mi>B</mi><mo accent="true">̂</mo></mover><mi>b</mi></msub><mo>+</mo><msub><mover><mi>B</mi><mo accent="true">̂</mo></mover><mi>d</mi></msub><msub><mo stretchy="false" form="postfix">⟩</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\langle Q,\widehat B_b+\widehat B_d\rangle_*</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.3318</mn></mrow><annotation encoding="application/x-tex">+0.3318</annotation></semantics></math></td>
+<td style="text-align: right;">下界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.227</mn></mrow><annotation encoding="application/x-tex">-0.227</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>d</mi></msub><mo>,</mo><msub><mover><mi>B</mi><mo accent="true">̂</mo></mover><mi>d</mi></msub><msub><mo stretchy="false" form="postfix">⟩</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\langle\widehat A_d,\widehat B_d\rangle_*</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.0366</mn></mrow><annotation encoding="application/x-tex">-0.0366</annotation></semantics></math></td>
+<td style="text-align: right;">上界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.135</mn><annotation encoding="application/x-tex">0.135</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>上界を超える実測値は一つも無かった。</strong>
+余裕が小さいのは、既報から引き継いだ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>δ</mi><mi>s</mi></msub><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\|\delta_s\|_2</annotation></semantics></math>（上界の
+97〜98%）と、それに連動する alt.md の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mover><mi>η</mi><mo accent="true">̃</mo></mover><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\|\widetilde\eta\|_2</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sup</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>g</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\sup|g_b|</annotation></semantics></math>（95〜97%）である。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>δ</mi><mi>s</mi></msub><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\|\delta_s\|_2</annotation></semantics></math>
+の上界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.828</mn><mi>/</mi><msqrt><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">0.828/\sqrt{\log m+1}</annotation></semantics></math>
+は極限の係数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.8167</mn><annotation encoding="application/x-tex">0.8167</annotation></semantics></math>
+に近い値なので、きわどいのは当然である。最終の不等式に入るほかの量には
+12% 以上の余裕がある。</p>
+<p>同じスクリプトで、証明が使う恒等式も機械精度で確かめた。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>s</mi></msub><annotation encoding="application/x-tex">K_s</annotation></semantics></math>
+の固有基底での対角と非対角の式、列和の式
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>v</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>δ</mi><mo>=</mo><msub><mn mathvariant="bold">𝟏</mn><mi mathvariant="normal">奇</mi></msub><mspace width="0.167em"></mspace><msub><mi>p</mi><mi>i</mi></msub><msub><mi>g</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_i^{\mathsf T}\delta=\mathbf1_{\mathrm{奇}}\,p_ig_i</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">[</mo><mi>C</mi><mo>,</mo><msub><mi>H</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\operatorname{diag}[C,H_s]=0</annotation></semantics></math>、二通りに作った
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><annotation encoding="application/x-tex">\widehat A_s</annotation></semantics></math>
+の一致、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>d</mi><mo>+</mo><mi>b</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">v=d+b/2</annotation></semantics></math>
+による混合積の打ち消しである。奇符号の関数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mo>−</mo></msub><mo>,</mo><msub><mi>q</mi><mo>−</mo></msub></mrow><annotation encoding="application/x-tex">P_-,q_-</annotation></semantics></math>
+を偶モードの固有値で求めるために、テプリッツ行列
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">W(z)</annotation></semantics></math>
+の逆行列をレビンソン法で計算した。固有ベクトルから求めた
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>σ</mi></msub><mo>,</mo><msub><mi>P</mi><mi>σ</mi></msub></mrow><annotation encoding="application/x-tex">q_\sigma,P_\sigma</annotation></semantics></math>
+との相対差は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><annotation encoding="application/x-tex">10^{-9}</annotation></semantics></math>
+以下だった。</p>
+<p>幅
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>8192</mn></mrow><annotation encoding="application/x-tex">m=8192</annotation></semantics></math>
+でも同じ測定をした（<a href="results/width_8192_sym.txt">記録</a>）。全項目が上界の内側である。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>6652</mn></mrow><annotation encoding="application/x-tex">m=6652</annotation></semantics></math>
+からの変化は、減少するか、増えても
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math>
+以下だった。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr>
+<th>量</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>6652</mn></mrow><annotation encoding="application/x-tex">m=6652</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>8192</mn></mrow><annotation encoding="application/x-tex">m=8192</annotation></semantics></math></th>
+<th style="text-align: right;">上界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>M</mi><mi>b</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.222em"></mspace><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>M</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.222em"></mspace><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>M</mi><mi>v</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d(M_b),\ d(M_d),\ d(M_v)</annotation></semantics></math></td>
+<td style="text-align: right;">1.3430, .5335, .3729</td>
+<td style="text-align: right;">1.3424, .5335, .3726</td>
+<td style="text-align: right;">1.611, .714, .635</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>δ</mi><mi>b</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>δ</mi><mi>d</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>δ</mi><mi>v</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\lVert\delta_b\rVert_2,\ \lVert\delta_d\rVert_2,\ \lVert\delta_v\rVert_2</annotation></semantics></math></td>
+<td style="text-align: right;">.2594, .0803, .0875</td>
+<td style="text-align: right;">.2568, .0795, .0865</td>
+<td style="text-align: right;">.265, .083, .090</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>F</mi><msub><mi>V</mi><mi>b</mi></msub><mi>F</mi><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub><mo>,</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><mi>F</mi><msub><mi>V</mi><mi>d</mi></msub><mi>F</mi><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub><mo>,</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><mi>F</mi><msub><mi>V</mi><mi>v</mi></msub><mi>F</mi><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\lvert FV_bF\rvert_*,\ \lvert FV_dF\rvert_*,\ \lvert FV_vF\rvert_*</annotation></semantics></math></td>
+<td style="text-align: right;">.52297, .09667, .21463</td>
+<td style="text-align: right;">.52300, .09673, .21464</td>
+<td style="text-align: right;">.642, .172, .314</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>b</mi></msub><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub><mo>,</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>d</mi></msub><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub><mo>,</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>v</mi></msub><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\lvert\widehat A_b\rvert_*,\ \lvert\widehat A_d\rvert_*,\ \lvert\widehat A_v\rvert_*</annotation></semantics></math></td>
+<td style="text-align: right;">1.5502, .6153, .4304</td>
+<td style="text-align: right;">1.5496, .6154, .4301</td>
+<td style="text-align: right;">2.044, .938, .887</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>m</mi></msqrt><mspace width="0.167em"></mspace><msub><mi>α</mi><mi>m</mi></msub><msub><mrow><mo stretchy="true" form="prefix">‖</mo><mi>A</mi><mo>−</mo><msub><mi>A</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">\sqrt m\,\alpha_m\lVert A-A_0\rVert_F</annotation></semantics></math>（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">b,d,v</annotation></semantics></math>）</td>
+<td style="text-align: right;">.2916, .0988, .0983</td>
+<td style="text-align: right;">.2876, .0964, .0969</td>
+<td style="text-align: right;">.402, .210, .213</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi mathvariant="script">ℒ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>M</mi><mi>s</mi></msub><mo>−</mo><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\lvert\mathcal L(M_s-T_s)\rvert_*</annotation></semantics></math>（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">b,d,v</annotation></semantics></math>）</td>
+<td style="text-align: right;">.2963, .0927, .1003</td>
+<td style="text-align: right;">.2922, .0913, .0989</td>
+<td style="text-align: right;">.738, .327, .384</td>
+</tr>
+</tbody>
+</table>
+<h2 id="鎖全体での残差の式と符号">4.2　鎖全体での残差の式と符号</h2>
+<p>長さ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+の鎖に幅
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+の候補を実際に入れ、五つの源の残差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>s</mi><mo>,</mo><mn>0</mn></mrow></msub><mo>,</mo><msub><mi>R</mi><mrow><mi>s</mi><mo>,</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">R_{s,0},R_{s,1}</annotation></semantics></math>
+と射影
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Π</mi><annotation encoding="application/x-tex">\Pi</annotation></semantics></math>
+を作った（<a href="chain_check.py">chain_check.py</a>、<a href="results/chain_check.txt">記録</a>）。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">am</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>F</mi><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">\Delta F/a</annotation></semantics></math>（定義）</th>
+<th style="text-align: right;">分解との差</th>
+<th style="text-align: right;">ノルム積の和<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">/a</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mo>*</mo></msub><annotation encoding="application/x-tex">C_*</annotation></semantics></math></th>
+<th style="text-align: right;">主要式との差</th>
+<th style="text-align: right;">偏極の下界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">2.43514</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">9\times10^{-15}</annotation></semantics></math></td>
+<td style="text-align: right;">0.956</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.2581</mn></mrow><annotation encoding="application/x-tex">+0.2581</annotation></semantics></math></td>
+<td style="text-align: right;">.0047</td>
+<td style="text-align: right;">1.836</td>
+</tr>
+<tr>
+<td style="text-align: right;">1081</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">3.1995</td>
+<td style="text-align: right;">2.47979</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1\times10^{-14}</annotation></semantics></math></td>
+<td style="text-align: right;">1.030</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.2911</mn></mrow><annotation encoding="application/x-tex">+0.2911</annotation></semantics></math></td>
+<td style="text-align: right;">.0017</td>
+<td style="text-align: right;">1.840</td>
+</tr>
+<tr>
+<td style="text-align: right;">1100</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">2.47813</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1\times10^{-14}</annotation></semantics></math></td>
+<td style="text-align: right;">1.028</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.2884</mn></mrow><annotation encoding="application/x-tex">+0.2884</annotation></semantics></math></td>
+<td style="text-align: right;">.0017</td>
+<td style="text-align: right;">1.840</td>
+</tr>
+<tr>
+<td style="text-align: right;">4096</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">2.36793</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5\times10^{-14}</annotation></semantics></math></td>
+<td style="text-align: right;">0.907</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.1771</mn></mrow><annotation encoding="application/x-tex">+0.1771</annotation></semantics></math></td>
+<td style="text-align: right;">.0003</td>
+<td style="text-align: right;">1.853</td>
+</tr>
+<tr>
+<td style="text-align: right;">2200</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">2.48644</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">7\times10^{-15}</annotation></semantics></math></td>
+<td style="text-align: right;">1.045</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.2946</mn></mrow><annotation encoding="application/x-tex">+0.2946</annotation></semantics></math></td>
+<td style="text-align: right;">.0009</td>
+<td style="text-align: right;">1.840</td>
+</tr>
+</tbody>
+</table>
+<p>確かめた内容は次のとおりで、五組とも成り立った。</p>
+<ul>
+<li>定義
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>f</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><msup><mi>P</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>P</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(h)=f^{\mathsf T}(I-P^{\mathsf T}P)^+(f-b)</annotation></semantics></math>
+から直接求めた
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>F</mi><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">\Delta F/a</annotation></semantics></math>
+と、二方向を除いた分解
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">⟨</mo><mi mathvariant="normal">Π</mi><msub><mi>R</mi><mi>f</mi></msub><mo>,</mo><mi mathvariant="normal">Π</mi><msub><mi>R</mi><mi>v</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>−</mo><mo stretchy="false" form="prefix">⟨</mo><mi mathvariant="normal">Π</mi><msub><mi>R</mi><mi>e</mi></msub><mo>,</mo><mi mathvariant="normal">Π</mi><msub><mi>R</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">M(n)+(\langle\Pi R_f,\Pi R_v\rangle-\langle\Pi R_e,\Pi R_d\rangle/2)/a</annotation></semantics></math>
+が 13
+桁以上一致する。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(n)</annotation></semantics></math>
+の式もこれで確かめられる。</li>
+<li><a href="../residual_proof/edge.md">edge.md</a> (1)
+の主要項（符号を含む）を引いた残りが、同付録の上界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mi>s</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>g</mi><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>j</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">l_s,\ g,\ j_s</annotation></semantics></math>
+以下である。</li>
+<li>finish.md (3) に実測の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>w</mi><mo>,</mo><mi>y</mi><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><mi>Q</mi><mo>,</mo><mover><mi>A</mi><mo accent="true">̂</mo></mover><msub><mo stretchy="false" form="postfix">⟩</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">u,w,y,\langle Q,\widehat A\rangle_*</annotation></semantics></math>
+を入れた
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>s</mi></msub><mo>,</mo><msubsup><mi>Y</mi><mi>s</mi><mo>*</mo></msubsup></mrow><annotation encoding="application/x-tex">X_s,Y_s^*</annotation></semantics></math>
+が、実際の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>m</mi></msqrt><mo stretchy="false" form="postfix">∥</mo><msub><mi>R</mi><mrow><mi>s</mi><mo>,</mo><mn>0</mn></mrow></msub><msub><mo stretchy="false" form="postfix">∥</mo><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">\sqrt m\|R_{s,0}\|_F</annotation></semantics></math>
+と
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>R</mi><mrow><mi>s</mi><mo>,</mo><mn>1</mn></mrow></msub><msub><mo stretchy="false" form="postfix">∥</mo><mi>F</mi></msub><mi>/</mi><msqrt><mi>m</mi></msqrt></mrow><annotation encoding="application/x-tex">\|R_{s,1}\|_F/\sqrt m</annotation></semantics></math>
+の上界になっている。</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mo>*</mo></msub><annotation encoding="application/x-tex">C_*</annotation></semantics></math>
+は主要式
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn><msup><mi>ξ</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">⟨</mo><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>d</mi></msub><mo>,</mo><msub><mover><mi>B</mi><mo accent="true">̂</mo></mover><mi>d</mi></msub><msub><mo stretchy="false" form="postfix">⟩</mo><mo>*</mo></msub><mo>+</mo><msub><mi>r</mi><mo>*</mo></msub><mi>ξ</mi><mi>θ</mi><mo stretchy="false" form="prefix">⟨</mo><mi>Q</mi><mo>,</mo><msub><mover><mi>B</mi><mo accent="true">̂</mo></mover><mi>b</mi></msub><mo>+</mo><msub><mover><mi>B</mi><mo accent="true">̂</mo></mover><mi>d</mi></msub><msub><mo stretchy="false" form="postfix">⟩</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">-4\xi^2\langle\widehat A_d,\widehat B_d\rangle_*+r_*\xi\theta\langle Q,\widehat B_b+\widehat B_d\rangle_*</annotation></semantics></math>
+と符号まで一致し、差は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>f</mi><mi>v</mi></mrow></msub><mo>+</mo><msub><mi>L</mi><mrow><mi>e</mi><mi>d</mi></mrow></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">L_{fv}+L_{ed}/2</annotation></semantics></math>
+以下である。</li>
+</ul>
+<p>実際の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mo>*</mo></msub><annotation encoding="application/x-tex">C_*</annotation></semantics></math>
+は正で、偏極の下界を押し上げる側に働いている。証明は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>C</mi><mo>*</mo></msub><mo>&lt;</mo><mn>0.718</mn></mrow><annotation encoding="application/x-tex">-C_*&lt;0.718</annotation></semantics></math>
+という損失として数えている。</p>
+<h2 id="極限記号の積分定数">4.3　極限記号の積分定数</h2>
+<p><a href="../residual_proof/joint.md">joint.md</a> §1 の表（Codex
+の区間計算）を、等比分割のガウス求積と FFT で独立に計算した（<a href="symbols.py">symbols.py</a>、<a href="results/symbols.txt">記録</a>）。</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th>量</th>
+<th style="text-align: right;">独立計算</th>
+<th style="text-align: right;">表の上界または区間</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>D</mi><mi>b</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub><mo>,</mo><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>D</mi><mi>d</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub><mo>,</mo><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>D</mi><mi>v</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\lVert D_b\rVert_2,\lVert D_d\rVert_2,\lVert D_v\rVert_2</annotation></semantics></math></td>
+<td style="text-align: right;">1.3188, .5283, .3630</td>
+<td style="text-align: right;">1.321, .532, .366</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>Y</mi><mi>b</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub><mo>,</mo><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>Y</mi><mi>d</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub><mo>,</mo><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>Y</mi><mi>v</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\lVert Y_b\rVert_2,\lVert Y_d\rVert_2,\lVert Y_v\rVert_2</annotation></semantics></math></td>
+<td style="text-align: right;">1.1696, .2170, .4801</td>
+<td style="text-align: right;">1.171, .218, .481</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>Q</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub><annotation encoding="application/x-tex">\lVert Q_0\rVert_2</annotation></semantics></math></td>
+<td style="text-align: right;">2.2492</td>
+<td style="text-align: right;">2.26</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>D</mi><mi>d</mi></msub><mo>,</mo><msub><mi>Y</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle D_d,Y_d\rangle</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.0734</mn></mrow><annotation encoding="application/x-tex">-0.0734</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>.076</mn><mo>,</mo><mi>−</mi><mn>.071</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-.076,-.071)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>Q</mi><mn>0</mn></msub><mo>,</mo><msub><mi>Y</mi><mi>v</mi></msub><mo>−</mo><msub><mi>Y</mi><mi>d</mi></msub><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle Q_0,Y_v-Y_d/2\rangle</annotation></semantics></math></td>
+<td style="text-align: right;">0.4979</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>.494</mn><mo>,</mo><mn>.502</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(.494,.502)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>Q</mi><mn>0</mn></msub><mo>,</mo><msub><mi>D</mi><mi>b</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">⟨</mo><msub><mi>Q</mi><mn>0</mn></msub><mo>,</mo><msub><mi>D</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle Q_0,D_b\rangle,\ \langle Q_0,D_d\rangle</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.4280</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>0.7210</mn></mrow><annotation encoding="application/x-tex">-0.4280,\ 0.7210</annotation></semantics></math></td>
+<td style="text-align: right;">下界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>.444</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>.707</mn></mrow><annotation encoding="application/x-tex">-.444,\ .707</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>全て表と整合する。幅
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6652</mn><annotation encoding="application/x-tex">6652</annotation></semantics></math>
+の実測（§4.1）も
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>V</mi><mi>b</mi></msub><msub><mo stretchy="false" form="prefix">|</mo><mo>*</mo></msub><mo>=</mo><mn>1.1696</mn></mrow><annotation encoding="application/x-tex">|V_b|_*=1.1696</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="normal">Θ</mi><mi>b</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1.3191</mn></mrow><annotation encoding="application/x-tex">d(\Theta_b)=1.3191</annotation></semantics></math>
+とこれらの極限値に近い。</p>
+<h2 id="小勾配側と既報の補助補題">4.4　小勾配側と既報の補助補題</h2>
+<p>最終結論は <a href="../delta_proof/small675.md">small675.md</a>（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>3516</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>a</mi><mi>n</mi><mo>≤</mo><mn>6.75</mn></mrow><annotation encoding="application/x-tex">n\ge3516,\ an\le6.75</annotation></semantics></math>
+で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>F</mi><mi>/</mi><mi>a</mi><mo>&gt;</mo><mn>0.024</mn></mrow><annotation encoding="application/x-tex">\Delta F/a&gt;0.024</annotation></semantics></math>）にも依存する。これは私の側でまだ点検していなかったので、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>600</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>3516</mn></mrow><annotation encoding="application/x-tex">n=600,\ 3516</annotation></semantics></math>
+で各式を確かめた（<a href="small_check.py">small_check.py</a>、<a href="results/small_check.txt">記録</a>）。</p>
+<ul>
+<li>恒等式 (2)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>V</mi><mi>s</mi></msub><mo>,</mo><msub><mi>G</mi><mi>j</mi></msub><msub><mo stretchy="false" form="postfix">⟩</mo><mo>*</mo></msub><mo>=</mo><mi>−</mi><mfrac><mrow><mi>n</mi><mo>+</mo><msub><mi>ε</mi><mi>s</mi></msub></mrow><mrow><mn>2</mn><mi>n</mi></mrow></mfrac><mo stretchy="false" form="prefix">⟨</mo><msub><mi>D</mi><mi>ℓ</mi></msub><mo>,</mo><msub><mi>D</mi><mi>j</mi></msub><msub><mo stretchy="false" form="postfix">⟩</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\langle V_s,G_j\rangle_*=-\frac{n+\varepsilon_s}{2n}\langle D_\ell,D_j\rangle_*</annotation></semantics></math>
+は四つの組で 8 桁一致。</li>
+<li>(3)、(4)、§4
+の表、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mi mathvariant="script">ℐ</mi><mo>&lt;</mo><mn>2.711</mn></mrow><annotation encoding="application/x-tex">\mathbb E\mathcal I&lt;2.711</annotation></semantics></math>
+は全て成立（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>3516</mn></mrow><annotation encoding="application/x-tex">n=3516</annotation></semantics></math>
+で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mi mathvariant="script">ℐ</mi><mo>=</mo><mn>1.684</mn></mrow><annotation encoding="application/x-tex">\mathbb E\mathcal I=1.684</annotation></semantics></math>）。</li>
+<li>式 (1) の右辺を実際の行列で計算すると
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.885</mn><annotation encoding="application/x-tex">0.885</annotation></semantics></math>
+で、実際の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>ρ</mi><mi>/</mi><mi>a</mi><mo>=</mo><mn>0.167</mn></mrow><annotation encoding="application/x-tex">-\rho/a=0.167</annotation></semantics></math>
+より大きく、証明の上界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.629</mn><annotation encoding="application/x-tex">2.629</annotation></semantics></math>
+より小さい。</li>
+</ul>
+<p>今回の証明が引用する既報の補題も、主張を数値で確かめた（<a href="results/aux_lemmas.txt">記録</a>、<a href="results/formula7.txt">記録</a>）。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>補題</th>
+<th>確かめた内容</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../residual_proof/symbols.md">symbols.md</a> (7)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo>,</mo><mi>U</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[X,U]</annotation></semantics></math>
+の同符号非対角の式と符号、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+の対数勾配が
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math></td>
+<td>機械精度で一致</td>
+</tr>
+<tr>
+<td><a href="../residual_proof/Z_bounds.md">Z_bounds.md</a>
+(3),(4),(5)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mo>±</mo></msub><mo>,</mo><msub><mi>L</mi><mo>±</mo></msub></mrow><annotation encoding="application/x-tex">P_\pm,L_\pm</annotation></semantics></math>
+の表示、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><msub><mi>q</mi><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup><mo>≤</mo><mn>2</mn><mo>−</mo><mi>z</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">mq_ip_i^2\le2-z/2</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mi>/</mi><mn>1.147</mn><mo>≤</mo><msub><mi>q</mi><mi>i</mi></msub><mo>≤</mo><mi mathvariant="normal">Φ</mi><mo>+</mo><mn>.277</mn></mrow><annotation encoding="application/x-tex">\Phi/1.147\le q_i\le\Phi+.277</annotation></semantics></math></td>
+<td>成立</td>
+</tr>
+<tr>
+<td>Z_bounds.md §3, §5</td>
+<td>角度の挟み、偶の重みの平均と分散（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.7076</mn><mo>&lt;</mo><mn>0.72</mn></mrow><annotation encoding="application/x-tex">0.7076&lt;0.72</annotation></semantics></math>）</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>Z_bounds.md §4</td>
+<td>増分
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mi>/</mi><msub><mi>D</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">z/D_b</annotation></semantics></math>
+の単調性、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>b</mi><mi>z</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>b</mi><mo>+</mo><mn>1.16</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(b)\ge bz/(2\log b+1.16)</annotation></semantics></math></td>
+<td>成立</td>
+</tr>
+<tr>
+<td>Z_bounds.md (13)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">‖</mo><mi mathvariant="normal">off</mi><mo stretchy="false" form="prefix">[</mo><mi>C</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="true" form="postfix">‖</mo></mrow><mi>F</mi></msub><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>/</mi><msqrt><mn>2</mn></msqrt><mo stretchy="false" form="postfix">)</mo><msub><mrow><mo stretchy="true" form="prefix">‖</mo><mi>z</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\lVert\operatorname{off}[C,Y]\rVert_F\le(\pi/\sqrt2)\lVert z\rVert_2</annotation></semantics></math></td>
+<td>最大比
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.206</mn><annotation encoding="application/x-tex">2.206</annotation></semantics></math>（上界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.221</mn><annotation encoding="application/x-tex">2.221</annotation></semantics></math>）</td>
+</tr>
+<tr>
+<td><a href="../delta_proof/report.md">列和の評価</a> (1)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msub><mi>D</mi><mi>k</mi></msub><mo>≤</mo><mn>1</mn><mi>/</mi><mi>u</mi><mo>+</mo><mn>3.29</mn><mi>/</mi><msup><mi>u</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">1/D_k\le1/u+3.29/u^3</annotation></semantics></math></td>
+<td>最大比
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.982</mn><annotation encoding="application/x-tex">0.982</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>列和の評価 (3)</td>
+<td>偶で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>≥</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">q_i\ge Q</annotation></semantics></math>、奇で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>≤</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">q_i\le Q</annotation></semantics></math></td>
+<td>成立</td>
+</tr>
+<tr>
+<td>theta.md、leak.md</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≤</mo><msub><mi>a</mi><mo>*</mo></msub><mi>t</mi></mrow><annotation encoding="application/x-tex">D\le a_*t</annotation></semantics></math></td>
+<td>最大比
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.75</mn><annotation encoding="application/x-tex">0.75</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<h2 id="帯の内側での直接計算">4.5　帯の内側での直接計算</h2>
+<p>新しく覆われた帯の内側で、定義から
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>F</mi><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">\Delta F/a</annotation></semantics></math>
+を直接計算した（<a href="results/direct_band.txt">記録</a>）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">an</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mn>3.2</mn><mi>/</mi><mi>a</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">m=\lfloor3.2/a\rfloor</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>F</mi><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">\Delta F/a</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">14034</td>
+<td style="text-align: right;">6.7501</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.8098</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.8098\times10^{-4}</annotation></semantics></math></td>
+<td style="text-align: right;">6653</td>
+<td style="text-align: right;">2.49647</td>
+</tr>
+<tr>
+<td style="text-align: right;">16384</td>
+<td style="text-align: right;">6.76</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.1260</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.1260\times10^{-4}</annotation></semantics></math></td>
+<td style="text-align: right;">7755</td>
+<td style="text-align: right;">2.49656</td>
+</tr>
+<tr>
+<td style="text-align: right;">16384</td>
+<td style="text-align: right;">7.3</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.4556</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.4556\times10^{-4}</annotation></semantics></math></td>
+<td style="text-align: right;">7182</td>
+<td style="text-align: right;">2.48819</td>
+</tr>
+<tr>
+<td style="text-align: right;">16384</td>
+<td style="text-align: right;">7.88</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.8096</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.8096\times10^{-4}</annotation></semantics></math></td>
+<td style="text-align: right;">6653</td>
+<td style="text-align: right;">2.47969</td>
+</tr>
+</tbody>
+</table>
+<p>四点とも
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>n</mi><mo>&gt;</mo><mn>6.75</mn></mrow><annotation encoding="application/x-tex">an&gt;6.75</annotation></semantics></math>
+かつ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0.000481</mn></mrow><annotation encoding="application/x-tex">a&lt;0.000481</annotation></semantics></math>
+を満たす。連立一次方程式の残差は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>17</mn></mrow></msup><annotation encoding="application/x-tex">10^{-17}</annotation></semantics></math>
+以下だった。</p>
+<p>証明の下界は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.333</mn><annotation encoding="application/x-tex">0.333</annotation></semantics></math>
+である。帯の内側に
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>F</mi><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta F\le0</annotation></semantics></math>
+の兆候は無い。</p>
+<h1 id="余裕はどこにあるか">5　余裕はどこにあるか</h1>
+<p>最終の余裕
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.333</mn><annotation encoding="application/x-tex">0.333</annotation></semantics></math>
+は、主要係数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.219</mn><annotation encoding="application/x-tex">2.219</annotation></semantics></math>
+から損失の上界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.886</mn><annotation encoding="application/x-tex">1.886</annotation></semantics></math>
+を引いたものである。入力の表の値を 1%
+ずつ悪化させたときの下界の低下を求めた（<a href="assemble.py">assemble.py</a>）。</p>
+<table>
+<thead>
+<tr>
+<th>入力</th>
+<th style="text-align: right;">1% 悪化での低下</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>Q</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub><mo>≤</mo><mn>2.26</mn></mrow><annotation encoding="application/x-tex">\lVert Q_0\rVert_2\le2.26</annotation></semantics></math></td>
+<td style="text-align: right;">0.0068</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>M</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>0.714</mn></mrow><annotation encoding="application/x-tex">d(M_d)\le0.714</annotation></semantics></math></td>
+<td style="text-align: right;">0.0059</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>F</mi><msub><mi>V</mi><mi>v</mi></msub><mi>F</mi><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub><mo>≤</mo><mn>0.314</mn></mrow><annotation encoding="application/x-tex">\lvert FV_vF\rvert_*\le0.314</annotation></semantics></math></td>
+<td style="text-align: right;">0.0047</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>F</mi><msub><mi>V</mi><mi>d</mi></msub><mi>F</mi><msub><mo stretchy="false" form="postfix">|</mo><mo>*</mo></msub><mo>≤</mo><mn>0.172</mn></mrow><annotation encoding="application/x-tex">\lvert FV_dF\rvert_*\le0.172</annotation></semantics></math></td>
+<td style="text-align: right;">0.0039</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>M</mi><mi>v</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>0.635</mn></mrow><annotation encoding="application/x-tex">d(M_v)\le0.635</annotation></semantics></math></td>
+<td style="text-align: right;">0.0029</td>
+</tr>
+<tr>
+<td>残り 28 個の合計</td>
+<td style="text-align: right;">0.0170</td>
+</tr>
+</tbody>
+</table>
+<p>全入力が同時に 1% 悪化すると下界は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.041</mn><annotation encoding="application/x-tex">0.041</annotation></semantics></math>
+下がる。従って <strong>全ての上界が一斉に 8%
+ほど緩むと余裕は消える。</strong> 逆に言えば、個々の上界に数 %
+の誤りがあっても結論は残る。</p>
+<p>実際の値との距離は大きい。finish.md の合算式に
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>6652</mn></mrow><annotation encoding="application/x-tex">m=6652</annotation></semantics></math>
+の実測値を入れると次のようになる（<a href="results/assemble_measured.txt">記録</a>）。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">ノルム積の和</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>C</mi><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">-C_*</annotation></semantics></math>
+の上界</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>F</mi><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">\Delta F/a</annotation></semantics></math>
+の下界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>証明（一様な上界）</td>
+<td style="text-align: right;">3.054</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.718</mn></mrow><annotation encoding="application/x-tex">+0.718</annotation></semantics></math></td>
+<td style="text-align: right;">0.333</td>
+</tr>
+<tr>
+<td>同じ式に実測値</td>
+<td style="text-align: right;">1.259</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.257</mn></mrow><annotation encoding="application/x-tex">-0.257</annotation></semantics></math></td>
+<td style="text-align: right;">1.718</td>
+</tr>
+<tr>
+<td>実際の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>F</mi><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">\Delta F/a</annotation></semantics></math></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">2.48〜2.50</td>
+</tr>
+</tbody>
+</table>
+<p>損失の大半は、内側の定数項
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>M</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d(M_s)</annotation></semantics></math>
+と一次項
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>F</mi><msub><mi>V</mi><mi>s</mi></msub><mi>F</mi><msub><mo stretchy="false" form="prefix">|</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">|FV_sF|_*</annotation></semantics></math>
+の一様上界が実測より 20〜80%
+大きいことと、符号を残す三つの内積を符号ごと捨てていることから来ている。証明の構成そのものは実測値に対して十分な余裕を持つ。</p>
+<h1 id="指摘事項">6　指摘事項</h1>
+<p>誤りは無かったので、以下は証明を強くするための指摘である。重要な順に並べる。</p>
+<ol type="1">
+<li><strong>単調性を検算コードに入れる。</strong> §3.6
+のとおり、各コードは
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>6652</mn></mrow><annotation encoding="application/x-tex">m=6652</annotation></semantics></math>
+だけを評価し、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+についての単調性は本文の一文に任されている。調べた限り正しいが、ここは「全ての
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>」を支える要なので、コードで
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mn>6652</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t\in[\log6652,\infty)</annotation></semantics></math>
+を区間として渡すか、単調性を補題として書き出して検査するほうがよい。</li>
+<li><strong>依存する既報の補題を一度通して査読する。</strong>
+最終の不等式が使う補題は §7
+の表のとおりである。今回は主張を数値で確かめただけで、証明は追っていない。特に
+Z_bounds.md §2.1（対数勾配）、§4（増分）と diagonal.md (3),(4)
+は、今回の theta.md と weighted_v.md が何度も使う。</li>
+<li><strong>記号の衝突を整理する。</strong>
+同じ文字が文書内で別の意味に使われている。finish.md では
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+が合成列と
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>m</mi><mo>+</mo><mn>0.58</mn></mrow><annotation encoding="application/x-tex">\log m+0.58</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+が切り取り用の行列と
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>J</mi><mo>*</mo></msup><annotation encoding="application/x-tex">J^*</annotation></semantics></math>。theta.md
+では
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+が増分の逆数、記号
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>s</mi></msub><annotation encoding="application/x-tex">D_s</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>⋅</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d(\cdot)</annotation></semantics></math>
+の三つ、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>s</mi></msub><annotation encoding="application/x-tex">U_s</annotation></semantics></math>
+が反対称解と階数 1
+の行列、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+が一方向の和と
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>6</mn><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{m(m+1)/(6L^2)}</annotation></semantics></math>。本文は都度断っているので誤読はしなかったが、外部の査読に出す前に改めたほうがよい。</li>
+<li><strong>最終結論に要る部分と要らない部分を分けて書く。</strong>
+alt.md と theta.md の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="normal">Θ</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d(\Theta_s)</annotation></semantics></math>
+の列は最終の不等式に入らない（§3.3）。統合版でその旨を明記すれば、査読すべき範囲が
+2 割ほど減る。</li>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>2.219</mn></mrow><annotation encoding="application/x-tex">M(n)&gt;2.219</annotation></semantics></math>
+の余裕は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">8\times10^{-5}</annotation></semantics></math>
+である。</strong> 成り立つが、切り上げた
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.645</mn><annotation encoding="application/x-tex">1.645</annotation></semantics></math>
+を
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\zeta(2)</annotation></semantics></math>
+の区間に替えれば
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.2192</mn><annotation encoding="application/x-tex">2.2192</annotation></semantics></math>、さらに
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>14034</mn></mrow><annotation encoding="application/x-tex">n\ge14034</annotation></semantics></math>
+を使えば
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.2197</mn><annotation encoding="application/x-tex">2.2197</annotation></semantics></math>
+まで上がる。最終の余裕には効かないので優先度は低い。</li>
+</ol>
+<h1 id="今回も点検していないもの">7　今回も点検していないもの</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>対象</th>
+<th>今回したこと</th>
+<th>していないこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../residual_proof/Z_bounds.md">Z_bounds.md</a>、<a href="../residual_proof/diagonal.md">diagonal.md</a>、<a href="../residual_proof/symbols.md">symbols.md</a></td>
+<td>使われる式と不等式を数値で確認（§4.4）</td>
+<td>証明の再点検</td>
+</tr>
+<tr>
+<td><a href="../toeplitz_proof/report.md">第 I 部</a>
+§2（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">W^{-1}</annotation></semantics></math>
+の符号構造）、<a href="../toeplitz_proof/finite.md">finite.md</a></td>
+<td><a href="../residual_proof/edge.md">edge.md</a> (1)
+を鎖全体で確認（§4.2）</td>
+<td>証明の再点検</td>
+</tr>
+<tr>
+<td><a href="../delta_proof/leak.md">leak.md</a>、<a href="../delta_proof/report.md">列和の評価</a> §2–4</td>
+<td>上界を実測と比較、(1) と (3) を数値で確認</td>
+<td>証明の全ての行の再点検</td>
+</tr>
+<tr>
+<td><a href="../delta_proof/small675.md">small675.md</a></td>
+<td>各式を
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>600</mn><mo>,</mo><mn>3516</mn></mrow><annotation encoding="application/x-tex">n=600,3516</annotation></semantics></math>
+で確認（§4.4）</td>
+<td>区間計算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mi mathvariant="script">ℐ</mi><mo>&lt;</mo><mn>2.711</mn></mrow><annotation encoding="application/x-tex">\mathbb E\mathcal I&lt;2.711</annotation></semantics></math>
+の内部</td>
+</tr>
+<tr>
+<td>幅 1024
+の証明書、有限サイズの証明書（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mn>540</mn></mrow><annotation encoding="application/x-tex">13\le n\le540</annotation></semantics></math>）</td>
+<td>再実行して記録と一致</td>
+<td>整数演算の誤差評価の再点検</td>
+</tr>
+<tr>
+<td>区間演算のコード（limit.py、delta.py、leak.py、diagonal.py、Z_bounds.py）</td>
+<td>再実行。積分定数は独立に計算（§4.3）</td>
+<td>丸めの扱いの再点検</td>
+</tr>
+<tr>
+<td><a href="../codex_proof/F_criterion.md">出口ゼノン極限の判定式</a>、<a href="../codex_proof/overview.md">強ノイズ側</a></td>
+<td>なし</td>
+<td>物理的な帰結への接続は既報の引用のまま</td>
+</tr>
+</tbody>
+</table>
+<p>物理的な帰結（十分大きい有限の出口ノイズ比で逆転が起こる）は、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>F</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta F&gt;0</annotation></semantics></math>
+と最後の行の二つの既報を合わせて得られる。今回の査読は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>F</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta F&gt;0</annotation></semantics></math>
+の側だけを対象にした。</p>
+<h1 id="再現手順">8　再現手順</h1>
+<p>Python 3.13、NumPy 2.5、mpmath 1.3
+を使った。このフォルダーで実行する。記録は <a href="results/">results</a> にある。</p>
+<pre class="text"><code>python -X utf8 -B assemble.py
+python -X utf8 -B symbols.py
+python -X utf8 -B chain_check.py 1100 512 3.2
+python -X utf8 -B small_check.py 600 3516
+python -X utf8 -B width.py 6652 --lev
+python -X utf8 -B width.py 6652 --sym
+python -X utf8 -B width.py 8192 --sym</code></pre>
+<p><code>width.py 6652 --lev</code> は 20 分ほどかかり、メモリーを 15 GB
+ほど使う。<code>--lev</code> を外せば 6 分で終わる。帯の内側の直接計算は
+<a href="../claude_residual_proof/direct.py">direct.py</a>
+を使った。既存のファイルは変更していない。</p>
+</body>
+</html>

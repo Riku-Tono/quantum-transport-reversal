@@ -4,9 +4,11 @@
 
 距離に反比例する結合を持つ量子鎖で、入口と出口を固定し、エネルギー勾配の向きだけを変えて定常流束を比べます。
 
-3地点では、出口のノイズがほかの地点の **約2.915倍** になるところに、逆転が消える境界があります。**14〜33地点では、このような有限の境界はありません**。34地点以上については、勾配の大きさによって証明の進み具合が異なります。
+3地点では、出口のノイズがほかの地点の **約2.915倍** になるところに、逆転が消える境界があります。**14地点以上では、どの正の勾配でも、このような有限の境界はありません。** 出口のノイズ比を十分大きな有限値に固定しても、全体のノイズを変えると上りと下りの優劣が入れ替わります。
 
-[部分証明の概要](generalN/codex_proof/overview.md) · [モデルと反例](generalN/report.md) · [検算コード](generalN/README.md)
+**2026年12月28日更新**　前版で残っていた34地点以上の中間勾配を含め、全範囲を扱う計算機援用証明と Claude による検討記録を追加しました。既報の解析補題を前提とした研究ノートで、外部査読と形式検証は未実施です。
+
+[証明の概要](generalN/theta_proof/report.md) · [最後の不等式](generalN/theta_proof/finish.md) · [検証範囲と留保](generalN/claude_theta_review/report.md) · [研究の経緯](generalN/README.md)
 
 ## 13地点と14地点で何が変わるか
 
@@ -37,27 +39,46 @@ $J,d,\kappa>0$ とします。出口ノイズ比 $r\ge0$ を固定して $\Gamma
 
 ## 証明の到達点
 
-以下は [14地点以上の解析](generalN/beta1_threshold_proof.html) と [追加証明](generalN/codex_proof/overview.md) を合わせた範囲です。解析的な評価と、整数・有理数演算を用いた計算機援用証明を含みます。
-
-| 地点数 | 勾配 $a=d/J$ | 逆転を保証できる出口ノイズ比 $r$ |
-|---|---|---|
-| $14\le N\le24$ | $a>0$ | すべての有限な $r\ge0$ |
-| $25\le N\le30$ | $0<a<2$ | すべての有限な $r\ge0$ |
-| $25\le N\le30$ | $a\ge2$ | 十分大きいすべての有限な $r$ |
-| $31\le N\le33$ | $a>0$ | 十分大きいすべての有限な $r$ |
-| $N\ge34$ | $0<a\le 1/[20(N-1)^3]$ または $a\ge0.3$ | 十分大きいすべての有限な $r$ |
-
-「十分大きい」の下限は $N,d/J,\kappa/J$ に依存してもよく、逆転の回数は問いません。
-
-### この版の部分証明で残る範囲
+結合指数 $\beta=1$ とし、各 $N\ge14$ と正の $J,d,\kappa$ を固定します。[今回の証明](generalN/theta_proof/report.md)と既報を合わせると、ある有限の $r_0$ が存在し、それを超えるすべての有限な $r$ について次が成り立ちます。
 
 $$
-\boxed{N\ge34,\qquad \frac{1}{20(N-1)^3}<\frac{d}{J}<0.3}
+\exists\,0<\Gamma_1<\Gamma_2<\infty,\qquad
+\Delta\Phi(\Gamma_1,r)<0<\Delta\Phi(\Gamma_2,r).
 $$
 
-十分大きい $r$ で、強ノイズ側に上り優勢の点があることは示されています。残る課題は、**同じ $r$ で、もっと弱いノイズにすると下りが優勢になる点を一つ見つけられるか**です。
+この $r_0$ は $N,d/J,\kappa/J$ に依存してよく、交点が一つとは限りません。[14〜24地点](generalN/beta1_threshold_proof.html)の全勾配と、[25〜30地点](generalN/codex_proof/finite_proof.md)の $0<a<2$ では、より強く、すべての有限な $r\ge0$ で逆転が保証されています。
 
-この区間内にも $34\le N\le100,\ a=10/N$ など個別に証明された例があります。地点数に上限を置かずに区間全体を覆う証明は検討中です。[同時極限から得た判定式](generalN/codex_proof/F_criterion.md) は十分条件なので、式が成立しないだけでは反例になりません。
+### 何が最後の課題だったか
+
+十分強いノイズで上りが優勢になることは、[強ノイズ側の解析](generalN/codex_proof/overview.md)で示されていました。必要だったのは、同じ出口ノイズ比で **下りが優勢になる点** を、すべての地点数と正の勾配で保証することです。
+
+そのために、内部の行列から計算する[判定量](generalN/codex_proof/F_criterion.md) $F$ を使います。今回得られた下界は次のとおりです。
+
+$$
+\boxed{\displaystyle \frac{\Delta F}{a}=\frac{F(-a)-F(a)}{a}\ge0.01
+\qquad (N\ge14,\ a=d/J>0)}
+$$
+
+この正の下界により、十分大きい $r$ で $\Gamma_1/J=r^{-1/4}$ と選ぶと下りが優勢になります。そこから $r$ を保ったまま $\Gamma$ を十分大きくすれば上りが優勢になるので、流束の連続性から途中で少なくとも一度逆転します。
+
+### 全範囲をどう覆ったか
+
+総地点数を $N$、出口を除いた地点数を $n=N-1$ とします。[前版の部分証明](generalN/codex_proof/overview.md)で残った $N\ge34$ かつ $1/(20n^3)<a<0.3$ も、次の4通りで覆えます。最後の行は総地点数でいうと **14,035地点以上** にあたります。
+
+| 内部地点数 | 勾配の条件 | 判定量 $\Delta F/a$ の下界 | 根拠 |
+|---|---|---|---|
+| $13\le n\le14033$ | $a>0$ | $\ge0.01$ | [有限サイズと小勾配の接続](generalN/delta_proof/coverage.md) |
+| $n\ge14034$ | $0<an\le6.75$ | $>0.024$ | [小勾配の評価](generalN/delta_proof/small675.md) |
+| $n\ge14034$ | $a\ge0.000481$ | $\ge0.01$ | [残差の評価](generalN/residual_proof/report.md)と[区間の接続](generalN/delta_proof/coverage.md) |
+| $n\ge14034$ | $an>6.75$ かつ $0<a<0.000481$ | $>0.333$ | [両端の寄与を合わせた評価](generalN/theta_proof/finish.md) |
+
+最後の範囲では、鎖の両端から来る誤差をまとめて計算すると、一部の項が正確に打ち消し合います。そのため、以前の候補だった二つの不等式をすべての添字で証明せずに、必要な下界が得られました。
+
+### 検証の範囲
+
+[Claude の検討報告](generalN/claude_theta_review/report.md)では、点検した範囲で証明を崩す誤りや反例は見つかりませんでした。[新規6件](generalN/theta_proof/checks.txt)と[既報11件](generalN/theta_proof/previous.txt)の再計算結果は保存記録と一致しました。最後の範囲で選んだ[4点の直接計算](generalN/claude_theta_review/results/direct_band.txt)では $\Delta F/a$ は約 2.48〜2.50 でした。これは浮動小数による照合です。
+
+レビューの対象は主に $\Delta F>0$ の証明です。既報の解析補題の一部と、判定量から実際の流束へ戻る議論は再点検の対象外です。また、幅 $m\ge6652$ で上界が悪化しないことは本文で論じ、検算コードでは端点を評価しています。詳細は検討報告の §6〜7 にあります。
 
 ## 3地点の結果をそのまま使えない理由
 
@@ -74,7 +95,19 @@ $$
 
 ## 手元で再現する
 
-Python 3.13、NumPy 2.5.5、SymPy 1.14、mpmath 1.3 で動作を確認しました。次のコマンドはリポジトリのルートで実行します。検査に `assert` を使うため、Python の `-O` オプションは付けません。
+以下は Python 3.13 を使い、リポジトリのルートで実行します。検査に `assert` を使うため、Python の `-O` オプションは付けません。
+
+### 新しい証明を検算する
+
+~~~sh
+python -m pip install -r generalN/codex_proof/requirements.txt
+python -X utf8 -B generalN/theta_proof/check.py
+python -X utf8 -B generalN/theta_proof/previous.py
+~~~
+
+前者は今回の5本の検算と小行列での数値照合を行い、6行の `matched PASS` を表示します。後者は既報11件を再計算して保存記録と照合し、最後に `PASS` と表示します。既報の再計算には時間がかかります。使用した環境は NumPy 2.5.5 と python-flint 0.9.0 です。[検算の詳細](generalN/residual_proof/README.md)
+
+### 逆転の例を試す
 
 ```sh
 python -m pip install numpy sympy mpmath
@@ -102,7 +135,8 @@ python -c "from generalN.exact_strong_noise import analyse_fast; analyse_fast(13
 | 一様なノイズで逆転が起きる十分条件 | [証明](quantum-reversal/proof.md) · [3〜128地点の流束比](quantum-reversal/crossings.csv) · [独立検証 PDF](verification/quantum_audit.pdf) |
 | 任意の地点数への拡張と反例 | [一般化の報告](generalN/report.md) · [ソルバ](generalN/qtransport.py) · [再現手順](generalN/README.md) |
 | 3地点と4地点の交点の数 | [補足報告](generalN/reversal_addendum.html) · [境界式と先行研究](verification/transport_prior_art.html) |
-| 14地点以上での部分証明 | [強ノイズ極限と勾配の評価](generalN/beta1_threshold_proof.html) · [25〜33地点の多項式証明](generalN/codex_proof/finite_proof.md) · [追加検証の手順とログ](generalN/codex_proof/README.md) |
+| 14地点以上の証明の経緯 | [初期の部分証明](generalN/codex_proof/overview.md) · [各段階の報告と検算](generalN/README.md) |
+| 全勾配を覆う証明とレビュー | [統合報告 HTML](generalN/theta_proof/report.html) · [最終評価](generalN/theta_proof/finish.md) · [レビューと数値照合](generalN/claude_theta_review/README.md) |
 
 HTML の報告書はダウンロードしてブラウザで開くと数式を読めます。[独立検証のコード一式](verification/quantum_audit_code.zip) には別途、実行環境と手順を記した README が入っています。
 

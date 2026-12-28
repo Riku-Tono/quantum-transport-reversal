@@ -1,0 +1,2 @@
+n=256 N=257  a in [2.980e-09, 0.300]  intervals=14  m1=2.606864  certified min DeltaF/a >= 0.832031  (389.7s)
+n=384 N=385  a in [8.830e-10, 0.300]  intervals=15  m1=2.623532  certified min DeltaF/a >= 0.637179  (1678.3s)

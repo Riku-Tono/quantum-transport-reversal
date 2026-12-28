@@ -1,0 +1,5 @@
+m_1(n) lower bound for n >= 3516: 2.653999537418293
+penalty at an = 2.37 with weights (2.95, 5.8): 2.6435400246698935
+margin m_1 - penalty > 0.010359975330106663
+all a > 0 now covered for n <= 3703 (N <= 3704 )
+PASS

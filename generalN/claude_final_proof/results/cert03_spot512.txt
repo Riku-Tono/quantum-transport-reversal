@@ -1,0 +1,1 @@
+n=512 N=513  a in [3.725e-10, 0.300]  intervals=15  m1=2.632488  certified min DeltaF/a >= 0.386367  (3355.7s)

@@ -1,0 +1,32 @@
+m=128  Q_m=2.20762   Z_f=3.2026 Z_v=1.2725 Z_e=5.3211 Z_d=1.1227   (0s)
+    b: sqrt(m)*u=5.0771  sqrt(m)*t=1.6675  sqrt(m)*x=8.5175  |B_0|/sqrt(m)=1.6945
+    d: sqrt(m)*u=1.8966  sqrt(m)*t=0.8163  sqrt(m)*x=3.4210  |B_0|/sqrt(m)=0.2896
+    v: sqrt(m)*u=1.4103  sqrt(m)*t=0.6813  sqrt(m)*x=2.6297  |B_0|/sqrt(m)=0.6931
+m=256  Q_m=2.04463   Z_f=3.0371 Z_v=1.2383 Z_e=5.1158 Z_d=1.0868   (0s)
+    b: sqrt(m)*u=5.1037  sqrt(m)*t=1.4322  sqrt(m)*x=8.2048  |B_0|/sqrt(m)=1.7076
+    d: sqrt(m)*u=1.9567  sqrt(m)*t=0.6651  sqrt(m)*x=3.2821  |B_0|/sqrt(m)=0.3013
+    v: sqrt(m)*u=1.4179  sqrt(m)*t=0.5711  sqrt(m)*x=2.4686  |B_0|/sqrt(m)=0.6995
+m=512  Q_m=1.93024   Z_f=2.9145 Z_v=1.2152 Z_e=4.9664 Z_d=1.0603   (0s)
+    b: sqrt(m)*u=5.1131  sqrt(m)*t=1.2616  sqrt(m)*x=7.9766  |B_0|/sqrt(m)=1.7143
+    d: sqrt(m)*u=1.9907  sqrt(m)*t=0.5496  sqrt(m)*x=3.1783  |B_0|/sqrt(m)=0.3087
+    v: sqrt(m)*u=1.4209  sqrt(m)*t=0.4904  sqrt(m)*x=2.3546  |B_0|/sqrt(m)=0.7028
+m=1024  Q_m=1.84868   Z_f=2.8236 Z_v=1.1992 Z_e=4.8572 Z_d=1.0408   (2s)
+    b: sqrt(m)*u=5.1135  sqrt(m)*t=1.1366  sqrt(m)*x=7.8089  |B_0|/sqrt(m)=1.7176
+    d: sqrt(m)*u=2.0091  sqrt(m)*t=0.4627  sqrt(m)*x=3.1016  |B_0|/sqrt(m)=0.3132
+    v: sqrt(m)*u=1.4210  sqrt(m)*t=0.4307  sqrt(m)*x=2.2728  |B_0|/sqrt(m)=0.7045
+m=2048  Q_m=1.78988   Z_f=2.7564 Z_v=1.1879 Z_e=4.7768 Z_d=1.0264   (8s)
+    b: sqrt(m)*u=5.1095  sqrt(m)*t=1.0438  sqrt(m)*x=7.6848  |B_0|/sqrt(m)=1.7193
+    d: sqrt(m)*u=2.0185  sqrt(m)*t=0.3983  sqrt(m)*x=3.0453  |B_0|/sqrt(m)=0.3158
+    v: sqrt(m)*u=1.4196  sqrt(m)*t=0.3862  sqrt(m)*x=2.2134  |B_0|/sqrt(m)=0.7054
+m=4096  Q_m=1.74712   Z_f=2.7066 Z_v=1.1798 Z_e=4.7173 Z_d=1.0158   (45s)
+    b: sqrt(m)*u=5.1038  sqrt(m)*t=0.9732  sqrt(m)*x=7.5921  |B_0|/sqrt(m)=1.7201
+    d: sqrt(m)*u=2.0228  sqrt(m)*t=0.3511  sqrt(m)*x=3.0041  |B_0|/sqrt(m)=0.3174
+    v: sqrt(m)*u=1.4174  sqrt(m)*t=0.3527  sqrt(m)*x=2.1697  |B_0|/sqrt(m)=0.7059
+m=5000  Q_m=1.73710   Z_f=2.6948 Z_v=1.1779 Z_e=4.7033 Z_d=1.0133   (66s)
+    b: sqrt(m)*u=5.1020  sqrt(m)*t=0.9560  sqrt(m)*x=7.5700  |B_0|/sqrt(m)=1.7203
+    d: sqrt(m)*u=2.0235  sqrt(m)*t=0.3400  sqrt(m)*x=2.9944  |B_0|/sqrt(m)=0.3177
+    v: sqrt(m)*u=1.4167  sqrt(m)*t=0.3446  sqrt(m)*x=2.1594  |B_0|/sqrt(m)=0.7059
+m=8192  Q_m=1.71578   Z_f=2.6697 Z_v=1.1738 Z_e=4.6731 Z_d=1.0079   (249s)
+    b: sqrt(m)*u=5.0976  sqrt(m)*t=0.9181  sqrt(m)*x=7.5221  |B_0|/sqrt(m)=1.7205
+    d: sqrt(m)*u=2.0245  sqrt(m)*t=0.3164  sqrt(m)*x=2.9738  |B_0|/sqrt(m)=0.3183
+    v: sqrt(m)*u=1.4150  sqrt(m)*t=0.3269  sqrt(m)*x=2.1372  |B_0|/sqrt(m)=0.7061

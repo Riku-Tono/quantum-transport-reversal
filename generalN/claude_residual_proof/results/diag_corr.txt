@@ -1,0 +1,9 @@
+m=256
+  b: sqrt(m)|main|=5.1070  sqrt(m)|corr|=0.1025  sqrt(m)|A_0|=5.1037  cross term 2m<main,corr>=-0.0435  (m|main|^2=26.081, m|corr|^2=0.011)   |composite column|_2/sqrt(m)=0.0033  sqrt(m)|diff of composite|_2=0.0625
+  d: sqrt(m)|main|=1.9568  sqrt(m)|corr|=0.0203  sqrt(m)|A_0|=1.9567  cross term 2m<main,corr>=-0.0010  (m|main|^2=3.829, m|corr|^2=0.000)   |composite column|_2/sqrt(m)=0.0018  sqrt(m)|diff of composite|_2=0.0140
+m=1024
+  b: sqrt(m)|main|=5.1147  sqrt(m)|corr|=0.0534  sqrt(m)|A_0|=5.1135  cross term 2m<main,corr>=-0.0156  (m|main|^2=26.160, m|corr|^2=0.003)   |composite column|_2/sqrt(m)=0.0008  sqrt(m)|diff of composite|_2=0.0325
+  d: sqrt(m)|main|=2.0092  sqrt(m)|corr|=0.0103  sqrt(m)|A_0|=2.0091  cross term 2m<main,corr>=-0.0005  (m|main|^2=4.037, m|corr|^2=0.000)   |composite column|_2/sqrt(m)=0.0005  sqrt(m)|diff of composite|_2=0.0072
+m=2048
+  b: sqrt(m)|main|=5.1103  sqrt(m)|corr|=0.0383  sqrt(m)|A_0|=5.1095  cross term 2m<main,corr>=-0.0090  (m|main|^2=26.115, m|corr|^2=0.001)   |composite column|_2/sqrt(m)=0.0004  sqrt(m)|diff of composite|_2=0.0233
+  d: sqrt(m)|main|=2.0185  sqrt(m)|corr|=0.0073  sqrt(m)|A_0|=2.0185  cross term 2m<main,corr>=-0.0004  (m|main|^2=4.074, m|corr|^2=0.000)   |composite column|_2/sqrt(m)=0.0002  sqrt(m)|diff of composite|_2=0.0052

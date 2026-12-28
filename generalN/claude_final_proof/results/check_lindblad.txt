@@ -1,0 +1,12 @@
+== (1) consistency of the two formulas for Delta F (g=0) ==
+n=12 a=0.2  bilinear form: 0.395833545149   F(-a)-F(a): 0.395833545149
+n=20 a=0.05  bilinear form: 0.109260503738   F(-a)-F(a): 0.109260503738
+n=33 a=0.3  bilinear form: 0.639471976241   F(-a)-F(a): 0.639471976241
+== (2) fixed g, x -> infinity, reduced equation (R) ==
+N=8 a=0.3 g=0.5  (g/n)(T+-T-) at x=1e3,1e5,1e7: 0.52569401 0.53027577 0.53034278   Delta F_g = 0.53032215
+N=12 a=0.1 g=0.2  (g/n)(T+-T-) at x=1e3,1e5,1e7: 0.19364905 0.19824402 0.19829197   Delta F_g = 0.19829236
+N=14 a=0.5 g=2  (g/n)(T+-T-) at x=1e3,1e5,1e7: 0.84084446 0.84641325 0.84530752   Delta F_g = 0.84646794
+N=16 a=0.05 g=1  (g/n)(T+-T-) at x=1e3,1e5,1e7: 0.08933558 0.09004943 0.09043600   Delta F_g = 0.09005639
+== (3) g -> 0 with r = g^-4, full Lindblad steady state ==
+N=8 a=0.3 k=1  (g/n)(1/Phi+ - 1/Phi-) at g=0.1,0.03,0.01: 0.519547 0.522238 0.522449   Delta F_0 = 0.522475
+N=10 a=0.1 k=0.5  (g/n)(1/Phi+ - 1/Phi-) at g=0.1,0.03,0.01: 0.188108 0.188790 0.188830   Delta F_0 = 0.188834

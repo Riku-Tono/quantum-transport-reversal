@@ -1,0 +1,12 @@
+m=256
+  b: |delta|_2=0.3150 |F delta|_2=0.2226   d(S-K)=1.35601  d(Theta)=1.31411   |S-K|_*=1.37176  |Theta|_*=1.31786   (identity check 2.3e-15)
+  d: |delta|_2=0.0994 |F delta|_2=0.0702   d(S-K)=0.52844  d(Theta)=0.51338   |S-K|_*=0.53342  |Theta|_*=0.51643   (identity check 1.5e-15)
+m=1024
+  b: |delta|_2=0.2875 |F delta|_2=0.2033   d(S-K)=1.34958  d(Theta)=1.31796   |S-K|_*=1.36099  |Theta|_*=1.31942   (identity check 3.7e-15)
+  d: |delta|_2=0.0898 |F delta|_2=0.0635   d(S-K)=0.53262  d(Theta)=0.52351   |S-K|_*=0.53607  |Theta|_*=0.52479   (identity check 2.1e-15)
+m=2048
+  b: |delta|_2=0.2761 |F delta|_2=0.1952   d(S-K)=1.34688  d(Theta)=1.31864   |S-K|_*=1.35686  |Theta|_*=1.31957   (identity check 4.0e-15)
+  d: |delta|_2=0.0859 |F delta|_2=0.0608   d(S-K)=0.53331  d(Theta)=0.52568   |S-K|_*=0.53619  |Theta|_*=0.52649   (identity check 2.5e-15)
+m=4096
+  b: |delta|_2=0.2659 |F delta|_2=0.1880   d(S-K)=1.34449  d(Theta)=1.31896   |S-K|_*=1.35338  |Theta|_*=1.31955   (identity check 4.5e-15)
+  d: |delta|_2=0.0825 |F delta|_2=0.0583   d(S-K)=0.53351  d(Theta)=0.52691   |S-K|_*=0.53596  |Theta|_*=0.52741   (identity check 2.8e-15)

@@ -1,14 +1,41 @@
-# generalN — 量子輸送逆転の任意地点数への一般化（Claude 担当分）
+# 量子輸送の逆転を任意の地点数で調べる
 
-3地点の結果を一般の地点数に拡張できるかを検証した初期の報告書と再現コードです。後続の証明を含めた到達点は[リポジトリの概要](../README.md)、追加証明の検算は[こちら](codex_proof/README.md)にまとめています。
+[リポジトリの概要](../README.md) · [全範囲の証明](theta_proof/report.md) · [Claude の検討報告](claude_theta_review/report.md)
 
-## 読む順番
+## 証明の読み方
 
-1. `report.html`（または `report.md`）— 報告書本体。§0 が結論、§10 が仮説ごとの判定表。
-2. `fig_zero_curves.svg` — 零点曲線の図（N=3 と N=4 の違い）。
-3. `results/` — 各スクリプトの実行ログ。
+結合指数 $\beta=1$ の場合を扱います。総地点数は $N$、出口を除いた地点数は $n=N-1$、勾配は $a=d/J>0$ です。ここでいう「全勾配」は、固定した各 $N$ で、任意の正の勾配と再注入率に対して逆転の有限な消滅境界がないという意味です。
 
-## 再現
+1. [判定量の定義と同時極限](codex_proof/F_criterion.md)で、なぜ $F(-a)>F(a)$ なら下り優勢の点を確保できるかを確認します。上り優勢の点は[強ノイズ側の結果](beta1_threshold_proof.html)を使います。
+2. [全範囲の証明](theta_proof/report.md)の最初の表で、地点数と勾配がどの評価に対応するかを確認します。最後の範囲では[両端の寄与を合わせる計算](theta_proof/finish.md)の §4 が要点です。
+3. [検討報告](claude_theta_review/report.md)の §6〜7 で、点検された論証と、既報から引き継いだ前提を確認できます。[数値照合のスクリプトと出力](claude_theta_review/README.md)も収録しています。
+
+## 研究の経緯
+
+各報告は作成当時の結論を残しています。途中の「未証明」は、その段階でまだ覆えていなかった範囲です。
+
+| 報告 | その段階で得られた結果 |
+|---|---|
+| [初期の部分証明](codex_proof/overview.md) | 14〜33地点で全勾配を扱い、34地点以上では中間の勾配が残った |
+| [主要項と残差への分解](claude_final_proof/report.md) | 地点数ごとの証明書で14〜221地点を連続して確認。[保存記録](claude_final_proof/results/)には257、385、513地点の個別計算もある |
+| [テプリッツ行列の交換子](toeplitz_proof/report.md) | 地点数に上限を設けず、14地点以上で $a\ge0.10$ を保証 |
+| [残差の一様評価](residual_proof/report.md) | 全勾配の保証が3,516地点まで拡大。大きな地点数と小さな勾配の同時極限も評価 |
+| [有限サイズの補正](claude_residual_proof/report.md) | 小勾配の条件を $an\le2.37$ に広げ、3,704地点まで接続。二つの数列の上界は未確定 |
+| [厳密解の列和と小勾配](delta_proof/report.md) | 列和の減衰率を評価。別に $an\le6.75$ まで広げ、[14,034地点まで接続](delta_proof/coverage.md) |
+| [両端の寄与と対角補正](theta_proof/report.md) | 残った範囲で混合項の打ち消しを使い、すべての $N\ge14$ と $a>0$ で $\Delta F/a\ge0.01$ を導出 |
+| [Claude によるレビュー](claude_theta_review/report.md) | 最後の不等式と検算コードを点検。既報の解析補題の一部は再点検の対象外 |
+
+### 証明書を確認する
+
+リポジトリのルートから実行する[一括検算の手順](../README.md#新しい証明を検算する)を参照してください。各段階の記録は [初期の検算](codex_proof/README.md)、[地点数別の証明書](claude_final_proof/README.md)、[残差の検算](residual_proof/README.md)、[最終評価の計算結果](theta_proof/finish.txt) にあります。
+
+## 初期の報告書と数値例
+
+1. [初期報告](report.md)（[HTML](report.html)）の §0 に当時の結論、§10 に仮説ごとの判定表があります。
+2. [零点曲線の図](fig_zero_curves.svg)で3地点と4地点の違いを比較できます。
+3. [計算記録](results/)には下記のスクリプトの出力があります。
+
+### 初期計算の再現
 
 Python 3.13 / NumPy 2.5 / SymPy 1.14 / mpmath 1.3（SciPy・Matplotlib は不要）。このフォルダで実行する。
 

@@ -1,0 +1,7 @@
+(i) ||off[C,Y]||/||z|| の最大 2.2056 <= pi/sqrt(2) = 2.2214: True
+(ii) z=3.9: 増分の単調性 True   c(b)>=bz/(2log b+1.16) (b>=500): True   max (1/D_k)/(1/u+3.29/u^3) = 0.9787
+(ii) z=1: 増分の単調性 True   c(b)>=bz/(2log b+1.16) (b>=500): True   max (1/D_k)/(1/u+3.29/u^3) = 0.9749
+(ii) z=0.25: 増分の単調性 True   c(b)>=bz/(2log b+1.16) (b>=500): True   max (1/D_k)/(1/u+3.29/u^3) = 0.9700
+(ii) z=0.01: 増分の単調性 True   c(b)>=bz/(2log b+1.16) (b>=500): True   max (1/D_k)/(1/u+3.29/u^3) = 0.9509
+(ii) z=0.0001: 増分の単調性 True   c(b)>=bz/(2log b+1.16) (b>=500): True   max (1/D_k)/(1/u+3.29/u^3) = 0.8713
+(ii) z=1e-06: 増分の単調性 True   c(b)>=bz/(2log b+1.16) (b>=500): True   max (1/D_k)/(1/u+3.29/u^3) = 0.5131

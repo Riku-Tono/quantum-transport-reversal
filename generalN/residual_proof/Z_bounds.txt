@@ -1,0 +1,2 @@
+A diag,far,near,sum (ceil 1e-6): [1726734, 751002, 75580, 2553315]
+B/R diag,far,near,sum (ceil 1e-6): [969651, 293067, 182060, 1444777]

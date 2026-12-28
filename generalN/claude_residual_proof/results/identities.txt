@@ -1,0 +1,13 @@
+n=50: row sums 2.2e-15, first moment 2.4e-14, second moment 1.4e-13 (scale 1.66e+01), min weight -5.6e-14, delta components 4.5e-15, |delta|=0.3592, n q p^2=1+c 3.0e-14, beta range [0.1505,0.5951]
+   mode(from top): [49, 48, 47, 44, 37, 24, 12, 0]
+   E|delta|      : [3.6716 1.8507 1.0866 0.6155 0.2531 0.1245 0.0691 0.0408]
+   sqrt(E d^2)   : [4.0778 2.0731 1.313  0.9866 0.4137 0.379  0.3143 0.2952]
+n=200: row sums 1.6e-14, first moment 1.8e-14, second moment 1.2e-13 (scale 2.55e+01), min weight -2.1e-12, delta components 9.3e-15, |delta|=0.3208, n q p^2=1+c 7.2e-14, beta range [0.1067,0.5952]
+   mode(from top): [199, 198, 197, 179, 149, 99, 49, 0]
+   E|delta|      : [4.3318 1.9849 1.2501 0.2018 0.0833 0.037  0.0184 0.0101]
+   sqrt(E d^2)   : [5.0497 2.3227 1.7172 0.4183 0.2185 0.1353 0.1089 0.1546]
+n=800: row sums 6.8e-14, first moment 1.0e-13, second moment 5.1e-13 (scale 3.57e+01), min weight -1.4e-11, delta components 1.2e-14, |delta|=0.2919, n q p^2=1+c 2.6e-13, beta range [0.0818,0.5952]
+   mode(from top): [799, 798, 797, 719, 599, 399, 199, 0]
+   E|delta|      : [4.9161e+00 2.0633e+00 1.3737e+00 6.5400e-02 2.6300e-02 1.1500e-02
+ 5.5000e-03 2.5000e-03]
+   sqrt(E d^2)   : [5.9762 2.5209 2.0952 0.2218 0.1157 0.0717 0.0577 0.0807]

@@ -1,0 +1,13 @@
+M(n), n >= 10000, lower bound x 1e6: 2219081
+n >= 12000 a x 1e6 in [500, 550] margins x 1e6 (floor) [50807, 238285]
+n >= 13500 a x 1e6 in [490, 500] margins x 1e6 (floor) [39961, 81541]
+n >= 13775 a x 1e6 in [485, 490] margins x 1e6 (floor) [23667, 45061]
+n >= 13917 a x 1e6 in [482, 485] margins x 1e6 (floor) [13219, 26257]
+n >= 14000 a x 1e6 in [481, 482] margins x 1e6 (floor) [10342, 14721]
+n >= 16384 a x 1e6 in [475, 481] margins x 1e6 (floor) [21642, 47860]
+n >= 20000 a x 1e6 in [465, 475] margins x 1e6 (floor) [19609, 63961]
+n >= 24000 a x 1e6 in [460, 465] margins x 1e6 (floor) [31445, 53997]
+n >= 32000 a x 1e6 in [450, 460] margins x 1e6 (floor) [32162, 77801]
+n >= 65536 a x 1e6 in [435, 450] margins x 1e6 (floor) [45901, 115574]
+n >= 131072 a x 1e6 in [425, 435] margins x 1e6 (floor) [49084, 97136]
+PASS: all positive gradients for 14 <= N <= 14034

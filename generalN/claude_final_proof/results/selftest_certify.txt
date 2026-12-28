@@ -1,0 +1,4 @@
+n=24 [1/100,1/50]: certified lower bound 1.785138, float min of DeltaF/a 2.246356
+main term removed -> None
+zero flows (diagonal repair only) -> None
+all self-tests passed

@@ -1,0 +1,16 @@
+n=13 an=0.500: dF/a direct=2.04960450 flows=2.04960450 m1+rho/a=2.04960450  m1=2.10583 rho/a=-0.05622  |rho|/a<=P_n-type 0.3124, polarised 0.3078, C*/2=-0.0216, dim=12
+n=13 an=2.250: dF/a direct=2.01347012 flows=2.01347012 m1+rho/a=2.01347012  m1=2.10583 rho/a=-0.09236  |rho|/a<=P_n-type 0.4550, polarised 0.3791, C*/2=-0.0216, dim=12
+n=13 an=6.400: dF/a direct=1.91951406 flows=1.91951406 m1+rho/a=1.91951406  m1=2.10583 rho/a=-0.18632  |rho|/a<=P_n-type 1.0110, polarised 0.6571, C*/2=-0.0216, dim=12
+n=13 an=15.000: dF/a direct=1.83673598 flows=1.83673598 m1+rho/a=1.83673598  m1=2.10583 rho/a=-0.26909  |rho|/a<=P_n-type 2.2805, polarised 1.2918, C*/2=-0.0216, dim=12
+n=24 an=0.500: dF/a direct=2.24601943 flows=2.24601943 m1+rho/a=2.24601943  m1=2.30036 rho/a=-0.05434  |rho|/a<=P_n-type 0.3573, polarised 0.3514, C*/2=-0.0208, dim=23
+n=24 an=2.250: dF/a direct=2.20883378 flows=2.20883378 m1+rho/a=2.20883378  m1=2.30036 rho/a=-0.09153  |rho|/a<=P_n-type 0.5348, polarised 0.4402, C*/2=-0.0208, dim=23
+n=24 an=6.400: dF/a direct=2.11198409 flows=2.11198409 m1+rho/a=2.11198409  m1=2.30036 rho/a=-0.18838  |rho|/a<=P_n-type 1.2107, polarised 0.7781, C*/2=-0.0208, dim=23
+n=24 an=15.000: dF/a direct=2.00712939 flows=2.00712939 m1+rho/a=2.00712939  m1=2.30036 rho/a=-0.29323  |rho|/a<=P_n-type 2.7413, polarised 1.5434, C*/2=-0.0208, dim=23
+n=40 an=0.500: dF/a direct=2.36207810 flows=2.36207810 m1+rho/a=2.36207810  m1=2.41397 rho/a=-0.05189  |rho|/a<=P_n-type 0.3821, polarised 0.3754, C*/2=-0.0200, dim=39
+n=40 an=2.250: dF/a direct=2.32434449 flows=2.32434449 m1+rho/a=2.32434449  m1=2.41397 rho/a=-0.08963  |rho|/a<=P_n-type 0.5821, polarised 0.4754, C*/2=-0.0200, dim=39
+n=40 an=6.400: dF/a direct=2.23074975 flows=2.23074975 m1+rho/a=2.23074975  m1=2.41397 rho/a=-0.18322  |rho|/a<=P_n-type 1.3328, polarised 0.8508, C*/2=-0.0200, dim=39
+n=40 an=15.000: dF/a direct=2.12085608 flows=2.12085608 m1+rho/a=2.12085608  m1=2.41397 rho/a=-0.29312  |rho|/a<=P_n-type 3.0242, polarised 1.6965, C*/2=-0.0200, dim=39
+n=64 an=0.500: dF/a direct=2.43939891 flows=2.43939891 m1+rho/a=2.43939891  m1=2.48913 rho/a=-0.04973  |rho|/a<=P_n-type 0.3976, polarised 0.3904, C*/2=-0.0193, dim=63
+n=64 an=2.250: dF/a direct=2.40120010 flows=2.40120010 m1+rho/a=2.40120010  m1=2.48913 rho/a=-0.08793  |rho|/a<=P_n-type 0.6136, polarised 0.4983, C*/2=-0.0193, dim=63
+n=64 an=6.400: dF/a direct=2.31177303 flows=2.31177303 m1+rho/a=2.31177303  m1=2.48913 rho/a=-0.17735  |rho|/a<=P_n-type 1.4160, polarised 0.8995, C*/2=-0.0193, dim=63
+n=64 an=15.000: dF/a direct=2.20208619 flows=2.20208619 m1+rho/a=2.20208619  m1=2.48913 rho/a=-0.28704  |rho|/a<=P_n-type 3.2177, polarised 1.8004, C*/2=-0.0193, dim=63

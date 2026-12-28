@@ -1,0 +1,4 @@
+small: PASS. penalty at an = 9/4: 507307821/197120000
+sizes: PASS. rows 528 minimum x 100000 19943
+coverage: PASS. n = 13..3515 all gradients. n >= 13 all a >= .00064
+reduction: PASS for limsup constants only. All-index inequalities open.
