@@ -1,8 +1,8 @@
 # 列和による行列 $P$ の階数 1 近似
 
-幅 $m\ge6652$、$L=m-1$ とする。[列和の評価](../delta_proof/report.md) と
+幅 $m\ge6652$、 $L=m-1$ とする。[列和の評価](../delta_proof/report.md) と
 [偶成分の補題](../residual_proof/Z_bounds.md) の記号を使う。
-この節では $F=\operatorname{diag}((m-j)/L)$、$|T|_*=\|T\|_F/\sqrt m$、
+この節では $F=\operatorname{diag}((m-j)/L)$、 $|T|_*=\|T\|_F/\sqrt m$、
 $d(T)=\sqrt3\,|TF+FT^{\mathsf T}|_*/2$ である。
 [列和の分離](../claude_residual_proof/report.md) に現れる
 
@@ -15,10 +15,10 @@ $$
 
 ## 1　近似列と結論
 
-$C$ の固有ベクトルを $v_i$、$p_i=v_i^{\mathsf T}e_1>0$、
+$C$ の固有ベクトルを $v_i$、 $p_i=v_i^{\mathsf T}e_1>0$、
 反転符号を $\sigma_i$ とする。偶モードは $\sigma_i=+1$、奇モードは $\sigma_i=-1$。
 両符号の全ての $\lambda_i$ で、[偶成分の補題 (3)](../residual_proof/Z_bounds.md)
-の奇符号の関数 $P_-,L_-,q_-$ を使う。$R=R_m=\sum_{j=1}^m j^{-2}$ とし
+の奇符号の関数 $P_-,L_-,q_-$ を使う。 $R=R_m=\sum_{j=1}^m j^{-2}$ とし
 
 $$
  g_b=2P_-,\qquad g_d=-2q_-L_-/R=-2q_-^2P_-/R,\qquad
@@ -34,7 +34,7 @@ $$
  v_i^{\mathsf T}\widetilde\eta=-\mathbf1_{\sigma_i=+1}p_i g_i .
 $$
 
-さらに $H=2F-I$、$\eta=-H\delta$ と置く。地点基底で
+さらに $H=2F-I$、 $\eta=-H\delta$ と置く。地点基底で
 $\eta_j=(2j-m-1)\delta_j/L$ である。以下の表の値はすべて厳密な上界である。
 
 | $s$ | $\|\delta\|_2$ | $\|\eta-\widetilde\eta\|_2$ | $\|\widetilde\eta\|_2$ | $\lvert P-\mathbf1\widetilde\eta^{\mathsf T}\rvert_*$ | $d(P-\mathbf1\widetilde\eta^{\mathsf T})$ |
@@ -47,7 +47,7 @@ $\eta_j=(2j-m-1)\delta_j/L$ である。以下の表の値はすべて厳密な�
 
 ## 2　位置の分散を差商で表す
 
-以下 $H_{ij}$ は固有基底の成分とする。$H_{ij}$ は非負、同符号間でゼロ、
+以下 $H_{ij}$ は固有基底の成分とする。 $H_{ij}$ は非負、同符号間でゼロ、
 $Hp=p$ であり、異符号間では [偶成分の補題 §2](../residual_proof/Z_bounds.md) の $x_i$ を使って
 $H_{ij}=2x_i x_j/(L(\lambda_i-\lambda_j)^2)$ となる。
 次の非負量では奇から偶への向きだけを数える。
@@ -81,9 +81,9 @@ $d(T)\le\sqrt3\,|TF|_*\le\sqrt{3/2}\,|T|_*$ が使える。
 
 ## 3　差商の一様上界
 
-$b,d$ では $g$ の符号は一定である。$a_i=|g_i|$ と置く。
+$b,d$ では $g$ の符号は一定である。 $a_i=|g_i|$ と置く。
 [偶成分の補題 §2.1](../residual_proof/Z_bounds.md) より $P_-,L_-$ は $\log z$ に関する対数勾配が $[0,1]$ に入り、
-$q_-$ の対数勾配は $[-1,0]$ に入る（$z=e^{-\lambda}$、[対角評価 §2](../residual_proof/diagonal.md) の $0\le W'\le W$ と最小化による）。
+$q_-$ の対数勾配は $[-1,0]$ に入る（ $z=e^{-\lambda}$、[対角評価 §2](../residual_proof/diagonal.md) の $0\le W'\le W$ と最小化による）。
 従って $b,d$ とも $|\log a_i-\log a_j|\le|\lambda_i-\lambda_j|$ である。
 $u=|\log a_i-\log a_j|/2$ に
 $u^{-2}-(\sinh u)^{-2}\le1/3$ を適用すると
@@ -93,8 +93,8 @@ $$
  \le a_i a_j+\frac{(a_i-a_j)^2}{12}.
 $$
 
-双曲線関数の不等式は $u^2\ge3$ なら明らかで、$u^2<3$ では
-$\sinh^2 u\le u^2/(1-u^2/3)$ を級数の係数比較で得る。$u=0$ の場合は差がゼロである。
+双曲線関数の不等式は $u^2\ge3$ なら明らかで、 $u^2<3$ では
+$\sinh^2 u\le u^2/(1-u^2/3)$ を級数の係数比較で得る。 $u=0$ の場合は差がゼロである。
 
 $\mu_i=x_i p_i$ と書くと $\sum_{\rm 偶}\mu_i=1$、
 $\sum_{\rm 奇}\mu_i=H_L$（調和数）である。これは全 1 列および調和数差の列を $e_1$ と内積した式である。
@@ -106,13 +106,13 @@ $$
  \mathcal E \le \frac2L\left(\frac56 A+\frac M{12}(1+H_L A)\right).
 $$
 
-以下で $(M,A)$ は $b$ に $(.71,.062)$、$d$ に $(.197,.086)$ が使えることを示す。
+以下で $(M,A)$ は $b$ に $(.71,.062)$、 $d$ に $(.197,.086)$ が使えることを示す。
 $H_L\le\log m+.58$ は $H_{500}-\log500<.58$ と単調性による。右辺の上界は $m=6652$ で最大になる。
 $v$ では $\sqrt{\mathcal E_v}\le\sqrt{\mathcal E_d}+\sqrt{\mathcal E_b}/2$ を使う。
 
-## 4　$M,A$ の検査
+## 4　 $M,A$ の検査
 
-$\Phi(\lambda)=\lambda/(1-e^{-\lambda})$ とし、$\Phi(0)=1$ とする。
+$\Phi(\lambda)=\lambda/(1-e^{-\lambda})$ とし、 $\Phi(0)=1$ とする。
 [列和の評価 (1),(3)](../delta_proof/report.md) と [偶成分の補題 (5)](../residual_proof/Z_bounds.md) より
 
 $$
@@ -137,7 +137,7 @@ $$
  g_d^2\le e^{-\lambda}h(\lambda)\Phi^3/1.642^2
 $$
 
-が使える。$[-\log4,20]$ を幅 $1/256$ のセルで覆い、各因子の単調性で上から囲む。
+が使える。 $[-\log4,20]$ を幅 $1/256$ のセルで覆い、各因子の単調性で上から囲む。
 残りは $e^{-\lambda}(1+\lambda)^3$ で抑えればよい。これで両方の $M$ を得る。
 
 次に偶モードの $\mu_i a_i$ は $b,d$ の順に
@@ -151,7 +151,7 @@ $h(\lambda_i)$ のうち $h(1)$ までの寄与は $b$ で $h(1)$ 以下、
 $d$ で $1.002h(1)$ 以下である。後者は $q_-\le q_+$ および
 $2\sum_{\rm 偶}(v_i^{\mathsf T}t)^2/R=1+2H_m/((m+1)R)<1.002$ による。
 残る寄与は $mp_i^2q_+\le2$ を使うと $4\sum_{\rm 偶}J_s(\lambda_i)/m$ 以下であり、
-$x\le1$ のとき $J_s(x)=0$、$x>1$ のとき
+$x\le1$ のとき $J_s(x)=0$、 $x>1$ のとき
 
 $$
  J_b(x)=(h(x)-h(1))(1.147/\Phi(1)+.0024),\qquad
@@ -160,7 +160,7 @@ $$
 
 両関数は非減少である。固有値を降順に並べ、偶モード（奇数番目）に長さ $2/m$ の区間
 $[(i-1)/m,(i+1)/m]$ を割り当てる。
-$\lambda_i\le2\log(m/i)$ かつ $z_i\ge4((i-1)/m)^2$ だから、$\lambda_i>x$ の区間の総長は
+$\lambda_i\le2\log(m/i)$ かつ $z_i\ge4((i-1)/m)^2$ だから、 $\lambda_i>x$ の区間の総長は
 
 $$
  T(x)=\min(2e^{-x/2},\,e^{-x/2}/2+2/6652)
@@ -173,7 +173,7 @@ $$
  +\mathbf1_{s=d}\frac{8\cdot.9}{1.642}\,e^{-10} .
 $$
 
-最後の項では $x\ge20$ で $h(x)=.9$、$0\le\Phi'(x)\le1$ を用いて $2T(x)J'_d(x)$ を積分した。
+最後の項では $x\ge20$ で $h(x)=.9$、 $0\le\Phi'(x)\le1$ を用いて $2T(x)J'_d(x)$ を積分した。
 [alt.py](alt.py) は Arb で各端点を囲み、各差を区間演算で求めてから上端を使う。
 
 ## 5　再現方法

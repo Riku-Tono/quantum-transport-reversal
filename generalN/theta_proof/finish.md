@@ -10,25 +10,25 @@ $$
 
 ここで $r_*$ は長さの比である。両端の幅 $m$ の正方形は重ならない。
 $R_j=\sum_{i\le j}i^{-2},\ \alpha_j=1/(2R_j),\ \alpha_\infty=1/(2\zeta(2))$ とする。
-$k=.305$、$\xi=\alpha_n/\alpha_m\le1,\ \theta=\alpha_n/\alpha_\infty<1.0001=:\theta_*$ を使う。
+$k=.305$、 $\xi=\alpha_n/\alpha_m\le1,\ \theta=\alpha_n/\alpha_\infty<1.0001=:\theta_*$ を使う。
 最後は $R_n\ge\zeta(2)-1/(2m)$ による。
 
 ## 1　片側の規格化と補正
 
 [二数列への帰着 §3](../residual_proof/reduction.md) と同じ候補を使う。
 $\mathcal T_s=F W_s F$ は [対角補正](correction.md) の切り取りで、
-$h$ は同付録の合成列。$A_s,B_s$ を [端の補正 §1](../residual_proof/edge.md) の半無限行列とし、
+$h$ は同付録の合成列。 $A_s,B_s$ を [端の補正 §1](../residual_proof/edge.md) の半無限行列とし、
 添字 $0$ は左上 $m$ 点を表す。計算では
 $$
  \widehat A_s=m\alpha_m A_{s,0},\qquad
  \widehat B_s=\alpha_m B_{s,0},\qquad Q=T_m(Q_0)=\alpha_\infty Q^{(0)}_0
 $$
-を使う。$Q_0=2S-1-\alpha_\infty\lambda^2$ は [同時極限の記号](../residual_proof/joint.md) である。
+を使う。 $Q_0=2S-1-\alpha_\infty\lambda^2$ は [同時極限の記号](../residual_proof/joint.md) である。
 $|T|_*=\|T\|_F/\sqrt m,\ \langle A,B\rangle_*=\langle A,B\rangle_F/m$ とする。
 
 $E$ は [切り取りの恒等式](../residual_proof/taper.md) による。
 $\alpha_m A_s=\operatorname{off}(E+[C,\mathcal T_s]+[C,Y(h)])$ が半無限区間で成立する。
-実際、$E$ の非対角に $\alpha_m[C,Y(w^s)]$ を加えれば $\alpha_m D^s$ となる。
+実際、 $E$ の非対角に $\alpha_m[C,Y(w^s)]$ を加えれば $\alpha_m D^s$ となる。
 $H_s$ の隣接補正が残りの $Y$ の項を与え、候補の構成から $A_s$ は対角ゼロである。
 一次項は $\widehat B_s=F V_s F+[X,Y(h)]_0$ である。
 従って [内側の評価](theta.md) の $M_s,T_s,\mathcal L$ を用いると
@@ -43,7 +43,7 @@ $D_1,D_2$ はこの式では差商行列、プライムは $m$ 点反転であ�
 ### 差商の有限幅誤差
 
 $u_i=(i-1)\ell_i,\ c=-\alpha_m,+\alpha_m$ を $b,d$ に対応させる。
-$\tau_s=1,1,1.5$ とし、$v$ には線形結合を使う。$b,d$ の両方で
+$\tau_s=1,1,1.5$ とし、 $v$ には線形結合を使う。 $b,d$ の両方で
 $$
  |u_i-c|\le 2\alpha_m/i,\qquad
  |u_{i+1}-u_i|\le2\alpha_m/(i(i+1)).
@@ -99,7 +99,7 @@ $$
 ## 2　必要な内積だけを囲む
 
 $Q_0$ の第 $j\ge1$ 係数は $q_j=4\alpha_\infty(h_{j+1}^{(2)}-H_{j-1}/j)$ である。
-$h=\log m+.58$ とし、$j\le m$ では $|q_j|\le 4kh/j$、
+$h=\log m+.58$ とし、 $j\le m$ では $|q_j|\le 4kh/j$、
 $j>m$ では $4k(\log j+.58)/j$ を使う。後者の二乗を積分で上から抑えると
 $$
  2\sum_{j\ge1}\min(j/m,1)^2 q_j^2
@@ -120,7 +120,7 @@ $D_s,Y_s$ は極限の記号とする。[積分の上界](../residual_proof/join
 2. $\langle Q,F T_m(Y)F\rangle_*$ では距離 $j$ の重みは
    $\nu_j=m^{-1}\sum_i f_i(f_i-j/L)_+$。
    $0\le\mu_2-\nu_j\le (m/(2L))\min(j/m,1)$ は $f_i$ の平均が $1/2$ なので従う。
-   $Y_b+Y_d=2(Y_v-Y_d/2)$ であるから、$\langle Q_0,Y_b+Y_d\rangle>.988$。
+   $Y_b+Y_d=2(Y_v-Y_d/2)$ であるから、 $\langle Q_0,Y_b+Y_d\rangle>.988$。
    [一次項の表](weighted_v.md) と合わせ
    $$
     \langle Q,\widehat B_b+\widehat B_d\rangle_*
@@ -143,7 +143,7 @@ $D_s,Y_s$ は極限の記号とする。[積分の上界](../residual_proof/join
 [端の補正 §1](../residual_proof/edge.md) の $R_s=R_{s,0}+a R_{s,1}$ を使う。
 $\sqrt m\|R_{s,0}\|_F\le X_s,\ \|R_{s,1}\|_F/\sqrt m\le Y_s^*$ とする。
 偶の $f,e$ にはそれぞれ $d,b$ の行列を使う。奇の $v,d$ はそのままである。
-以下 $\chi=1$ は偶、$\chi=0$ は奇を表す。
+以下 $\chi=1$ は偶、 $\chi=0$ は奇を表す。
 $\omega_s=(1,0,.5), b_s=(1,.5,.5)$、添字を省略して
 $$
 \begin{gathered}
@@ -163,11 +163,11 @@ $q_A$ の項は偶だけで評価する。二つの正方形上で主たる定�
 両正方形の外では両端の尾を三角不等式で足す。この計算は [端の補正 §2](../residual_proof/edge.md) の $x$ と同じで、
 $\xi\le1$ を用いた。より詳しくは、各片側の全二乗ノルムを足した後で、両端の内積を二つの正方形と外側に分ける。
 
-偶の追加行列は $\theta T_n(Q_0)/(n-1)$ であり、$\sqrt m$ 倍のノルムは $W$ 以下。
+偶の追加行列は $\theta T_n(Q_0)/(n-1)$ であり、 $\sqrt m$ 倍のノルムは $W$ 以下。
 正方形内の交差項は $-4r_*\xi\theta\langle Q,\widehat A\rangle_*$。
 両 $q_A$ が負なので $-4p\theta_* q_A$ が上界となる。外側は $4wW$ 以下である。
-$\ell,j,g$ は同付録 §1 の誤差を $n\ge2m$ で抑えた。$E$ は定数項を正方形内だけで近似する際の誤差、
-$J^*$ は一次項を二つの正方形に切り詰める際の全領域の誤差である。$J^*$ の最初の項は隣接列の尾から出る。
+$\ell,j,g$ は同付録 §1 の誤差を $n\ge2m$ で抑えた。 $E$ は定数項を正方形内だけで近似する際の誤差、
+$J^*$ は一次項を二つの正方形に切り詰める際の全領域の誤差である。 $J^*$ の最初の項は隣接列の尾から出る。
 
 ## 4　混合項を先にまとめる
 

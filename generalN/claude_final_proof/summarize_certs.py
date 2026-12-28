@@ -45,7 +45,6 @@ print("N_* =", nstar, " (contiguous);  total certified (n, a-range) pairs:", len
 if "--write" in sys.argv:
     src = open("report_template.md", encoding="utf-8").read()
     src = src.replace("CERT_TABLE_PLACEHOLDER", table)
-    src = src.replace("N_*$（$N_*$ は §5 の表）", "N_*$、$N_*=%d$" % nstar)
     src = src.replace("NSTAR_VALUE", str(nstar))
     open("report.md", "w", encoding="utf-8").write(src)
     print("report.md written")

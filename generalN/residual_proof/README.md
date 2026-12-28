@@ -20,7 +20,7 @@ python -X utf8 -B reproduce.py
 | 固有基底での対角成分 | [diagonal.py](diagonal.py) | [diagonal.txt](diagonal.txt) |
 | 偶の流れの行列 | [Z_bounds.py](Z_bounds.py) | [Z_bounds.txt](Z_bounds.txt) |
 | 極限の二乗積分と内積 | [limit.py](limit.py) | [limit.txt](limit.txt) |
-| 528 個の内部地点数、$0<an\le32$ | [sizes.py](sizes.py) `13 540 32` | [sizes32.txt](sizes32.txt) |
+| 528 個の内部地点数、 $0<an\le32$ | [sizes.py](sizes.py) `13 540 32` | [sizes32.txt](sizes32.txt) |
 | 中・大勾配と端の補正 | [verify.py](verify.py)、[edge.py](edge.py) | [verify.txt](verify.txt) |
 | 小勾配の定数と区間の接続 | [check.py](check.py) | [checks.txt](checks.txt) |
 
