@@ -67,4 +67,6 @@ Single-threaded BLAS is generally faster for these many small systems. The scrip
 | `scan_beta_N.py` | Scans over the coupling exponent β and chain length N |
 | `finite_gamma.py` | Finite-Γ structure, counterexamples, coalescence points, divergence law and weak-dephasing limit |
 | `make_figure.py` | Zero curves for three and four sites |
-| `report.md` / `report.html` | Research report. Build with `pandoc report.md -s --mathml --embed-resources -o report.html`. |
+| `report.md` / `report.html` | Research report. Build with `python build_reports.py generalN`. |
+
+Run `python build_reports.py` in this directory with Pandoc 3.9 to rebuild all ten English HTML reports that have Markdown sources. The [builder](build_reports.py) converts GitHub’s inline math notation before calling Pandoc. It leaves the standalone HTML notes and the Japanese editions unchanged.

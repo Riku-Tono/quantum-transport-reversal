@@ -8,14 +8,14 @@ lang: en
 
 # Main result
 
-Let $N$ be the total number of sites, including the entrance and exit, and set $n=N-1,\ a=d/J>0$. For inverse-distance coupling ($\beta=1$), we cover the band left open in the [previous report](../delta_proof/report.md). Combining the earlier analytical lemmas and computer-assisted proofs with the estimates below gives
+Let $N$ be the total number of sites, including the entrance and exit, and set $`n=N-1,\ a=d/J>0`$. For inverse-distance coupling ($`\beta=1`$), we cover the band left open in the [previous report](../delta_proof/report.md). Combining the earlier analytical lemmas and computer-assisted proofs with the estimates below gives
 
 $$
  \boxed{\qquad N\ge14,\quad a>0\qquad\Longrightarrow\qquad
  \frac{F(-a)-F(a)}{a}\ge 0.01 .\qquad}
 $$
 
-**Physical consequence.** Fix $J,d,\kappa>0$. For each $N\ge14$ and every sufficiently large finite exit noise ratio $r$, varying the noise strength at fixed $r$ changes which direction carries the larger flux at least once. Thus there is no finite cutoff above which reversals disappear. The required lower bound on $r$ may depend on $N,d/J,\kappa/J$. The result leaves open whether reversals occur at arbitrarily small $r$ and whether the crossing is unique.
+**Physical consequence.** Fix $`J,d,\kappa>0`$. For each $`N\ge14`$ and every sufficiently large finite exit noise ratio $r$, varying the noise strength at fixed $r$ changes which direction carries the larger flux at least once. Thus there is no finite cutoff above which reversals disappear. The required lower bound on $r$ may depend on $`N,d/J,\kappa/J`$. The result leaves open whether reversals occur at arbitrarily small $r$ and whether the crossing is unique.
 
 ## The criterion and its sign
 
@@ -26,20 +26,20 @@ $$
  \Delta F=F(-a)-F(a)
 $$
 
-Here $+$ denotes the inverse on the orthogonal complement of the constant vector, extended by zero on its span. Distinguish $F(h),P$ in this criterion from the width-$m$ matrices $`F,P_s`$ below.
+Here $+$ denotes the inverse on the orthogonal complement of the constant vector, extended by zero on its span. Distinguish $F(h),P$ in this criterion from the matrices $`F,P_s`$ of width $m$ below.
 
-Let $g=\Gamma/J$ and $`\phi_\pm=\Phi_\pm/J`$. By the criterion above, as $g\downarrow0,\ rg^2\to\infty$ we have $`(g/n)(\phi_+^{-1}-\phi_-^{-1})\to\Delta F`$. Thus choosing $g=r^{-1/4}$ makes downhill transport dominant for sufficiently large finite $r$. By the [earlier strong-dephasing result](../codex_proof/overview.md), at the same $r$, increasing $g$ sufficiently makes uphill transport dominant. Continuity of the flux gives the stated consequence.
+Let $`g=\Gamma/J`$ and $`\phi_\pm=\Phi_\pm/J`$. By the criterion above, as $`g\downarrow0,\ rg^2\to\infty`$ we have $`(g/n)(\phi_+^{-1}-\phi_-^{-1})\to\Delta F`$. Thus choosing $`g=r^{-1/4}`$ makes downhill transport dominant for sufficiently large finite $r$. By the [earlier strong-dephasing result](../codex_proof/overview.md), at the same $r$, increasing $g$ sufficiently makes uphill transport dominant. Continuity of the flux gives the stated consequence.
 
 ## Which range does this report add?
 
-| Conditions | Bound on $\Delta F/a$ | Argument |
+| Conditions | Bound on $`\Delta F/a`$ | Argument |
 |---|---:|---|
-| $13\le n\le14033,\ a>0$ | $\ge .01$ | [Combining earlier bounds](../delta_proof/coverage.md) |
-| $n\ge14034,\ 0<an\le6.75$ | $>.024$ | [Small-gradient estimate](../delta_proof/small675.md) |
-| $n\ge14034,\ a\ge.000481$ | $\ge .01$ | [Earlier table](../residual_proof/report.md) and [revised width-1024 estimate](../delta_proof/coverage.md) |
-| $n\ge14034,\ an>6.75,\ 0<a<.000481$ | **$>.33$** | [Combining both ends in this report](finish.md) |
+| $`13\le n\le14033,\ a>0`$ | $`\ge .01`$ | [Combining earlier bounds](../delta_proof/coverage.md) |
+| $`n\ge14034,\ 0<an\le6.75`$ | $`>.024`$ | [Small-gradient estimate](../delta_proof/small675.md) |
+| $`n\ge14034,\ a\ge.000481`$ | $`\ge .01`$ | [Earlier table](../residual_proof/report.md) and [revised width-1024 estimate](../delta_proof/coverage.md) |
+| $`n\ge14034,\ an>6.75,\ 0<a<.000481`$ | **$`>.33`$** | [Combining both ends in this report](finish.md) |
 
-In the last row we take $m=\lfloor3.2/a\rfloor\ge6652$. We impose no upper bound on the integer $m$ and include every real gradient corresponding to each width. We leave the earlier sufficient conditions $`P_n\le2.58`$ and $`Q_m\le2.18`$ unproved in general. The polarization identity for orthogonal projections gives a direct lower bound on the residual contribution.
+In the last row we take $`m=\lfloor3.2/a\rfloor\ge6652`$. We impose no upper bound on the integer $m$ and include every real gradient corresponding to each width. We leave the earlier sufficient conditions $`P_n\le2.58`$ and $`Q_m\le2.18`$ unproved in general. The polarization identity for orthogonal projections gives a direct lower bound on the residual contribution.
 
 ## Weighted norms and diagonal corrections
 
@@ -58,13 +58,13 @@ For $v$, combine the matrices as $d+b/2$ before taking the norm. With $`m\ge6652
 
 | Quantity | $b$ | $d$ | $v=d+b/2$ |
 |---|---:|---:|---:|
-| [Separating the column sums](theta.md) $d(\Theta)$ | 1.522 | .697 | .631 |
+| [Separating the column sums](theta.md) $`d(\Theta)`$ | 1.522 | .697 | .631 |
 | [Bound used for tapering](theta.md) $d(S-K)$ | 1.611 | .714 | .635 |
 | [Linear term](weighted_v.md) $`\lVert F[X,W]F\rVert_F/\sqrt m`$ | .642 | .172 | .314 |
 | [Constant-term correction](correction.md) $`\sqrt m\,\lVert\operatorname{off}[C,Y(h)]\rVert_F`$ | .158 | .0882 | .116 |
 | [Linear-term correction](correction.md) $`\lVert [X,Y(h)]_0\rVert_F/\sqrt m`$ | .0078 | .002 | .0036 |
 
-**Column sums.** In $\Theta=S-K+P$, approximate $`P_{ij}=\operatorname{sgn}(j-i)\delta_j`$ by a [matrix with identical rows](alt.md). For $b,d,v$ the weighted errors are below $.0092,.0070,.0111$, respectively. This approximation lets us quantify cancellation with contributions to $K$ from widely separated eigenvalue pairs. When returning to the residuals, we bound $S-K$ directly to avoid counting the column sums twice.
+**Column sums.** In $`\Theta=S-K+P`$, approximate $`P_{ij}=\operatorname{sgn}(j-i)\delta_j`$ by a [matrix with identical rows](alt.md). For $b,d,v$ the weighted errors are below $.0092,.0070,.0111$, respectively. This approximation lets us quantify cancellation with contributions to $K$ from widely separated eigenvalue pairs. When returning to the residuals, we bound $S-K$ directly to avoid counting the column sums twice.
 
 **Where signs matter.** In the polarized inner products, the combination $v=d+b/2$ eliminates the cross terms between $b,d$. The [final check](finish.txt) bounds the sum of norm products by less than $3.054$ and the loss from the remaining mixed inner products by less than $.718$. Both carry a factor of $1/2$. Subtracting these losses from the lower bound of $2.219$ on the leading coefficient leaves a margin greater than $.33$.
 

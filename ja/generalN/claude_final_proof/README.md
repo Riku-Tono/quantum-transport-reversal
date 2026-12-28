@@ -56,14 +56,14 @@ python scan_numeric.py
 python make_figure.py
 ```
 
-報告書の HTML は次で作り直せる（pandoc 3.9）。
+英語版の報告書と HTML は次で作り直せる（pandoc 3.9）。
 
 ```powershell
 python summarize_certs.py --write
 ```
 
 ```powershell
-pandoc report.md -s --mathml --embed-resources -o report.html
+python ../build_reports.py claude_final_proof
 ```
 
 ## ファイル

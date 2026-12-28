@@ -61,7 +61,7 @@ python summarize_certs.py --write
 ```
 
 ```powershell
-pandoc report.md -s --mathml --embed-resources -o report.html
+python ../build_reports.py claude_final_proof
 ```
 
 ## Files

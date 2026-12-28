@@ -2,7 +2,7 @@
 
 **English** · [日本語](../../ja/generalN/theta_proof/finish.md) · [Project overview](../../README.md)
 
-Assume $N=n+1,\ n\ge14034,\ an>6.75,\ 0<a<.000481$. Setting $m=\lfloor3.2/a\rfloor,\ L=m-1$ gives
+Assume $`N=n+1,\ n\ge14034,\ an>6.75,\ 0<a<.000481`$. Setting $`m=\lfloor3.2/a\rfloor,\ L=m-1`$ gives
 
 $$
  m\ge6652,\quad 3.199<3.2m/(m+1)<am\le3.2,\quad
@@ -42,7 +42,7 @@ $$
  |u_{i+1}-u_i|\le2\alpha_m/(i(i+1)).
 $$
 
-Indeed, $`h_i^{(2)}=\sum_{j\ge i}j^{-2}`$ lies between $1/i$ and $1/i+1/i^2$. The forward difference of $`(i-1)h_i^{(2)}`$ is $`h_{i+1}^{(2)}-(i-1)/i^2`$, which lies between $0$ and $1/i^2$. For $d$, reverse the sign and add $2/(i(i+1))$. Hence $`|(D_1)_{ij}|\le2\tau_s\alpha_m/(ij)`$. The derivative on the diagonal satisfies the same bound by $`0\le h_i^{(2)}-2(i-1)\sum_{j\ge i}j^{-3}\le2/i^2`$, which follows by the integral comparison in [§2 of the diagonal correction](correction.md). The entries of $`D_2`$ are $`u_j+(i-1)(D_1)_{ij}`$, so $`|(D_2)_{ij}-c|\le4\tau_s\alpha_m/j`$. The constant cancels in the difference under reflection. Thus in the $`|\cdot|_*`$ norm, the divided differences in (1) contribute at most
+Indeed, $`h_i^{(2)}=\sum_{j\ge i}j^{-2}`$ lies between $1/i$ and $`1/i+1/i^2`$. The forward difference of $`(i-1)h_i^{(2)}`$ is $`h_{i+1}^{(2)}-(i-1)/i^2`$, which lies between $0$ and $`1/i^2`$. For $d$, reverse the sign and add $2/(i(i+1))$. Hence $`|(D_1)_{ij}|\le2\tau_s\alpha_m/(ij)`$. The derivative on the diagonal satisfies the same bound by $`0\le h_i^{(2)}-2(i-1)\sum_{j\ge i}j^{-3}\le2/i^2`$, which follows by the integral comparison in [§2 of the diagonal correction](correction.md). The entries of $`D_2`$ are $`u_j+(i-1)(D_1)_{ij}`$, so $`|(D_2)_{ij}-c|\le4\tau_s\alpha_m/j`$. The constant cancels in the difference under reflection. Thus in the $`|\cdot|_*`$ norm, the divided differences in (1) contribute at most
 
 $$
  d_s^*=\frac m{L\sqrt m}
@@ -51,7 +51,7 @@ $$
 
 ### Four bounds for one end
 
-All triples below are ordered as $b,d,v$. The quantities $`\mu_2=(2L+1)/(6L),\ \mu_3=m/(4L)`$ are the means of the squares and cubes of $`f_i=(m-i)/L`$, respectively. Denote the second and third numerical columns of the [interior estimates](theta.md) by $`d_s^0,e_s^0`$. For the [diagonal correction](correction.md), denote the bounds on the constant term, rectangle and linear term by $`C_A=(.158,.0882,.116), C_R=(.0055,.0031,.0040), C_B=(.0078,.002,.0036)`$, respectively. Write $V^0=(.642,.172,.314)$ for the weighted bound on the [linear term](weighted_v.md) and $T^0=(.278,.145,.146)$ for the rectangular bound from [§6 of the preceding report](../delta_proof/report.md). We also use $`c_s=(5.5,2.75,2.167)`$ from the [edge correction](../residual_proof/edge.md). Suppressing the index $s$, we obtain the following bounds.
+All triples below are ordered as $b,d,v$. The quantities $`\mu_2=(2L+1)/(6L),\ \mu_3=m/(4L)`$ are the means of the squares and cubes of $`f_i=(m-i)/L`$, respectively. Denote the second and third numerical columns of the [interior estimates](theta.md) by $`d_s^0,e_s^0`$. For the [diagonal correction](correction.md), denote the bounds on the constant term, rectangle and linear term by $`C_A=(.158,.0882,.116), C_R=(.0055,.0031,.0040), C_B=(.0078,.002,.0036)`$, respectively. Write $`V^0=(.642,.172,.314)`$ for the weighted bound on the [linear term](weighted_v.md) and $`T^0=(.278,.145,.146)`$ for the rectangular bound from [§6 of the preceding report](../delta_proof/report.md). We also use $`c_s=(5.5,2.75,2.167)`$ from the [edge correction](../residual_proof/edge.md). Suppressing the index $s$, we obtain the following bounds.
 
 $$
 \begin{aligned}
@@ -73,7 +73,7 @@ The third line counts the rectangle and its transpose, using $`|D^s_{ij}|\le c_s
 
 ## 2. Bounding only the required inner products
 
-The coefficient of $`Q_0`$ at index $j\ge1$ is $`q_j=4\alpha_\infty(h_{j+1}^{(2)}-H_{j-1}/j)`$. Set $h=\log m+.58$. Use $`|q_j|\le 4kh/j`$ for $j\le m$ and $4k(\log j+.58)/j$ for $j>m$. Bounding the square of the latter by integral comparison gives
+The coefficient of $`Q_0`$ at index $`j\ge1`$ is $`q_j=4\alpha_\infty(h_{j+1}^{(2)}-H_{j-1}/j)`$. Set $`h=\log m+.58`$. Use $`|q_j|\le 4kh/j`$ for $`j\le m`$ and $`4k(\log j+.58)/j`$ for $`j>m`$. Bounding the square of the latter by integral comparison gives
 
 $$
  2\sum_{j\ge1}\min(j/m,1)^2 q_j^2
@@ -110,7 +110,7 @@ None of these three estimates assumes that the finite-width inner products have 
 
 ## 3. Normalizing the residuals on the full chain
 
-Use $`R_s=R_{s,0}+a R_{s,1}`$ from [§1 of the edge correction](../residual_proof/edge.md). Write $`\sqrt m\|R_{s,0}\|_F\le X_s,\ \|R_{s,1}\|_F/\sqrt m\le Y_s^*`$. For the even sources $f,e$ use the matrices for $d,b$, respectively. Keep the odd sources $v,d$ unchanged. Write $\chi=1$ for even and $\chi=0$ for odd. Set $`\omega_s=(1,0,.5), b_s=(1,.5,.5)`$ and suppress subscripts to obtain
+Use $`R_s=R_{s,0}+a R_{s,1}`$ from [§1 of the edge correction](../residual_proof/edge.md). Write $`\sqrt m\|R_{s,0}\|_F\le X_s,\ \|R_{s,1}\|_F/\sqrt m\le Y_s^*`$. For the even sources $f,e$ use the matrices for $d,b$, respectively. Keep the odd sources $v,d$ unchanged. Write $`\chi=1`$ for even and $`\chi=0`$ for odd. Set $`\omega_s=(1,0,.5), b_s=(1,.5,.5)`$ and suppress subscripts to obtain
 
 $$
 \begin{gathered}
@@ -125,9 +125,9 @@ $$
 \end{gathered}\tag{3}
 $$
 
-We bound the $`q_A`$ term only for even sources. On the two squares, the main constant term is the signed sum of $\xi\widehat A/m$ and its reflection. The sole contribution reaching one square from the opposite end comes from $D^s$, with norm at most $c/m$. Outside both squares we add the two tails using the triangle inequality. This is the calculation for $x$ in [§2 of the edge correction](../residual_proof/edge.md) with $\xi\le1$. More explicitly, we first sum the full squared norms at the separate ends, then split the inner product between the ends over the two squares and their exterior.
+We bound the $`q_A`$ term only for even sources. On the two squares, the main constant term is the signed sum of $`\xi\widehat A/m`$ and its reflection. The sole contribution reaching one square from the opposite end comes from $`D^s`$, with norm at most $c/m$. Outside both squares we add the two tails using the triangle inequality. This is the calculation for $x$ in [§2 of the edge correction](../residual_proof/edge.md) with $`\xi\le1`$. More explicitly, we first sum the full squared norms at the separate ends, then split the inner product between the ends over the two squares and their exterior.
 
-The extra matrix for even sources is $`\theta T_n(Q_0)/(n-1)`$. Its norm times $\sqrt m$ is at most $W$. The cross term inside the squares is $`-4r_*\xi\theta\langle Q,\widehat A\rangle_*`$. Since both values of $`q_A`$ are negative, $`-4p\theta_* q_A`$ is an upper bound. The exterior contributes at most $4wW$. The quantities $\ell,j,g$ bound the errors from §1 of the same appendix using $n\ge2m$. Here $E$ measures the error in approximating the constant term only inside the squares, while $`J^*`$ measures the error over the entire domain in restricting the linear term to the two squares. The first term of $`J^*`$ comes from the tail of the first off-diagonal.
+The extra matrix for even sources is $`\theta T_n(Q_0)/(n-1)`$. Its norm times $`\sqrt m`$ is at most $W$. The cross term inside the squares is $`-4r_*\xi\theta\langle Q,\widehat A\rangle_*`$. Since both values of $`q_A`$ are negative, $`-4p\theta_* q_A`$ is an upper bound. The exterior contributes at most $4wW$. The quantities $`\ell,j,g`$ bound the errors from §1 of the same appendix using $`n\ge2m`$. Here $E$ measures the error in approximating the constant term only inside the squares, while $`J^*`$ measures the error over the entire domain in restricting the linear term to the two squares. The first term of $`J^*`$ comes from the tail of the first off-diagonal.
 
 ## 4. Combining the mixed terms first
 
@@ -156,7 +156,7 @@ $$
  \le\frac{Z_f^*Z_v^*+Z_e^*Z_d^*/2}{3.199}<3.054 .
 $$
 
-The [decomposition with two directions removed](../residual_proof/joint.md) gives $`\Delta F/a=M(n)+(\langle\Pi R_f,\Pi R_v\rangle_F-\langle\Pi R_e,\Pi R_d\rangle_F/2)/a`$. Since $\Pi$ is an orthogonal projection, $2\Pi-I$ is an isometry and $\langle\Pi A,\Pi B\rangle=(\langle A,B\rangle+\langle A,(2\Pi-I)B\rangle)/2$. Inserting the [lower bound on the leading coefficient](../delta_proof/coverage.md), $M(n)>2.219$, yields
+The [decomposition with two directions removed](../residual_proof/joint.md) gives $`\Delta F/a=M(n)+(\langle\Pi R_f,\Pi R_v\rangle_F-\langle\Pi R_e,\Pi R_d\rangle_F/2)/a`$. Since $`\Pi`$ is an orthogonal projection, $`2\Pi-I`$ is an isometry and $`\langle\Pi A,\Pi B\rangle=(\langle A,B\rangle+\langle A,(2\Pi-I)B\rangle)/2`$. Inserting the [lower bound on the leading coefficient](../delta_proof/coverage.md), $`M(n)>2.219`$, yields
 
 $$
  \boxed{\frac{F(-a)-F(a)}a>2.219-\frac{3.054+.718}{2}=.333>.33 .}

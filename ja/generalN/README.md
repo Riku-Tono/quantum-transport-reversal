@@ -70,4 +70,6 @@ python compare_13_14.py         # 13地点と14地点の流束差を比較（--s
 | `scan_beta_N.py` | 結合指数 β と地点数 N の走査 |
 | `finite_gamma.py` | 有限 Γ の構造・反例・合体点・発散則・弱ノイズ極限 |
 | `make_figure.py` | 図 |
-| `report.md` / `report.html` | 報告書（HTML は `pandoc report.md -s --mathml --embed-resources -o report.html` で生成） |
+| `report.md` / `report.html` | 報告書（英語版 HTML は `python build_reports.py generalN` で生成） |
+
+[英語版 HTML の生成スクリプト](../../generalN/build_reports.py) は、Markdown がある報告書を対象とします。`generalN/` で `python build_reports.py` を実行すると、英語版10件を再生成します。日本語版はこのフォルダに保存しています。

@@ -4,9 +4,9 @@
 
 > 検算用のファイルはリポジトリ直下の [generalN/theta_proof/](../../../generalN/theta_proof/) にあります。本文中の「このフォルダ」は、このリンク先を指します。
 
-幅 $m\ge6652$、 $L=m-1$ とする。[列和の評価](../delta_proof/report.md) と
+幅 $`m\ge6652`$、 $L=m-1$ とする。[列和の評価](../delta_proof/report.md) と
 [偶成分の補題](../residual_proof/Z_bounds.md) の記号を使う。
-この節では $F=\operatorname{diag}((m-j)/L)$、 $`|T|_*=\|T\|_F/\sqrt m`$、
+この節では $`F=\operatorname{diag}((m-j)/L)`$、 $`|T|_*=\|T\|_F/\sqrt m`$、
 $`d(T)=\sqrt3\,|TF+FT^{\mathsf T}|_*/2`$ である。
 [列和の分離](../claude_residual_proof/report.md) に現れる
 
@@ -15,7 +15,7 @@ $$
 $$
 
 について、行ごとに符号が変わる行列 $P$ を、固有基底で指定できる一つの列で近似する。
-これで $\Theta$ を解析するときに $K$ と $P$ の打ち消しを残せる。
+これで $`\Theta`$ を解析するときに $K$ と $P$ の打ち消しを残せる。
 
 ## 1　近似列と結論
 
@@ -31,23 +31,23 @@ $$
 
 $s=b,d,v$ の添字を省いて $`g_i=g_s(\lambda_i)`$ と書く。
 同補題の $`D_{m+1}=z r_{m+1}/\alpha_{m+1}^2`$ により
-$`P_+=D_{m+1}P_-`$ も成り立つ。列和 $\delta$ の式と、ここで使う近似列 $\widetilde\eta$ の定義は
+$`P_+=D_{m+1}P_-`$ も成り立つ。列和 $`\delta`$ の式と、ここで使う近似列 $`\widetilde\eta`$ の定義は
 
 $$
  v_i^{\mathsf T}\delta=\mathbf1_{\sigma_i=-1}p_i g_i,\qquad
  v_i^{\mathsf T}\widetilde\eta=-\mathbf1_{\sigma_i=+1}p_i g_i .
 $$
 
-さらに $H=2F-I$、 $\eta=-H\delta$ と置く。地点基底で
+さらに $H=2F-I$、 $`\eta=-H\delta`$ と置く。地点基底で
 $`\eta_j=(2j-m-1)\delta_j/L`$ である。以下の表の値はすべて厳密な上界である。
 
-| $s$ | $`\|\delta\|_2`$ | $`\|\eta-\widetilde\eta\|_2`$ | $`\|\widetilde\eta\|_2`$ | $`\lvert P-\mathbf1\widetilde\eta^{\mathsf T}\rvert_*`$ | $d(P-\mathbf1\widetilde\eta^{\mathsf T})$ |
+| $s$ | $`\|\delta\|_2`$ | $`\|\eta-\widetilde\eta\|_2`$ | $`\|\widetilde\eta\|_2`$ | $`\lvert P-\mathbf1\widetilde\eta^{\mathsf T}\rvert_*`$ | $`d(P-\mathbf1\widetilde\eta^{\mathsf T})`$ |
 |---|---:|---:|---:|---:|---:|
 | $b$ | .265 | .0067 | .272 | .0075 | .0092 |
 | $d$ | .083 | .0056 | .089 | .0057 | .0070 |
 | $v$ | .090 | .0089 | .099 | .0090 | .0111 |
 
-最後の二列は $\widetilde\eta$ を $\eta$ に替えても成り立つ。
+最後の二列は $`\widetilde\eta`$ を $`\eta`$ に替えても成り立つ。
 
 ## 2　位置の分散を差商で表す
 
@@ -79,26 +79,26 @@ $$
  =\frac Lm\mathcal E+\frac1m\|\widetilde\eta\|_2^2 .\quad}
 $$
 
-$\widetilde\eta$ を $\eta$ に替えた場合は $\mathcal E$ から $`\|\eta-\widetilde\eta\|_2^2`$ を引く。
+$`\widetilde\eta`$ を $`\eta`$ に替えた場合は $`\mathcal E`$ から $`\|\eta-\widetilde\eta\|_2^2`$ を引く。
 いずれの誤差行列 $T$ も反転不変なので
 $`d(T)\le\sqrt3\,|TF|_*\le\sqrt{3/2}\,|T|_*`$ が使える。
 
 ## 3　差商の一様上界
 
 $b,d$ では $g$ の符号は一定である。 $`a_i=|g_i|`$ と置く。
-[偶成分の補題 §2.1](../residual_proof/Z_bounds.md) より $`P_-,L_-`$ は $\log z$ に関する対数勾配が $`[0,1]`$ に入り、
-$`q_-`$ の対数勾配は $`[-1,0]`$ に入る（ $z=e^{-\lambda}$、[対角評価 §2](../residual_proof/diagonal.md) の $0\le W'\le W$ と最小化による）。
+[偶成分の補題 §2.1](../residual_proof/Z_bounds.md) より $`P_-,L_-`$ は $`\log z`$ に関する対数勾配が $`[0,1]`$ に入り、
+$`q_-`$ の対数勾配は $`[-1,0]`$ に入る（ $`z=e^{-\lambda}`$、[対角評価 §2](../residual_proof/diagonal.md) の $`0\le W'\le W`$ と最小化による）。
 従って $b,d$ とも $`|\log a_i-\log a_j|\le|\lambda_i-\lambda_j|`$ である。
 $`u=|\log a_i-\log a_j|/2`$ に
-$u^{-2}-(\sinh u)^{-2}\le1/3$ を適用すると
+$`u^{-2}-(\sinh u)^{-2}\le1/3`$ を適用すると
 
 $$
  \frac{(g_i-g_j)^2}{(\lambda_i-\lambda_j)^2}
  \le a_i a_j+\frac{(a_i-a_j)^2}{12}.
 $$
 
-双曲線関数の不等式は $u^2\ge3$ なら明らかで、 $u^2<3$ では
-$\sinh^2 u\le u^2/(1-u^2/3)$ を級数の係数比較で得る。 $u=0$ の場合は差がゼロである。
+双曲線関数の不等式は $`u^2\ge3`$ なら明らかで、 $`u^2<3`$ では
+$`\sinh^2 u\le u^2/(1-u^2/3)`$ を級数の係数比較で得る。 $u=0$ の場合は差がゼロである。
 
 $`\mu_i=x_i p_i`$ と書くと $`\sum_{\rm 偶}\mu_i=1`$、
 $`\sum_{\rm 奇}\mu_i=H_L`$（調和数）である。これは全 1 列および調和数差の列を $`e_1`$ と内積した式である。
@@ -116,14 +116,14 @@ $v$ では $`\sqrt{\mathcal E_v}\le\sqrt{\mathcal E_d}+\sqrt{\mathcal E_b}/2`$ �
 
 ## 4　 $M,A$ の検査
 
-$\Phi(\lambda)=\lambda/(1-e^{-\lambda})$ とし、 $\Phi(0)=1$ とする。
+$`\Phi(\lambda)=\lambda/(1-e^{-\lambda})`$ とし、 $`\Phi(0)=1`$ とする。
 [列和の評価 (1),(3)](../delta_proof/report.md) と [偶成分の補題 (5)](../residual_proof/Z_bounds.md) より
 
 $$
  r_{m+1}\le 1/q_-\le 1.147/\Phi+.0024,\qquad q_-\le\Phi.
 $$
 
-最初の不等式はシュール補行列から、最後は奇符号の反転による比較と $\log\Phi$ の凹性から出る。
+最初の不等式はシュール補行列から、最後は奇符号の反転による比較と $`\log\Phi`$ の凹性から出る。
 これらは固有モードの符号によらず、関数の引数にその固有値を使えば成立する。
 全ての $`\lambda_i\le 2\log m`$ で $`2H_m-\lambda_i\ge1.15`$ だから
 
@@ -142,7 +142,7 @@ $$
 $$
 
 が使える。 $`[-\log4,20]`$ を幅 $1/256$ のセルで覆い、各因子の単調性で上から囲む。
-残りは $e^{-\lambda}(1+\lambda)^3$ で抑えればよい。これで両方の $M$ を得る。
+残りは $`e^{-\lambda}(1+\lambda)^3`$ で抑えればよい。これで両方の $M$ を得る。
 
 次に偶モードの $`\mu_i a_i`$ は $b,d$ の順に
 
@@ -155,7 +155,7 @@ $`h(\lambda_i)`$ のうち $h(1)$ までの寄与は $b$ で $h(1)$ 以下、
 $d$ で $1.002h(1)$ 以下である。後者は $`q_-\le q_+`$ および
 $`2\sum_{\rm 偶}(v_i^{\mathsf T}t)^2/R=1+2H_m/((m+1)R)<1.002`$ による。
 残る寄与は $`mp_i^2q_+\le2`$ を使うと $`4\sum_{\rm 偶}J_s(\lambda_i)/m`$ 以下であり、
-$x\le1$ のとき $`J_s(x)=0`$、 $x>1$ のとき
+$`x\le1`$ のとき $`J_s(x)=0`$、 $`x>1`$ のとき
 
 $$
  J_b(x)=(h(x)-h(1))(1.147/\Phi(1)+.0024),\qquad
@@ -177,7 +177,7 @@ $$
  +\mathbf1_{s=d}\frac{8\cdot.9}{1.642}\,e^{-10} .
 $$
 
-最後の項では $x\ge20$ で $h(x)=.9$、 $0\le\Phi'(x)\le1$ を用いて $`2T(x)J'_d(x)`$ を積分した。
+最後の項では $`x\ge20`$ で $h(x)=.9$、 $`0\le\Phi'(x)\le1`$ を用いて $`2T(x)J'_d(x)`$ を積分した。
 [alt.py](../../../generalN/theta_proof/alt.py) は Arb で各端点を囲み、各差を区間演算で求めてから上端を使う。
 
 ## 5　再現方法
