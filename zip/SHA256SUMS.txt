@@ -1,2 +1,0 @@
-7042dc53e85399a1b047eabbe39f43407492a8475cbe14e51d2605ce2b97dccd  quantum-transport-reversal-0439fbd-portable.zip
-0a8141170e9a34585883aa1bbedebb897ec247ea8141d3f1d06f483c0865d876  quantum-transport-reversal-0439fbd-win64-offline.zip
