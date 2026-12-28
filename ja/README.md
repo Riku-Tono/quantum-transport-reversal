@@ -12,6 +12,8 @@
 
 [証明の概要](generalN/theta_proof/report.md) · [最後の不等式](generalN/theta_proof/finish.md) · [検証範囲と留保](generalN/claude_theta_review/report.md) · [研究の経緯](generalN/README.md)
 
+[再現用ZIPのダウンロードと実行手順](#手元で再現する) · [研究資料](#研究資料)
+
 ## 13地点と14地点で何が変わるか
 
 出口のノイズをほかの地点の100倍に保ったまま、全体のノイズを強めます。下の計算では、14地点の流束差は $\Gamma/J \approx 20.88488$ で負から正に変わります。13地点では、図に示したすべての計算点で下りが優勢です。
@@ -97,9 +99,24 @@ $$
 
 ## 手元で再現する
 
-以下は Python 3.13 を使い、リポジトリのルートで実行します。検査に `assert` を使うため、Python の `-O` オプションは付けません。
+### 再現用ZIPをダウンロードする
+
+どちらのZIPもコミット `0439fbd` のソースを収録しています。各ファイルのSHA-256は[リリースページ](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/repro-0439fbd)で確認できます。
+
+- [通常版 ZIP（1.34 MB）](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-0439fbd/quantum-transport-reversal-0439fbd-portable.zip) は実行時に必要なパッケージをダウンロードします。
+- [Windows x64 オフライン版 ZIP（30.43 MB）](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-0439fbd/quantum-transport-reversal-0439fbd-win64-offline.zip) は64ビット版の標準CPython 3.13用パッケージ4点を同梱しています。
+
+CPython 3.13 と pip、venv を用意し、ZIPをすべて展開します。`START_HERE.md` と同じフォルダーで次のコマンドを実行してください。
+
+```sh
+python -X utf8 -B reproduce.py --setup
+```
+
+一時環境で計算例4件を実行し、日英の図と検算17件を保存記録と照合します。すべて成功すると最後に `PASS` と表示されます。
 
 ### 新しい証明を検算する
+
+以下は Python 3.13 を使い、リポジトリのルートで実行します。検査に `assert` を使うため、Python の `-O` オプションは付けません。
 
 ~~~sh
 python -m pip install -r generalN/codex_proof/requirements.txt

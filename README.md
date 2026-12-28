@@ -12,7 +12,7 @@ For **three sites**, reversals disappear when the dephasing rate at the exit rea
 
 [Proof overview](generalN/theta_proof/report.md) · [Final inequality](generalN/theta_proof/finish.md) · [Review and limitations](generalN/claude_theta_review/report.md) · [Research history](generalN/README.md)
 
-[Reproduce the results](#reproducing-the-results) · [Browse the reports](#research-materials)
+[Download the reproduction ZIPs](#reproducing-the-results) · [Browse the reports](#research-materials)
 
 ## What changes between 13 and 14 sites?
 
@@ -101,9 +101,24 @@ Continuity guarantees at least two reversals. Looking only at the sign in the st
 
 ## Reproducing the results
 
-Run the commands from the repository root with Python 3.13. Leave assertions enabled because the checks use `assert`. Do not pass `-O` to Python.
+### Download and run
+
+Both ZIPs contain the source at commit `0439fbd`. The [release notes](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/repro-0439fbd) include SHA-256 checksums.
+
+- [Portable ZIP (1.34 MB)](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-0439fbd/quantum-transport-reversal-0439fbd-portable.zip) downloads the required packages at runtime.
+- [Windows x64 offline ZIP (30.43 MB)](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-0439fbd/quantum-transport-reversal-0439fbd-win64-offline.zip) includes all four dependencies for standard 64-bit CPython 3.13 on Windows.
+
+Install CPython 3.13 with pip and venv, extract the ZIP, then run this command in the folder containing `START_HERE.md`.
+
+```sh
+python -X utf8 -B reproduce.py --setup
+```
+
+The script runs four examples, compares both figures and checks 17 saved results in a temporary environment. A successful run ends with `PASS`.
 
 ### Run the proof checks
+
+Run the commands from the repository root with Python 3.13. Leave assertions enabled because the checks use `assert`. Do not pass `-O` to Python.
 
 ```sh
 python -m pip install -r generalN/codex_proof/requirements.txt
