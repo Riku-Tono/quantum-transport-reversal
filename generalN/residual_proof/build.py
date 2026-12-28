@@ -47,6 +47,8 @@ def main():
     parts = []
     for name in sections:
         item = (here / (name + '.md')).read_text(encoding='utf-8-sig').strip()
+        # Convert GitHub's backtick-delimited inline math to Pandoc math.
+        item = re.sub(r'\$`([^`\n]+)`\$', r'$\1$', item)
         item = re.sub(r'\{\\rm ([^\}]+)\}', r'{\\mathrm{\1}}', item)
         item = item.replace(r'{\bf1}', r'\mathbf{1}')
         item = re.sub(r'\\tag\{([^\}]+)\}', r'\\qquad (\\mathrm{\1})', item)
