@@ -1,0 +1,18 @@
+beta=1 n=2: c_N = +1.760000   (A) True   (B) True   (C) True
+beta=1 n=3: c_N = +4.110787   (A) True   (B) True   (C) True
+beta=1 n=4: c_N = +6.590343   (A) True   (B) True   (C) True
+beta=1 n=5: c_N = +8.855907   (A) True   (B) True   (C) True
+beta=1 n=6: c_N = +10.639334   (A) True   (B) True   (C) True
+beta=1 n=7: c_N = +11.723717   (A) True   (B) True   (C) True
+beta=1 n=8: c_N = +11.929130   (A) True   (B) True   (C) True
+beta=1 n=9: c_N = +11.103328   (A) True   (B) True   (C) True
+beta=2 n=2: c_N = +1.301038   (A) True   (B) True   (C) True
+beta=2 n=3: c_N = +1.923322   (A) True   (B) True   (C) True
+beta=2 n=4: c_N = +1.869290   (A) True   (B) True   (C) True
+beta=2 n=5: c_N = +1.224273   (A) True   (B) True   (C) True
+beta=2 n=6: c_N = +0.065076   (A) True   (B) True   (C) True
+beta=2 n=7: c_N = -1.547159   (A) True   (B) True   (C) True
+beta=2 n=8: c_N = -3.564095   (A) True   (B) True   (C) True
+beta=2 n=9: c_N = -5.946951   (A) True   (B) True   (C) True
+all identities exact
+exit=0

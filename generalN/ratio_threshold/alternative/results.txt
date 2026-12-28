@@ -1,0 +1,6 @@
+relative_error_case_1 < 7/500000 < 1/25000 (rational powers OK)
+relative_error_case_2 < 1/500000 < 1/25000 (rational powers OK)
+relative_error_case_3 < 1/20000000 < 1/25000 (rational powers OK)
+b=11/50 n=2..6 rational_profiles=363 finite_identities=OK
+b=221/1000 n=2..6 rational_profiles=363 finite_identities=OK
+b=111/500 n=2..6 rational_profiles=363 finite_identities=OK

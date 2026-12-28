@@ -1,0 +1,11 @@
+python -B -u generalN/ratio_break/large/crosscheck.py --plus
+b = 37/165
+closed coverage 500500/500500 ordered unit boxes
+minimum base kernel integer slack 7676116
+independent direct band integrals 1194864 entries, 1082099 positive
+checked monotone window 14336 cells
+total 1542 empty 6 gain active 1536 switch active 1526 tail active 1536
+minimum dual integer slack 125410163
+minimum conditional bound 0.0010108152590543303 (714, 718, 812, 823)
+PASS
+exit 0

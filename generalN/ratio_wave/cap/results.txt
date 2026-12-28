@@ -1,0 +1,17 @@
+python -B generalN/ratio_wave/cap/verify.py
+a1 <= 50 b 23/100 n >= 16777216 boxes 514 empty 18 smallest conditional floor/1e6 1008
+PASS H > 1/1000
+automatic cap through n = 24368348
+exit 0
+
+python -B generalN/ratio_wave/cap/crosscheck.py
+b = 23/100
+closed coverage 500500/500500 ordered unit boxes
+minimum base kernel integer slack 6005105
+independent direct band integrals 1194864 entries, 1082099 positive
+checked monotone window 14336 cells
+total 514 empty 18 gain active 496 switch active 470 tail active 496
+minimum dual integer slack 87544476
+minimum conditional bound 0.0010081091930015927 (687, 694, 796, 812)
+PASS
+exit 0

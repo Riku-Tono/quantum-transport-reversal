@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" role="img" aria-labelledby="heading desc">
+<title id="heading">折れ点を動かしたときの符号と連続量の局所最小</title>
+<desc id="desc">b=0.229634852896。2/3より0.00046937ほど左の0.6661973で有限係数が負になる。下段は区間を10倍に拡大し、符号を確認した3点と連続量Hの微分が符号を変える範囲を示す。</desc>
+<style>
+text{font-family:'Yu Gothic',Meiryo,sans-serif;fill:#143b49;font-size:18px;font-variant-numeric:tabular-nums}
+.bold{font-weight:700}.good{fill:#03675b;font-weight:700}.bad{fill:#af4224;font-weight:700}
+.label{font-size:16px;fill:#446572}.tick{stroke:#799899;stroke-width:1.5}.axis{stroke:#51767c;stroke-width:2}
+</style>
+<rect width="1000" height="470" rx="14" fill="#f4f8f7"/>
+<text x="40" y="40" class="bold" style="font-size:22px">折れ点 u と有限係数の符号</text>
+<text x="957" y="40" text-anchor="end" class="label">b = 0.229634852896</text>
+<path d="M112 137 L200 137 L920 273 L40 273 Z" fill="#dfebec"/>
+<rect x="112" y="100" width="88" height="37" fill="#d1e3e3"/>
+<path d="M80 116H960" class="axis"/>
+<path d="M160 116v9 M320 116v9 M480 116v9 M640 116v9 M800 116v9 M960 116v9" class="tick"/>
+<g text-anchor="middle"><text x="320" y="152" class="label">0.6663</text><text x="480" y="152" class="label">0.6664</text><text x="640" y="152" class="label">0.6665</text><text x="800" y="152" class="label">0.6666</text></g>
+<circle cx="155.68" cy="116" r="10" fill="#b84022"/><path d="M150 116h11" stroke="#fff" stroke-width="2.5"/>
+<circle cx="906.67" cy="116" r="10" fill="#03675b"/><path d="M901 116h11 M906.5 110.5v11" stroke="white" stroke-width="2.5"/>
+<text x="155.68" y="86" class="bad" text-anchor="middle">0.6661973</text><text x="906.67" y="86" class="good" text-anchor="middle">2/3</text>
+<path d="M228 80H857 M228 75v10 M857 75v10" fill="none" stroke="#92aeb2" stroke-width="1.5"/>
+<rect x="418" y="61" width="248" height="34" fill="#f4f8f7"/><text x="542" y="86" text-anchor="middle">差は約 0.00046937</text>
+<rect x="22" y="218" width="956" height="232" rx="11" fill="white" stroke="#ccdedf"/>
+<text x="45" y="252" class="bold">横軸を10倍に拡大</text>
+<text x="949" y="252" class="label" text-anchor="end">符号は確認した点だけに表示</text>
+<rect x="360" y="274" width="160" height="149" rx="3" fill="#dce7f7"/>
+<path d="M40 324H920" class="axis"/>
+<path d="M184 324v-14 M476.8 324v-14 M776 324v-14" class="tick"/>
+<g text-anchor="middle">
+<text class="good" x="184" y="299">0.666179</text>
+<text class="bad" x="476.8" y="299">0.6661973</text>
+<text class="good" x="776" y="299">0.666216</text>
+<circle cx="184" cy="324" r="13" fill="#03675b"/><circle cx="476.8" cy="324" r="13" fill="#b84022"/><circle cx="776" cy="324" r="13" fill="#03675b"/>
+<path stroke="white" stroke-width="3" d="M177 324h14 M184 317v14 M469.8 324h14 M769 324h14 M776 317v14"/>
+<path d="M360 324v39h-52 M520 324v39h52" stroke="#4e72a1" stroke-width="1.8" fill="none"/>
+<text x="292" y="370" text-anchor="end">0.66619 で傾きが負</text>
+<text x="588" y="370" text-anchor="start">0.66620 で傾きが正</text>
+<text x="440" y="391" class="bold" style="fill:#264f88">連続量 H の</text>
+<text x="440" y="414" class="bold" style="fill:#264f88">局所最小が存在</text>
+</g></svg>

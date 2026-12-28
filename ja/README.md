@@ -8,11 +8,9 @@
 
 3地点では、出口のノイズがほかの地点の **約2.915倍** になるところに、逆転が消える境界があります。**14地点以上では、どの正の勾配でも、このような有限の境界はありません。** 出口のノイズ比を十分大きな有限値に固定しても、全体のノイズを変えると上りと下りの優劣が入れ替わります。
 
-**2026年12月28日更新**　前版で残っていた34地点以上の中間勾配を含め、全範囲を扱う計算機援用証明と Claude による検討記録を追加しました。既報の解析補題を前提とした研究ノートで、外部査読と形式検証は未実施です。
+**2026年12月28日更新**　[距離による結合の弱まり方を変えると、どちらが優勢になるか](#結合の減衰と流束差の符号)を調べました。べき乗結合の臨界指数は約 0.22980328 です。距離ごとに減衰率を変えると、強位相緩和係数がすべての鎖で正になると保証できる範囲が狭まります。
 
-[証明の概要](generalN/theta_proof/report.md) · [最後の不等式](generalN/theta_proof/finish.md) · [検証範囲と留保](generalN/claude_theta_review/report.md) · [研究の経緯](generalN/README.md)
-
-[再現用ZIPのダウンロードと実行手順](#手元で再現する) · [研究資料](#研究資料)
+[逆転の証明](#証明の到達点) · [一般結合の上下界](#距離によって減衰率を変える場合) · [再現用ZIP](#手元で再現する) · [研究資料](#研究資料)
 
 ## 13地点と14地点で何が変わるか
 
@@ -31,7 +29,7 @@
 | 記号 | 意味 |
 |---|---|
 | $N$ | 入口と出口を含む総地点数 |
-| $J,\ \beta$ | 地点 $i,j$ の結合は $J/\lvert i-j\rvert^\beta$。以下では $\beta=1$ |
+| $J,\ \beta$ | 地点 $i,j$ の結合は $J/\lvert i-j\rvert^\beta$。逆転の定理では $\beta=1$ |
 | $a=d/J$ | 結合の強さを単位にした勾配の大きさ |
 | $\Gamma,\ r$ | 出口以外の純位相緩和率は $\Gamma$、出口だけ $r\Gamma$ |
 | $\kappa$ | 出口から入口への再注入率 |
@@ -43,7 +41,7 @@ $J,d,\kappa>0$ とします。出口ノイズ比 $r\ge0$ を固定して $\Gamma
 
 ## 証明の到達点
 
-結合指数 $\beta=1$ とし、各 $N\ge14$ と正の $J,d,\kappa$ を固定します。[今回の証明](generalN/theta_proof/report.md)と既報を合わせると、ある有限の $r_0$ が存在し、それを超えるすべての有限な $r$ について次が成り立ちます。
+結合指数 $\beta=1$ とし、各 $N\ge14$ と正の $J,d,\kappa$ を固定します。[全勾配の証明](generalN/theta_proof/report.md)と既報を合わせると、ある有限の $r_0$ が存在し、それを超えるすべての有限な $r$ について次が成り立ちます。
 
 $$
 \exists\,0<\Gamma_1<\Gamma_2<\infty,\qquad
@@ -97,24 +95,78 @@ $$
 
 連続性から、途中で少なくとも2回逆転します。強ノイズ側の符号だけでは、有限のノイズで起こる逆転を見落とします。[計算結果](../generalN/results/finite_gamma_log.txt) · [零点曲線の比較図](../generalN/fig_zero_curves.svg)
 
+## 結合の減衰と流束差の符号
+
+13地点と14地点の違いはどこから来るのでしょうか。距離に反比例する結合では、出口ノイズ比を大きくしたときの強位相緩和係数は **13地点で約 +1.211、14地点で約 −4.896** です。14地点では、鎖の内部だけで作る三角形の負の寄与（−78.268）が、出口を含む三角形の正の寄与（+73.372）を上回ります。[有理数による計算](../generalN/general_coupling/audit/results.csv) · [寄与の内訳](../generalN/claude_beta_star/results/check_formula.txt)
+
+距離 $j$ での結合を $J f(j)$、 $f(j)>0$ として、減衰の仕方を変えてみます。 $N\ge3$、 $n=N-1$ とし、[係数の定義](../generalN/general_coupling/audit/README.md)を次のように置きます。
+
+$$
+c_N[f]=\lim_{r\to\infty}\lim_{\Gamma\to\infty}
+\frac{J\Gamma}{d}\left(\frac{1}{\Phi_+}-\frac{1}{\Phi_-}\right).
+$$
+
+**先に出口ノイズ比 $r$ を固定して $\Gamma\to\infty$、次に $r\to\infty$** の順で考えます。十分大きな有限の $r$ を固定し、そこから $\Gamma$ を十分大きくすると、係数が正なら下り、負なら上りが優勢です。逆転には同じ $r$ で流束差が両方の符号をとる必要があり、この係数だけでは判定できません。
+
+### べき乗結合の臨界指数
+
+$f(j)=j^{-\beta}$、 $0\le\beta<1/4$ のとき、規格化した係数 $c_N[f]/n^{1+\beta}$ の極限を $K(\beta)$ とします。この範囲にある唯一の零点は、次の区間に入ります。
+
+$$
+0.2298032773285294 < \beta_{\ast} < 0.2298032773285295 .
+$$
+
+- **臨界点を含む** $0\le\beta\le\beta_{\ast}$ では、すべての有限鎖で $c_N[f]>n^{5\beta}/32$ です。臨界点で $K$ がゼロになっても、有限サイズの補正が正の値で残ります。
+- **臨界点のすぐ上** $\beta_{\ast}<\beta<1/4$ では、十分大きいすべての鎖で係数が負になります。上から臨界点に近づくと、初めて負になる地点数は $1/(\beta-\beta_{\ast})$ のべき乗で発散します。発散指数は $1/(1-4\beta_{\ast})\approx12.37825$ です。
+
+丸めた **0.2298033** をそのまま入力すると、臨界点を超えます。[全サイズの証明 §8](generalN/beta_positivity/proof.md)では $N=2^{400}+1$ で負になることを示しています。[ゼータ関数と有限サイズ補正](../generalN/research_zeta_asymptotics/FINAL_REPORT.md) · [有限サイズの零点に関する修正版](../generalN/ratio_threshold/review/05_revised.md) · [検討報告](generalN/claude_beta_positivity_review/report.md)
+
+### 距離によって減衰率を変える場合
+
+隣り合う距離での結合の比だけを、次の範囲に制限します。
+
+$$
+\left(\frac{j}{j+1}\right)^b\le\frac{f(j+1)}{f(j)}\le1 \qquad (j\ge1).
+$$
+
+条件を満たす **すべての結合列** で、すべての $N\ge3$ に対して $c_N[f]>0$ を保証できる指数 $b\ge0$ の上限を $b_{\mathrm{sup}}$ とします。距離ごとに減衰率を変えられると、この上限はべき乗結合の臨界指数よりも小さくなります。
+
+$$
+\boxed{\frac{61}{271}<b_{\rm sup}<0.229634852894990941689<\beta_{\ast}}
+$$
+
+- $0\le b\le61/271$ では、[全サイズの下界](../generalN/ratio_wave/positive/README.md)は $c_N[f]>(1-2b)^2 n/(500 f(n))$ です。特に $b=0.225$ で $c_N[f]>0.000605\cdot n/f(n)$ となります。
+- $b=0.229634852894990941689$ とし、 $f(j)=\min(j,0.666197292\cdot n)^{-b}$ とすると、任意の整数 $n\ge2^{2048}$ で[係数が負になります](../generalN/ratio_wave/variation/convexity.md)。これは反例を作れる十分な大きさです。一方、 $b\le0.230$ で係数がゼロ以下になるには [少なくとも24,368,350地点](../generalN/ratio_wave/cap/README.md) が必要です。
+
+べき乗から一定値に切り替わる折れ点が一つの場合、連続極限の臨界指数を最小にする位置は **区間 $[0.666179,0.666216]$ 内で一意** で、 $0.6661972915<u_{\ast}<0.6661972920$ です。一般結合の連続極限でも、[最小値が初めてゼロになるときの形](../generalN/ratio_wave/global.md)は、短距離でべき乗、長距離で一定と分かりました。中間に複数の折れ点を置くとさらに臨界指数が下がるか、有限鎖が連続極限より先にゼロに達するかは未解決です。[最新の上下界と証明](../generalN/ratio_wave/README.md)
+
 ## 手元で再現する
 
 ### 再現用ZIPをダウンロードする
 
-どちらのZIPもコミット `0439fbd` のソースを収録しています。各ファイルのSHA-256は[リリースページ](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/repro-0439fbd)で確認できます。
+両版に同じソースを収録しています。[リリースページ](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/repro-couplings-20261228)で対象コミットと各ZIPのSHA-256を確認できます。標準の CPython 3.13 と pip、venv を用意してください。
 
-- [通常版 ZIP（1.34 MB）](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-0439fbd/quantum-transport-reversal-0439fbd-portable.zip) は実行時に必要なパッケージをダウンロードします。
-- [Windows x64 オフライン版 ZIP（30.43 MB）](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-0439fbd/quantum-transport-reversal-0439fbd-win64-offline.zip) は64ビット版の標準CPython 3.13用パッケージ4点を同梱しています。
+- [通常版 ZIP](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-couplings-20261228/quantum-transport-reversal-couplings-20261228-portable.zip) は、実行時に指定バージョンの4パッケージをダウンロードします。お使いの環境向けの wheel が必要です。
+- [Windows x64 オフライン版 ZIP](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-couplings-20261228/quantum-transport-reversal-couplings-20261228-win64-offline.zip) は、Windows 64ビット版 CPython 3.13 用の4パッケージを同梱しています。
 
-CPython 3.13 と pip、venv を用意し、ZIPをすべて展開します。`START_HERE.md` と同じフォルダーで次のコマンドを実行してください。
+すべて展開し、`START_HERE.md` と同じフォルダーで実行します。
 
 ```sh
 python -X utf8 -B reproduce.py --setup
 ```
 
-一時環境で計算例4件を実行し、日英の図と検算17件を保存記録と照合します。すべて成功すると最後に `PASS` と表示されます。
+ファイルのハッシュを照合し、一時環境で **計算例4件、結合の検算20件、逆転の検算17件** を実行します。日英の図も保存版と比較します。実行には数分以上かかります。最後に `PASS` が出れば成功です。`--couplings`、`--proofs`、`--examples` のいずれかを末尾に付けると、結合、逆転、計算例のうち一つだけを実行できます。
 
-### 新しい証明を検算する
+### リポジトリから結合の結果を検算する
+
+```sh
+python -m pip install numpy==2.5.5 python-flint==0.9.0 mpmath==1.3.0
+python -X utf8 -B verification/check_couplings.py
+```
+
+[検算コード](../verification/check_couplings.py)は、べき乗結合の臨界指数、有限サイズ補正、有理数の係数表、一般結合の上下界を調べます。成功時の最終行は `PASS 20 coupling checks` です。中間サイズの証明は IEEE 754 binary64 の演算を前提とします。上界と微分の検査には保存済みの求積和を使います。積分から再計算する場合は[上界](../generalN/ratio_wave/upper/README.md)と[変分](../generalN/ratio_wave/variation/README.md)の手順を参照してください。解析的な論証の検証は実行範囲に含みません。
+
+### 逆転の証明を検算する
 
 以下は Python 3.13 を使い、リポジトリのルートで実行します。検査に `assert` を使うため、Python の `-O` オプションは付けません。
 
@@ -124,7 +176,7 @@ python -X utf8 -B generalN/theta_proof/check.py
 python -X utf8 -B generalN/theta_proof/previous.py
 ~~~
 
-前者は今回の5本の検算と小行列での数値照合を行い、6行の `matched PASS` を表示します。後者は既報11件を再計算して保存記録と照合し、最後に `PASS` と表示します。既報の再計算には時間がかかります。使用した環境は NumPy 2.5.5 と python-flint 0.9.0 です。[検算の詳細](generalN/residual_proof/README.md)
+前者は5本の検算と小行列での数値照合を行い、6行の `matched PASS` を表示します。後者は既報11件を再計算して保存記録と照合し、最後に `PASS` と表示します。既報の再計算には時間がかかります。使用した環境は NumPy 2.5.5 と python-flint 0.9.0 です。[検算の詳細](generalN/residual_proof/README.md)
 
 ### 逆転の例を試す
 
@@ -156,6 +208,8 @@ python -c "from generalN.exact_strong_noise import analyse_fast; analyse_fast(13
 | 3地点と4地点の交点の数 | [補足報告](generalN/reversal_addendum.html) · [境界式と先行研究](verification/transport_prior_art.html) |
 | 14地点以上の証明の経緯 | [初期の部分証明](generalN/codex_proof/overview.md) · [各段階の報告と検算](generalN/README.md) |
 | 全勾配を覆う証明とレビュー | [統合報告 HTML](generalN/theta_proof/report.html) · [最終評価](generalN/theta_proof/finish.md) · [レビューと数値照合](generalN/claude_theta_review/README.md) |
+| べき乗結合と臨界指数 | [数値探索](generalN/claude_beta_star/report.md) · [全サイズの証明](generalN/beta_positivity/proof.md) · [漸近展開](../generalN/research_zeta_asymptotics/FINAL_REPORT.md) |
+| 一般の結合 | [定義と符号](../generalN/general_coupling/audit/README.md) · [最新の上下界](../generalN/ratio_wave/README.md) · [残る課題](../generalN/ratio_wave/global.md) |
 
 検算コードと計算結果は英語版と共通です。各報告書の手順は、リポジトリ直下の [generalN](../generalN/) または [quantum-reversal](../quantum-reversal/) 内の該当フォルダで実行してください。
 

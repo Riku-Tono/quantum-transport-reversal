@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="472" viewBox="0 0 1040 472" role="img" aria-labelledby="t desc">
+<title id="t">数値で見た一次変分と、一折れ点の厳密な局所最小</title>
+<desc id="desc">左は折れ点 0.6661973 での 121 点の探索。右は臨界指数を最小にする折れ点の証明済み範囲。</desc>
+<rect width="1040" height="472" fill="#f5f9fa"/><g font-family="Meiryo,Yu Gothic,sans-serif">
+<path d="M556 26V446" stroke="#b5c9d0"/>
+<text x="30" y="40" font-size="21" fill="#007267" text-anchor="start" font-weight="700">数値探索   /   一般の変分</text>
+<text x="30" y="73" font-size="16" fill="#426071" text-anchor="start" font-weight="400">減衰率を距離 r の近くで増やしたときの感度</text>
+<text x="588" y="40" font-size="21" fill="#b44522" text-anchor="start" font-weight="700">厳密な区間   /   一折れ点</text>
+<text x="588" y="73" font-size="16" fill="#426071" text-anchor="start" font-weight="400">臨界指数 β(u) が局所的に最小になる位置</text>
+<path d="M64 124 L512 124" stroke="#d0dedf" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="51" y="129" font-size="15" fill="#426071" text-anchor="end" font-weight="400">1</text>
+<path d="M64 158 L512 158" stroke="#426071" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="51" y="163" font-size="15" fill="#426071" text-anchor="end" font-weight="400">0</text>
+<path d="M64 226 L512 226" stroke="#d0dedf" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="51" y="231" font-size="15" fill="#426071" text-anchor="end" font-weight="400">-2</text>
+<path d="M64 294 L512 294" stroke="#d0dedf" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="51" y="299" font-size="15" fill="#426071" text-anchor="end" font-weight="400">-4</text>
+<path d="M64 362 L512 362" stroke="#d0dedf" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="51" y="367" font-size="15" fill="#426071" text-anchor="end" font-weight="400">-6</text>
+<text x="64.0" y="391" font-size="15" fill="#426071" text-anchor="middle" font-weight="400">0.0</text>
+<path d="M64.0 362 L64.0 368" stroke="#426071" stroke-width="1" stroke-dasharray="none"/>
+<text x="153.60000000000002" y="391" font-size="15" fill="#426071" text-anchor="middle" font-weight="400">0.2</text>
+<path d="M153.60000000000002 362 L153.60000000000002 368" stroke="#426071" stroke-width="1" stroke-dasharray="none"/>
+<text x="243.20000000000002" y="391" font-size="15" fill="#426071" text-anchor="middle" font-weight="400">0.4</text>
+<path d="M243.20000000000002 362 L243.20000000000002 368" stroke="#426071" stroke-width="1" stroke-dasharray="none"/>
+<text x="332.8" y="391" font-size="15" fill="#426071" text-anchor="middle" font-weight="400">0.6</text>
+<path d="M332.8 362 L332.8 368" stroke="#426071" stroke-width="1" stroke-dasharray="none"/>
+<text x="422.40000000000003" y="391" font-size="15" fill="#426071" text-anchor="middle" font-weight="400">0.8</text>
+<path d="M422.40000000000003 362 L422.40000000000003 368" stroke="#426071" stroke-width="1" stroke-dasharray="none"/>
+<text x="512.0" y="391" font-size="15" fill="#426071" text-anchor="middle" font-weight="400">1.0</text>
+<path d="M512.0 362 L512.0 368" stroke="#426071" stroke-width="1" stroke-dasharray="none"/>
+<path d="M64 362 L64 124" stroke="#426071" stroke-width="1" stroke-dasharray="none"/>
+<text x="64" y="110" font-size="15" fill="#426071" text-anchor="start" font-weight="700">S(r)</text>
+<text x="530" y="391" font-size="16" fill="#426071" text-anchor="start" font-weight="400">r</text>
+<circle cx="64.00" cy="305.32" r="2.85" fill="#007267"/>
+<circle cx="64.04" cy="330.69" r="2.85" fill="#007267"/>
+<circle cx="64.45" cy="353.72" r="2.85" fill="#007267"/>
+<circle cx="66.24" cy="361.01" r="2.85" fill="#007267"/>
+<circle cx="68.48" cy="358.61" r="2.85" fill="#007267"/>
+<circle cx="72.96" cy="350.43" r="2.85" fill="#007267"/>
+<circle cx="77.44" cy="342.00" r="2.85" fill="#007267"/>
+<circle cx="81.92" cy="333.98" r="2.85" fill="#007267"/>
+<circle cx="86.40" cy="326.43" r="2.85" fill="#007267"/>
+<circle cx="90.88" cy="319.32" r="2.85" fill="#007267"/>
+<circle cx="95.36" cy="312.60" r="2.85" fill="#007267"/>
+<circle cx="99.84" cy="306.24" r="2.85" fill="#007267"/>
+<circle cx="104.32" cy="300.19" r="2.85" fill="#007267"/>
+<circle cx="108.80" cy="294.43" r="2.85" fill="#007267"/>
+<circle cx="113.28" cy="288.93" r="2.85" fill="#007267"/>
+<circle cx="117.76" cy="283.67" r="2.85" fill="#007267"/>
+<circle cx="122.24" cy="278.63" r="2.85" fill="#007267"/>
+<circle cx="126.72" cy="273.79" r="2.85" fill="#007267"/>
+<circle cx="131.20" cy="269.13" r="2.85" fill="#007267"/>
+<circle cx="135.68" cy="264.66" r="2.85" fill="#007267"/>
+<circle cx="140.16" cy="260.35" r="2.85" fill="#007267"/>
+<circle cx="144.64" cy="256.20" r="2.85" fill="#007267"/>
+<circle cx="149.12" cy="252.19" r="2.85" fill="#007267"/>
+<circle cx="153.60" cy="248.33" r="2.85" fill="#007267"/>
+<circle cx="158.08" cy="244.59" r="2.85" fill="#007267"/>
+<circle cx="162.56" cy="240.98" r="2.85" fill="#007267"/>
+<circle cx="167.04" cy="237.50" r="2.85" fill="#007267"/>
+<circle cx="171.52" cy="234.12" r="2.85" fill="#007267"/>
+<circle cx="176.00" cy="230.86" r="2.85" fill="#007267"/>
+<circle cx="180.48" cy="227.70" r="2.85" fill="#007267"/>
+<circle cx="184.96" cy="224.65" r="2.85" fill="#007267"/>
+<circle cx="189.44" cy="221.69" r="2.85" fill="#007267"/>
+<circle cx="193.92" cy="218.83" r="2.85" fill="#007267"/>
+<circle cx="198.40" cy="216.05" r="2.85" fill="#007267"/>
+<circle cx="202.88" cy="213.37" r="2.85" fill="#007267"/>
+<circle cx="207.36" cy="210.77" r="2.85" fill="#007267"/>
+<circle cx="211.84" cy="208.25" r="2.85" fill="#007267"/>
+<circle cx="216.32" cy="205.81" r="2.85" fill="#007267"/>
+<circle cx="220.80" cy="203.45" r="2.85" fill="#007267"/>
+<circle cx="225.28" cy="201.17" r="2.85" fill="#007267"/>
+<circle cx="229.76" cy="198.95" r="2.85" fill="#007267"/>
+<circle cx="234.24" cy="196.81" r="2.85" fill="#007267"/>
+<circle cx="238.72" cy="194.73" r="2.85" fill="#007267"/>
+<circle cx="243.20" cy="192.72" r="2.85" fill="#007267"/>
+<circle cx="247.68" cy="190.78" r="2.85" fill="#007267"/>
+<circle cx="252.16" cy="188.90" r="2.85" fill="#007267"/>
+<circle cx="256.64" cy="187.07" r="2.85" fill="#007267"/>
+<circle cx="261.12" cy="185.31" r="2.85" fill="#007267"/>
+<circle cx="265.60" cy="183.60" r="2.85" fill="#007267"/>
+<circle cx="270.08" cy="181.95" r="2.85" fill="#007267"/>
+<circle cx="274.56" cy="180.36" r="2.85" fill="#007267"/>
+<circle cx="279.04" cy="178.81" r="2.85" fill="#007267"/>
+<circle cx="283.52" cy="177.32" r="2.85" fill="#007267"/>
+<circle cx="288.00" cy="175.87" r="2.85" fill="#007267"/>
+<circle cx="292.48" cy="174.48" r="2.85" fill="#007267"/>
+<circle cx="296.96" cy="173.13" r="2.85" fill="#007267"/>
+<circle cx="301.44" cy="171.82" r="2.85" fill="#007267"/>
+<circle cx="305.92" cy="170.56" r="2.85" fill="#007267"/>
+<circle cx="310.40" cy="169.35" r="2.85" fill="#007267"/>
+<circle cx="314.88" cy="168.17" r="2.85" fill="#007267"/>
+<circle cx="319.36" cy="167.04" r="2.85" fill="#007267"/>
+<circle cx="323.84" cy="165.94" r="2.85" fill="#007267"/>
+<circle cx="328.32" cy="164.89" r="2.85" fill="#007267"/>
+<circle cx="332.80" cy="163.87" r="2.85" fill="#007267"/>
+<circle cx="337.28" cy="162.89" r="2.85" fill="#007267"/>
+<circle cx="341.76" cy="161.94" r="2.85" fill="#007267"/>
+<circle cx="346.24" cy="161.03" r="2.85" fill="#007267"/>
+<circle cx="350.72" cy="160.15" r="2.85" fill="#007267"/>
+<circle cx="355.20" cy="159.31" r="2.85" fill="#007267"/>
+<circle cx="357.44" cy="158.89" r="2.85" fill="#007267"/>
+<circle cx="359.68" cy="158.49" r="2.85" fill="#007267"/>
+<circle cx="361.92" cy="158.09" r="2.85" fill="#007267"/>
+<circle cx="362.37" cy="158.02" r="2.85" fill="#007267"/>
+<circle cx="362.41" cy="158.01" r="2.85" fill="#007267"/>
+<circle cx="362.45" cy="158.00" r="2.85" fill="#007267"/>
+<circle cx="362.46" cy="158.00" r="2.85" fill="#b44522"/>
+<circle cx="362.46" cy="158.00" r="2.85" fill="#b44522"/>
+<circle cx="362.50" cy="157.99" r="2.85" fill="#b44522"/>
+<circle cx="362.55" cy="157.98" r="2.85" fill="#b44522"/>
+<circle cx="362.59" cy="157.98" r="2.85" fill="#b44522"/>
+<circle cx="362.67" cy="157.96" r="2.85" fill="#b44522"/>
+<circle cx="362.82" cy="157.94" r="2.85" fill="#b44522"/>
+<circle cx="363.26" cy="157.86" r="2.85" fill="#b44522"/>
+<circle cx="363.71" cy="157.78" r="2.85" fill="#b44522"/>
+<circle cx="364.16" cy="157.70" r="2.85" fill="#b44522"/>
+<circle cx="368.64" cy="156.94" r="2.85" fill="#b44522"/>
+<circle cx="373.12" cy="156.20" r="2.85" fill="#b44522"/>
+<circle cx="377.60" cy="155.49" r="2.85" fill="#b44522"/>
+<circle cx="382.08" cy="154.79" r="2.85" fill="#b44522"/>
+<circle cx="386.56" cy="154.12" r="2.85" fill="#b44522"/>
+<circle cx="391.04" cy="153.46" r="2.85" fill="#b44522"/>
+<circle cx="395.52" cy="152.83" r="2.85" fill="#b44522"/>
+<circle cx="400.00" cy="152.21" r="2.85" fill="#b44522"/>
+<circle cx="404.48" cy="151.62" r="2.85" fill="#b44522"/>
+<circle cx="408.96" cy="151.04" r="2.85" fill="#b44522"/>
+<circle cx="413.44" cy="150.49" r="2.85" fill="#b44522"/>
+<circle cx="417.92" cy="149.95" r="2.85" fill="#b44522"/>
+<circle cx="422.40" cy="149.43" r="2.85" fill="#b44522"/>
+<circle cx="426.88" cy="148.93" r="2.85" fill="#b44522"/>
+<circle cx="431.36" cy="148.44" r="2.85" fill="#b44522"/>
+<circle cx="435.84" cy="147.98" r="2.85" fill="#b44522"/>
+<circle cx="440.32" cy="147.53" r="2.85" fill="#b44522"/>
+<circle cx="444.80" cy="147.09" r="2.85" fill="#b44522"/>
+<circle cx="449.28" cy="146.68" r="2.85" fill="#b44522"/>
+<circle cx="453.76" cy="146.28" r="2.85" fill="#b44522"/>
+<circle cx="458.24" cy="145.90" r="2.85" fill="#b44522"/>
+<circle cx="462.72" cy="145.53" r="2.85" fill="#b44522"/>
+<circle cx="467.20" cy="145.18" r="2.85" fill="#b44522"/>
+<circle cx="471.68" cy="144.86" r="2.85" fill="#b44522"/>
+<circle cx="476.16" cy="144.55" r="2.85" fill="#b44522"/>
+<circle cx="480.64" cy="144.27" r="2.85" fill="#b44522"/>
+<circle cx="485.12" cy="144.02" r="2.85" fill="#b44522"/>
+<circle cx="489.60" cy="143.80" r="2.85" fill="#b44522"/>
+<circle cx="494.08" cy="143.64" r="2.85" fill="#b44522"/>
+<circle cx="498.56" cy="143.54" r="2.85" fill="#b44522"/>
+<circle cx="503.04" cy="143.56" r="2.85" fill="#b44522"/>
+<circle cx="507.52" cy="143.82" r="2.85" fill="#b44522"/>
+<circle cx="509.76" cy="144.17" r="2.85" fill="#b44522"/>
+<circle cx="511.55" cy="144.89" r="2.85" fill="#b44522"/>
+<circle cx="511.96" cy="145.42" r="2.85" fill="#b44522"/>
+<circle cx="512.00" cy="145.61" r="2.85" fill="#b44522"/>
+<path d="M362.4563904 109 L362.4563904 360" stroke="#426071" stroke-width="1.2" stroke-dasharray="4 5"/>
+<text x="354.4563904" y="117" font-size="16" fill="#426071" text-anchor="end" font-weight="700">u₀</text>
+<text x="90" y="176" font-size="17" fill="#007267" text-anchor="start" font-weight="700">負</text>
+<text x="485" y="118" font-size="17" fill="#b44522" text-anchor="start" font-weight="700">正</text>
+<text x="30" y="438" font-size="16" fill="#426071" text-anchor="start" font-weight="400">u₀ = 0.6661973     b = 0.229634852896     121 点</text>
+<text x="588" y="122" font-size="22" fill="#103949" text-anchor="start" font-weight="700">u₀ から左へ 8.0 ～ 8.5 × 10⁻⁹</text>
+<path d="M595 214 L985 214" stroke="#426071" stroke-width="2" stroke-dasharray="none"/>
+<path d="M653.5 214 L673 214" stroke="#007267" stroke-width="13" stroke-dasharray="none"/>
+<path d="M595 225 L595 231" stroke="#426071" stroke-width="1" stroke-dasharray="none"/>
+<text x="595" y="251" font-size="15" fill="#426071" text-anchor="middle" font-weight="400">-10</text>
+<path d="M673 225 L673 231" stroke="#426071" stroke-width="1" stroke-dasharray="none"/>
+<text x="673" y="251" font-size="15" fill="#426071" text-anchor="middle" font-weight="400">-8</text>
+<path d="M751 225 L751 231" stroke="#426071" stroke-width="1" stroke-dasharray="none"/>
+<text x="751" y="251" font-size="15" fill="#426071" text-anchor="middle" font-weight="400">-6</text>
+<path d="M829 225 L829 231" stroke="#426071" stroke-width="1" stroke-dasharray="none"/>
+<text x="829" y="251" font-size="15" fill="#426071" text-anchor="middle" font-weight="400">-4</text>
+<path d="M907 225 L907 231" stroke="#426071" stroke-width="1" stroke-dasharray="none"/>
+<text x="907" y="251" font-size="15" fill="#426071" text-anchor="middle" font-weight="400">-2</text>
+<path d="M985 225 L985 231" stroke="#426071" stroke-width="1" stroke-dasharray="none"/>
+<text x="985" y="251" font-size="15" fill="#426071" text-anchor="middle" font-weight="400">0</text>
+<circle cx="985.00" cy="214.00" r="6" fill="#b44522"/>
+<text x="985" y="191" font-size="17" fill="#b44522" text-anchor="middle" font-weight="700">u₀</text>
+<path d="M663.25 164 L663.25 203" stroke="#007267" stroke-width="2" stroke-dasharray="none"/>
+<text x="673.25" y="170" font-size="17" fill="#007267" text-anchor="start" font-weight="700">u* の範囲</text>
+<text x="790" y="283" font-size="16" fill="#426071" text-anchor="middle" font-weight="400">10⁹ × ( u − u₀ )</text>
+<path d="M588 311 L1005 311" stroke="#cedddf" stroke-width="1" stroke-dasharray="none"/>
+<text x="588" y="349" font-size="19" fill="#007267" text-anchor="start" font-weight="700">0.6661972915  &lt;  u*  &lt;  0.6661972920</text>
+<text x="588" y="391" font-size="16" fill="#103949" text-anchor="start" font-weight="400">0.666179 ≤ u ≤ 0.666216 で一意。</text>
+<text x="588" y="426" font-size="16" fill="#103949" text-anchor="start" font-weight="400">一般結合全体での最小性は未証明。</text>
+</g></svg>

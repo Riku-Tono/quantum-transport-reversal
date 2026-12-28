@@ -6,6 +6,20 @@
 
 [概要（日本語）](../README.md) · [全範囲の証明](theta_proof/report.md) · [Claude の検討報告](claude_theta_review/report.md)
 
+## 結合の減衰と強位相緩和係数
+
+[符号の読み方](../README.md#結合の減衰と流束差の符号) · [20件の検算](../README.md#リポジトリから結合の結果を検算する)
+
+| 調べたいこと | 資料 |
+|---|---|
+| 14地点で符号が変わる理由 | [定義と導出](../../generalN/general_coupling/audit/README.md) · [有理数での計算表](../../generalN/general_coupling/audit/results.csv) |
+| 係数が負になる最初の地点数の発散 | [数値探索](claude_beta_star/report.md) · [全サイズの正値性](beta_positivity/proof.md) · [検算](../../generalN/beta_positivity/README.md) · [検討報告](claude_beta_positivity_review/report.md) |
+| 主項が消える臨界点に残る項 | [ゼータ補正](../../generalN/research_zeta_asymptotics/FINAL_REPORT.md) · [第05章の修正版](../../generalN/ratio_threshold/review/05_revised.md) · [有限サイズの数表](../../generalN/research_zeta_asymptotics/results/comparison.csv) |
+| べき乗以外の結合 | [最初の反例](../../generalN/general_coupling/README.md) · [評価の改良](../../generalN/ratio_threshold/README.md) · [地点数を変えたときの無限回の符号変化](../../generalN/ratio_next/upper/extra.md) · [折れ点のある結合](../../generalN/ratio_break/README.md) |
+| 一般の結合で正値性を保証できる範囲 | [最新の上下界](../../generalN/ratio_wave/README.md) · [連続極限の最小点](../../generalN/ratio_wave/global.md) · [検算記録](../../generalN/ratio_wave/verification.txt) |
+
+初期の概算値 0.2298033 は、厳密な臨界指数を上回ります。有限サイズの零点の収束については、出口項の評価を訂正した第05章の修正版を参照してください。
+
 ## 証明の読み方
 
 結合指数 $\beta=1$ の場合を扱います。総地点数は $`N`$、出口を除いた地点数は $`n=N-1`$、勾配は $a=d/J>0$ です。ここでいう「全勾配」は、固定した各 $N$ で、任意の正の勾配と再注入率に対して逆転の有限な消滅境界がないという意味です。
@@ -31,7 +45,7 @@
 
 ### 証明書を確認する
 
-リポジトリのルートから実行する[一括検算の手順](../README.md#新しい証明を検算する)を参照してください。各段階の記録は [初期の検算](codex_proof/README.md)、[地点数別の証明書](claude_final_proof/README.md)、[残差の検算](residual_proof/README.md)、[最終評価の計算結果](../../generalN/theta_proof/finish.txt) にあります。
+リポジトリのルートから実行する[一括検算の手順](../README.md#逆転の証明を検算する)を参照してください。各段階の記録は [初期の検算](codex_proof/README.md)、[地点数別の証明書](claude_final_proof/README.md)、[残差の検算](residual_proof/README.md)、[最終評価の計算結果](../../generalN/theta_proof/finish.txt) にあります。
 
 ## 初期の報告書と数値例
 

@@ -1,0 +1,11 @@
+PASS positive derivative at the root
+PASS 6661973/10000000 198 direct and folded rows agree
+PASS left derivative
+PASS 1332394583/2000000000 198 direct and folded rows agree
+PASS right derivative
+PASS 166549323/250000000 198 direct and folded rows agree
+interpolation and remainder < 0.17 0.19
+PASS 0.0029 < beta'' < 0.012
+PASS root translation < 1.43e-10
+PASS 2.17e-19 < beta(u0)-min beta < 2.44e-19
+PASS finite upper at u=.666197292 and b=.229634852894990941689

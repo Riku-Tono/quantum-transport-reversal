@@ -8,11 +8,9 @@ We compare the steady-state flux through a quantum chain before and after revers
 
 For **three sites**, reversals disappear when the dephasing rate at the exit reaches about **2.915 times** the rate at the other sites. For **14 or more sites**, the analysis finds **no finite cutoff** for any positive gradient. At every sufficiently large but finite ratio, varying the overall noise strength reverses which direction carries more flux.
 
-**28 December 2026** · The computer-assisted proof now covers the intermediate gradients left open for 34 or more sites. It relies on earlier analytical lemmas. The work has not undergone external peer review or formal verification.
+**28 December 2026** · [What changes when the coupling decays more slowly?](#how-the-coupling-changes-the-sign) We find a critical exponent near 0.22980328 for power laws. Allowing the decay rate to vary with distance lowers the threshold. These results describe the strong-dephasing coefficient.
 
-[Proof overview](generalN/theta_proof/report.md) · [Final inequality](generalN/theta_proof/finish.md) · [Review and limitations](generalN/claude_theta_review/report.md) · [Research history](generalN/README.md)
-
-[Download the reproduction ZIPs](#reproducing-the-results) · [Browse the reports](#research-materials)
+[Reversal proof](#main-result) · [Coupling bounds](#allowing-the-decay-rate-to-vary) · [Reproduction ZIPs](#reproducing-the-results) · [Research materials](#research-materials)
 
 ## What changes between 13 and 14 sites?
 
@@ -31,7 +29,7 @@ The excitation enters at site $1$ and exits at site $N$. In the uphill chain, th
 | Symbol | Meaning |
 |---|---|
 | $N$ | Total number of sites, including the entrance and exit |
-| $J,\ \beta$ | The coupling between distinct sites $i$ and $j$ is $J/\lvert i-j\rvert^\beta$. We use $\beta=1$. |
+| $J,\ \beta$ | The coupling between distinct sites $i$ and $j$ is $J/\lvert i-j\rvert^\beta$. The reversal theorem uses $\beta=1$. |
 | $a=d/J$ | Gradient magnitude in units of the coupling strength |
 | $\Gamma,\ r$ | Pure dephasing rate $\Gamma$ at every site except the exit, where the rate is $r\Gamma$ |
 | $\kappa$ | Reinjection rate from the exit to the entrance |
@@ -43,7 +41,7 @@ There is **no finite cutoff** if the set of ratios $r$ that allow a reversal is 
 
 ## Main result
 
-Fix $\beta=1$, any $N\ge14$, and any positive $J,d,\kappa$. Combining the [latest proof](generalN/theta_proof/report.md) with the earlier results gives a finite $r_0$ such that, for every finite $r>r_0$,
+Fix $\beta=1$, any $N\ge14$, and any positive $J,d,\kappa$. Combining the [proof for all gradients](generalN/theta_proof/report.md) with the earlier results gives a finite $r_0$ such that, for every finite $r>r_0$,
 
 $$
 \exists\,0<\Gamma_1<\Gamma_2<\infty,\qquad
@@ -99,22 +97,76 @@ The review focused on $\Delta F>0$. It did not rederive all the earlier analytic
 
 Continuity guarantees at least two reversals. Looking only at the sign in the strong-dephasing limit would miss them. [Calculation log](generalN/results/finite_gamma_log.txt) · [Zero curves for three and four sites](generalN/fig_zero_curves_en.svg)
 
+## How the coupling changes the sign
+
+Why does the 14-site chain behave differently? For inverse-distance coupling, the strong-dephasing coefficient at large exit noise is about **+1.211 for 13 sites** and **−4.896 for 14**. At 14 sites the contribution from triangles inside the chain (−78.268) outweighs the contribution from triangles touching the exit (+73.372). [Exact calculations](generalN/general_coupling/audit/results.csv) · [Decomposition](generalN/claude_beta_star/results/check_formula.txt)
+
+To vary the distance dependence, write the coupling at distance $j$ as $J f(j)$ with $f(j)>0$. For $N\ge3$ and $n=N-1$, [the coefficient](generalN/general_coupling/audit/README.md) is
+
+$$
+c_N[f]=\lim_{r\to\infty}\lim_{\Gamma\to\infty}
+\frac{J\Gamma}{d}\left(\frac{1}{\Phi_+}-\frac{1}{\Phi_-}\right).
+$$
+
+Take the strong-dephasing limit **first**, with $r$ fixed. For each sufficiently large finite $r$ and then sufficiently large $\Gamma$, a positive coefficient favors downhill transport and a negative one favors uphill transport. A reversal requires both signs of the flux difference at the same $r$. This coefficient alone cannot establish one.
+
+### Power-law coupling
+
+For $f(j)=j^{-\beta}$ with $0\le\beta<1/4$, the normalized coefficient $c_N[f]/n^{1+\beta}$ tends to a function $K(\beta)$. Its unique zero in this range lies in the interval
+
+$$
+0.2298032773285294 < \beta_{\ast} < 0.2298032773285295 .
+$$
+
+- **At and below the critical exponent**, $0\le\beta\le\beta_{\ast}$, every finite chain satisfies $c_N[f]>n^{5\beta}/32$. At the zero, a positive finite-size correction survives even though $K$ vanishes.
+- **Just above it**, $\beta_{\ast}<\beta<1/4$, the coefficient is negative for every sufficiently large chain. The first size with a negative coefficient grows as a power of $1/(\beta-\beta_{\ast})$ with exponent $1/(1-4\beta_{\ast})\approx12.37825$ as $\beta$ approaches the threshold from above.
+
+Rounding matters. Entering **0.2298033** puts the exponent above the threshold. The [all-sizes proof, §8](ja/generalN/beta_positivity/proof.md) gives a negative example at $N=2^{400}+1$. [Finite-size corrections](generalN/research_zeta_asymptotics/FINAL_REPORT.md) · [Revised argument for the finite-size zero](generalN/ratio_threshold/review/05_revised.md) · [Review](generalN/claude_beta_positivity_review/README.md)
+
+### Allowing the decay rate to vary
+
+Suppose that each pair of consecutive amplitudes satisfies
+
+$$
+\left(\frac{j}{j+1}\right)^b\le\frac{f(j+1)}{f(j)}\le1 \qquad (j\ge1).
+$$
+
+Let $b_{\mathrm{sup}}$ be the supremum of the exponents $b\ge0$ for which **every** such sequence has $c_N[f]>0$ for every $N\ge3$. Allowing the decay rate to vary with distance lowers the threshold.
+
+$$
+\boxed{\frac{61}{271}<b_{\rm sup}<0.229634852894990941689<\beta_{\ast}}
+$$
+
+- For $0\le b\le61/271$, the [uniform bound](generalN/ratio_wave/positive/README.md) is $c_N[f]>(1-2b)^2 n/(500 f(n))$. At $b=0.225$ this gives $c_N[f]>0.000605\cdot n/f(n)$.
+- At $b=0.229634852894990941689$, the sequence $f(j)=\min(j,0.666197292\cdot n)^{-b}$ gives a [negative coefficient](generalN/ratio_wave/variation/convexity.md) for every integer $n\ge2^{2048}$. This is a sufficient size. The [size bound](generalN/ratio_wave/cap/README.md) rules out any nonpositive example below **24,368,350 sites** when $b\le0.230$.
+
+For a power law that becomes constant at one breakpoint, the critical exponent has a unique minimum **within** $[0.666179,0.666216]$, at $0.6661972915<u_{\ast}<0.6661972920$. When the minimum first reaches zero in the [continuum problem](generalN/ratio_wave/global.md), every minimizing profile follows a power law at short distances and is constant at long distances. Whether extra breakpoints in the middle can lower the threshold, and whether a finite chain can reach zero first, remain open. [Latest bounds and evidence (Japanese)](generalN/ratio_wave/README.md)
+
 ## Reproducing the results
 
 ### Download and run
 
-Both ZIPs contain the source at commit `0439fbd`. The [release notes](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/repro-0439fbd) include SHA-256 checksums.
+Both editions use the same source snapshot. Find the [source revision and SHA-256 checksums](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/repro-couplings-20261228). Use standard CPython 3.13 with pip and venv.
 
-- [Portable ZIP (1.34 MB)](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-0439fbd/quantum-transport-reversal-0439fbd-portable.zip) downloads the required packages at runtime.
-- [Windows x64 offline ZIP (30.43 MB)](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-0439fbd/quantum-transport-reversal-0439fbd-win64-offline.zip) includes all four dependencies for standard 64-bit CPython 3.13 on Windows.
+- [Portable ZIP](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-couplings-20261228/quantum-transport-reversal-couplings-20261228-portable.zip) downloads four pinned packages at setup. Compatible wheels must be available for your platform.
+- [Windows x64 offline ZIP](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-couplings-20261228/quantum-transport-reversal-couplings-20261228-win64-offline.zip) includes the four wheels for 64-bit CPython 3.13 on Windows.
 
-Install CPython 3.13 with pip and venv, extract the ZIP, then run this command in the folder containing `START_HERE.md`.
+Extract all files. In the directory containing `START_HERE.md`, run
 
 ```sh
 python -X utf8 -B reproduce.py --setup
 ```
 
-The script runs four examples, compares both figures and checks 17 saved results in a temporary environment. A successful run ends with `PASS`.
+The runner verifies file hashes, creates a temporary environment and runs **4 examples, 20 coupling checks and 17 reversal checks**. It compares both language versions of the plot with the saved SVGs. Allow several minutes. The last line should be `PASS`. Add `--couplings`, `--proofs` or `--examples` to run just that group.
+
+### Check the coupling results from a clone
+
+```sh
+python -m pip install numpy==2.5.5 python-flint==0.9.0 mpmath==1.3.0
+python -X utf8 -B verification/check_couplings.py
+```
+
+The [runner](verification/check_couplings.py) tests the power-law threshold, finite-size corrections, rational coefficient table and bounds for general couplings. The last line should read `PASS 20 coupling checks`. The intermediate-size proof assumes IEEE 754 binary64 arithmetic. The upper-bound and derivative checks reuse saved quadrature sums. To recompute the integrals, follow the [upper-bound](generalN/ratio_wave/upper/README.md) and [variation](generalN/ratio_wave/variation/README.md) instructions. These checks do not verify the analytical arguments.
 
 ### Run the proof checks
 
@@ -161,10 +213,12 @@ python -c "from generalN.exact_strong_noise import analyse_fast; analyse_fast(13
 | Counting crossings for three and four sites | [Addendum](generalN/reversal_addendum.html) · [Threshold formula and prior work](verification/transport_prior_art.html) |
 | Progress on chains of 14 or more sites | [Initial partial proof](generalN/codex_proof/overview.md) · [Reports and checks by stage](generalN/README.md) |
 | Proof for all positive gradients | [Combined report (HTML)](generalN/theta_proof/report.html) · [Final bound](generalN/theta_proof/finish.md) · [Review and numerical checks](generalN/claude_theta_review/README.md) |
+| Power laws and the critical exponent | [Numerical study](generalN/claude_beta_star/README.md) · [Certificates](generalN/beta_positivity/README.md) · [Asymptotic expansion](generalN/research_zeta_asymptotics/FINAL_REPORT.md) |
+| General couplings | [Definition and sign](generalN/general_coupling/audit/README.md) · [Bounds](generalN/ratio_wave/README.md) · [Open questions](generalN/ratio_wave/global.md) |
 
 Download the HTML reports and open them in a browser to view the equations. The [independent verification archive](verification/quantum_audit_code.zip) includes its own README with environment and build instructions.
 
-Earlier reports retain the conjectures and numerical observations from each stage. See the [main result](#main-result) for the current scope of the proof.
+The [research index](generalN/README.md) distinguishes early numerical observations from later proofs and links to corrections. Most of the new technical reports are in Japanese.
 
 The model builds on [*Design Principles for Enhanced Quantum Transport with Site-Dependent Noise*](https://arxiv.org/abs/2604.23005) by Lawrence, Wang, and Segal. This repository asks what happens when the energy gradient is reversed and whether extra noise at the exit can eliminate flux reversals.
 

@@ -1,0 +1,7 @@
+closed coverage 500500/500500 ordered unit boxes
+minimum base kernel integer slack 6785479
+independent direct band integrals 1568259 entries, 1291091 positive
+total 658 empty 3 tail active 655 gain active 655
+minimum dual integer slack 55444648
+minimum conditional bound 0.0010519699637638292 (796, 798, 796, 804)
+PASS

@@ -2,6 +2,8 @@
 
 [English](../../../generalN/claude_beta_star/README.md) · **日本語** · [研究概要](../../README.md)
 
+> **後続の証明**　[厳密な零点](../beta_positivity/proof.md)は 0.2298032773285294 と 0.2298032773285295 の間です。以下の 0.2298033 は丸めた数値推定です。[有限サイズの補正](../../../generalN/research_zeta_asymptotics/FINAL_REPORT.md)
+
 > 計算コードと出力はリポジトリ直下の [generalN/claude_beta_star/](../../../generalN/claude_beta_star/) にあります。
 
 結合を J/|i−j|^β としたとき、強位相緩和係数の大ノイズ比極限 c_N(∞, β) が初めて負になるサイト数 N_c(β) が、β を小さくするとどこで発散するかを調べた記録（[初期報告](../report.md) §5.3、§12 の未解決問題）。

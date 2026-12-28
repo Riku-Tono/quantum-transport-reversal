@@ -1,0 +1,6 @@
+b = 9/40
+PASS integer powers at all endpoints and integer sum caps
+pivot 760 direct I rows 217 gradient pairs 7378 suffix tests 12408
+pivot 860 direct I rows 217 gradient pairs 7378 suffix tests 18612
+pivot 960 direct I rows 217 gradient pairs 7378 suffix tests 21714
+PASS direct cell sums and scalar suffix checks at sampled pivots

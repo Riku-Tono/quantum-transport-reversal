@@ -2,6 +2,8 @@
 
 **English** · [日本語](../../ja/generalN/claude_beta_star/README.md) · [Project overview](../../README.md)
 
+> **Later result.** The [certified zero](../beta_positivity/README.md) lies between 0.2298032773285294 and 0.2298032773285295. The decimal 0.2298033 below is a rounded numerical estimate. [Finite-size corrections](../research_zeta_asymptotics/FINAL_REPORT.md)
+
 This directory answers the open question of [report.md](../report.md) §5.3 and §12: with couplings J/|i−j|^β, does the first chain length with a negative strong-dephasing coefficient,
 
     N_c(β) = min{ N ≥ 3 : c_N(∞, β) < 0 },

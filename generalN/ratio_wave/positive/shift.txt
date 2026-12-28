@@ -1,0 +1,6 @@
+python -B generalN/ratio_wave/positive/shift.py
+b 9/40 grid 1024 rounding reserve / P 106328
+arrays [(764062168, 4198648461), (0, 161521425), (1, 130400045), (0, 999999)]
+caps x 1e6 [(755, 954511), (800, 970795), (825, 978110), (850, 984261), (875, 989307), (900, 993307), (950, 998401), (1000, 1000000)]
+PASS shift constants
+exit 0

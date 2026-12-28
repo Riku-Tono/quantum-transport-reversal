@@ -1,0 +1,155 @@
+Certificate runs for generalN/ratio_next. Commands relative to the repository root.
+
+=== python -B -X utf8 generalN/ratio_threshold/finite/row.py [exit 0] ===
+b=23/100 c=31/50 L=60..511 all suffixes < 0. L>=512 last quarter negative, earlier suffix means (normalizing by L) < -9612/10^6. Row inequality for n>=128.
+b=9/40 c=123/200 L=60..511 all suffixes < 0. L>=512 last quarter negative, earlier suffix means (normalizing by L) < -6307/10^6. Row inequality for n>=128.
+b=11/50 c=61/100 L=60..511 all suffixes < 0. L>=512 last quarter negative, earlier suffix means (normalizing by L) < -2902/10^6. Row inequality for n>=128.
+b=23/100 c=613/1000 L>=2048 last quarter negative, earlier suffix means (normalizing by L) < -1712/10^6. Row inequality for n>=8192.
+b=9/40 c=61/100 L>=2048 last quarter negative, earlier suffix means (normalizing by L) < -1257/10^6. Row inequality for n>=8192.
+b=11/50 c=607/1000 L>=2048 last quarter negative, earlier suffix means (normalizing by L) < -705/10^6. Row inequality for n>=8192.
+
+=== python -B -X utf8 generalN/ratio_threshold/finite/finite.py [exit 0] ===
+b=23/100 n=2..384 H > 2287/10^6 (minimal bound at n=127)
+b=23/100 c=31/50 n=384..768 H > 111810/10^6 (minimal bound at z cell 166/256, mesh=512)
+b=23/100 c=31/50 n=768..3072 H > 96165/10^6 (minimal bound at z cell 202/256, mesh=512)
+b=23/100 c=31/50 n=3072..8192 H > 99595/10^6 (minimal bound at z cell 220/256, mesh=512)
+b=23/100 c=613/1000 n=8192..16384 H > 68824/10^6 (minimal bound at z cell 229/256, mesh=512)
+b=23/100 c=613/1000 n=16384..32768 H > 7308/10^6 (minimal bound at z cell 472/512, mesh=1024)
+b=9/40 c=61/100 n=32768..131072 H > 1904/10^6 (minimal bound at z cell 479/512, mesh=1024)
+b=111/500 c=61/100 n=131072..393216 H > 1054/10^6 (minimal bound at z cell 482/512, mesh=1024)
+b=221/1000 c=61/100 n=393216..589824 H > 3430/10^6 (minimal bound at z cell 483/512, mesh=1024)
+b=11/50 c=607/1000 n=589824..1048576 H > 1550/10^6 (minimal bound at z cell 606/640, mesh=1280)
+
+=== python -B -X utf8 generalN/ratio_next/finite/check.py [exit 0] ===
+b=9/40 c=61/100 n=131072..524288 H > 16442/10^6 (minimal bound at z cell 435/512, mesh=1024)
+b=223/1000 c=61/100 n=524288..1048576 H > 31985/10^6 (minimal bound at z cell 435/512, mesh=1024)
+b=111/500 c=61/100 n=1048576..2097152 H > 21360/10^6 (minimal bound at z cell 440/512, mesh=1024)
+
+=== python -B -X utf8 generalN/ratio_next/row/weighted.py [exit 0] ===
+b K pivot 1000*u 1000*c ceil(10^6*upper)
+111/500 8192 901 700 571 -394
+111/500 8192 901 750 581 -651
+111/500 8192 901 800 587 -504
+111/500 8192 901 820 589 -792
+111/500 8192 901 850 591 -586
+111/500 8192 901 900 594 -970
+111/500 8192 901 950 596 -1049
+111/500 8192 901 1000 597 -411
+223/1000 8192 1000 700 570 -681
+223/1000 8192 1000 720 575 -1290
+223/1000 8192 1000 735 578 -1402
+223/1000 8192 1000 740 578 -113
+223/1000 8192 1000 750 580 -583
+223/1000 8192 1000 760 582 -1256
+223/1000 8192 1000 770 583 -641
+223/1000 8192 1000 780 584 -180
+223/1000 8192 1000 790 586 -1368
+223/1000 8192 1000 800 587 -1197
+223/1000 8192 1000 810 588 -1149
+223/1000 8192 1000 820 589 -1216
+223/1000 8192 1000 830 590 -1390
+223/1000 8192 1000 840 590 -118
+223/1000 8192 1000 850 591 -479
+223/1000 8192 901 900 594 -179
+223/1000 8192 901 950 596 -283
+223/1000 8192 901 1000 598 -1132
+PASS rows for n >= 65536
+
+=== python -B -X utf8 generalN/ratio_next/large/verify.py [exit 0] ===
+b 223/1000 n >= 1048576 boxes 658 empty 3 smallest conditional floor/1e6 1051
+PASS H > 1/1000
+
+=== python -B -X utf8 generalN/ratio_next/large/crosscheck.py [exit 0] ===
+closed coverage 500500/500500 ordered unit boxes
+minimum base kernel integer slack 6785479
+independent direct band integrals 1568259 entries, 1291091 positive
+total 658 empty 3 tail active 655 gain active 655
+minimum dual integer slack 55444648
+minimum conditional bound 0.0010519699637638292 (796, 798, 796, 804)
+PASS
+
+=== python -B -X utf8 generalN/ratio_next/upper/certify.py [exit 0] ===
+b = 45927/200000 m = 2^ 850
+strip+tail [3.7702626e-13 +/- 4.82e-21] [6.8010308e-20 +/- 1.47e-28] [3.9671879e-9 +/- 4.41e-17]
+0 0.047
+50 2.562
+100 5.302
+150 8.043
+200 10.771
+250 13.925
+300 16.724
+350 19.903
+400 23.142
+450 26.158
+500 28.854
+550 31.504
+600 34.186
+650 36.945
+700 39.743
+750 42.384
+800 44.934
+850 47.553
+900 50.186
+950 53.424
+1000 56.023
+1050 58.679
+D2 [6.4832371263113911e-17 +/- 3.32e-34]
+D1 [1.8865345181517493e-9 +/- 3.40e-26]
+B [0.92457378720464179 +/- 2.11e-18]
+T [0.18514018320288844 +/- 3.79e-18]
+E [1.6631099437625042 +/- 1.89e-17]
+W [2.7728447184960189 +/- 4.85e-17]
+mass term [0.0030499793420034104 +/- 7.96e-21]
+H [-2.0804325984505540e-5 +/- 1.35e-22]
+K [-1.1687542126007045e-5 +/- 4.88e-22]
+seconds 59.267
+residual [8.1236389e-9 +/- 3.77e-17] endpoint [1.8875345e-9 +/- 1.82e-17]
+variational error [1.9452935e-7 +/- 5.06e-16]
+H bounds [-2.101885533457e-5 +/- 2.30e-18] [-2.058979663444e-5 +/- 3.38e-18]
+K bounds [-1.180806137313e-5 +/- 8.41e-19] [-1.156702288085e-5 +/- 3.99e-18]
+transfer [1.6193262e-5 +/- 1.64e-13]
+H_h upper [-4.396534470370e-6 +/- 1.87e-19]
+PASS for b=0.229635, m=2^850 and N=m+1
+
+=== python -B -X utf8 generalN/ratio_next/upper/certify.py --sharp [exit 0] ===
+b = 11481743/50000000 m = 2^ 1024
+strip+tail [3.7702455e-13 +/- 1.28e-21] [6.8010308e-20 +/- 1.47e-28] [3.9670160e-9 +/- 3.02e-17]
+0 0.055
+50 2.764
+100 5.423
+150 8.085
+200 10.681
+250 13.23
+300 15.796
+350 18.378
+400 21.04
+450 23.949
+500 26.772
+550 29.656
+600 32.562
+650 35.224
+700 37.92
+750 40.615
+800 43.16
+850 45.747
+900 48.311
+950 50.859
+1000 53.355
+1050 55.888
+D2 [6.4831881707721501e-17 +/- 1.89e-34]
+D1 [1.8878827119927325e-9 +/- 1.72e-26]
+B [0.92457342093173870 +/- 4.39e-18]
+T [0.18513989876586035 +/- 1.02e-18]
+E [1.6631064011879394 +/- 2.44e-17]
+W [2.7728206262684578 +/- 2.58e-17]
+mass term [0.0030497843475755233 +/- 3.57e-20]
+H [-9.0538291930320231e-7 +/- 2.38e-24]
+K [-5.0863037075035994e-7 +/- 2.85e-24]
+seconds 56.469
+residual [8.1236087e-9 +/- 6.68e-18] endpoint [1.8888827e-9 +/- 1.20e-17]
+variational error [1.9452966e-7 +/- 3.31e-15]
+H bounds [-1.119912576453e-6 +/- 5.58e-20] [-6.908532621533e-7 +/- 4.90e-20]
+K bounds [-6.291498761968e-7 +/- 2.27e-20] [-3.881108670001e-7 +/- 2.01e-20]
+transfer [1.1908099e-7 +/- 2.02e-16]
+H_h upper [-5.717722721327e-7 +/- 1.37e-20]
+PASS for b=0.22963486, m=2^1024 and N=m+1

@@ -1,0 +1,10 @@
+b = 9/40
+closed coverage 500500/500500 ordered unit boxes
+minimum base kernel integer slack 7978926
+independent direct band integrals 1194864 entries, 1082099 positive
+checked monotone window 14336 cells
+cut ratios 1266474 entries
+total 1238 empty 6 triangle active 1007 gain active 1232 switch active 1222 tail active 1232
+minimum dual integer slack 121081245
+minimum conditional bound 0.00103872953426009 (812, 815, 900, 906)
+PASS

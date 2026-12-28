@@ -1,0 +1,17 @@
+python -B -u generalN/ratio_break/finite/crosscheck.py
+n 32768 .. 1048576
+closed coverage 500500/500500 ordered unit boxes
+minimum base kernel integer slack 346216
+independent direct band integrals 1568259 entries, 1291091 positive
+total 100 empty 3 gain active 97
+minimum dual integer slack 34212028
+minimum conditional bound 0.001542602068022265 (531, 562, 750, 812)
+n 1048576 .. 16777216
+closed coverage 500500/500500 ordered unit boxes
+minimum base kernel integer slack 2566165
+independent direct band integrals 1568259 entries, 1291091 positive
+total 342 empty 4 gain active 338
+minimum dual integer slack 39395587
+minimum conditional bound 0.0010262279395502477 (632, 640, 741, 765)
+PASS
+exit 0

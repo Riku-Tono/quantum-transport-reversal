@@ -4,6 +4,20 @@
 
 [Project overview](../README.md) · [Proof for the full range](theta_proof/report.md) · [Claude’s review](claude_theta_review/report.md)
 
+## Coupling and the strong-dephasing coefficient
+
+[Overview and sign convention](../README.md#how-the-coupling-changes-the-sign) · [Run 20 checks](../README.md#check-the-coupling-results-from-a-clone)
+
+| Question | Where to start |
+|---|---|
+| Why does the sign change at 14 sites? | [Exact decomposition](general_coupling/audit/README.md) and [table of rational values](general_coupling/audit/results.csv) |
+| How does the first negative size diverge? | [Initial numerical study](claude_beta_star/README.md), [all-sizes positivity proof](../ja/generalN/beta_positivity/proof.md), [checks](beta_positivity/README.md) and [review](claude_beta_positivity_review/README.md) |
+| What remains when the leading term vanishes? | [Zeta corrections](research_zeta_asymptotics/FINAL_REPORT.md), [revised chapter 05](ratio_threshold/review/05_revised.md) and [finite-size data](research_zeta_asymptotics/results/comparison.csv) |
+| What if the coupling is not a power law? | [First counterexamples](general_coupling/README.md), [refined estimates](ratio_threshold/README.md), [repeated sign changes as size varies](ratio_next/upper/extra.md) and [the breakpoint family](ratio_break/README.md) |
+| How tight are the bounds today? | [Latest bounds](ratio_wave/README.md), [continuum minimizers](ratio_wave/global.md) and [calculation records](ratio_wave/verification.txt) |
+
+The new technical reports are mostly in Japanese. The earlier numerical estimate 0.2298033 exceeds the certified root. The revised chapter 05 corrects the exit-term estimate used to justify convergence of the finite-size zeros.
+
 ## How to read the proof
 
 The coupling exponent is $\beta=1$. We write $N$ for the total number of sites, $n=N-1$ for the number excluding the exit, and $a=d/J>0$ for the gradient. For each fixed $N$ of 14 or more sites, the result for **all gradients** rules out a finite cutoff for reversals at any positive gradient and reinjection rate.

@@ -1,0 +1,11 @@
+b 229637/1000000 degree 112 c [1.0975965676 +/- 1.80e-11] A [1.8870096858 +/- 1.42e-11]
+fit done
+residual [1.3288378e-7 +/- 1.84e-15] D1 [-6.7985044e-10 +/- 1.50e-18]
+B I E -Q [0.9247064606651 +/- 3.23e-14] [0.1852885652688 +/- 8.30e-15] [1.663053777854 +/- 3.36e-14] [-2.773142889697 +/- 3.92e-13]
+H [-9.408590869857e-5 +/- 1.32e-18] error [3.1465864e-6 +/- 8.84e-15] K [-5e-5 +/- 4.62e-6]
+H_lower [-9.723249512e-5 +/- 2.46e-15] H_upper [-9.093932228e-5 +/- 4.10e-16]
+PASS
+
+Separate finite-transfer check on the rounded H_upper enclosure
+python -B -c "from certify import transfer_check,A; transfer_check(A('-9.093932228e-5 +/- 4.10e-16'))"
+PASS finite transfer for all dyadic scales m=2^j with j>=790

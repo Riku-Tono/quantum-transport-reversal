@@ -1,0 +1,51 @@
+== 1. K: certify.py (ball) | continuum.py (Galerkin, Richardson) | difference ==
+beta=1/20: [1.09607958184 +/- 1.48e-12]   +1.096079581   +8.84e-10
+beta=1/10: [1.17364808128 +/- 2.90e-12]   +1.173648075   +6.35e-09
+beta=3/20: [1.19385205495 +/- 5.05e-12]   +1.193852030   +2.47e-08
+beta=1/5: certify.py raises ValueError(resonant exponent)
+beta=201/1000: [0.9605852790 +/- 7.54e-11]   +0.960585206   +7.26e-08
+beta=21/100: [0.8203848606 +/- 9.16e-11]   +0.820384775   +8.55e-08
+beta=22/100: [0.5495328086 +/- 7.05e-11]   +0.549532707   +1.02e-07
+beta=9/40: [0.325390227 +/- 1.47e-10]   +0.325390117   +1.10e-07
+beta=23/100: [-0.016772387 +/- 1.61e-10]   -0.016772506   +1.19e-07
+log30 (ChatGPT, logistic map + midpoint + CG): K(0.1)=1.1736481, K(0.23)=-0.0167725
+
+== 2. conv(p,u,t) against quadrature of int_0^1 |x-y|^-t y^p (1-y)^u dy ==
+p=-2/5, u=0, t=2/5: largest relative difference so far 5.7e-27
+p=3/5, u=0, t=2/5: largest relative difference so far 5.7e-27
+p=0, u=8/5, t=2/5: largest relative difference so far 7.63e-27
+p=9/10, u=1/2, t=1/5: largest relative difference so far 7.63e-27
+p=4/5, u=0, t=1/5: largest relative difference so far 7.63e-27
+p=-23/100, u=0, t=23/100: largest relative difference so far 7.63e-27
+p=77/100, u=131/100, t=23/100: largest relative difference so far 7.63e-27
+p=2, u=0, t=23/50: largest relative difference so far 1.65e-24
+p=-23/50, u=0, t=23/50: largest relative difference so far 2.31e-24
+
+== 3. residual of the trial function, beta=43/200, level 2 ==
+beta 43/200 basis 12 eps [5.1050e-7 +/- 4.41e-12] R1 [3.0143e-6 +/- 4.89e-11]
+Ktrial [0.70611840336266 +/- 1.43e-15] K [0.7061 +/- 2.82e-5]
+quadrature: |D(1)| = 3.01425e-6,  max sampled |D| = 0.000457202,  ||D||_2 (log-trapezoid estimate) = 4.97254e-7
+K ball returned: [0.7061 +/- 2.82e-5]
+
+== 3. residual of the trial function, beta=1149016386642647/5000000000000000, level 4 ==
+beta 1149016386642647/5000000000000000 basis 40 eps [6.4878e-19 +/- 4.10e-24] R1 [1.3034e-16 +/- 3.87e-21]
+Ktrial [1.2501425036465e-15 +/- 9.16e-30] K [1e-15 +/- 3.42e-16]
+quadrature: |D(1)| = 1.30336e-16,  max sampled |D| = 1.52554e-16,  ||D||_2 (log-trapezoid estimate) = 6.41695e-19
+K ball returned: [1e-15 +/- 3.42e-16]
+
+== 4. interpolation between nodes, panel 0.21..0.22 (units of the proof: |K - P| <= C |omega(t)|) ==
+t=-1.00: K - P = -2.116e-10,  allowed 0.001774
+t=-0.80: K - P = 1.142e-11,  allowed 9.337e-5
+t=-0.05: K - P = 2.345e-13,  allowed 1.732e-6
+t=+0.60: K - P = -2.457e-12,  allowed 1.648e-5
+t=+1.00: K - P = -2.821e-10,  allowed 0.001774
+
+== 5. level 4: certified eps >= ||D||_2 and |D(1)| across beta ==
+beta 451/2000 eps [5.8384e-19 +/- 3.80e-25] R1 [1.1720e-16 +/- 2.97e-21]   K = 0.297674097302465 +/- 8.3e-17
+beta 229/1000 eps [6.3590e-19 +/- 3.69e-24] R1 [1.2779e-16 +/- 2.35e-21]   K = 0.0651376690217093 +/- 9.0e-17
+beta 919/4000 eps [6.4791e-19 +/- 7.86e-25] R1 [1.3017e-16 +/- 4.31e-21]   K = 0.00448479040522974 +/- 9.2e-17
+beta 1149/5000 eps [6.4872e-19 +/- 2.65e-24] R1 [1.3033e-16 +/- 4.36e-21]   K = 0.000276581108724456 +/- 9.2e-17
+beta 22981/100000 eps [6.4889e-19 +/- 4.82e-24] R1 [1.3036e-16 +/- 2.35e-21]   K = -0.000567629954018633 +/- 9.2e-17
+beta 2299/10000 eps [6.5035e-19 +/- 6.70e-25] R1 [1.3065e-16 +/- 3.93e-21]   K = -0.00820435471459700 +/- 9.2e-17
+beta 461/2000 eps [6.6024e-19 +/- 5.17e-25] R1 [1.3258e-16 +/- 3.55e-21]   K = -0.0609658227258954 +/- 9.3e-17
+exit=0

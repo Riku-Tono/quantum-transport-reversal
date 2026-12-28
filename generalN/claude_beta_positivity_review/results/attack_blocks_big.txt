@@ -1,0 +1,6 @@
+slab (18, 34, 235, 236, 0.04): certified bound 0.036781;  n = 2^18, s = 236.0/512, CG residual 1.8e-14
+true pieces:      neg 0.463686  pos 0.026715  ex 0.483599  ij 0.087980  ej 0.235924   2(sum) = 0.741063
+certified bounds: neg 0.757451  pos 0.021466  ex 0.444883  ij 0.077020  ej 0.232472   2(sum) = 0.036781
+barrier margins: f 5.506e-03 4.351e-03   z 5.941e-03 4.353e-03
+all five bounds hold   [388 s]
+exit=0

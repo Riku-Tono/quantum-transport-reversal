@@ -1,0 +1,5 @@
+N,P_terms,P_degree,last_degree,Q_terms,Q_min_nonzero,Q_constant
+3,2,3,3,3,2,2
+4,14,8,3,44,2,81
+5,148,15,3,815,1,6144
+6,1183,19,3,8849,-2591,781250

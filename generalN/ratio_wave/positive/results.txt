@@ -1,0 +1,25 @@
+python -B generalN/ratio_wave/positive/triangle.py
+b 9/40 grid 4096 gamma 8/25 entries 230
+range / 1e6 542950 596112
+PASS all suffix bounds
+python -B generalN/ratio_wave/positive/check_triangle.py
+b = 9/40
+PASS integer powers at all endpoints and integer sum caps
+pivot 760 direct I rows 217 gradient pairs 7378 suffix tests 12408
+pivot 860 direct I rows 217 gradient pairs 7378 suffix tests 18612
+pivot 960 direct I rows 217 gradient pairs 7378 suffix tests 21714
+PASS direct cell sums and scalar suffix checks at sampled pivots
+python -B generalN/ratio_wave/positive/verify.py
+b 9/40 n >= 16777216 boxes 1238 empty 6 smallest conditional floor/1e6 1038
+PASS H > 1/1000
+python -B generalN/ratio_wave/positive/crosscheck.py
+b = 9/40
+closed coverage 500500/500500 ordered unit boxes
+minimum base kernel integer slack 7978926
+independent direct band integrals 1194864 entries, 1082099 positive
+checked monotone window 14336 cells
+cut ratios 1266474 entries
+total 1238 empty 6 triangle active 1007 gain active 1232 switch active 1222 tail active 1232
+minimum dual integer slack 121081245
+minimum conditional bound 0.00103872953426009 (812, 815, 900, 906)
+PASS

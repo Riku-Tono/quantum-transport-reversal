@@ -1,0 +1,3 @@
+b=9/40 c=61/100 n=131072..524288 H > 16442/10^6 (minimal bound at z cell 435/512, mesh=1024)
+b=223/1000 c=61/100 n=524288..1048576 H > 31985/10^6 (minimal bound at z cell 435/512, mesh=1024)
+b=111/500 c=61/100 n=1048576..2097152 H > 21360/10^6 (minimal bound at z cell 440/512, mesh=1024)

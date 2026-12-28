@@ -1,0 +1,139 @@
+Verification log for the adjacent-ratio supplement
+The external audit runs are comparisons only. The independent check.py covers the corrected calculation.
+
+=== python -B generalN/ratio_threshold/finite/row.py  [exit 0] ===
+b=23/100 c=31/50 L=60..511 all suffixes < 0. L>=512 last quarter negative, earlier suffix means (normalizing by L) < -9612/10^6. Row inequality for n>=128.
+b=9/40 c=123/200 L=60..511 all suffixes < 0. L>=512 last quarter negative, earlier suffix means (normalizing by L) < -6307/10^6. Row inequality for n>=128.
+b=11/50 c=61/100 L=60..511 all suffixes < 0. L>=512 last quarter negative, earlier suffix means (normalizing by L) < -2902/10^6. Row inequality for n>=128.
+b=23/100 c=613/1000 L>=2048 last quarter negative, earlier suffix means (normalizing by L) < -1712/10^6. Row inequality for n>=8192.
+b=9/40 c=61/100 L>=2048 last quarter negative, earlier suffix means (normalizing by L) < -1257/10^6. Row inequality for n>=8192.
+b=11/50 c=607/1000 L>=2048 last quarter negative, earlier suffix means (normalizing by L) < -705/10^6. Row inequality for n>=8192.
+
+=== python -B generalN/ratio_threshold/finite/finite.py  [exit 0] ===
+b=23/100 n=2..384 H > 2287/10^6 (minimal bound at n=127)
+b=23/100 c=31/50 n=384..768 H > 111810/10^6 (minimal bound at z cell 166/256, mesh=512)
+b=23/100 c=31/50 n=768..3072 H > 96165/10^6 (minimal bound at z cell 202/256, mesh=512)
+b=23/100 c=31/50 n=3072..8192 H > 99595/10^6 (minimal bound at z cell 220/256, mesh=512)
+b=23/100 c=613/1000 n=8192..16384 H > 68824/10^6 (minimal bound at z cell 229/256, mesh=512)
+b=23/100 c=613/1000 n=16384..32768 H > 7308/10^6 (minimal bound at z cell 472/512, mesh=1024)
+b=9/40 c=61/100 n=32768..131072 H > 1904/10^6 (minimal bound at z cell 479/512, mesh=1024)
+b=111/500 c=61/100 n=131072..393216 H > 1054/10^6 (minimal bound at z cell 482/512, mesh=1024)
+b=221/1000 c=61/100 n=393216..589824 H > 3430/10^6 (minimal bound at z cell 483/512, mesh=1024)
+b=11/50 c=607/1000 n=589824..1048576 H > 1550/10^6 (minimal bound at z cell 606/640, mesh=1280)
+
+=== python -B generalN/ratio_threshold/alternative/check.py  [exit 0] ===
+relative_error_case_1 < 7/500000 < 1/25000 (rational powers OK)
+relative_error_case_2 < 1/500000 < 1/25000 (rational powers OK)
+relative_error_case_3 < 1/20000000 < 1/25000 (rational powers OK)
+b=11/50 n=2..6 rational_profiles=363 finite_identities=OK
+b=221/1000 n=2..6 rational_profiles=363 finite_identities=OK
+b=111/500 n=2..6 rational_profiles=363 finite_identities=OK
+
+=== python -B generalN/ratio_threshold/large/verify.py --base  [exit 0] ===
+b 11/50 n >= 1048576 boxes 103 empty 0 smallest lower floor/1e6 1809
+PASS H > 1/1000
+
+=== python -B generalN/ratio_threshold/large/verify.py  [exit 0] ===
+b 221/1000 n >= 524288 boxes 493 empty 7 smallest lower floor/1e6 1019
+PASS H > 1/1000
+
+=== python -B generalN/ratio_threshold/upper/certify.py  [exit 0] ===
+b 229637/1000000 degree 112 c [1.0975965676 +/- 1.80e-11] A [1.8870096858 +/- 1.42e-11]
+fit done
+residual [1.3288378e-7 +/- 1.84e-15] D1 [-6.7985044e-10 +/- 1.50e-18]
+B I E -Q [0.9247064606651 +/- 3.23e-14] [0.1852885652688 +/- 8.30e-15] [1.663053777854 +/- 3.36e-14] [-2.773142889697 +/- 3.92e-13]
+H [-9.408590869857e-5 +/- 1.32e-18] error [3.1465864e-6 +/- 8.84e-15] K [-5e-5 +/- 4.62e-6]
+H_lower [-9.723249512e-5 +/- 2.46e-15] H_upper [-9.093932228e-5 +/- 4.10e-16]
+PASS finite transfer for all dyadic scales m=2^j with j>=790
+PASS
+
+=== python -B generalN/ratio_threshold/review/check.py  [exit 0] ===
+n=3  lower original / corrected 0.21601599300469884 0.21369186106403237
+n=2..512  same minimum 0.17595249995968582 n 2
+corrected n>=3 minimum 0.20718471759870796 n 512
+m k I V lower 512 1024 0.03321682162329175 1.622993777 0.030046911902588628
+m k I V lower 2048 4096 0.04009244295313144 1.617961675 0.03693236155664707
+b, H small, H large, c*f(n)/n 0.2005 0.10215384563498087 0.007749633563643624 0.005561152544537791
+b, H small, H large, c*f(n)/n 0.2006 0.0870486506075579 0.003230098451124297 0.0023163775039537955
+b, H small, H large, c*f(n)/n 0.2008 0.05854073301160819 0.0010154056513482657 0.000727198110146509
+error terms (100, 166080, 14700, 245760, 1064) sum 427704
+H <= -0.000176 exponent 1/25 least dyadic j 780
+H <= -0.000176 exponent 203/5000 least dyadic j 768
+H <= -0.0001766928700569 exponent 1/25 least dyadic j 780
+H <= -0.0001766928700569 exponent 203/5000 least dyadic j 768
+least m for the stated upper endpoint with exponent 203/5000
+1352508703545799934429995767213892559667649152978832218400922106940526656695256904926173485181693210801079617194707312595914555291295570022808316872201504054058686864346071920656448211437829576744733782402145863085788157860348536205
+PASS
+
+=== python -B generalN/ratio_threshold/review/samples.py  [exit 0] ===
+constant N=3..14: c_N=N-2
+inverse N=13,14 1.2106474796541384 -4.896004871467588
+c_14 -219673476029993885669491262632073866530535977493646549692996962481323527006503/44867903892453900622755698566429098704839048565653790870162788486543714174681
+N=6 f5=1/324,1/108 -2772872631135518337/2066715629515075079051 379643558753161539/25518866665882901171
+PASS
+
+=== python -B generalN/beta_positivity/root/critical.py  [exit 0] ===
+2.117515282630 < C_* < 2.117515282631
+12.378245919727 < gamma < 12.378245919728
+-84.4063100 < K'(beta_*) < -84.4063096
+0.02508716808 < C_*/(-K') < 0.02508716814
+PASS
+
+=== python -B generalN/ratio_threshold/review/critical_check.py  [exit 0] ===
+Coarse quotient using only the displayed numbers 211751528263/8440631000000 2117515282631/84406309600000 0.0250871680402804 0.02508716815917989
+certified slope [-84.4063098 +/- 8.18e-8]
+A1(root) [2.1175152826304 +/- 6.26e-14] A2(root) [-1.09230185708437 +/- 7.75e-15]
+ratio, directly from the full balls [0.0250871681 +/- 2.41e-11]
+bracket midpoint [2.11751528263036 +/- 4.29e-15] [-1.0923018570843689598 +/- 4.45e-20]
+PASS
+
+=== external audit_transport.py (original)  [exit 0] ===
+1/j: c13, c14 1.2106474796541384 -4.896004871467588
+N=6, changing only f(5): -2772872631135518337/2066715629515075079051 379643558753161539/25518866665882901171
+2 <= n <= 512: min of lower bounds 0.17595249995968582 at n 2
+m, k, I, V, I - V/512: 512 1024 0.03321682162329175 1.622993777 0.030046911902588628
+b = 0.2005 lower H (small, large): 0.10215384563498087 0.007749633563643624
+lower bound on c_N*f(n)/n: 0.005561152544537791
+b = 0.2006 lower H (small, large): 0.0870486506075579 0.003230098451124297
+lower bound on c_N*f(n)/n: 0.0023163775039537955
+m, k, I, V, I - V/512: 2048 4096 0.04009244295313144 1.617961675 0.03693236155664707
+b = 0.2008 lower H (small, large): 0.05854073301160819 0.0010154056513482657
+lower bound on c_N*f(n)/n: 0.000727198110146509
+Conditional on H < -0.000176 and the stated analytic bounds:
+m=2^780: H_h < -0.000176 + 427704*2^(-780/25) < 0
+PASS
+
+=== external audit_transport.py (small-size denominator n^2)  [exit 0] ===
+1/j: c13, c14 1.2106474796541384 -4.896004871467588
+N=6, changing only f(5): -2772872631135518337/2066715629515075079051 379643558753161539/25518866665882901171
+2 <= n <= 512: min of lower bounds 0.17595249995968582 at n 2
+m, k, I, V, I - V/512: 512 1024 0.03321682162329175 1.622993777 0.030046911902588628
+b = 0.2005 lower H (small, large): 0.10215384563498087 0.007749633563643624
+lower bound on c_N*f(n)/n: 0.005561152544537791
+b = 0.2006 lower H (small, large): 0.0870486506075579 0.003230098451124297
+lower bound on c_N*f(n)/n: 0.0023163775039537955
+m, k, I, V, I - V/512: 2048 4096 0.04009244295313144 1.617961675 0.03693236155664707
+b = 0.2008 lower H (small, large): 0.05854073301160819 0.0010154056513482657
+lower bound on c_N*f(n)/n: 0.000727198110146509
+Conditional on H < -0.000176 and the stated analytic bounds:
+m=2^780: H_h < -0.000176 + 427704*2^(-780/25) < 0
+PASS
+
+=== python -B generalN/ratio_threshold/review/midpoint.py  [exit 0] ===
+16 [1.152289428671320228 +/- 1.55e-19] [6.4633e-65 +/- 1.69e-70] overlap OK
+32 [1.195191637147734282 +/- 2.99e-19] [1.9322e-64 +/- 4.72e-69] overlap OK
+64 [1.204169875419159616 +/- 4.86e-19] [5.5913e-55 +/- 4.36e-60] overlap OK
+128 [1.191620921275967555 +/- 3.76e-19] [8.4522e-55 +/- 1.39e-60] overlap OK
+256 [1.165502378089401049 +/- 1.84e-19] [3.5816e-55 +/- 3.97e-60] overlap OK
+512 [1.130966169972219019 +/- 3.05e-19] [9.5885e-55 +/- 4.89e-60] overlap OK
+1024 [1.091373818209493020 +/- 2.15e-19] [3.0284e-55 +/- 1.51e-60] overlap OK
+2048 [1.048937635986598397 +/- 9.35e-20] [8.0358e-55 +/- 3.16e-60] overlap OK
+PASS
+
+=== python -B generalN/research_zeta_asymptotics/tests/test_numerics.py  [exit 0] ===
+PASS exact reference cases
+PASS 16 independent dense checks, maximum difference 4.51186e-43
+PASS 12 power-sum identities including s=1
+PASS A3 bracket, critical interval, uniqueness panels
+PASS 12 near-pole power sums and constant term
+PASS CSV and SVG structure

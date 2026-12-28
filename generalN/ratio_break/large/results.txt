@@ -1,0 +1,12 @@
+python -B generalN/ratio_break/large/verify.py
+b 28/125 n >= 16777216 boxes 487 empty 6 smallest conditional floor/1e6 1007
+PASS H > 1/1000
+
+
+exit 0
+python -B generalN/ratio_break/large/verify.py --plus
+b 37/165 n >= 16777216 boxes 1542 empty 6 smallest conditional floor/1e6 1010
+PASS H > 1/1000
+
+
+exit 0
