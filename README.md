@@ -258,7 +258,7 @@ These research notes were developed and checked with Claude, ChatGPT, and Codex.
 
 ## Citation and licenses
 
-Riku Tono (2026). *Quantum transport reversal and exit-site noise* (version 1.1.0) [Software]. [GitHub release](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.1.0) · [CITATION.cff](CITATION.cff)
+Riku Tono (2026). *Quantum transport reversal and exit-site noise* (version 1.1.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25770245](https://doi.org/10.5281/zenodo.25770245) · [GitHub release](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.1.0) · [CITATION.cff](CITATION.cff)
 
 - **Original source code** is available under the [MIT License](LICENSE).
 - **Original documentation, figures, tables and data** are available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt) where applicable. Credit Riku Tono, link to the [source release](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.1.0) and the [license](https://creativecommons.org/licenses/by/4.0/), and indicate changes.

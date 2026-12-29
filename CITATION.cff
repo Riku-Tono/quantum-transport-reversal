@@ -9,6 +9,7 @@ authors:
     given-names: Riku
 repository-code: "https://github.com/Riku-Tono/quantum-transport-reversal"
 url: "https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.1.0"
+doi: "10.5281/zenodo.25770245"
 license: MIT
 abstract: >-
   This software compares steady-state transport in a quantum chain before
