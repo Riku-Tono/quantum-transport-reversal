@@ -1,5 +1,7 @@
 # 量子輸送の逆転と出口ノイズ
 
+[![DOI · 全バージョン](https://zenodo.org/badge/DOI/10.5281/zenodo.25769169.svg)](https://doi.org/10.5281/zenodo.25769169)
+
 [English](../README.md) · **日本語** · [v1.0.0](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.0.0) · [再現手順](../START_HERE.md) · [引用情報](../CITATION.cff)
 
 **出口のノイズを強めれば、上りのほうが下りより流れやすくなる「逆転」を消せるでしょうか。**
@@ -253,7 +255,7 @@ HTML の報告書はダウンロードしてブラウザで開くと数式を読
 
 ## 引用とライセンス
 
-Riku Tono (2026). *Quantum transport reversal and exit-site noise* (version 1.0.0) [Software]. [GitHub リリース](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.0.0) · [CITATION.cff](../CITATION.cff)
+Riku Tono (2026). *Quantum transport reversal and exit-site noise* (version 1.0.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25769170](https://doi.org/10.5281/zenodo.25769170) · [GitHub リリース](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.0.0) · [CITATION.cff](../CITATION.cff)
 
 - 自作のソースコードには [MIT ライセンス](../LICENSE)を適用します。
 - 自作の文書、図表、データには、著作権等が適用される範囲で [CC BY 4.0](../LICENSES/CC-BY-4.0.txt) を適用します。Riku Tono の名前と[出典](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.0.0)、[ライセンス](https://creativecommons.org/licenses/by/4.0/)へのリンクを示し、変更があれば明記してください。
