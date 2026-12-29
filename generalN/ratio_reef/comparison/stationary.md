@@ -1,5 +1,7 @@
 # 正の値で停留する場合も含めた感度積分の必要条件
 
+[English](stationary.en.md) · **日本語**
+
 [記号と非正の場合](balanced.md) · [残差の恒等式](method.md) · [検査](balanced.py)
 
 $b=\beta=b_*$。$J_0$ は [左右の比較](balanced.md) と同じく、基準形の感度の絶対値を重みに取った局所指数差の積分である。$m=\tanh\max(L,P)$ とする。**一階停留点なら、値の符号によらず**

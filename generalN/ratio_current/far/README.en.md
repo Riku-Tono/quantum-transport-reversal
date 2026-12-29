@@ -1,8 +1,8 @@
 # Nonconstant stationary profiles satisfy $a>1/100$ and $v/u>1/8$
 
-**English** · [日本語](README.md)
+**English** · [日本語](README.md) · [Appendix index](../../../APPENDICES.md)
 
-[Interval check](check.cpp) · [Output](check.txt) · [Earlier bounds](../../ratio_reef/stationary/far.md)
+[Interval check](check.cpp) · [Output](check.txt) · [Earlier bounds](../../ratio_reef/stationary/far.en.md)
 
 Let $`b=b_*`$ and $F(1)=1$. Define the first switch $a$, the end of the nonconstant region $u$ and the location $v$ determined by the leading coefficient at the origin by
 
@@ -21,7 +21,7 @@ $$
 
 The last inequality uses $`b<0.229635,\ \log 8<2.08`$. Summing the exponential series through degree 10 verifies $`\exp(2.08)>8`$. Throughout we allow any number of switches. We use the earlier bounds $`a>1/1024,\ v/u>0.045`$.
 
-The lower bound on the ratio also sharpens the [stationary moment estimates](../../ratio_swell/stationary/moments.md) to
+The lower bound on the ratio also sharpens the [stationary moment estimates](../../ratio_swell/stationary/moments.en.md) to
 
 $$
  k>0.106u,\qquad V_1>1.19u,\qquad V_4>0.93u
@@ -31,7 +31,7 @@ Indeed, $`P(x)\ge(v/x)^{45/98}`$ for $`x\le v`$, so integration gives $k/u>45/42
 
 ## 1. Monotonicity of the linear part of the adjoint equation
 
-Use the [notation for variations](../../ratio_swell/global/hessian.md). Let $`P=F^2,\ A=\int P=1+k,\ C=I/A`$ and let $`\mathcal R`$ denote reflection. Write $`\beta=0.23,\ s=2\beta,\ p=1-\beta,\ r=1-s,\ h=1-2s`$. We claim that
+Use the [notation for variations](../../ratio_swell/global/hessian.en.md). Let $`P=F^2,\ A=\int P=1+k,\ C=I/A`$ and let $`\mathcal R`$ denote reflection. Write $`\beta=0.23,\ s=2\beta,\ p=1-\beta,\ r=1-s,\ h=1-2s`$. We claim that
 
 $$
  f=T+2e-\mathcal Re-C\mathcal RP
@@ -60,7 +60,7 @@ $$
  \le -0.575 F(x).
 $$
 
-Absolute continuity on compact subintervals of the interior and almost-everywhere derivative formulas suffice. Integrable products of terms of the form $`y^{-\beta}`$ and $`|y-d|^{-\beta}`$ control differentiation under the integral. The [distribution comparison](../../ratio_swell/stationary/origin.md) gives $`I\ge 0.5+0.525k`$, hence $`2C\ge1`$. The factor $`H_1(d)-2CF(d)`$ multiplying the derivative of $F(d)$ is nonpositive. Since $`1-1/F(x)\le1-x^\beta\le d\le1/F(d)`$,
+Absolute continuity on compact subintervals of the interior and almost-everywhere derivative formulas suffice. Integrable products of terms of the form $`y^{-\beta}`$ and $`|y-d|^{-\beta}`$ control differentiation under the integral. The [distribution comparison](../../ratio_swell/stationary/origin.en.md) gives $`I\ge 0.5+0.525k`$, hence $`2C\ge1`$. The factor $`H_1(d)-2CF(d)`$ multiplying the derivative of $F(d)$ is nonpositive. Since $`1-1/F(x)\le1-x^\beta\le d\le1/F(d)`$,
 
 $$
  f'\le -1.15 F(x)+F(d)(F(x)-1)\le -0.15 F(x).
@@ -74,7 +74,7 @@ $$
  Lz=P-A,\quad Lw=j-p_2,\qquad L_0z_0=P-A,\quad L_0w_0=j-p_2 .
 $$
 
-Write $`Z=z-z(1),\ W_0=w_0+p_2,\ Z_0=z_0+k`$. By Sections 1–2 of the [terminal-point proof](../../ratio_swell/stationary/terminal.md), the solutions are nonincreasing. For any nonincreasing test function, replacing $z,w$ by $`z_0,w_0`$ cannot decrease the inner products with that function. We can further reduce the kernel to 1. The endpoint bounds are $`-z(1)\le k,\ -w(1)\le p_2,\ z_0(1)=-k,\ w_0(1)=-p_2`$. Consequently,
+Write $`Z=z-z(1),\ W_0=w_0+p_2,\ Z_0=z_0+k`$. By Sections 1–2 of the [terminal-point proof](../../ratio_swell/stationary/terminal.en.md), the solutions are nonincreasing. For any nonincreasing test function, replacing $z,w$ by $`z_0,w_0`$ cannot decrease the inner products with that function. We can further reduce the kernel to 1. The endpoint bounds are $`-z(1)\le k,\ -w(1)\le p_2,\ z_0(1)=-k,\ w_0(1)=-p_2`$. Consequently,
 
 $$
  \int_0^a Z^2\le \int_0^a Z_0^2,\qquad
@@ -96,7 +96,7 @@ $$
 
 In particular, $`\int_0^a(F-M)W_0\le D_3-Mp_2`$ follows because the covariance is unchanged and the mean is $`p_1/a-M\ge0`$.
 
-Set $`V_1=\int(P-1)^2,\ q(l)=\int(P-l)_+`$. Equation (4) of the [terminal-point proof](../../ratio_swell/stationary/terminal.md) and $`q(l)\le k l^{-r/s}`$ give
+Set $`V_1=\int(P-1)^2,\ q(l)=\int(P-l)_+`$. Equation (4) of the [terminal-point proof](../../ratio_swell/stationary/terminal.en.md) and $`q(l)\le k l^{-r/s}`$ give
 
 $$
  \|z\|_2^2\le\|z_0\|_2^2\le
@@ -108,7 +108,7 @@ Indeed, use $`1/(A-q)^3\le[1+(A^3-1)q/k]/A^3`$, $`\int_1^\infty q=V_1/2,\ \int_1
 
 ## 3. Upper bound on the sensitivity
 
-Use (2) of the [initial-interval variation](../../ratio_swell/stationary/prefix.md), denoting its solution $v$ here by $w$. Let $U$ be the Laplacian with kernel $W$ and $`L_j`$ the Laplacian with distance kernel $j$. We have $`L\lambda=f-2Uz`$ and Section 1 shows that $L^{-1}f$ is nonincreasing. Hence $`\langle L^{-1}f,L_j z\rangle\ge0`$. Applying the bound $0.82$ from §3 of the [mixed-term estimate](../../ratio_swell/global/hessian.md) to the remaining term gives
+Use (2) of the [initial-interval variation](../../ratio_swell/stationary/prefix.en.md), denoting its solution $v$ here by $w$. Let $U$ be the Laplacian with kernel $W$ and $`L_j`$ the Laplacian with distance kernel $j$. We have $`L\lambda=f-2Uz`$ and Section 1 shows that $L^{-1}f$ is nonincreasing. Hence $`\langle L^{-1}f,L_j z\rangle\ge0`$. Applying the bound $0.82$ from §3 of the [mixed-term estimate](../../ratio_swell/global/hessian.en.md) to the remaining term gives
 
 $$
  -2\langle\lambda,L_jz\rangle
@@ -116,7 +116,7 @@ $$
  \le 4(0.82)(1.415)\,p_2\sqrt{ND_4}.
 $$
 
-The last step uses (3) of the [initial-interval variation](../../ratio_swell/stationary/prefix.md) with $`\|\Delta_dz\|_2^2\le D_4`$.
+The last step uses (3) of the [initial-interval variation](../../ratio_swell/stationary/prefix.en.md) with $`\|\Delta_dz\|_2^2\le D_4`$.
 
 On the other hand the endpoint identity for $w$ gives
 
@@ -131,7 +131,7 @@ $$
 
 Indeed, for $`x\le a`$ we have $`T(x)\le(1-a)^{-\beta}(1+a)p_1`$, $`e(x)\le JF(x),\ -e(1-x)\le B`$. Using $`f(x)\le f(a)`$ for $x>a$ gives $`f+C\le 2J[M+(F-M)_+]+B+1.02p_1`$ everywhere. We used the last mean comparison in Section 2 and $`\int W_0=p_2`$.
 
-For derivatives of the weights alone, §3 of the [same proof](../../ratio_swell/stationary/prefix.md) gives
+For derivatives of the weights alone, §3 of the [same proof](../../ratio_swell/stationary/prefix.en.md) gives
 
 $$
  \begin{aligned}
@@ -155,7 +155,7 @@ The last short-distance term bounds $`3\|P\|_2\|Z\|_2\int_0^a dF(d)\,dd`$ from a
 
 ## 4. Lower bound on the quadratic term
 
-Set $`D=A+a(X/r-1),\ D_1=A+a(0.536X-0.1)`$. Since $`m_L(t)\le A+\int_0^t(P-1)`$, the row sum is bounded above by $D$ for $`t\le a`$ and by $`D_1`$ for $`t\le a/10`$. For $x<a<y<1-x$, the [decrement estimate](../../ratio_swell/stationary/terminal.md) (2) gives
+Set $`D=A+a(X/r-1),\ D_1=A+a(0.536X-0.1)`$. Since $`m_L(t)\le A+\int_0^t(P-1)`$, the row sum is bounded above by $D$ for $`t\le a`$ and by $`D_1`$ for $`t\le a/10`$. For $x<a<y<1-x$, the [decrement estimate](../../ratio_swell/stationary/terminal.en.md) (2) gives
 
 $$
  (z(x)-z(y))(w(x)-w(y))\ge
@@ -180,7 +180,7 @@ $$
  {\min(L,1/0.0816-2/r+1)}
 $$
 
-For the second weight rescale to $a/10$ before applying $`(P-X)^2\le P(P-X)`$. For $`\nu=1,p`$ the displayed bound is less than $0.1,0.15$, respectively. For the negative contribution we use the [previous estimate](../../ratio_swell/stationary/prefix.md) (4) with row-sum bound $D$. Together these give
+For the second weight rescale to $a/10$ before applying $`(P-X)^2\le P(P-X)`$. For $`\nu=1,p`$ the displayed bound is less than $0.1,0.15$, respectively. For the negative contribution we use the [previous estimate](../../ratio_swell/stationary/prefix.en.md) (4) with row-sum bound $D$. Together these give
 
 $$
  \begin{aligned}
@@ -192,7 +192,7 @@ $$
 
 ## 5. The first check
 
-In the sensitivity formula use $`2C(L_jz)(1)\le0`$ and $`B\le A/2,\ J\le0.5+\min(0.15u^2,k/2),\ I\ge0.5+0.525k`$. We have $`a\le a_+=\min(0.01,M^{-100/23}),\ u\le u_+=\min(1,a_+M^{109/25}/0.045)`$ because $`v=aM^{1/b},\ 1/b<109/25`$. As in §1 of the [earlier envelope argument](../../ratio_reef/stationary/far.md), integrate the bounds $X(a/x)^s$ for $x<a$ and $`\min(X,(u/x)^s)`$ for $`a\le x\le u`$ to obtain
+In the sensitivity formula use $`2C(L_jz)(1)\le0`$ and $`B\le A/2,\ J\le0.5+\min(0.15u^2,k/2),\ I\ge0.5+0.525k`$. We have $`a\le a_+=\min(0.01,M^{-100/23}),\ u\le u_+=\min(1,a_+M^{109/25}/0.045)`$ because $`v=aM^{1/b},\ 1/b<109/25`$. As in §1 of the [earlier envelope argument](../../ratio_reef/stationary/far.en.md), integrate the bounds $X(a/x)^s$ for $x<a$ and $`\min(X,(u/x)^s)`$ for $`a\le x\le u`$ to obtain
 
 $$
  \begin{aligned}
@@ -224,7 +224,7 @@ $$
 
 Indeed, $`l^{1/s_*}\sigma(l)/u`$ is nonincreasing and equals $t$ for $`l>X_+`$. After subtracting $t$, multiplication by $`l^{1/s-1/s_*}`$ preserves this monotonicity.
 
-Use (8)–(11) of the [terminal-point proof](../../ratio_swell/stationary/terminal.md) with $`m=\infty`$. Write $`f_0=\kappa/K`$. Stopping just before substitution of the lower bound on the left in (11) gives
+Use (8)–(11) of the [terminal-point proof](../../ratio_swell/stationary/terminal.en.md) with $`m=\infty`$. Write $`f_0=\kappa/K`$. Stopping just before substitution of the lower bound on the left in (11) gives
 
 $$
  \frac{S(u)}u\ge P_0+u\kappa^2(c+R_0/L_g)-R_0(1-u)\kappa+
@@ -267,13 +267,13 @@ $$
 
 Here we used $`K_*\ge45/53`$ and $`H_0\le0`$.
 
-For unbounded profiles follow the [limiting argument for unbounded profiles](../../ratio_swell/stationary/moments.md). Specifically, truncate $F$ at height $n$, bound the integrals in (9) and (10) with the $`m=\infty`$ estimates and pass to the limit before decomposing the distribution. Dominated convergence applies since $`\sigma(l)\le u l^{-1/s}`$ and $`|Y_l|=O(l)`$. For $u=1$ use $`F(\min(x/\xi,1))`$ with $`\xi\uparrow1`$. Since $a>1/100$, the initial interval still contains $1/100$ for $`\xi`$ sufficiently close to 1, and the ratio $v/u$ is unchanged.
+For unbounded profiles follow the [limiting argument for unbounded profiles](../../ratio_swell/stationary/moments.en.md). Specifically, truncate $F$ at height $n$, bound the integrals in (9) and (10) with the $`m=\infty`$ estimates and pass to the limit before decomposing the distribution. Dominated convergence applies since $`\sigma(l)\le u l^{-1/s}`$ and $`|Y_l|=O(l)`$. For $u=1$ use $`F(\min(x/\xi,1))`$ with $`\xi\uparrow1`$. Since $a>1/100$, the initial interval still contains $1/100$ for $`\xi`$ sufficiently close to 1, and the ratio $v/u$ is unchanged.
 
 The `terminal` routine splits the range of $u$ into 128 equal intervals and further bisects in $`u,f_0`$. All 1,152 boxes give $S(u)/u>0.000270$, contradicting $`S(u)\le0`$ for a nonconstant stationary point. Use the left limit in this inequality when $u=1$. This proves $v/u>1/8$.
 
 ## 7. Replacing the first hundredth by a pure power law when $`H\le0`$, without stationarity
 
-Let $`H[F]\le0`$ at $`b=b_*`$. First apply the [right endpoint lemma](../../ratio_peak/stationary/tail.md) to replace $F$ by the profile $G$ that is constant at 1 on $[0.998,1]$ and keeps the exponent unchanged to the left. For $`\tau=\log F(0.998)`$,
+Let $`H[F]\le0`$ at $`b=b_*`$. First apply the [right endpoint lemma](../../ratio_peak/stationary/tail.en.md) to replace $F$ by the profile $G$ that is constant at 1 on $[0.998,1]$ and keeps the exponent unchanged to the left. For $`\tau=\log F(0.998)`$,
 
 $$
  H[G]\le e^{-3\tau}H[F]-(1-e^{-3\tau})\,2/1155\le0 .
@@ -287,7 +287,7 @@ $$
  G_y(y)=G(y)\ge G(\delta)>\sqrt{0.56}\,1024^{0.2296}>1/0.299.
 $$
 
-The last row of the table in §3 of the [earlier short-distance estimate](../../ratio_swell/stationary/window.md) holds for $`0.2284\le b\le0.230`$ and requires only the amplitude condition. It gives $`S_{G_y}(y)<-0.28\,yG(y)^4`$.
+The last row of the table in §3 of the [earlier short-distance estimate](../../ratio_swell/stationary/window.en.md) holds for $`0.2284\le b\le0.230`$ and requires only the amplitude condition. It gives $`S_{G_y}(y)<-0.28\,yG(y)^4`$.
 
 For $`\delta\le y\le R`$, monotonicity of $`Z_b(y)=y^{2b}G(y)^2`$ gives
 
@@ -297,7 +297,7 @@ $$
 
 One can verify the two decimal comparisons by checking $`0.56^{625}\cdot1024^{287}\cdot0.299^{1250}>1`$ and $0.56^{625}>0.282^{287}$. Since $`u_y=\sup\{x:G_y(x)>1\}\le1`$, we have $`v_y/u_y>0.045`$. Sections 1–5 used stationarity only to obtain the known lower bounds on the initial interval length and the ratio, and again after establishing the sensitivity sign. For $`G_y`$ we may read $a$ as $y$ and directly use $`M=G(y)\le1024^{0.23}<5`$ and the ratio above. The point $y$ need not be the first switch. Thus $`S_{G_y}(y)<-0.01\,yG(y)^4`$.
 
-Integrating the [derivative for replacement of the initial segment](../../ratio_peak/stationary/README.md) gives
+Integrating the [derivative for replacement of the initial segment](../../ratio_peak/stationary/README.en.md) gives
 
 $$
  \boxed{H[G_R]\le H[G]-0.01\int_0^R(b-\alpha_G(y))G(y)^4\,dy\le0.}
@@ -309,7 +309,7 @@ The same replacements work for $`H[F]\le10^{-4}`$ and preserve $`H[G_R]\le10^{-4
 
 ## Verification
 
-Run these commands from the repository root with MSVC. Use the same interval arithmetic and rounding conditions as in the [earlier checks](../../ratio_swell/stationary/README.md). The checker verifies upper bounds on square roots by squaring them. An earlier version of `main` with its final lines omitted triggers warning C4715. The program never calls that function.
+Run these commands from the repository root with MSVC. Use the same interval arithmetic and rounding conditions as in the [earlier checks](../../ratio_swell/stationary/README.en.md). The checker verifies upper bounds on square roots by squaring them. An earlier version of `main` with its final lines omitted triggers warning C4715. The program never calls that function.
 
 ~~~powershell
 cl /O2 /fp:precise /std:c++17 /EHsc generalN/ratio_current/far/check.cpp /Fe:current-far.exe

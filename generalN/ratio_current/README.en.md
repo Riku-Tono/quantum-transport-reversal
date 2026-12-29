@@ -1,6 +1,6 @@
 # The critical exponent and global minimizer for general couplings
 
-**English** · [日本語](README.md)
+**English** · [日本語](README.md) · [Appendix index](../../APPENDICES.md)
 
 **The critical exponent for general couplings equals the single-breakpoint value $`b_*`$, with no cap on the amplitude ratio or the number of switches in the local exponent.** The continuum problem has a unique normalized global minimizer at the threshold. Every finite chain still has a strictly positive coefficient there.
 
@@ -40,7 +40,7 @@ The critical location and exponent on the [single-breakpoint branch](../ratio_ti
 
 Assume $`H[F]\le0`$. No stationarity assumption is needed at this stage. Set $`b=b_*,\ \delta=1/1024,\ a_0=.998,\ R=.01`$.
 
-1. Set the exponent to zero on $`(a_0,1)`$ and leave it unchanged to the left. Call the resulting profile $F^0$. For $`\tau=\log F(a_0)`$ the [right endpoint inequality](../ratio_peak/stationary/tail.md) gives
+1. Set the exponent to zero on $`(a_0,1)`$ and leave it unchanged to the left. Call the resulting profile $F^0$. For $`\tau=\log F(a_0)`$ the [right endpoint inequality](../ratio_peak/stationary/tail.en.md) gives
 
 $$
  H[F^0]\le e^{-3\tau}H[F]-(1-e^{-3\tau})\,2/1155\le0.
@@ -100,7 +100,7 @@ $$
  \end{array}
 $$
 
-The first line follows from the [direct finite-grid estimate](../ratio_crest/cap/README.md). For the second line, interpolate the normalized grid values linearly in log-log coordinates and use $`\tau(nx)^{-b_*}`$ on the first cell. Apply Section 1 to this profile $F$. Consequently,
+The first line follows from the [direct finite-grid estimate](../ratio_crest/cap/README.en.md). For the second line, interpolate the normalized grid values linearly in log-log coordinates and use $`\tau(nx)^{-b_*}`$ on the first cell. Apply Section 1 to this profile $F$. Consequently,
 
 $$
  \boxed{0\le b\le b_*,\quad N\ge3\quad\Longrightarrow\quad c_N[f]>0 .}
@@ -110,7 +110,7 @@ For $`b>b_*`$, §4 of the [continuum upper bound](../ratio_wave/global.en.md) an
 
 ## 3. Necessary conditions for other first-order stationary points
 
-Write $`S_F(r)=DH_F[\mathbf1_{x<r}]`$ for the sensitivity to a change in log amplitude. First-order stationarity requires, almost everywhere, that $`S_F<0`$ imply $`\alpha=b`$ and $`S_F>0`$ imply $`\alpha=0`$. In this section let $`F\ne F_*`$ be a nonconstant first-order stationary point at $`b=b_*`$. Section 1 gives $H[F]>0$. The [sign of the sensitivity](../ratio_peak/stationary/tail.md) then forces a constant profile at the right end. The [estimate at the origin](far/README.en.md) forces exponent $b$ on an initial interval of length greater than $.01$, making the profile unbounded. Define
+Write $`S_F(r)=DH_F[\mathbf1_{x<r}]`$ for the sensitivity to a change in log amplitude. First-order stationarity requires, almost everywhere, that $`S_F<0`$ imply $`\alpha=b`$ and $`S_F>0`$ imply $`\alpha=0`$. In this section let $`F\ne F_*`$ be a nonconstant first-order stationary point at $`b=b_*`$. Section 1 gives $H[F]>0$. The [sign of the sensitivity](../ratio_peak/stationary/tail.en.md) then forces a constant profile at the right end. The [estimate at the origin](far/README.en.md) forces exponent $b$ on an initial interval of length greater than $.01$, making the profile unbounded. Define
 
 $$
  u=\sup\{x:F(x)>1\},\qquad

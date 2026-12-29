@@ -2,13 +2,13 @@
 
 **English** · [日本語](../../ja/generalN/claude_beta_positivity_review/README.md) · [Project overview](../../README.md)
 
-This directory is an adversarial review of [the proof](../../ja/generalN/beta_positivity/proof.md) (Codex) of
+This directory is an adversarial review of [the proof](../beta_positivity/proof.md) (Codex) of
 
     0 ≤ β ≤ β*,  N ≥ 3   ⟹   c_N(∞, β) > (N − 1)^(5β) / 32 > 0,      0.2298032773285294 < β* < 0.2298032773285295,
 
-where β\* is the first zero of the continuum coefficient K and c_N(∞, β) is the finite sum of [the earlier report](../../ja/generalN/claude_beta_star/report.md) §1. The proof has three parts ([n ≤ 1024](../beta_positivity/small/README.md), [2^10 ≤ n ≤ 2^34](../beta_positivity/blocks/README.md), n ≥ 2^34 in the main text) and a certificate for K ([root](../beta_positivity/root/README.md)).
+where β\* is the first zero of the continuum coefficient K and c_N(∞, β) is the finite sum of [the earlier report](../claude_beta_star/report.en.md) §1. The proof has three parts ([n ≤ 1024](../beta_positivity/small/README.en.md), [2^10 ≤ n ≤ 2^34](../beta_positivity/blocks/README.en.md), n ≥ 2^34 in the main text) and a certificate for K ([root](../beta_positivity/root/README.en.md)).
 
-**Result. No refutation.** Within the scope examined I found no error, gap or counterexample that invalidates the argument. The full report is in Japanese: [report.md](../../ja/generalN/claude_beta_positivity_review/report.md) ([HTML](../../ja/generalN/claude_beta_positivity_review/report.html)). Existing files were left unchanged.
+**Result. No refutation.** Within the scope examined I found no error, gap or counterexample that invalidates the argument. Read the [full report in English](report.en.md) ([HTML](report.en.html)). Existing files were left unchanged.
 
 | Part | What was done | Outcome |
 |---|---|---|

@@ -1,5 +1,7 @@
 # 08　有限和とゼータ補正の独立計算
 
+[English](08_numerical_verification.en.md) · **日本語**
+
 ## 1　何を比較したか
 
 $n=N-1$、$C_n=c_N/n^{1+\beta}$ とする。

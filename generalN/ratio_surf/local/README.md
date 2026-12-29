@@ -1,5 +1,7 @@
 # 任意個の切替に対する局所比較と反例の必要条件
 
+[English](README.en.md) · **日本語**
+
 [前巻の一折れ点の最小点](../../ratio_wave/variation/convexity.md) を $u_{\ast}$、 $b_{\ast}=\beta(u_{\ast})$ とする。ここで $b_{\ast}$ は厳密な局所最小指数であり、前巻の有限反例に使用した有理数と区別する。前巻から
 
 $$

@@ -1,5 +1,7 @@
 # 補題 A　臨界点を含む全サイズの正値性
 
+[English](README.en.md) · **日本語**
+
 [全証明と付録を収めた HTML](../../ja/generalN/beta_positivity/proof.html) · [証明の Markdown](../../ja/generalN/beta_positivity/proof.md) · [一括実行の記録](verification.txt)
 
 [既報の有限和](../../ja/generalN/claude_beta_star/report.md) について、$n=N-1$ とすると

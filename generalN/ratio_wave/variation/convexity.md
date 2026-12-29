@@ -1,5 +1,7 @@
 # 折れ点に関する厳密凸性と臨界指数の最小点
 
+[English](convexity.en.md) · **日本語**
+
 [本文](README.md) の一折れ点族 $F(x)=\min(x,u)^{-b}$、$H(\beta(u),u)=0$ で
 
 $$

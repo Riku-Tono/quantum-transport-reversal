@@ -1,5 +1,7 @@
 # 任意の配置への明示的な局所比較半径
 
+[English](radius.en.md) · **日本語**
+
 [全域符号定理](README.md) の (1) に、具体的な十分条件を与える。以下は半径の大きさを最適化する議論ではない。原点の特異積分に全域で使える粗い上界を用いたため、半径は非常に小さい。
 
 $b=\beta(u_{\ast}),\ \alpha_{\ast}=b\mathbf1_{r<u_{\ast}}$ とする。 $0\le\alpha\le b$ を任意の可測関数、 $G(x)=\exp(\int_x^1\alpha\,dr/r)$、 $d=\int_0^1|\alpha-\alpha_{\ast}|\,dr$ とする。さらに $d_w=\int_0^1|\alpha-\alpha_{\ast}|\,dr/r$ とする（無限大も許す）。このとき

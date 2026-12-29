@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="512" viewBox="0 0 960 512" role="img" aria-labelledby="title desc">
+<title id="title">General-coupling critical exponent bracket and central interval checks</title>
+<desc id="desc">The upper panel compares the remaining interval for the critical exponent with the previous bracket. The lower panel plots the lower bounds for each central interval. The smallest occurs on the interval from 0.70 to 0.71.</desc>
+<rect width="960" height="512" rx="18" fill="#f5f8fb"/>
+<g font-family="Yu Gothic,Meiryo,Noto Sans CJK JP,sans-serif">
+<text x="35.00" y="38.00" fill="#142e47" text-anchor="start" font-size="21" font-weight="700">Critical exponent bounds for general coupling</text>
+<text x="924.00" y="38.00" fill="#006e68" text-anchor="end" font-size="16" font-weight="700">48.89% narrower than before</text>
+<text x="104.00" y="72.00" fill="#4a6175" text-anchor="middle" font-size="15" font-weight="500">0.2284002412</text>
+<text x="492.20" y="72.00" fill="#006e68" text-anchor="middle" font-size="15" font-weight="700">0.2290038587</text>
+<text x="898.00" y="72.00" fill="#4a6175" text-anchor="middle" font-size="15" font-weight="500">0.2296348529</text>
+<text x="36.00" y="103.00" fill="#4a6175" text-anchor="start" font-size="15" font-weight="500">Earlier</text>
+<rect x="104.00" y="86.00" width="794.00" height="22.00" fill="#c7d5e1"/>
+<text x="36.00" y="139.00" fill="#4a6175" text-anchor="start" font-size="15" font-weight="500">Now</text>
+<rect x="104.00" y="122.00" width="794.00" height="22.00" fill="#c7d5e1"/>
+<rect x="104.00" y="122.00" width="388.20" height="22.00" fill="#006e68"/>
+<text x="298.10" y="138.00" fill="white" text-anchor="middle" font-size="14" font-weight="700">New proof of positivity for all sizes</text>
+<text x="695.10" y="138.00" fill="#142e47" text-anchor="middle" font-size="14" font-weight="500">Remaining width ≈ 0.000631</text>
+<rect x="491.20" y="80.00" width="2.00" height="68.00" fill="#006e68"/>
+<rect x="34.00" y="177.00" width="892.00" height="1.00" fill="#cfdae4"/>
+<text x="35.00" y="212.00" fill="#142e47" text-anchor="start" font-size="20" font-weight="700">Lower bound on H at exponent 0.229 with central variation</text>
+<text x="923.00" y="212.00" fill="#4a6175" text-anchor="end" font-size="14" font-weight="500">46 intervals checked</text>
+<rect x="104.00" y="436.00" width="794.00" height="1.00" fill="#cedbe5"/>
+<text x="90.00" y="441.00" fill="#4a6175" text-anchor="end" font-size="14" font-weight="500">0.00</text>
+<rect x="104.00" y="367.00" width="794.00" height="1.00" fill="#cedbe5"/>
+<text x="90.00" y="372.00" fill="#4a6175" text-anchor="end" font-size="14" font-weight="500">0.05</text>
+<rect x="104.00" y="298.00" width="794.00" height="1.00" fill="#cedbe5"/>
+<text x="90.00" y="303.00" fill="#4a6175" text-anchor="end" font-size="14" font-weight="500">0.10</text>
+<rect x="105.00" y="254.67" width="15.26" height="181.33" fill="#006e68"/>
+<rect x="122.26" y="265.85" width="15.26" height="170.15" fill="#006e68"/>
+<rect x="139.52" y="277.44" width="15.26" height="158.56" fill="#006e68"/>
+<rect x="156.78" y="289.58" width="15.26" height="146.42" fill="#006e68"/>
+<rect x="174.04" y="298.55" width="15.26" height="137.45" fill="#006e68"/>
+<rect x="191.30" y="309.59" width="15.26" height="126.41" fill="#006e68"/>
+<rect x="208.57" y="320.91" width="15.26" height="115.09" fill="#006e68"/>
+<rect x="225.83" y="329.33" width="15.26" height="106.67" fill="#006e68"/>
+<rect x="243.09" y="333.47" width="15.26" height="102.53" fill="#006e68"/>
+<rect x="260.35" y="343.40" width="15.26" height="92.60" fill="#006e68"/>
+<rect x="277.61" y="352.37" width="15.26" height="83.63" fill="#006e68"/>
+<rect x="294.87" y="371.55" width="15.26" height="64.45" fill="#006e68"/>
+<rect x="312.13" y="384.66" width="15.26" height="51.34" fill="#006e68"/>
+<rect x="329.39" y="390.05" width="15.26" height="45.95" fill="#006e68"/>
+<rect x="346.65" y="392.12" width="15.26" height="43.88" fill="#006e68"/>
+<rect x="363.91" y="389.08" width="15.26" height="46.92" fill="#006e68"/>
+<rect x="381.17" y="414.06" width="15.26" height="21.94" fill="#ae470a"/>
+<rect x="398.43" y="408.81" width="15.26" height="27.19" fill="#006e68"/>
+<rect x="415.70" y="403.71" width="15.26" height="32.29" fill="#006e68"/>
+<rect x="432.96" y="403.02" width="15.26" height="32.98" fill="#006e68"/>
+<rect x="450.22" y="397.91" width="15.26" height="38.09" fill="#006e68"/>
+<rect x="467.48" y="393.50" width="15.26" height="42.50" fill="#006e68"/>
+<rect x="484.74" y="390.87" width="15.26" height="45.13" fill="#006e68"/>
+<rect x="502.00" y="387.01" width="15.26" height="48.99" fill="#006e68"/>
+<rect x="519.26" y="383.42" width="15.26" height="52.58" fill="#006e68"/>
+<rect x="536.52" y="382.18" width="15.26" height="53.82" fill="#006e68"/>
+<rect x="553.78" y="378.87" width="15.26" height="57.13" fill="#006e68"/>
+<rect x="571.04" y="376.94" width="15.26" height="59.06" fill="#006e68"/>
+<rect x="588.30" y="373.21" width="15.26" height="62.79" fill="#006e68"/>
+<rect x="605.57" y="370.45" width="15.26" height="65.55" fill="#006e68"/>
+<rect x="622.83" y="367.14" width="15.26" height="68.86" fill="#006e68"/>
+<rect x="640.09" y="362.58" width="15.26" height="73.42" fill="#006e68"/>
+<rect x="657.35" y="358.17" width="15.26" height="77.83" fill="#006e68"/>
+<rect x="674.61" y="353.61" width="15.26" height="82.39" fill="#006e68"/>
+<rect x="691.87" y="349.06" width="15.26" height="86.94" fill="#006e68"/>
+<rect x="709.13" y="343.82" width="15.26" height="92.18" fill="#006e68"/>
+<rect x="726.39" y="338.57" width="15.26" height="97.43" fill="#006e68"/>
+<rect x="743.65" y="332.91" width="15.26" height="103.09" fill="#006e68"/>
+<rect x="760.91" y="327.39" width="15.26" height="108.61" fill="#006e68"/>
+<rect x="778.17" y="321.74" width="15.26" height="114.26" fill="#006e68"/>
+<rect x="795.43" y="316.08" width="15.26" height="119.92" fill="#006e68"/>
+<rect x="812.70" y="310.14" width="15.26" height="125.86" fill="#006e68"/>
+<rect x="829.96" y="304.49" width="15.26" height="131.51" fill="#006e68"/>
+<rect x="847.22" y="299.52" width="15.26" height="136.48" fill="#006e68"/>
+<rect x="864.48" y="294.41" width="15.26" height="141.59" fill="#006e68"/>
+<rect x="881.74" y="290.82" width="15.26" height="145.18" fill="#006e68"/>
+<rect x="387.80" y="304.00" width="2.00" height="105.06" fill="#ae470a"/>
+<text x="388.80" y="268.00" fill="#ae470a" text-anchor="middle" font-size="15" font-weight="700">Smallest bound</text>
+<text x="388.80" y="292.00" fill="#ae470a" text-anchor="middle" font-size="18" font-weight="700">At least 0.0159</text>
+<text x="104.00" y="458.00" fill="#4a6175" text-anchor="middle" font-size="14" font-weight="500">0.54</text>
+<text x="207.57" y="458.00" fill="#4a6175" text-anchor="middle" font-size="14" font-weight="500">0.60</text>
+<text x="380.17" y="458.00" fill="#4a6175" text-anchor="middle" font-size="14" font-weight="500">0.70</text>
+<text x="552.78" y="458.00" fill="#4a6175" text-anchor="middle" font-size="14" font-weight="500">0.80</text>
+<text x="725.39" y="458.00" fill="#4a6175" text-anchor="middle" font-size="14" font-weight="500">0.90</text>
+<text x="898.00" y="458.00" fill="#4a6175" text-anchor="middle" font-size="14" font-weight="500">1.00</text>
+<text x="501.00" y="488.00" fill="#4a6175" text-anchor="middle" font-size="15" font-weight="500">Horizontal axis   Z(1/1024) after replacing both ends   ·   Bar width 0.01</text>
+</g></svg>

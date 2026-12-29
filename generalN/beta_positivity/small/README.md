@@ -1,5 +1,7 @@
 # 有限部分の証明　$2\le n=N-1\le1024$
 
+[English](README.en.md) · **日本語**
+
 [出発式](../../../ja/generalN/claude_beta_star/report.md) の §1 に対して
 $0\le s=2\beta\le46/100$ の全区間で $c_N(\infty,\beta)/n^{1+\beta}>1/32$ を示す。
 整数の検査は [check_small.py](check_small.py) が行う。

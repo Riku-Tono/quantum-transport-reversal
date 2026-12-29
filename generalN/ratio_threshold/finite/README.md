@@ -1,5 +1,7 @@
 # 隣接比制約での有限サイズの一様正値性
 
+[English](README.en.md) · **日本語**
+
 [行補題の証明](row.md) · [行補題の整数検査](row.py) · [区間ごとの検査](finite.py) · [従来の定義と出発式](../../general_coupling/ratio/README.md)
 
 ## 結論

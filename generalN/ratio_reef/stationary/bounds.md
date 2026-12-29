@@ -1,5 +1,7 @@
 # 折れ点の感度を、主解と応答の二つの残差で囲う
 
+[English](bounds.en.md) · **日本語**
+
 [定理](README.md) ・ [位置補間](interpolation.md) ・ [有限和](sums.cpp) ・ [検算](check.py)
 
 ## 1　試行値と残差

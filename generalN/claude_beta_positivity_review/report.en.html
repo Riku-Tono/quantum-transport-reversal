@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Riku Tono" />
+  <title>Quantum transport reversal and exit-site noise</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  :root{--ink:#102c38;--accent:#026657;--line:#d2dfdf;--paper:#fff;}
+  html{background:#eff5f5;color:var(--ink);font:17px/1.91 "Yu Gothic","Meiryo",sans-serif;scroll-padding-top:1.5rem}
+  body{box-sizing:border-box;max-width:64rem;margin:2.5rem auto;background:var(--paper);padding:2rem 4rem 5rem;box-shadow:0 8px 40px #1539490b;border-top:.4rem solid var(--accent)}
+  a{color:var(--accent);text-underline-offset:.22em}
+  h1,h2,h3{line-height:1.5;margin:1.9em 0 .75em;font-weight:700;letter-spacing:.01em}
+  h1{font-size:1.65rem;color:#053f47;border-top:2px solid var(--accent);padding-top:1.1rem;margin-top:3.5rem}
+  h1.title{font-size:2rem;border:0;margin:0;padding:0}
+  #title-block-header{padding:.7rem 0}
+  h2{font-size:1.23rem;color:var(--accent)}
+  h3{font-size:1.08rem}
+  nav{background:#eff6f5;padding:1rem 1.7rem;border-left:.25rem solid var(--accent);font-size:.94rem}
+  nav ul{list-style-type:none;margin:0;padding:0}
+  nav>ul{columns:2;column-gap:2.2rem}
+  nav li{break-inside:avoid;line-height:1.6;margin:0 0 .6em}
+  p{margin:.9rem 0}
+  li{margin:.5rem 0}
+  code{font: .9em Consolas,monospace;background:#eaf4f3;padding:.12em .22em}
+  table{border-collapse:collapse;display:block;overflow:auto;max-width:100%;font-size:.94rem;margin:1.2rem 0;font-variant-numeric:tabular-nums}
+  thead{background:#0a4851;color:white}
+  th,td{text-align:left;padding:.42rem .85rem;border-bottom:1px solid var(--line)}
+  tr.even{background:#f1f7f6}
+  math[display="block"]{display:block math;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.6em 0;margin:1rem auto;font-size:1.05rem}
+  @media(max-width:840px){body{margin:0;padding:1rem 1.25rem 3rem}html{font-size:15px}nav>ul{columns:1}}
+  @media print{html{font-size:10pt;background:white}body{border:0;max-width:100%;padding:0;margin:0}h1:not(.title){break-before:page}math[display="block"],table{break-inside:avoid}a{color:inherit}}
+  </style>
+<style>
+html{font-family:system-ui,sans-serif;line-height:1.65}
+figure{margin:1.6rem 0;overflow:auto}figure img,img{display:block;max-width:100%;height:auto}
+figcaption{font-size:.92rem;color:#456270}pre{overflow:auto}thead a{color:white}
+.subtitle{color:#026657;font-weight:600}.author{margin:.4em 0}
+table{display:block;max-width:100%;overflow:auto}td{min-width:4em}
+blockquote{border-left:.2rem solid #026657;background:#f4faf8;padding:.15rem 1rem;margin:1rem 0}
+@media(max-width:680px){figure img{max-width:none;width:820px}nav>ul{columns:1}}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Quantum transport reversal and exit-site noise</h1>
+<p class="subtitle">Review of the all-size positivity proof</p>
+<p class="author">Riku Tono</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Contents</h2>
+<ul>
+<li><a href="#part-1" id="toc-part-1">Review of extended Lemma A (positivity at all sizes including β∗)</a></li>
+<li><a href="#conclusions" id="toc-conclusions">0. Conclusions</a></li>
+<li><a href="#scope-and-methods" id="toc-scope-and-methods">1. Scope and methods</a></li>
+<li><a href="#rewriting-the-starting-formula" id="toc-rewriting-the-starting-formula">2. Rewriting the starting formula</a></li>
+<li><a href="#large-chains-nge234-main-text-37" id="toc-large-chains-nge234-main-text-37">3. Large chains, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><msup><mn>2</mn><mn>34</mn></msup></mrow><annotation encoding="application/x-tex">n\ge2^{34}</annotation></semantics></math> (main text §§3–7)</a></li>
+<li><a href="#intermediate-chains-210le-nle234-appendix-b" id="toc-intermediate-chains-210le-nle234-appendix-b">4. Intermediate chains, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>10</mn></msup><mo>≤</mo><mi>n</mi><mo>≤</mo><msup><mn>2</mn><mn>34</mn></msup></mrow><annotation encoding="application/x-tex">2^{10}\le n\le2^{34}</annotation></semantics></math> (Appendix B)</a></li>
+<li><a href="#small-chains-2le-nle1024-appendix-a" id="toc-small-chains-2le-nle1024-appendix-a">5. Small chains, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">2\le n\le1024</annotation></semantics></math> (Appendix A)</a></li>
+<li><a href="#continuum-coefficient-k-appendix-c" id="toc-continuum-coefficient-k-appendix-c">6. Continuum coefficient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> (Appendix C)</a></li>
+<li><a href="#critical-constants-rounded-values-and-divergence-law" id="toc-critical-constants-rounded-values-and-divergence-law">7. Critical constants, rounded values and divergence law</a></li>
+<li><a href="#findings" id="toc-findings">8. Findings</a></li>
+<li><a href="#what-i-did-not-check" id="toc-what-i-did-not-check">9. What I did not check</a></li>
+<li><a href="#reproduction" id="toc-reproduction">10. Reproduction</a></li>
+</ul>
+</nav>
+<h1 id="part-1">Review of extended Lemma A (positivity at all sizes including β∗)</h1>
+<p>Attempts at falsification, rederivation of estimates, comparisons with the lattice and independent computations | n = N − 1, s = 2β, b = β</p>
+<p><strong>English</strong> · <a href="../../ja/generalN/claude_beta_positivity_review/report.md">日本語</a> · <a href="../../APPENDICES.md">Appendix index</a> · <a href="#TOC">Offline HTML</a></p>
+<blockquote>
+<p>The verification files are in <a href=".">generalN/claude_beta_positivity_review/</a> at the repository root. References to “this folder” below mean that directory.</p>
+</blockquote>
+<h1 id="conclusions">0. Conclusions</h1>
+<p>This review examines the following claim in the <a href="../beta_positivity/report.en.html#part-2">proof of extended Lemma A</a> (Codex, 2026-12-28, hereafter the main text),</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>β</mi><mo>≤</mo><msub><mi>β</mi><mo>*</mo></msub><mo>,</mo><mspace width="1.0em"></mspace><mi>N</mi><mo>≥</mo><mn>3</mn><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><msub><mi>c</mi><mi>N</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>∞</mi><mo>,</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>5</mn><mi>β</mi></mrow></msup></mrow><mn>32</mn></mfrac><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mn>0.2298032773285294</mn><mo>&lt;</mo><msub><mi>β</mi><mo>*</mo></msub><mo>&lt;</mo><mn>0.2298032773285295</mn></mrow><annotation encoding="application/x-tex">
+ 0\le\beta\le\beta_*,\quad N\ge3\quad\Longrightarrow\quad c_N(\infty,\beta)&gt;\frac{(N-1)^{5\beta}}{32}&gt;0,
+ \qquad 0.2298032773285294&lt;\beta_*&lt;0.2298032773285295
+</annotation></semantics></math></p>
+<p>together with the three supporting appendices (<a href="../beta_positivity/report.en.html#part-3">small chains</a>, <a href="../beta_positivity/report.en.html#part-4">intermediate chains</a> and <a href="../beta_positivity/report.en.html#part-5">continuum coefficient</a>) and the verification code. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mo>*</mo></msub><annotation encoding="application/x-tex">\beta_*</annotation></semantics></math> is the first zero of the continuum coefficient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>N</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>∞</mi><mo>,</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c_N(\infty,\beta)</annotation></semantics></math> is the finite sum in §1 of the <a href="../claude_beta_star/report.en.html#part-1">earlier report</a>.</p>
+<p><strong>I could not refute the claim. Within the scope examined, I found no error invalidating the proof, logical gap or counterexample.</strong></p>
+<p>I carried out four checks.</p>
+<ol type="1">
+<li>I rederived the bounds in §§2–9 of the main text and the appendices line by line. All constants were within the stated values (§3.1 and §6).</li>
+<li>I matched the verification code to the appendix formulas and reran the <a href="../beta_positivity/verify.py">combined check</a>. Every output line matched the <a href="../beta_positivity/verification.txt">saved record</a> (97 seconds).</li>
+<li>I compared intermediate quantities asserted by the certificates, including subsolutions, supersolutions, weight bounds, five partial sums and residual norms, with independently computed lattice solutions and numerical quadrature. One violation would have provided a counterexample. There were none (§§3–6).</li>
+<li>I tested the theorem directly by computations independent of the proof (§7).</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Part</th>
+<th>Scope</th>
+<th>Checks</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rewriting the starting formula</td>
+<td>Main text (2), Appendix A (1), Appendix B §3</td>
+<td>48 rational checks at integer β, 63 double-precision cases</td>
+<td>Exact rational agreement. Relative differences at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4\times10^{-15}</annotation></semantics></math> in double precision</td>
+</tr>
+<tr>
+<td>Large chains</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><msup><mn>2</mn><mn>34</mn></msup></mrow><annotation encoding="application/x-tex">n\ge2^{34}</annotation></semantics></math>, main text §§3–7</td>
+<td>Rederived all bounds. Measured lattice quantities for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><mn>4096</mn></mrow><annotation encoding="application/x-tex">n\le4096</annotation></semantics></math> and (13) for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><mn>32768</mn></mrow><annotation encoding="application/x-tex">n\le32768</annotation></semantics></math></td>
+<td>Constants within those stated. Observed (13) at most 1/350 of the bound</td>
+</tr>
+<tr>
+<td>Intermediate chains</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>10</mn></msup><mo>≤</mo><mi>n</mi><mo>≤</mo><msup><mn>2</mn><mn>34</mn></msup></mrow><annotation encoding="application/x-tex">2^{10}\le n\le2^{34}</annotation></semantics></math>, Appendix B</td>
+<td>Matched formulas and code. Compared subsolutions, supersolutions and bounds on five partial sums with the lattice (48 cases at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><mn>5000</mn></mrow><annotation encoding="application/x-tex">n\le5000</annotation></semantics></math>, also <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">n=2^{18}</annotation></semantics></math>, plus 80 solution-only checks at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><msup><mn>2</mn><mn>22</mn></msup></mrow><annotation encoding="application/x-tex">n\le2^{22}</annotation></semantics></math>)</td>
+<td>No violation</td>
+</tr>
+<tr>
+<td>Small chains</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">2\le n\le1024</annotation></semantics></math>, Appendix A</td>
+<td>Matched formulas and code. Compared integer certificate with lattice (108 cases)</td>
+<td>No violation</td>
+</tr>
+<tr>
+<td>Continuum coefficient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></td>
+<td>Appendix C</td>
+<td>Rederived error estimates and complex-disk bounds. Independently computed closed forms, residuals and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></td>
+<td>All consistent</td>
+</tr>
+<tr>
+<td>Critical constants and corollaries</td>
+<td>Main text §§8–9</td>
+<td>Recomputed constants. Compared coarse-grained lattice through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mn>10</mn><mn>40</mn></msup></mrow><annotation encoding="application/x-tex">n=10^{40}</annotation></semantics></math></td>
+<td>Consistent</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Strength of the checks.</strong> In the table, I examined the rederivations and formula-to-code correspondence as proofs. Double-precision lattice comparisons can expose logical errors such as wrong formulas, index shifts or reversed inequalities. They give no rounding guarantee. Rigor depends on integer arithmetic in Appendix A, ball arithmetic (Arb) in Appendix C and the outward rounding in double precision described below for Appendix B.</p>
+<p><strong>Findings</strong> (§8). None changes the conclusion.</p>
+<ul>
+<li>Appendix B implements interval bounds by widening each double-precision result outward by a relative <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mn>50</mn></mrow></msup><annotation encoding="application/x-tex">2^{-50}</annotation></semantics></math> without an interval library. I checked that every operation includes widening and that the only transcendental operation (one-sided powers) rounds in the correct direction. The test still passes with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>16</mn></msup><annotation encoding="application/x-tex">2^{16}</annotation></semantics></math> times the widening. It assumes IEEE 754 arithmetic.</li>
+<li>The constants 6500 and 100 in (13) are at least 350 times the observed values. The cutoff <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>34</mn></msup><annotation encoding="application/x-tex">2^{34}</annotation></semantics></math> reflects loose constants and has no intrinsic mathematical significance. This is valid.</li>
+<li><a href="../beta_positivity/root/certify.py">certify.py</a> stops with an exception for rational β where trial exponents differ by an integer, such as β = 1/5 at level 3 or β = 1/10 at level 4. It returns no incorrect value, and the proof nodes avoid these cases. Appendix C could document this.</li>
+<li>The main theorem uses only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>&gt;</mo><mn>0.54</mn></mrow><annotation encoding="application/x-tex">K&gt;0.54</annotation></semantics></math> on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>0.21</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,0.21]</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mn>0.23</mn><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">K(0.23)&lt;0</annotation></semantics></math> from Appendix C. The 16-digit bracket and critical constants are unnecessary for it (§6.4).</li>
+<li>For the rounded value 0.2298033 the two-term expansion predicts the first negative size at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≈</mo><mn>6.5</mn><mo>×</mo><msup><mn>10</mn><mn>74</mn></msup><mo>≈</mo><msup><mn>2</mn><mn>248.5</mn></msup></mrow><annotation encoding="application/x-tex">n\approx6.5\times10^{74}\approx2^{248.5}</annotation></semantics></math>. The counterexample <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><msup><mn>2</mn><mn>400</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N=2^{400}+1</annotation></semantics></math> in the main text lies well beyond this and is valid (§7).</li>
+</ul>
+<p><strong>Outside the checks</strong> (§9). Formal verification with a proof assistant, correctness of Arb and NumPy themselves, direct lattice comparisons at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>22</mn></msup><mo>&lt;</mo><mi>n</mi><mo>≤</mo><msup><mn>2</mn><mn>34</mn></msup></mrow><annotation encoding="application/x-tex">2^{22}&lt;n\le2^{34}</annotation></semantics></math>, independent confirmation of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mo>*</mo></msub><annotation encoding="application/x-tex">\beta_*</annotation></semantics></math> from the eleventh digit onward and the correspondence between the starting formula and the physical quantity.</p>
+<h1 id="scope-and-methods">1. Scope and methods</h1>
+<h2 id="structure-of-the-proof">1.1. Structure of the proof</h2>
+<p>The main text divides <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>N</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=N-1</annotation></semantics></math> into three ranges and establishes positive lower bounds for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>N</mi></msub><mi>/</mi><msup><mi>n</mi><mrow><mn>1</mn><mo>+</mo><mi>β</mi></mrow></msup></mrow><annotation encoding="application/x-tex">c_N/n^{1+\beta}</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>N</mi></msub><mi>/</mi><msup><mi>n</mi><mrow><mn>5</mn><mi>β</mi></mrow></msup></mrow><annotation encoding="application/x-tex">c_N/n^{5\beta}</annotation></semantics></math>.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Range</th>
+<th>Range of β</th>
+<th>Method</th>
+<th>Lower bound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">2\le n\le1024</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>β</mi><mo>≤</mo><mn>0.23</mn></mrow><annotation encoding="application/x-tex">0\le\beta\le0.23</annotation></semantics></math></td>
+<td>Integer checks of subsolutions and supersolutions for the adjacent-difference equation (Appendix A)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>N</mi></msub><mi>/</mi><msup><mi>n</mi><mrow><mn>1</mn><mo>+</mo><mi>β</mi></mrow></msup><mo>&gt;</mo><mn>1</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">c_N/n^{1+\beta}&gt;1/32</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>10</mn></msup><mo>≤</mo><mi>n</mi><mo>≤</mo><msup><mn>2</mn><mn>34</mn></msup></mrow><annotation encoding="application/x-tex">2^{10}\le n\le2^{34}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mn>2</mn><mi>β</mi><mo>≤</mo><mn>236</mn><mi>/</mi><mn>512</mn></mrow><annotation encoding="application/x-tex">0\le2\beta\le236/512</annotation></semantics></math></td>
+<td>Piecewise constant subsolutions and supersolutions checked on 17 rectangles (Appendix B)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>N</mi></msub><mi>/</mi><msup><mi>n</mi><mrow><mn>1</mn><mo>+</mo><mi>β</mi></mrow></msup><mo>&gt;</mo><mn>1</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">c_N/n^{1+\beta}&gt;1/32</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><msup><mn>2</mn><mn>34</mn></msup></mrow><annotation encoding="application/x-tex">n\ge2^{34}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>β</mi><mo>≤</mo><msub><mi>β</mi><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">0\le\beta\le\beta_*</annotation></semantics></math></td>
+<td>Uniform lattice versus integral operator estimates (main text §§3–7) and sign of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> (Appendix C)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>N</mi></msub><mo>&gt;</mo><mn>0.085</mn><mspace width="0.167em"></mspace><msup><mi>n</mi><mrow><mn>5</mn><mi>β</mi></mrow></msup></mrow><annotation encoding="application/x-tex">c_N&gt;0.085\,n^{5\beta}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>The key to the third range is to isolate the positive term surviving even at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">K(\beta_*)=0</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>w</mi><mn>0</mn></msub><msup><mi>A</mi><mn>2</mn></msup></mfrac><msub><mi>D</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>s</mi></mrow></mfrac><mo>−</mo><mi>h</mi><munderover><mo>∑</mo><mrow><mi>p</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mi>h</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>2</mn><mi>s</mi></mrow></msup><mspace width="0.222em"></mspace><mo>≥</mo><mspace width="0.222em"></mspace><mfrac><mrow><mn>2</mn><mi>s</mi></mrow><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>s</mi></mrow></mfrac><mspace width="0.167em"></mspace><msup><mi>h</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>s</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>h</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">
+ \frac{w_0}{A^2}D_s(h),\qquad D_s(h)=\frac1{1-2s}-h\sum_{p=1}^{n}(ph)^{-2s}\ \ge\ \frac{2s}{1-2s}\,h^{1-2s},\qquad h=\frac1n
+</annotation></semantics></math></p>
+<p>before estimating the error.</p>
+<h2 id="strategy-for-falsification">1.2. Strategy for falsification</h2>
+<p>For each part I identified intermediate assertions whose failure would invalidate the proof and tried to violate them using independent calculations.</p>
+<ul>
+<li>Lattice reference values came from the earlier <a href="../claude_beta_star/cinf.py">cinf.py</a> (direct evaluation of the starting formula) and a dense solver written in this folder from the appendix definitions. I used verification functions only to extract the certificates themselves.</li>
+<li>For each inequality claimed throughout a rectangle (range of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> × range of β), I computed the left side at specific values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> and β inside it. The choices of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> included nonpowers of two (1025, 1531, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>⋅</mo><msup><mn>2</mn><mn>18</mn></msup><mo>+</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">3\cdot2^{18}+7</annotation></semantics></math> and others) so that lattice and certificate intervals could be misaligned.</li>
+<li>For the continuum equation I compared the earlier piecewise constant Galerkin method (<a href="../claude_beta_star/continuum.py">continuum.py</a>), an independent ChatGPT computation (log30) and mpmath quadrature.</li>
+</ul>
+<p>Four problems arose in my tests during the review. Floating-point values entered rational arithmetic, quadrature diverged at an endpoint, conjugate gradients stopped for a zero right-hand side, and I used excessive widening. All four arose in my tests. I corrected them and reran the calculations. All saved results are from the corrected runs.</p>
+<h1 id="rewriting-the-starting-formula">2. Rewriting the starting formula</h1>
+<p>Each of the three parts rewrites the finite sum of §1 of the earlier report differently. An incorrect transformation would make the subsequent proof apply to a different quantity, so I checked these first.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Label</th>
+<th>Formula</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(A)</td>
+<td>Main text (2), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>A</mi><mi>h</mi><mn>2</mn></msubsup><msub><mi>c</mi><mi>N</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msup><mi>n</mi><mrow><mn>1</mn><mo>+</mo><mi>b</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>B</mi><mi>h</mi></msub><mo>+</mo><msub><mi mathvariant="script">𝒯</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi mathvariant="script">ℰ</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msub><mi>z</mi><mi>h</mi></msub><mo>−</mo><mi mathvariant="script">ℛ</mi><msub><mi>z</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>Q</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>h</mi></msub><mo>,</mo><msub><mi>z</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>Q</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>h</mi></msub><mo>,</mo><msub><mi>d</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi mathvariant="script">ℰ</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A_h^2c_N/(2n^{1+b})=B_h+\mathcal T_h(z_h)+\mathcal E_h(2z_h-\mathcal Rz_h)-Q_h(z_h,z_h)+Q_h(z_h,d_h)-\mathcal E_h(d_h)</annotation></semantics></math></td>
+<td>Large chains</td>
+</tr>
+<tr>
+<td>(B)</td>
+<td>Appendix A (1), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ρ</mi><mn>2</mn></msup><msub><mi>c</mi><mi>N</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msup><mi>n</mi><mrow><mi>β</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>p</mi><mo>&lt;</mo><mi>q</mi></mrow></msub><mo stretchy="false" form="prefix">{</mo><msub><mi>ω</mi><mrow><mi>p</mi><mi>q</mi></mrow></msub><msub><mi>X</mi><mrow><mi>p</mi><mi>q</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>p</mi><mi>q</mi></mrow></msub><mo>+</mo><msub><mi>Y</mi><mrow><mi>p</mi><mi>q</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>D</mi><mrow><mi>p</mi><mi>q</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msub><mi>X</mi><mrow><mi>p</mi><mi>q</mi></mrow></msub><mo>+</mo><msub><mi>Y</mi><mrow><mi>p</mi><mi>q</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\rho^2c_N/(2n^{\beta-1})=\sum_{p&lt;q}\{\omega_{pq}X_{pq}(X_{pq}+Y_{pq})+D_{pq}(2X_{pq}+Y_{pq})\}</annotation></semantics></math></td>
+<td>Small chains</td>
+</tr>
+<tr>
+<td>(C)</td>
+<td>Double integral and two jump terms of Appendix B §3</td>
+<td>Intermediate chains</td>
+</tr>
+</tbody>
+</table>
+<p>All three are algebraic identities in the couplings <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>d</mi></msub><mo>=</mo><msup><mi>d</mi><mrow><mi>−</mi><mi>β</mi></mrow></msup></mrow><annotation encoding="application/x-tex">t_d=d^{-\beta}</annotation></semantics></math>, so integer β allows checks without rounding.</p>
+<ul>
+<li><strong>Rational arithmetic</strong> (<a href="identity_exact.py">identity_exact.py</a>, <a href="results/identity_exact.txt">results</a>). For β = 1, 2 and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">n=2,\dots,9</annotation></semantics></math>, the left side came from the earlier <code>c_exact_fraction</code> and I implemented the right side from the main text and appendices. All 48 comparisons (16 cases × 3 formulas) agreed as rationals.</li>
+<li><strong>Double precision</strong> (<a href="identity_float.py">identity_float.py</a>, <a href="results/identity_float.txt">results</a>). The 63 cases used β = 0, 0.05, 0.125, 0.21, 0.2298, 0.23, 0.3 and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>12</mn><mo>,</mo><mn>33</mn><mo>,</mo><mn>100</mn><mo>,</mo><mn>257</mn></mrow><annotation encoding="application/x-tex">n=2,3,4,5,7,12,33,100,257</annotation></semantics></math>. The maximum relative difference was <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.2\times10^{-15}</annotation></semantics></math>.</li>
+</ul>
+<p>In (A) a one-step shift in the distance index at the entrance introduces the term <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>h</mi></msub><annotation encoding="application/x-tex">d_h</annotation></semantics></math>. The main text warns that omitting it destroys the finite-lattice identity. These checks include it.</p>
+<p>On the continuum side I matched <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><msup><mi>A</mi><mn>2</mn></msup><mi>K</mi><mi>/</mi><mn>2</mn><mo>=</mo><mi>B</mi><mo>+</mo><mi mathvariant="script">𝒯</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi mathvariant="script">ℰ</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>z</mi><mo>−</mo><mi mathvariant="script">ℛ</mi><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H=A^2K/2=B+\mathcal T(z)+\mathcal E(2z-\mathcal Rz)-Q(z,z)</annotation></semantics></math> term by term by substituting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo>=</mo><mi>−</mi><mi>z</mi><mi>/</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">\varphi=-z/A</annotation></semantics></math> into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>,</mo><msub><mi>F</mi><mn>2</mn></msub><mo>,</mo><msub><mi>F</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">F_1,F_2,F_3</annotation></semantics></math> and the constant term in §3.3 of the earlier report. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mn>2</mn></msub><annotation encoding="application/x-tex">F_2</annotation></semantics></math> the weight changes sign and reflection cancels the cross term. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mn>3</mn></msub><annotation encoding="application/x-tex">F_3</annotation></semantics></math> interchange the variables in the ordered double integral. The quantity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>2</mn><mi>r</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mn>1</mn></msub><mo>+</mo><msub><mi>F</mi><mn>3</mn></msub><mo>+</mo><mi>r</mi><mi mathvariant="normal">B</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>F</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">K[f]=2r(F_1+F_3+r\mathrm B(q+1,q))+F_2</annotation></semantics></math> enclosed in Appendix C is the same.</p>
+<h1 id="large-chains-nge234-main-text-37">3. Large chains, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><msup><mn>2</mn><mn>34</mn></msup></mrow><annotation encoding="application/x-tex">n\ge2^{34}</annotation></semantics></math> (main text §§3–7)</h1>
+<h2 id="rederiving-the-estimates">3.1. Rederiving the estimates</h2>
+<p>I derived each estimate independently and maximized the resulting expressions over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>b</mi><mo>≤</mo><mn>0.23</mn></mrow><annotation encoding="application/x-tex">0\le b\le0.23</annotation></semantics></math> (restricting to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≤</mo><msup><mn>2</mn><mrow><mi>−</mi><mn>34</mn></mrow></msup></mrow><annotation encoding="application/x-tex">h\le2^{-34}</annotation></semantics></math> where the main text does). All fit within the stated constants (<a href="constants_check.py">constants_check.py</a>, <a href="results/constants.txt">results</a>). Here are the main ones.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr>
+<th>Estimate</th>
+<th>Rederived expression</th>
+<th style="text-align: right;">Maximum</th>
+<th style="text-align: right;">Stated constant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Row integral <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo>−</mo><msub><mi>k</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">|</mo><mi>/</mi><msup><mi>h</mi><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">\int\lvert k-k_h\rvert/h^a</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><msup><mn>2</mn><mi>s</mi></msup><mo stretchy="false" form="postfix">)</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">(2+2^s)A</annotation></semantics></math></td>
+<td style="text-align: right;">6.25</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>(4) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">‖</mo><mi>r</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub><mi>/</mi><msup><mi>h</mi><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">\lVert r\rVert_2/h^a</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>+</mo><mn>16</mn><mi>A</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">5+16A+1</annotation></semantics></math></td>
+<td style="text-align: right;">35.6</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td>(5) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>z</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert z_h\rvert</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x\ge1/2</annotation></semantics></math>)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mn>2</mn><mi>s</mi></msup><mo>−</mo><mn>1</mn><mo>,</mo><mi>A</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">\max(2^s-1,A-1)+24</annotation></semantics></math></td>
+<td style="text-align: right;">24.9</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td>(5) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>z</mi><mi>h</mi></msub><mo>−</mo><msub><mi>f</mi><mi>h</mi></msub><mi>/</mi><mi>m</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert z_h-f_h/m\rvert</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><msup><mn>2</mn><mi>s</mi></msup><mo stretchy="false" form="postfix">)</mo><mi>A</mi><msup><mi>h</mi><mrow><mi>a</mi><mo>−</mo><mi>s</mi></mrow></msup><mo>+</mo><mi>A</mi><mo>+</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">(2+2^s)Ah^{a-s}+A+24</annotation></semantics></math></td>
+<td style="text-align: right;">26.8</td>
+<td style="text-align: right;">34</td>
+</tr>
+<tr>
+<td>(6) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">|</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">‖</mo><mi>g</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mrow><mo stretchy="true" form="prefix">‖</mo><mi>j</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lvert Q(g,j)\rvert/(\lVert g\rVert \lVert j\rVert)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><msup><mn>2</mn><mi>b</mi></msup><mi>/</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2\cdot2^b/t^2</annotation></semantics></math></td>
+<td style="text-align: right;">3.96</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>(7) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">‖</mo><mi>W</mi><mo>−</mo><msub><mi>W</mi><mi>h</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow></msub><mi>/</mi><msup><mi>h</mi><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">\lVert W-W_h\rVert_{\mathrm{row}}/h^t</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>+</mo><mn>6</mn><mi>/</mi><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msup><mn>2</mn><mi>b</mi></msup><mi>/</mi><mi>t</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><msup><mn>2</mn><mi>b</mi></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(4+6/t)2^b/t+(2+2^b)/t^2</annotation></semantics></math></td>
+<td style="text-align: right;">23.3</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>(8)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>⋅</mo><msup><mn>2</mn><mi>b</mi></msup><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msup><mn>2</mn><mi>b</mi></msup><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">(2\cdot2^b+2(2^b-1)+1)/t^2+4</annotation></semantics></math></td>
+<td style="text-align: right;">10.2</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>(10)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1920</mn><mo>+</mo><mn>30</mn><mo>+</mo><mn>136</mn><mo>+</mo><mn>24</mn><mi>/</mi><mi>A</mi><mo>+</mo><mn>800</mn></mrow><annotation encoding="application/x-tex">1920+30+136+24/A+800</annotation></semantics></math></td>
+<td style="text-align: right;">2910</td>
+<td style="text-align: right;">3000</td>
+</tr>
+<tr>
+<td>§6 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>h</mi></msub><mo>,</mo><msub><mi>d</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">|</mo><mi>/</mi><msup><mi>h</mi><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">\lvert Q(z_h,d_h)\rvert/h^a</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>192</mn><mo>+</mo><mn>128</mn><mo>+</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">192+128+20</annotation></semantics></math></td>
+<td style="text-align: right;">340</td>
+<td style="text-align: right;">340</td>
+</tr>
+<tr>
+<td>§6 endpoint value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>z</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">|</mo><mi>/</mi><msup><mi>h</mi><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">A\lvert z(1)-z_h(1)\rvert/h^a</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>+</mo><mn>160</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>64</mn><mo>+</mo><mn>112</mn></mrow><annotation encoding="application/x-tex">A+(A+160)+64+112</annotation></semantics></math></td>
+<td style="text-align: right;">339.7</td>
+<td style="text-align: right;">340</td>
+</tr>
+<tr>
+<td>Coefficient of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mi>a</mi></msup><annotation encoding="application/x-tex">h^a</annotation></semantics></math> in (11)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>80</mn><mo>+</mo><mn>680</mn></mrow><annotation encoding="application/x-tex">1/t^2+80+680</annotation></semantics></math></td>
+<td style="text-align: right;">761.7</td>
+<td style="text-align: right;">800</td>
+</tr>
+<tr>
+<td>Coefficient of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mrow><mn>1</mn><mo>−</mo><mn>3</mn><mi>b</mi></mrow></msup><annotation encoding="application/x-tex">h^{1-3b}</annotation></semantics></math> in (12)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>3</mn><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">3/(t(1-3b))+18</annotation></semantics></math></td>
+<td style="text-align: right;">30.6</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr>
+<td>(13)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>+</mo><mn>800</mn><mo>+</mo><mn>240</mn><mo>+</mo><mn>3000</mn><mo>+</mo><mn>400</mn><mo>+</mo><mn>1600</mn></mrow><annotation encoding="application/x-tex">3+800+240+3000+400+1600</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mo>+</mo><mn>31</mn></mrow><annotation encoding="application/x-tex">50+31</annotation></semantics></math></td>
+<td style="text-align: right;">6043, 81</td>
+<td style="text-align: right;">6500, 100</td>
+</tr>
+</tbody>
+</table>
+<p>The tightest bound is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>W</mi><msub><mo stretchy="false" form="postfix">∥</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>≤</mo><msup><mn>2</mn><mi>b</mi></msup><mi>/</mi><msup><mi>t</mi><mn>2</mn></msup><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\|W\|_{\mathrm{row}}\le2^b/t^2&lt;2</annotation></semantics></math>, reaching 1.978 at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0.23</mn></mrow><annotation encoding="application/x-tex">b=0.23</annotation></semantics></math>. Raising the upper limit of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> above 0.23 would require revisiting this constant first.</p>
+<p>I also checked the following arguments.</p>
+<ul>
+<li><strong>Decomposition in (4).</strong> Setting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msub><mi>z</mi><mi>h</mi></msub><mo>+</mo><mi>P</mi><mo>+</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">z=z_h+P+r</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>−</mo><msub><mi>f</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">P=(f-f_h)/m</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>r</mi><mo>=</mo><mo>∫</mo><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>⋅</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>−</mo><msub><mi>A</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo>−</mo><msub><mi>L</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>z</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">Lr=\int k(\cdot,y)P(y)\,dy-(A-A_h)-(L-L_h)z_h</annotation></semantics></math>. The first two terms on the right sum to a mean-zero function, while <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> itself has mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo>∫</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">-\int P</annotation></semantics></math>. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>h</mi></msub><annotation encoding="application/x-tex">z_h</annotation></semantics></math> is constant on each interval, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo>−</mo><msub><mi>L</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>z</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">(L-L_h)z_h</annotation></semantics></math> contains no kernel difference from within the same interval. The main text handles these correctly.</li>
+<li><strong>Maximum principle in (5).</strong> Adding the mean projection to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>h</mi></msub><annotation encoding="application/x-tex">L_h</annotation></semantics></math> gives the identity plus a Laplacian with nonnegative weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>h</mi></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k_h-1</annotation></semantics></math>. The inverse is entrywise nonnegative, symmetric and has row sums 1. This gives contractivity in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>1</mn></msup><annotation encoding="application/x-tex">L^1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mi>∞</mi></msup><annotation encoding="application/x-tex">L^\infty</annotation></semantics></math>.</li>
+<li><strong>Sum versus integral in (7).</strong> The estimate splitting the summand in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>D</mi></msub><annotation encoding="application/x-tex">G_D</annotation></semantics></math> into an increasing part <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>u</mi><mi>t</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>+</mo><mi>D</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mi>b</mi></mrow></msup><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2u^t(u+D)^{-b}\le2</annotation></semantics></math> and a decreasing part <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>+</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">]</mo><mrow><mi>−</mi><mi>b</mi></mrow></msup><mo>≤</mo><msup><mi>u</mi><mrow><mi>−</mi><mi>b</mi></mrow></msup></mrow><annotation encoding="application/x-tex">D[u(u+D)]^{-b}\le u^{-b}</annotation></semantics></math> is correct.</li>
+<li><strong>Leading term in (10).</strong> Replacing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>h</mi></msub><annotation encoding="application/x-tex">z_h</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>h</mi></msub><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">f_h/m</annotation></semantics></math> in the diagonal part of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo>,</mo><mn>2</mn><msub><mi>z</mi><mi>h</mi></msub><mo>+</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Q(P,2z_h+P)</annotation></semantics></math> gives the equality <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msub><mi>f</mi><mi>h</mi></msub><mi>/</mi><mi>m</mi><mo>+</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>f</mi><mn>2</mn></msup><mo>−</mo><msubsup><mi>f</mi><mi>h</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msup><mi>m</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P(2f_h/m+P)=(f^2-f_h^2)/m^2</annotation></semantics></math>. This leaves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mi>/</mi><msup><mi>m</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>f</mi><mn>2</mn></msup><mo>−</mo><msubsup><mi>f</mi><mi>h</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\int(w/m^2)(f^2-f_h^2)</annotation></semantics></math>, replaced by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>w</mi><mn>0</mn></msub><mi>/</mi><msup><mi>A</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><msub><mi>D</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(w_0/A^2)D_s(h)</annotation></semantics></math> in (8). The sign is positive.</li>
+<li><strong>Products of oppositely monotone functions.</strong> The right side of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msup><mi>y</mi><mrow><mi>−</mi><mi>s</mi></mrow></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>+</mo><mi>h</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mi>s</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\delta(y)\le y^{-s}-(y+h)^{-s}</annotation></semantics></math> decreases and its integral is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msup><mi>h</mi><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">Ah^a</annotation></semantics></math>. All three applications bounding the integral of its product with an increasing weight by the product of the integrals are correct.</li>
+<li><strong>Cases in §7.</strong> For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>b</mi><mo>≤</mo><mn>0.21</mn></mrow><annotation encoding="application/x-tex">0\le b\le0.21</annotation></semantics></math> we have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>&gt;</mo><mn>0.27</mn></mrow><annotation encoding="application/x-tex">H&gt;0.27</annotation></semantics></math> and error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>0.04</mn></mrow><annotation encoding="application/x-tex">&lt;0.04</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.21</mn><mo>≤</mo><mi>b</mi><mo>≤</mo><msub><mi>β</mi><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">0.21\le b\le\beta_*</annotation></semantics></math> we have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H\ge0</annotation></semantics></math>, first-interval gain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>1.35</mn></mrow><annotation encoding="application/x-tex">&gt;1.35</annotation></semantics></math> and error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>1.18</mn></mrow><annotation encoding="application/x-tex">&lt;1.18</annotation></semantics></math> (in units of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>s</mi></mrow></msup><annotation encoding="application/x-tex">h^{1-2s}</annotation></semantics></math>). The rederived gain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>1.585</mn></mrow><annotation encoding="application/x-tex">\ge1.585</annotation></semantics></math> and error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>1.033</mn></mrow><annotation encoding="application/x-tex">\le1.033</annotation></semantics></math> show that the stated numbers are conservative.</li>
+</ul>
+<h2 id="inequalities-measurable-on-the-lattice">3.2. Inequalities measurable on the lattice</h2>
+<p>I measured the lattice inequalities asserted for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> at β = 0, 0.05, 0.125, 0.21, 0.2298, 0.23 and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>64</mn><mo>,</mo><mn>256</mn><mo>,</mo><mn>1024</mn><mo>,</mo><mn>4096</mn></mrow><annotation encoding="application/x-tex">n=64,256,1024,4096</annotation></semantics></math> (<a href="attack_tail.py">attack_tail.py</a>, <a href="results/attack_tail_lattice.txt">results</a>).</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th>Quantity</th>
+<th style="text-align: right;">Stated upper bound</th>
+<th style="text-align: right;">Observed maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>z</mi><mi>h</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mi>∞</mi></msub><mi>/</mi><msup><mi>h</mi><mrow><mi>−</mi><mi>s</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\lVert z_h\rVert_\infty/h^{-s}</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.64</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>z</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert z_h\rvert</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x\ge1/2</annotation></semantics></math>)</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0.71</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>z</mi><mi>h</mi></msub><mo>−</mo><msub><mi>f</mi><mi>h</mi></msub><mi>/</mi><mi>m</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert z_h-f_h/m\rvert</annotation></semantics></math></td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">1.25</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>z</mi><mi>h</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub><annotation encoding="application/x-tex">\lVert z_h\rVert_2</annotation></semantics></math></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.11</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>d</mi><mi>h</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>1</mn></msub><mi>/</mi><msup><mi>h</mi><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">\lVert d_h\rVert_1/h^a</annotation></semantics></math></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.31</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>v</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub><mi>/</mi><msup><mi>h</mi><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">\lVert v_0\rVert_2/h^a</annotation></semantics></math></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.15</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>Q</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>h</mi></msub><mo>,</mo><msub><mi>d</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">|</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>340</mn><msup><mi>h</mi><mi>a</mi></msup><mo>+</mo><mn>1600</mn><msup><mi>h</mi><mi>t</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lvert Q_h(z_h,d_h)\rvert/(340h^a+1600h^t)</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">8\times10^{-5}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi mathvariant="script">ℰ</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">|</mo><mi>/</mi><msup><mi>h</mi><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">\lvert \mathcal E_h(d_h)\rvert/h^a</annotation></semantics></math></td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">0.12</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">sup</mi><mo>&#8289;</mo></mrow><mi>x</mi></msub><mo>∫</mo><mo stretchy="false" form="prefix">|</mo><mi>W</mi><mo>−</mo><msub><mi>W</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">|</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mi>/</mi><msup><mi>h</mi><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">\sup_x\int\lvert W-W_h\rvert \,dy/h^t</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">n\le1024</annotation></semantics></math>, 33 rows sampled)</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">2.82</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">‖</mo><mi>T</mi><mo>−</mo><msub><mi>T</mi><mi>h</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>1</mn></msub><mi>/</mi><msup><mi>h</mi><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">\lVert T-T_h\rVert_1/h^t</annotation></semantics></math></td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">2.61</td>
+</tr>
+</tbody>
+</table>
+<p>Both <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>d</mi><mi>h</mi></msub><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mi>/</mi><msup><mi>h</mi><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">\|d_h\|_1/h^a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>z</mi><mi>h</mi></msub><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mi>/</mi><msup><mi>h</mi><mrow><mi>−</mi><mi>s</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\|z_h\|_\infty/h^{-s}</annotation></semantics></math> increase with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, but contractivity rigorously bounds them by 2 and 1 respectively.</p>
+<h2 id="measuring-13">3.3. Measuring (13)</h2>
+<p>The central estimate of the main text is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">|</mo><msub><mi>H</mi><mi>h</mi></msub><mo>−</mo><mi>H</mi><mo>−</mo><mfrac><msub><mi>w</mi><mn>0</mn></msub><msup><mi>A</mi><mn>2</mn></msup></mfrac><msub><mi>D</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">|</mo><mo>≤</mo><mn>6500</mn><mspace width="0.167em"></mspace><msup><mi>h</mi><mi>a</mi></msup><mo>+</mo><mn>100</mn><mspace width="0.167em"></mspace><msup><mi>h</mi><mrow><mn>1</mn><mo>−</mo><mn>3</mn><mi>b</mi></mrow></msup><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>13</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+ \Bigl|H_h-H-\frac{w_0}{A^2}D_s(h)\Bigr|\le6500\,h^a+100\,h^{1-3b}\qquad(13)
+</annotation></semantics></math></p>
+<p>I measured the left side using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>h</mi></msub><annotation encoding="application/x-tex">H_h</annotation></semantics></math> from direct evaluation of the starting formula and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><msup><mi>A</mi><mn>2</mn></msup><mi>K</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">H=A^2K/2</annotation></semantics></math> from the earlier Galerkin method (<a href="results/attack_tail_boxed.txt">results</a>, 10 choices from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">n=64</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>32768</mn><annotation encoding="application/x-tex">32768</annotation></semantics></math>).</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>β</th>
+<th style="text-align: right;">Residual / <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mrow><mn>1</mn><mo>−</mo><mn>3</mn><mi>b</mi></mrow></msup><annotation encoding="application/x-tex">h^{1-3b}</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">n=64</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">n=1024</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>32768</mn></mrow><annotation encoding="application/x-tex">n=32768</annotation></semantics></math></th>
+<th style="text-align: right;">Limit from earlier formula</th>
+<th style="text-align: right;">Maximum residual / bound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.05</td>
+<td style="text-align: right;">−1.066</td>
+<td style="text-align: right;">−1.104</td>
+<td style="text-align: right;">−1.096</td>
+<td style="text-align: right;">−0.629</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.8\times10^{-4}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>0.125</td>
+<td style="text-align: right;">−1.796</td>
+<td style="text-align: right;">−1.593</td>
+<td style="text-align: right;">−1.363</td>
+<td style="text-align: right;">−0.917</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">7.3\times10^{-4}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>0.21</td>
+<td style="text-align: right;">−2.694</td>
+<td style="text-align: right;">−2.114</td>
+<td style="text-align: right;">−1.774</td>
+<td style="text-align: right;">−1.581</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.1</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.1\times10^{-3}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>0.22</td>
+<td style="text-align: right;">−2.817</td>
+<td style="text-align: right;">−2.189</td>
+<td style="text-align: right;">−1.853</td>
+<td style="text-align: right;">−1.715</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.4\times10^{-3}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mo>*</mo></msub><annotation encoding="application/x-tex">\beta_*</annotation></semantics></math></td>
+<td style="text-align: right;">−2.942</td>
+<td style="text-align: right;">−2.268</td>
+<td style="text-align: right;">−1.939</td>
+<td style="text-align: right;">−1.870</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.8\times10^{-3}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>The residual is at most 1/350 of the bound. The limit column gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>β</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow></mfrac><mi>ζ</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\frac{1-2\beta}{1-\beta}\zeta(3\beta)</annotation></semantics></math>, the third term of the three-term expansion in §3.5 of the earlier report in the normalization of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>h</mi></msub><annotation encoding="application/x-tex">H_h</annotation></semantics></math>. The residual moves toward this value (the correction is of order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mi>β</mi></msup><annotation encoding="application/x-tex">h^{\beta}</annotation></semantics></math>, hence slower at smaller β). Even as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">n\to\infty</annotation></semantics></math> the residual should remain around twice <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mrow><mn>1</mn><mo>−</mo><mn>3</mn><mi>b</mi></mrow></msup><annotation encoding="application/x-tex">h^{1-3b}</annotation></semantics></math>, leaving a factor of about 50 relative to the coefficient 100. This also supports the earlier third-term coefficient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>3</mn></msub><annotation encoding="application/x-tex">a_3</annotation></semantics></math>.</p>
+<h2 id="margin-in-7">3.4. Margin in §7</h2>
+<p>At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><msub><mi>β</mi><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\beta=\beta_*</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H=0</annotation></semantics></math>, so positivity depends on the ratio of gain to residual. In units of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>s</mi></mrow></msup><annotation encoding="application/x-tex">h^{1-2s}</annotation></semantics></math> the measured gain is 3.62 (the proof uses the lower bound 1.35). The residual magnitude is 1.13 at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">n=64</annotation></semantics></math> and 0.18 at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>32768</mn></mrow><annotation encoding="application/x-tex">n=32768</annotation></semantics></math>. Thus the structure of the argument, isolating the singular term before bounding the rest by a faster decay, already holds for small <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. The cutoff <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>34</mn></msup><annotation encoding="application/x-tex">2^{34}</annotation></semantics></math> results solely from conservative constants.</p>
+<h1 id="intermediate-chains-210le-nle234-appendix-b">4. Intermediate chains, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>10</mn></msup><mo>≤</mo><mi>n</mi><mo>≤</mo><msup><mn>2</mn><mn>34</mn></msup></mrow><annotation encoding="application/x-tex">2^{10}\le n\le2^{34}</annotation></semantics></math> (Appendix B)</h1>
+<h2 id="matching-the-argument-to-the-code">4.1. Matching the argument to the code</h2>
+<p>I rederived each step of Appendix B and compared it with the corresponding lines of <a href="../beta_positivity/blocks/check_blocks.py">check_blocks.py</a>.</p>
+<ul>
+<li>Monotonicity of both lattice solutions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">f,z</annotation></semantics></math>. The adjacent-difference matrix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> has nonpositive off-diagonal entries and row sums <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mi>i</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">ia_i+(n-i)a_{n-i}&gt;0</annotation></semantics></math>. Its eigenvalues are those of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">ℒ</mi><mi>n</mi></msub><annotation encoding="application/x-tex">\mathcal L_n</annotation></semantics></math> on the mean-zero subspace. Hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>M</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M^{-1}\ge0</annotation></semantics></math>.</li>
+<li>Bounds on coefficients and right-hand sides (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mo>±</mo></msub><annotation encoding="application/x-tex">r_\pm</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mo>+</mo></msub><annotation encoding="application/x-tex">t_+</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>p</mi></msub><annotation encoding="application/x-tex">A_p</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>p</mi></msub><annotation encoding="application/x-tex">B_p</annotation></semantics></math>). These are correct, including the trapezoidal lower bound on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.</li>
+<li>The maximum principle for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> and the sufficiency of checking supersolutions at right endpoints and subsolutions at left endpoints for the entire interval. The kernel bounds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mo>±</mo></msub><annotation encoding="application/x-tex">K_\pm</annotation></semantics></math> are nonincreasing in distance and remain valid within one lattice cell.</li>
+<li>Bounds on weights. For expressions of the form <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>a</mi><mi>B</mi></msup><mo>−</mo><msup><mi>c</mi><mi>B</mi></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">(a^B-c^B)/B</annotation></semantics></math> it is correct to choose the divisor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math> after checking the sign. Some divisors appear reversed at first, but are used only for nonnegative numerators.</li>
+<li>Pairs in the same lattice cell in diagonal (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i=j</annotation></semantics></math>) and adjacent blocks. Positive terms use a zero lower bound for the difference. Negative terms integrate over the triangle. There are no omissions or double counts.</li>
+<li>Rounding in the code. Every operation affecting certification carries <code>lo</code> or <code>hi</code>. Additions and subtractions of endpoints, widths and distances are exact operations on integer multiples of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mn>52</mn></mrow></msup><annotation encoding="application/x-tex">2^{-52}</annotation></semantics></math>.</li>
+</ul>
+<h2 id="lattice-comparisons">4.2. Lattice comparisons</h2>
+<p>I compared the certificate subsolutions and supersolutions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo>±</mo></msup><mo>,</mo><msup><mi>z</mi><mo>±</mo></msup></mrow><annotation encoding="application/x-tex">f^\pm,z^\pm</annotation></semantics></math>, coefficient bounds and bounds on the five partial sums (<code>neg</code>, <code>pos</code>, <code>ex</code>, <code>ij</code>, <code>ej</code>) against lattice values in the same rectangle (<a href="attack_blocks.py">attack_blocks.py</a>, <a href="results/attack_blocks.txt">results</a>). Each case tests 14 inequalities.</p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>Rectangle (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>n</mi></mrow><annotation encoding="application/x-tex">\log_2n</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>512</mn><mi>s</mi></mrow><annotation encoding="application/x-tex">512s</annotation></semantics></math>)</th>
+<th>Tested <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></th>
+<th style="text-align: right;">Certificate lower bound</th>
+<th style="text-align: right;">Lattice <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>N</mi></msub><mi>/</mi><msup><mi>n</mi><mrow><mn>1</mn><mo>+</mo><mi>β</mi></mrow></msup></mrow><annotation encoding="application/x-tex">c_N/n^{1+\beta}</annotation></semantics></math></th>
+<th>Inequality with least slack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10..34, 0..64</td>
+<td>1024, 1025, 1531, 3000</td>
+<td style="text-align: right;">0.6224</td>
+<td style="text-align: right;">0.999 to 1.117</td>
+<td><code>pos</code> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s=0</annotation></semantics></math> (both sides 0)</td>
+</tr>
+<tr>
+<td>10..34, 192..208</td>
+<td>1024, 1777, 4096</td>
+<td style="text-align: right;">0.0681</td>
+<td style="text-align: right;">1.131 to 1.197</td>
+<td>Lower bound on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">8.8\times10^{-4}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>10..34, 220..224</td>
+<td>1024, 1025, 2047, 4096</td>
+<td style="text-align: right;">0.0648</td>
+<td style="text-align: right;">1.067 to 1.142</td>
+<td>Lower bound on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.1</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.1\times10^{-3}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>10..18, 232..236</td>
+<td>1024, 1025, 1300, 2048, 5000</td>
+<td style="text-align: right;">0.0602</td>
+<td style="text-align: right;">0.988 to 1.104</td>
+<td>Lower bound on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.3\times10^{-3}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>There were no violations in 48 cases (672 inequalities).</p>
+<p>The rectangle with the smallest lower bound (18..34, 235..236, certified value 0.0368) starts at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">n=2^{18}</annotation></semantics></math>. I therefore computed the five partial sums directly at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">n=2^{18}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>236</mn><mi>/</mi><mn>512</mn></mrow><annotation encoding="application/x-tex">s=236/512</annotation></semantics></math> (<a href="attack_blocks_big.py">attack_blocks_big.py</a>, <a href="results/attack_blocks_big.txt">results</a>, about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.4</mn><mo>×</mo><msup><mn>10</mn><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">3.4\times10^{10}</annotation></semantics></math> terms in the pair sum).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;"><code>neg</code> (upper bound)</th>
+<th style="text-align: right;"><code>pos</code></th>
+<th style="text-align: right;"><code>ex</code></th>
+<th style="text-align: right;"><code>ij</code></th>
+<th style="text-align: right;"><code>ej</code></th>
+<th style="text-align: right;">Twice the sum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lattice</td>
+<td style="text-align: right;">0.4637</td>
+<td style="text-align: right;">0.0267</td>
+<td style="text-align: right;">0.4836</td>
+<td style="text-align: right;">0.0880</td>
+<td style="text-align: right;">0.2359</td>
+<td style="text-align: right;">0.7411</td>
+</tr>
+<tr>
+<td>Certificate</td>
+<td style="text-align: right;">0.7575</td>
+<td style="text-align: right;">0.0215</td>
+<td style="text-align: right;">0.4449</td>
+<td style="text-align: right;">0.0770</td>
+<td style="text-align: right;">0.2325</td>
+<td style="text-align: right;">0.0368</td>
+</tr>
+</tbody>
+</table>
+<p>All five inequalities point in the correct direction. The certified lower bound is small because the upper bound on the negative part exceeds its lattice value by 0.29.</p>
+<p>A matrix-free solver allows checking solution and coefficient bounds alone at larger <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. For all five rectangles spanning <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>18</mn></msup><mo>≤</mo><mi>n</mi><mo>≤</mo><msup><mn>2</mn><mn>34</mn></msup></mrow><annotation encoding="application/x-tex">2^{18}\le n\le2^{34}</annotation></semantics></math> and three starting at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>10</mn></msup><annotation encoding="application/x-tex">2^{10}</annotation></semantics></math>, I tested <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mn>18</mn></msup><mo>,</mo><mspace width="0.167em"></mspace><msup><mn>2</mn><mn>18</mn></msup><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>3</mn><mo>⋅</mo><msup><mn>2</mn><mn>18</mn></msup><mo>+</mo><mn>7</mn><mo>,</mo><mspace width="0.167em"></mspace><msup><mn>2</mn><mn>20</mn></msup><mo>,</mo><mspace width="0.167em"></mspace><msup><mn>2</mn><mn>22</mn></msup></mrow><annotation encoding="application/x-tex">n=2^{18},\,2^{18}+1,\,3\cdot2^{18}+7,\,2^{20},\,2^{22}</annotation></semantics></math> at both endpoints of β (<a href="attack_blocks_cg.py">attack_blocks_cg.py</a>, <a href="results/attack_blocks_cg.txt">results</a>). There were no violations in 80 cases. The smallest margin occurs for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r\le1/(1-S)</annotation></semantics></math>, as expected since equality is approached as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">n\to\infty</annotation></semantics></math> (margin <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">9\times10^{-7}</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mn>22</mn></msup></mrow><annotation encoding="application/x-tex">n=2^{22}</annotation></semantics></math>).</p>
+<h2 id="rounding">4.3. Rounding</h2>
+<p>Appendix B widens each double-precision result outward by a relative <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mn>50</mn></mrow></msup><annotation encoding="application/x-tex">2^{-50}</annotation></semantics></math> and multiplies nonnegative sums by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>±</mo><msup><mn>2</mn><mrow><mi>−</mi><mn>30</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1\pm2^{-30}</annotation></semantics></math> without using an interval library. I checked three aspects of this method (<a href="sensitivity.py">sensitivity.py</a>, <a href="results/sensitivity.txt">results</a>).</p>
+<ul>
+<li><strong>One-sided power <code>power</code>.</strong> This is the only function beyond arithmetic and square roots in the certificate. Since the exponent is rational with a power-of-two denominator, the condition <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mi>m</mi></msup><mo>≤</mo><msup><mi>x</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">y^m\le x^k</annotation></semantics></math> (or its reverse) on the returned value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> can be checked exactly by rational comparison. No violation occurred in 14,592 cases with 24 positive and negative exponents and 608 choices of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> (including <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mn>34</mn></mrow></msup><annotation encoding="application/x-tex">2^{-34}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mn>2</mn><mrow><mi>−</mi><mn>52</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1-2^{-52}</annotation></semantics></math>).</li>
+<li><strong>Sensitivity to widening.</strong> Even multiplying the widening by 16 or 256 changed the lower bounds on four rectangles by at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.4\times10^{-5}</annotation></semantics></math>. The smallest decision margin is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.0368</mn><mo>−</mo><mn>1</mn><mi>/</mi><mn>32</mn><mo>=</mo><mn>0.0055</mn></mrow><annotation encoding="application/x-tex">0.0368-1/32=0.0055</annotation></semantics></math>.</li>
+<li><strong>Margin in the solution checks.</strong> The absolute slack is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math> (candidates shifted by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math>), while the intervals near the exit require subtracting sums of order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>4</mn></msup><annotation encoding="application/x-tex">10^4</annotation></semantics></math>. On the tightest rectangle the check still passed at widening <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mn>34</mn></mrow></msup><annotation encoding="application/x-tex">2^{-34}</annotation></semantics></math> (a factor of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>16</mn></msup><annotation encoding="application/x-tex">2^{16}</annotation></semantics></math>) and failed at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mn>32</mn></mrow></msup><annotation encoding="application/x-tex">2^{-32}</annotation></semantics></math>. Actual rounding error per operation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mn>53</mn></mrow></msup><annotation encoding="application/x-tex">2^{-53}</annotation></semantics></math>, leaving a factor of about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>19</mn></msup><annotation encoding="application/x-tex">2^{19}</annotation></semantics></math>.</li>
+</ul>
+<p>I conclude that a small oversight in counting rounding errors would not affect the result. This assumes IEEE 754 rounding to nearest and corresponding NumPy arithmetic and square roots. A rerun with ball arithmetic could remove this assumption (§8).</p>
+<h1 id="small-chains-2le-nle1024-appendix-a">5. Small chains, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">2\le n\le1024</annotation></semantics></math> (Appendix A)</h1>
+<h2 id="matching-the-argument-to-the-code-1">5.1. Matching the argument to the code</h2>
+<ul>
+<li>The sign of the derivative of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>u</mi><mo>+</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>+</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">]</mo><mrow><mi>−</mi><mi>β</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\psi(u)=(2u+z)[u(u+z)]^{-\beta}</annotation></semantics></math> is determined by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>+</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>β</mi><msup><mi>z</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2(1-2\beta)u(u+z)-\beta z^2</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math> decreases then increases. Assigning each node to the left interval on the decreasing side and the right interval on the increasing side gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>ω</mi><mrow><mi>p</mi><mi>q</mi></mrow></msub><mo>≤</mo><msub><mi>t</mi><mi>d</mi></msub><msub><mi>w</mi><mi>p</mi></msub><msub><mi>w</mi><mi>q</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\omega_{pq}\le t_dw_pw_q/(1-\beta)</annotation></semantics></math>.</li>
+<li>The diagonal and absolute off-diagonal entries of the adjacent-difference matrix and both right-hand sides are nondecreasing in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>. To check an upper candidate use the left-endpoint lower diagonal bound and right-endpoint upper off-diagonal and right-hand-side bounds. Reverse the choices for a lower candidate. This covers every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> in the interval.</li>
+<li>Monotonicity of loss <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> and gain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>. All of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>d</mi></msub><annotation encoding="application/x-tex">t_d</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>p</mi></msub><annotation encoding="application/x-tex">w_p</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(1-\beta)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mrow><mi>p</mi><mi>q</mi></mrow></msub><annotation encoding="application/x-tex">D_{pq}</annotation></semantics></math> are nondecreasing in β.</li>
+<li>Code. Integer power comparisons determine <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>Q</mi><msup><mi>j</mi><mi>β</mi></msup><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor Qj^\beta\rfloor</annotation></semantics></math>. The bounds for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><msub><mi>t</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">Qt_j</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><msub><mi>k</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">Qk_j</annotation></semantics></math>, Toeplitz product indices, scaling of the test (both sides <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Q</mi><mn>2</mn></msup><annotation encoding="application/x-tex">Q^2</annotation></semantics></math>), scaling of <code>loss</code> and <code>gain</code> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup><msup><mi>Q</mi><mn>5</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mi>/</mi><mn>200</mn><mo stretchy="false" form="postfix">)</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">n^2Q^5(1-b/200)L</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><msup><mi>Q</mi><mn>4</mn></msup><mi>J</mi></mrow><annotation encoding="application/x-tex">nQ^4J</annotation></semantics></math>) and final rational inequality agree with Appendix A.</li>
+</ul>
+<h2 id="lattice-comparisons-1">5.2. Lattice comparisons</h2>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>61</mn><mo>,</mo><mn>200</mn><mo>,</mo><mn>512</mn><mo>,</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">n=2,3,4,7,16,61,200,512,1024</annotation></semantics></math> and four intervals with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> at both endpoints and the midpoint (108 cases), I compared the certificate bounds on adjacent differences, upper bound on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>, lower bound on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> and final lower bound against lattice values (<a href="attack_small.py">attack_small.py</a>, <a href="results/attack_small.txt">results</a>). There were no violations.</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th>Interval of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></th>
+<th style="text-align: right;">Minimum certified lower bound (all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>)</th>
+<th style="text-align: right;">Lattice <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>N</mi></msub><mi>/</mi><msup><mi>n</mi><mrow><mn>1</mn><mo>+</mo><mi>β</mi></mrow></msup></mrow><annotation encoding="application/x-tex">c_N/n^{1+\beta}</annotation></semantics></math> at tested <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>0.25</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,0.25]</annotation></semantics></math></td>
+<td style="text-align: right;">0.156</td>
+<td style="text-align: right;">0.50 to 1.20</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0.25</mn><mo>,</mo><mn>0.35</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.25,0.35]</annotation></semantics></math></td>
+<td style="text-align: right;">0.315</td>
+<td style="text-align: right;">0.54 to 1.22</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0.35</mn><mo>,</mo><mn>0.40</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.35,0.40]</annotation></semantics></math></td>
+<td style="text-align: right;">0.347</td>
+<td style="text-align: right;">0.55 to 1.22</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0.40</mn><mo>,</mo><mn>0.46</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.40,0.46]</annotation></semantics></math></td>
+<td style="text-align: right;">0.077</td>
+<td style="text-align: right;">0.55 to 1.22</td>
+</tr>
+</tbody>
+</table>
+<h1 id="continuum-coefficient-k-appendix-c">6. Continuum coefficient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> (Appendix C)</h1>
+<h2 id="rederiving-the-error-estimates">6.1. Rederiving the error estimates</h2>
+<p>I checked the derivation of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>K</mi><mo>−</mo><mi>K</mi><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>2</mn><mi>r</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>+</mo><msub><mi>d</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">|K-K[f]|\le2r(d_1+d_3)+d_2</annotation></semantics></math> from the residual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>L</mi><mi>f</mi><mo>−</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">D=Lf-g</annotation></semantics></math> of the trial function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>e</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub><mo>≤</mo><mo stretchy="false" form="postfix">∥</mo><mi>e</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>L</mi></msub><mo>≤</mo><mo stretchy="false" form="postfix">∥</mo><mi>D</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\|e\|_2\le\|e\|_L\le\|D\|_2</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>φ</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>L</mi></msub><mo>≤</mo><mo stretchy="false" form="postfix">∥</mo><mi>g</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub><mo>=</mo><mi>s</mi><mi>/</mi><msqrt><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>s</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\|\varphi\|_L\le\|g\|_2=s/\sqrt{1-2s}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mi>ϵ</mi><mi>/</mi><msqrt><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>s</mi></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">|e(1)|\le r(|D(1)|+\epsilon/\sqrt{1-2s})</annotation></semantics></math>. The last follows from row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math> of the equation and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>T</mi><mi>s</mi></msub><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">(T_s1)(1)=1/r</annotation></semantics></math>.</li>
+<li>Both <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mn>1</mn></msub><annotation encoding="application/x-tex">F_1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mn>3</mn></msub><annotation encoding="application/x-tex">F_3</annotation></semantics></math> are linear in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>, with weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math> norms at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><msqrt><mi>r</mi></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(q\sqrt r)</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mn>2</mn></msub><annotation encoding="application/x-tex">F_2</annotation></semantics></math> as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>∬</mo><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>y</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>q</mi></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mi>q</mi></msup><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>y</mi><msup><mo stretchy="false" form="prefix">|</mo><mrow><mi>−</mi><mi>β</mi></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Δ</mi><mi>f</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">q^{-1}\iint[(xy)^q-((1-x)(1-y))^q]\,|x-y|^{-\beta}(\Delta f)^2</annotation></semantics></math>. The absolute weight is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>y</mi><msup><mo stretchy="false" form="prefix">|</mo><mrow><mi>−</mi><mi>s</mi></mrow></msup><mi>/</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">|x-y|^{-s}/q</annotation></semantics></math>, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>δ</mi><msub><mi>F</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>ϵ</mi><mi>/</mi><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">∥</mo><mi>φ</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>L</mi></msub><mo>+</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">|\delta F_2|\le(2\epsilon/q)(2\|\varphi\|_L+\epsilon)</annotation></semantics></math>.</li>
+<li>Series truncation (the condition for a term ratio below 3/4 and the remainder <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false" form="prefix">|</mo><msub><mi>b</mi><mi>N</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">4|b_N|</annotation></semantics></math>), product error factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>M</mi><mn>2</mn></msub><mo>+</mo><msub><mi>e</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>e</mi><mn>2</mn></msub><msub><mi>M</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">e_1(M_2+e_2)+e_2M_1</annotation></semantics></math> and the check of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>&gt;</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda&gt;-1</annotation></semantics></math> in integration agree with the code.</li>
+</ul>
+<h2 id="k1200-on-a-complex-disk">6.2. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>K</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mn>1200</mn></mrow><annotation encoding="application/x-tex">|K|&lt;1200</annotation></semantics></math> on a complex disk</h2>
+<p>The enclosures of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>K</mi><mo>′</mo></msup><annotation encoding="application/x-tex">K&#39;</annotation></semantics></math> between nodes use a Cauchy integral bound for the interpolation remainder. They require holomorphy on the disk <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>β</mi><mo>−</mo><mi>c</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>4</mn><mi>h</mi></mrow><annotation encoding="application/x-tex">|\beta-c|\le4h</annotation></semantics></math> and the bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>K</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mn>1200</mn></mrow><annotation encoding="application/x-tex">|K|&lt;1200</annotation></semantics></math>. I retraced the Appendix C estimates.</p>
+<ul>
+<li>Coercivity. The difference between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false" form="prefix">⟨</mo><mi>f</mi><mo>,</mo><mi>L</mi><mi>f</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\mathrm{Re}\langle f,Lf\rangle</annotation></semantics></math> and its value at real exponent σ is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><msup><mi>η</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>σ</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>3</mn></msup><mo>≤</mo><mn>0.434</mn></mrow><annotation encoding="application/x-tex">16\eta^2/(1-\sigma)^3\le0.434</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma&lt;0</annotation></semantics></math> the kernel falls below 1, so subtract <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false" form="prefix">|</mo><mi>σ</mi><mo stretchy="false" form="prefix">|</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">|</mo><mi>σ</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>0.33</mn></mrow><annotation encoding="application/x-tex">4|\sigma|/(1+|\sigma|)\le0.33</annotation></semantics></math> as well. In both cases <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false" form="prefix">⟨</mo><mi>f</mi><mo>,</mo><mi>L</mi><mi>f</mi><mo stretchy="false" form="postfix">⟩</mo><mo>≥</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false" form="postfix">∥</mo><mi>f</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{Re}\langle f,Lf\rangle\ge\frac12\|f\|^2</annotation></semantics></math>.</li>
+<li>The equality <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>g</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn><mn>2</mn></msubsup><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>s</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>σ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\|g\|_2^2=|s|^2/(1-2\sigma)</annotation></semantics></math> holds even for complex <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>φ</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub><mo>&lt;</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">\|\varphi\|_2&lt;7</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mn>57</mn></mrow><annotation encoding="application/x-tex">|\varphi(1)|&lt;57</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>F</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>113</mn></mrow><annotation encoding="application/x-tex">|F_1|\le113</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>F</mi><mn>3</mn></msub><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>39</mn></mrow><annotation encoding="application/x-tex">|F_3|\le39</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>F</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>688</mn></mrow><annotation encoding="application/x-tex">|F_2|\le688</annotation></semantics></math> (using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mi>x</mi><mi>y</mi></mrow></msqrt><mo>+</mo><msqrt><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sqrt{xy}+\sqrt{(1-x)(1-y)}\le1</annotation></semantics></math>). Together they give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>K</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>1023</mn></mrow><annotation encoding="application/x-tex">|K|\le1023</annotation></semantics></math>. Even using the intermediate values in Appendix C (128 and 42) gives 1062, below 1200.</li>
+</ul>
+<p>The function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> has a pole at β = 1/4 (earlier report §3.5). The right edge of the last disk is 0.245, short of the pole. The divergence of the bound through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>σ</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{1-2\sigma}</annotation></semantics></math> as β → 1/4 is consistent with this.</p>
+<h2 id="comparisons-with-independent-calculations">6.3. Comparisons with independent calculations</h2>
+<p>(<a href="attack_root.py">attack_root.py</a>, <a href="results/attack_root.txt">results</a>, <a href="results/sensitivity.txt">sensitivity and overlap</a>)</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Comparison</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Closed form for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">[</mo><msup><mi>x</mi><mi>p</mi></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>u</mi></msup><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">T_t[x^p(1-x)^u]</annotation></semantics></math> (<code>conv</code>)</td>
+<td>mpmath quadrature, 9 exponent pairs × 3 points</td>
+<td>Relative difference at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>24</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.3\times10^{-24}</annotation></semantics></math> (quadrature accuracy)</td>
+</tr>
+<tr>
+<td>Endpoint residual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(1)</annotation></semantics></math></td>
+<td>mpmath quadrature of the same trial function</td>
+<td>Level 2 gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.01425</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.01425\times10^{-6}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.0143</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.0143\times10^{-6}</annotation></semantics></math>. Level 4 gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.30336</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.30336\times10^{-16}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.3034</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.3034\times10^{-16}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Residual norm <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="true" form="prefix">‖</mo><mi>D</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub><annotation encoding="application/x-tex">\lVert D\rVert_2</annotation></semantics></math></td>
+<td>Same, trapezoidal rule on points spaced geometrically toward both ends</td>
+<td>Level 2 gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.97</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.97\times10^{-7}</annotation></semantics></math> versus certificate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.105</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5.105\times10^{-7}</annotation></semantics></math>. Level 4 gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.42</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>19</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6.42\times10^{-19}</annotation></semantics></math> versus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.488</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>19</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6.488\times10^{-19}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> at 8 points</td>
+<td>Earlier Galerkin method</td>
+<td>Differences at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.2\times10^{-7}</annotation></semantics></math> (Galerkin accuracy)</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mn>0.1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">K(0.1)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mn>0.23</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">K(0.23)</annotation></semantics></math></td>
+<td>Independent ChatGPT computation (log30, 1.1736481 and −0.0167725)</td>
+<td>Differences <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2\times10^{-8}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1\times10^{-7}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Enclosing balls at the same β</td>
+<td>Three trial spaces (levels 2, 3, 4) at 9 points</td>
+<td>All pairs overlap</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> between nodes</td>
+<td>Difference from interpolating polynomial, 5 points</td>
+<td>At most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3\times10^{-10}</annotation></semantics></math> (allowed remainder at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.8\times10^{-3}</annotation></semantics></math>)</td>
+</tr>
+</tbody>
+</table>
+<p>Overlap of the three balls tests whether the error bounds are too small. The center at level 2 differs from the level 4 value by up to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.5\times10^{-6}</annotation></semantics></math>. Its radius is 2 to 7 times that difference. A bound smaller by one order of magnitude would miss the level 4 ball (radius at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup><annotation encoding="application/x-tex">10^{-16}</annotation></semantics></math>). All available pairs overlapped at nine points including both endpoints of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mo>*</mo></msub><annotation encoding="application/x-tex">\beta_*</annotation></semantics></math> and 0.2298033. At β = 1/10 level 4 stops with an exception, so I compared the other two.</p>
+<p>The upper bound on the residual norm varies smoothly with β (at level 4, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>19</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5.8\times10^{-19}</annotation></semantics></math> at β = 0.2255, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>19</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6.5\times10^{-19}</annotation></semantics></math> at 0.2298 and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>19</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6.6\times10^{-19}</annotation></semantics></math> at 0.2305). Its small size extends beyond the vicinity of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mo>*</mo></msub><annotation encoding="application/x-tex">\beta_*</annotation></semantics></math>.</p>
+<h2 id="dependence-of-the-main-theorem-on-appendix-c">6.4. Dependence of the main theorem on Appendix C</h2>
+<p>Defining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mo>*</mo></msub><annotation encoding="application/x-tex">\beta_*</annotation></semantics></math> as the first zero of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">K\ge0</annotation></semantics></math> on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><msub><mi>β</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,\beta_*]</annotation></semantics></math> by definition. The main theorem (positivity at every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>) uses just two facts from Appendix C.</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>&gt;</mo><mn>0.54</mn></mrow><annotation encoding="application/x-tex">K&gt;0.54</annotation></semantics></math> on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>0.21</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,0.21]</annotation></semantics></math> (first half of §7 in the main text).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mn>0.23</mn><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">K(0.23)&lt;0</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mo>*</mo></msub><mo>&lt;</mo><mn>0.23</mn></mrow><annotation encoding="application/x-tex">\beta_*&lt;0.23</annotation></semantics></math>, needed to put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mo>*</mo></msub><annotation encoding="application/x-tex">\beta_*</annotation></semantics></math> within the coverage of Appendices A and B).</li>
+</ul>
+<p>Both quantities agree with independent computations to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup><annotation encoding="application/x-tex">10^{-7}</annotation></semantics></math>. Deciding their signs requires fewer than 16 digits. The bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mo>′</mo></msup><mo>&lt;</mo><mi>−</mi><mn>28</mn></mrow><annotation encoding="application/x-tex">K&#39;&lt;-28</annotation></semantics></math> on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0.22</mn><mo>,</mo><mn>0.23</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.22,0.23]</annotation></semantics></math> and the 16-digit bracket are used for root uniqueness, sharpness (negativity for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>&gt;</mo><msub><mi>β</mi><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\beta&gt;\beta_*</annotation></semantics></math> at sufficiently large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>), critical constants and the divergence law.</p>
+<h1 id="critical-constants-rounded-values-and-divergence-law">7. Critical constants, rounded values and divergence law</h1>
+<p>(<a href="theorem_scan.py">theorem_scan.py</a>, <a href="results/theorem_scan.txt">results</a>)</p>
+<p><strong>Direct scan of the theorem.</strong> I evaluated the starting formula at 13 choices of β from 0 to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mo>*</mo></msub><annotation encoding="application/x-tex">\beta_*</annotation></semantics></math>, taking all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> from 2 to 600 and 17 more up to 24000. For every β the minimum of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mspace width="0.167em"></mspace><msub><mi>c</mi><mi>N</mi></msub><mi>/</mi><msup><mi>n</mi><mrow><mn>5</mn><mi>β</mi></mrow></msup></mrow><annotation encoding="application/x-tex">32\,c_N/n^{5\beta}</annotation></semantics></math> occurred at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n=2</annotation></semantics></math>, with 18.75 at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><msub><mi>β</mi><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\beta=\beta_*</annotation></semantics></math> and 32 at β = 0 (values above 1 agree with the claim).</p>
+<p><strong>Critical constants.</strong> Values computed with mpmath at the midpoint of the bracket lie within the stated intervals.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Computed in this folder</th>
+<th>Stated interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mo>*</mo></msub><mo>=</mo><mi>−</mi><mi>a</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mi>ζ</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><msub><mi>β</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_*=-a(\beta_*)\zeta(4\beta_*)</annotation></semantics></math></td>
+<td>2.11751528263036</td>
+<td>2.117515282630 to 2.117515282631</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>4</mn><msub><mi>β</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\gamma=1/(1-4\beta_*)</annotation></semantics></math></td>
+<td>12.3782459197276</td>
+<td>12.378245919727 to 12.378245919728</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mo>*</mo></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msup><mi>K</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_*/(-K&#39;(\beta_*))</annotation></semantics></math></td>
+<td>0.0250871681</td>
+<td>0.02508716808 to 0.02508716814</td>
+</tr>
+</tbody>
+</table>
+<p>The expression for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mo>*</mo></msub><mo>=</mo><mn>2</mn><msub><mi>w</mi><mn>0</mn></msub><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msup><mi>A</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">C_*=2w_0Z(4\beta)/A^4</annotation></semantics></math> in the main text also follows from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>β</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mi mathvariant="normal">B</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>β</mi><mo>,</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a(\beta)=2(1-2\beta)^4\mathrm B(2-\beta,1-\beta)/(1-\beta)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>ζ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z(u)=-\zeta(u)</annotation></semantics></math> in the earlier report. I rederived the series remainder in Appendix C (the trapezoidal rule with a fourth-derivative term).</p>
+<p><strong>Check from the lattice.</strong> Using the coarse-grained lattice of the earlier report (<a href="../claude_beta_star/cgl.py">cgl.py</a>, without taking a continuum limit), I computed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>N</mi></msub><mi>/</mi><msup><mi>n</mi><mrow><mn>5</mn><msub><mi>β</mi><mo>*</mo></msub></mrow></msup></mrow><annotation encoding="application/x-tex">c_N/n^{5\beta_*}</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><msub><mi>β</mi><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\beta=\beta_*</annotation></semantics></math>.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></th>
+<th style="text-align: right;">Coarse-grained lattice</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mo>*</mo></msub><mo>+</mo><msub><mi>a</mi><mn>3</mn></msub><mi>ζ</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><msub><mi>β</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msup><mi>n</mi><mrow><mi>−</mi><msub><mi>β</mi><mo>*</mo></msub></mrow></msup></mrow><annotation encoding="application/x-tex">C_*+a_3\zeta(3\beta_*)\,n^{-\beta_*}</annotation></semantics></math></th>
+<th style="text-align: right;">Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>6</mn></msup><annotation encoding="application/x-tex">10^{6}</annotation></semantics></math></td>
+<td style="text-align: right;">2.073768</td>
+<td style="text-align: right;">2.071857</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1.9</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">+1.9\times10^{-3}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>10</mn></msup><annotation encoding="application/x-tex">10^{10}</annotation></semantics></math></td>
+<td style="text-align: right;">2.112038</td>
+<td style="text-align: right;">2.112016</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>2.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">+2.3\times10^{-5}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>12</mn></msup><annotation encoding="application/x-tex">10^{12}</annotation></semantics></math></td>
+<td style="text-align: right;">2.115607</td>
+<td style="text-align: right;">2.115607</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">+1\times10^{-8}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>20</mn></msup><annotation encoding="application/x-tex">10^{20}</annotation></semantics></math></td>
+<td style="text-align: right;">2.117427</td>
+<td style="text-align: right;">2.117488</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>6</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">-6\times10^{-5}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>30</mn></msup><annotation encoding="application/x-tex">10^{30}</annotation></semantics></math></td>
+<td style="text-align: right;">2.117289</td>
+<td style="text-align: right;">2.117515</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">-2\times10^{-4}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>40</mn></msup><annotation encoding="application/x-tex">10^{40}</annotation></semantics></math></td>
+<td style="text-align: right;">2.116593</td>
+<td style="text-align: right;">2.117515</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>9</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">-9\times10^{-4}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">n\le10^{6}</annotation></semantics></math> the discrepancy is the next correction (order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mrow><mi>−</mi><mn>2</mn><mi>β</mi></mrow></msup><annotation encoding="application/x-tex">n^{-2\beta}</annotation></semantics></math>). For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><msup><mn>10</mn><mn>20</mn></msup></mrow><annotation encoding="application/x-tex">n\ge10^{20}</annotation></semantics></math> it reflects coarse-graining accuracy (relative <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup><annotation encoding="application/x-tex">10^{-5}</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math>). Values remain positive beyond <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>34</mn></msup><mo>≈</mo><mn>1.7</mn><mo>×</mo><msup><mn>10</mn><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">2^{34}\approx1.7\times10^{10}</annotation></semantics></math> and converge to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mo>*</mo></msub><annotation encoding="application/x-tex">C_*</annotation></semantics></math>. Only the starting formula is shared with the proof.</p>
+<p><strong>Rounded value.</strong> At β = 0.2298033, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mi>−</mi><mn>1.9136</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">K=-1.9136\times10^{-6}</annotation></semantics></math> (Appendix C). The difference <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">7\times10^{-7}</annotation></semantics></math> from the earlier value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">-2.6\times10^{-6}</annotation></semantics></math> is comparable to the earlier estimated uncertainty <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6\times10^{-7}</annotation></semantics></math> in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>. The two-term expansion <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>+</mo><mi>C</mi><mspace width="0.167em"></mspace><msup><mi>n</mi><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>4</mn><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">K+C\,n^{-(1-4\beta)}</annotation></semantics></math> changes sign at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≈</mo><mn>6.5</mn><mo>×</mo><msup><mn>10</mn><mn>74</mn></msup><mo>≈</mo><msup><mn>2</mn><mn>248.5</mn></msup></mrow><annotation encoding="application/x-tex">n\approx6.5\times10^{74}\approx2^{248.5}</annotation></semantics></math>. The counterexample <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mn>400</mn></msup></mrow><annotation encoding="application/x-tex">n=2^{400}</annotation></semantics></math> lies beyond this point. I also checked the inequality in §8 of the main text (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>9.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup><mo>+</mo><mn>25</mn><mo>⋅</mo><msup><mn>2</mn><mrow><mi>−</mi><mn>32</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-9.5\times10^{-7}+25\cdot2^{-32}+\cdots&lt;0</annotation></semantics></math>). The earlier finding of positivity throughout <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≤</mo><msup><mn>10</mn><mn>40</mn></msup></mrow><annotation encoding="application/x-tex">N\le10^{40}</annotation></semantics></math> is consistent because the sign change was near <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>75</mn></msup><annotation encoding="application/x-tex">10^{75}</annotation></semantics></math>.</p>
+<p><strong>Divergence law.</strong> The argument in §9 is correct. Finitely many sizes are simultaneously positive near <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mo>*</mo></msub><annotation encoding="application/x-tex">\beta_*</annotation></semantics></math>, the uniform expansion applies to the first negative <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> and its predecessor, and the exponent difference disappears by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mo>−</mo><msub><mi>β</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mo>−</mo><msub><mi>β</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(\beta-\beta_*)\log(\beta-\beta_*)\to0</annotation></semantics></math>. No monotonicity in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> is used. The asymptotic equivalence does not determine <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi>c</mi></msub><annotation encoding="application/x-tex">N_c</annotation></semantics></math> at finite distance from criticality (the earlier result <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>0.22985</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>7.8</mn><mo>×</mo><msup><mn>10</mn><mn>33</mn></msup></mrow><annotation encoding="application/x-tex">N_c(0.22985)\approx7.8\times10^{33}</annotation></semantics></math> versus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.2</mn><mo>×</mo><msup><mn>10</mn><mn>33</mn></msup></mrow><annotation encoding="application/x-tex">6.2\times10^{33}</annotation></semantics></math> from this formula).</p>
+<h1 id="findings">8. Findings</h1>
+<p>None changes the conclusion. I list them in decreasing order of importance.</p>
+<ol type="1">
+<li><strong>Basis of rigor in Appendix B.</strong> Appendix A uses integers and Appendix C uses balls (neither requires an extra rounding assumption). Only Appendix B assumes IEEE 754 rounding for double-precision arithmetic and square roots. The margin of at least a factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>16</mn></msup><annotation encoding="application/x-tex">2^{16}</annotation></semantics></math> in §4.3 makes practical trouble unlikely. This remains the weakest link in the proof. Since python-flint is available, rewriting the verification of the 17 rectangles in Arb would remove this assumption without changing candidate generation.</li>
+<li><strong>Constants in (13).</strong> The constants 6500 and 100 are at least 350 times the measurements. They are valid, but interpreting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>34</mn></msup><annotation encoding="application/x-tex">2^{34}</annotation></semantics></math> as the onset of the asymptotic regime would be misleading. The earlier third term describes the residual well (§3.3).</li>
+<li><strong>Exception in certify.py.</strong> When β produces trial exponents differing by an integer (β = 1/5 at level 3 or β = 1/10 at level 4, for example), the program stops with <code>ValueError("resonant exponent")</code>. It never silently returns an incorrect value, and the proof nodes avoid these cases. It would help to document the restriction checked by the code in Appendix C, namely <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∉</mo><mi mathvariant="double-struck">ℤ</mi></mrow><annotation encoding="application/x-tex">a\notin\mathbb Z</annotation></semantics></math> for every conv.</li>
+<li><strong>Analyticity in Appendix C.</strong> Interpolation enclosures depend on holomorphy of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> in complex β. Appendix C gives the key points only, integrability of logarithmic kernel derivatives and coercivity. The argument is standard and I reproduced the numerical bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>K</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mn>1200</mn></mrow><annotation encoding="application/x-tex">|K|&lt;1200</annotation></semantics></math> (§6.2). It has not been formalized.</li>
+<li><strong>Margin for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>W</mi><msub><mo stretchy="false" form="postfix">∥</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\|W\|_{\mathrm{row}}&lt;2</annotation></semantics></math>.</strong> The value is 1.978 at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0.23</mn></mrow><annotation encoding="application/x-tex">b=0.23</annotation></semantics></math>. This would become binding first in an extension of the range.</li>
+<li><strong>Scope of the theorem.</strong> The proof establishes the sign of the finite sum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>N</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>∞</mi><mo>,</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c_N(\infty,\beta)</annotation></semantics></math> of §1 of the earlier report. Its correspondence to the physical quantity (a coefficient in the strong-dephasing expansion in the limit of infinite exit noise ratio) was checked numerically in the earlier report and lies outside this proof. The disclaimer in §1 of the main text about the sign of flux at finite dephasing rates is accurate.</li>
+<li><strong>Wording of the summary.</strong> The interval evaluation of 17 regions in log31 is more precisely an evaluation using outward-rounded double precision.</li>
+</ol>
+<h1 id="what-i-did-not-check">9. What I did not check</h1>
+<ul>
+<li>I used no proof assistant for formal verification. My rederivations were manual and numerical.</li>
+<li>I trusted Arb, python-flint, NumPy and Python integer arithmetic.</li>
+<li>Comparisons of the five partial sums of Appendix B against the lattice covered <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><mn>5000</mn></mrow><annotation encoding="application/x-tex">n\le5000</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">n=2^{18}</annotation></semantics></math>. The solution comparisons reached <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><msup><mn>2</mn><mn>22</mn></msup></mrow><annotation encoding="application/x-tex">n\le2^{22}</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>22</mn></msup><mo>&lt;</mo><mi>n</mi><mo>≤</mo><msup><mn>2</mn><mn>34</mn></msup></mrow><annotation encoding="application/x-tex">2^{22}&lt;n\le2^{34}</annotation></semantics></math> I rely on the same formulas being evaluated by the same code and the comparison toward <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">n\to\infty</annotation></semantics></math> (coarse-grained lattice in §7, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><msub><mi>β</mi><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\beta=\beta_*</annotation></semantics></math> only).</li>
+<li>Direct measurements of (13) covered <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><mn>32768</mn></mrow><annotation encoding="application/x-tex">n\le32768</annotation></semantics></math>.</li>
+<li>I reran the Appendix A certificate for all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">n=2,\dots,1024</annotation></semantics></math>, but compared lattice values at nine choices of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.</li>
+<li>Of the 16 digits of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mo>*</mo></msub><annotation encoding="application/x-tex">\beta_*</annotation></semantics></math>, I independently confirmed 10 (ChatGPT's 0.2298032774). The remaining digits and the nine digits of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">K&#39;(\beta_*)</annotation></semantics></math> depend solely on level 4 of certify.py. Separate quadrature reproduced the residual norm and endpoint values (§6.3), supporting the trial function and residual. I did not independently reproduce the functional <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">K[f]</annotation></semantics></math> itself to 15 digits.</li>
+<li>My comparisons use double precision. Absence of violations does not prove correct rounding of a certificate.</li>
+</ul>
+<h1 id="reproduction">10. Reproduction</h1>
+<p>I used Python 3.13.17, NumPy 2.5.5, mpmath 1.3.0 and python-flint 0.9.0 (.codex_math_dependencies at the repository root). Run each script from this folder with <code>python -B &lt;filename&gt;</code>. Existing files were left unchanged.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+<th>Output (results/)</th>
+<th>Estimated time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="identity_exact.py">identity_exact.py</a></td>
+<td>Rational check of three transformations</td>
+<td>identity_exact.txt</td>
+<td>10 seconds</td>
+</tr>
+<tr>
+<td><a href="identity_float.py">identity_float.py</a></td>
+<td>Same checks for noninteger β</td>
+<td>identity_float.txt</td>
+<td>10 seconds</td>
+</tr>
+<tr>
+<td><a href="constants_check.py">constants_check.py</a></td>
+<td>Recompute constants in §§3–7</td>
+<td>constants.txt</td>
+<td>1 second</td>
+</tr>
+<tr>
+<td><a href="attack_tail.py">attack_tail.py</a></td>
+<td>Lattice inequalities (argument lattice) and measurement of (13) (argument boxed)</td>
+<td>attack_tail_lattice.txt, attack_tail_boxed.txt</td>
+<td>2 and 4 minutes</td>
+</tr>
+<tr>
+<td><a href="attack_blocks.py">attack_blocks.py</a></td>
+<td>Compare Appendix B certificate with lattice (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><mn>5000</mn></mrow><annotation encoding="application/x-tex">n\le5000</annotation></semantics></math>)</td>
+<td>attack_blocks.txt</td>
+<td>4 minutes</td>
+</tr>
+<tr>
+<td><a href="attack_blocks_big.py">attack_blocks_big.py</a></td>
+<td>Tightest rectangle at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">n=2^{18}</annotation></semantics></math> (4 processes)</td>
+<td>attack_blocks_big.txt</td>
+<td>7 minutes</td>
+</tr>
+<tr>
+<td><a href="attack_blocks_cg.py">attack_blocks_cg.py</a></td>
+<td>Compare subsolutions and supersolutions (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><msup><mn>2</mn><mn>22</mn></msup></mrow><annotation encoding="application/x-tex">n\le2^{22}</annotation></semantics></math>)</td>
+<td>attack_blocks_cg.txt</td>
+<td>6 minutes</td>
+</tr>
+<tr>
+<td><a href="attack_small.py">attack_small.py</a></td>
+<td>Compare Appendix A certificate with lattice</td>
+<td>attack_small.txt</td>
+<td>2 minutes</td>
+</tr>
+<tr>
+<td><a href="attack_root.py">attack_root.py</a></td>
+<td>Compare closed forms, residuals, values and interpolation in Appendix C</td>
+<td>attack_root.txt</td>
+<td>20 minutes</td>
+</tr>
+<tr>
+<td><a href="sensitivity.py">sensitivity.py</a></td>
+<td>Exact power tests, effect of widening, enclosure overlap</td>
+<td>sensitivity.txt</td>
+<td>5 minutes</td>
+</tr>
+<tr>
+<td><a href="theorem_scan.py">theorem_scan.py</a></td>
+<td>Direct scan, critical constants, coarse-grained lattice</td>
+<td>theorem_scan.txt</td>
+<td>12 minutes</td>
+</tr>
+<tr>
+<td><a href="build_report.py">build_report.py</a></td>
+<td>HTML for the original report</td>
+<td><a href="../../ja/generalN/claude_beta_positivity_review/report.html">report.html</a></td>
+<td>1 second</td>
+</tr>
+</tbody>
+</table>
+<p>Running three or more heavy computations concurrently slows them down. Limit concurrency to two.</p>
+</body>
+</html>

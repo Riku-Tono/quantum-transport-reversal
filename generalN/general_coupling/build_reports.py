@@ -13,7 +13,7 @@ CHAPTERS = {
     HERE: ["README.md", "audit/README.md", "ratio/README.md", "ratio/sharpen.md",
            "extremal/README.md", "finite_negative.md", "regular.md", "oscillation.md",
            "experiments/README.md", "audit/necessity.md", "literature.md"],
-    ZETA: ["FINAL_REPORT.md", *sorted(p.name for p in ZETA.glob("0*.md")), "OPEN_PROBLEMS.md"],
+    ZETA: ["FINAL_REPORT.md", *sorted(p.name for p in ZETA.glob("0*.md") if not p.name.endswith(".en.md")), "OPEN_PROBLEMS.md"],
 }
 INDEX = {root / name: (root, "chap" + str(i))
          for root, files in CHAPTERS.items() for i, name in enumerate(files)}

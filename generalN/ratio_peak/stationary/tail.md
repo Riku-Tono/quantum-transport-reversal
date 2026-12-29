@@ -1,5 +1,7 @@
 # 右端の一定区間は少なくとも 0.002
 
+[English](tail.en.md) · **日本語**
+
 $0\le b\le0.230$、 $F\in\mathcal A_b$ とする。 $F(1)=1$ である。 $H=H[F]$ とし [主方程式・随伴方程式](../../ratio_wave/variation/README.md) の記号を使う。以下では全ての形で
 
 $$

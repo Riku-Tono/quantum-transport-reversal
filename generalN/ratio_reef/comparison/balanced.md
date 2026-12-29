@@ -1,5 +1,7 @@
 # 臨界候補の指数で、左右の変化を同時に測る
 
+[English](balanced.en.md) · **日本語**
+
 [基本の比較式](method.md) · [検査](balanced.py) · [記録](balanced.txt)
 
 $b=\beta=b_*$。$u=u_*,t=1/1024,a=.998$ とし、$L,P,D=\max(L,P),m=\tanh D$ と左右の切断 $r,s$ は [本文](README.md) で定める。$m\le.1$ とする。次の積分を使う。

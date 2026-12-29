@@ -1,5 +1,7 @@
 # 原点の感度から最大振幅を制限する
 
+[English](origin.en.md) · **日本語**
+
 [変分の定義](../../ratio_wave/variation/README.md) の $P=F^2,\ A=\int P,\ Lz=P-A,\ \int z=0$、反射 $R$、随伴解 $\lambda$、$I=\int T,\ B=\int F RF/2$ を用いる。以下、$0<u\le1$ で $[u,1]$ 上で $F=1$、$1<M=F(0+)\le11.5$ と仮定する。$b$ によらず上限の指数で評価するため、
 
 $$

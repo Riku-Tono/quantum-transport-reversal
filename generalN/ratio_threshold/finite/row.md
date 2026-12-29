@@ -1,5 +1,7 @@
 # 反射後の二次形式に対する行ごとの上界
 
+[English](row.en.md) · **日本語**
+
 記号は [従来の隣接比証明の §1–4](../../general_coupling/ratio/README.md) と共通にする。
 $n=N-1$、$a_j=f_j/f_n$、$k_j=a_j^2$、$s=2b$、$t=1-b$ とする。仮定は
 

@@ -1,5 +1,7 @@
 # 随伴方程式も微分して誤差をまとめる
 
+[English](errors.en.md) · **日本語**
+
 [結果と検査手順](README.md) ・ [新しい残差の求積](source.py) ・ [誤差定数](errors.py) ・ [包囲計算](certify_tide.py)
 
 ## 1　高さを変えるときの残差

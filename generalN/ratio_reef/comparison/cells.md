@@ -1,5 +1,7 @@
 # 残差の区間包囲
 
+[English](cells.en.md) · **日本語**
+
 [二次余り](method.md) · [初期データ](meshprep.py) · [区間計算](residual.cpp) · [検査表](pairs.txt)
 
 ## 1　固定するデータ

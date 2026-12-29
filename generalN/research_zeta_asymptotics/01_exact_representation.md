@@ -1,5 +1,7 @@
 # 01　有限和とゼータ関数
 
+[English](01_exact_representation.en.md) · **日本語**
+
 $H_m^{(u)}=\sum_{j=1}^m j^{-u}$ とする。$H_0^{(u)}=0$。
 [Hurwitz ゼータのシフト公式](https://dlmf.nist.gov/25.11#E4) から
 

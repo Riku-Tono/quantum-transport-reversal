@@ -1,6 +1,6 @@
 # Necessary conditions for a worst-case profile in the continuum limit
 
-**English** · [日本語](global.md) · [Project overview](../../README.md)
+**English** · [日本語](global.md) · [Project overview](../../README.md) · [Appendix index](../../APPENDICES.md)
 
 > **Later result.** The [final comparison](../ratio_current/README.en.md) proves that the one-breakpoint profile is the unique normalized global minimizer at the critical exponent. The bounds and open questions below record the results at this earlier stage.
 
@@ -8,7 +8,7 @@
 
 ## 1. The limit of the finite-size minima
 
-Let $`0\le b\le0.230`$. Normalize by $f(n)$ and let $`m_n(b)`$ be the minimum of the [finite-size expression](positive/README.md) $`H_n=\rho^2f(n)c_{n+1}[f]/(2n)`$. This is a minimization over a closed box of adjacent ratios of $f$ up to length $n$. We can extend the sequence by a constant thereafter. The coefficient depends continuously on the positive amplitudes. Parametrizing the logarithmic ratios by variables in $[0,1]$ also gives continuity of $`m_n`$ in $b$.
+Let $`0\le b\le0.230`$. Normalize by $f(n)$ and let $`m_n(b)`$ be the minimum of the [finite-size expression](positive/README.en.md) $`H_n=\rho^2f(n)c_{n+1}[f]/(2n)`$. This is a minimization over a closed box of adjacent ratios of $f$ up to length $n$. We can extend the sequence by a constant thereafter. The coefficient depends continuously on the positive amplitudes. Parametrizing the logarithmic ratios by variables in $[0,1]$ also gives continuity of $`m_n`$ in $b$.
 
 For the continuum problem, normalize by $F(1)=1$ and define
 
@@ -20,7 +20,7 @@ $$
 
 Here $H$ is the [continuum quantity](variation/README.en.md) of §2. For a general normalization the corresponding expression is $H[F]/F(1)^3$. The function $`\log F(e^{-t})`$ vanishes at $t=0$, is nondecreasing and has Lipschitz constant at most $b$. Thus $`\mathcal A_{0.230}`$ is compact for uniform convergence on compact intervals. The constraints pass to the limit even as $b$ varies.
 
-The [convergence lemma for rescaled profiles](../general_coupling/oscillation.md), §1, applies with a common dominating function because $4b<1$. As $`n\to\infty`$, if the normalized grid sequences interpolated linearly in log–log coordinates converge locally uniformly to $F$, then
+The [convergence lemma for rescaled profiles](../general_coupling/oscillation.en.md), §1, applies with a common dominating function because $4b<1$. As $`n\to\infty`$, if the normalized grid sequences interpolated linearly in log–log coordinates converge locally uniformly to $F$, then
 
 $$
  \rho\longrightarrow\int F^2,\qquad H_n\longrightarrow H[F].
@@ -38,7 +38,7 @@ $$
 
 For the lower limit, interpolate the minimizing sequences and take a convergent subsequence. For the upper limit when $b>0$, take a minimizer $F$ and sample $`F^{b_j/b}`$. For $b=0$, use the constant profile. The same argument within the continuum class gives continuity of $`m_\infty`$. Hence (2) holds uniformly for $`b\in[0,0.230]`$.
 
-Each minimum is nonincreasing in $b$. The [positivity proof](positive/README.md) gives $`m_\infty(61/271)\ge1/1000`$, and the [negative example](upper/README.md) gives $`m_\infty(0.230)<0`$. Writing $`b_\infty`$ for the first zero, we obtain
+Each minimum is nonincreasing in $b$. The [positivity proof](positive/README.en.md) gives $`m_\infty(61/271)\ge1/1000`$, and the [negative example](upper/README.en.md) gives $`m_\infty(0.230)<0`$. Writing $`b_\infty`$ for the first zero, we obtain
 
 $$
  \frac{61}{271}<b_{\rm sup}\le b_\infty .
@@ -83,7 +83,7 @@ The direct variation of $E$ is $`O(\int_0^r F^3)`$ when $x<r$ or $y<r$ and $`O(\
 
 ## 3. Excluding a finite limit at short distances
 
-Suppose $`M=F(0+)<\infty`$. The [proof with a cap on the amplitude ratio](cap/README.md) requires $M>50$. Under the boundedness assumption, we can take $`F,z,\lambda`$ continuous up to both endpoints. Indeed, monotonicity and the logarithmic Lipschitz condition give a continuous extension of $F$. For $`z,\lambda`$, divide each integral equation by its row degree.
+Suppose $`M=F(0+)<\infty`$. The [proof with a cap on the amplitude ratio](cap/README.en.md) requires $M>50$. Under the boundedness assumption, we can take $`F,z,\lambda`$ continuous up to both endpoints. Indeed, monotonicity and the logarithmic Lipschitz condition give a continuous extension of $F$. For $`z,\lambda`$, divide each integral equation by its row degree.
 
 Set $`J=\int_0^1 yP(y)\,dy\le1/(2-2b)<1`$ and $`z_0=z(0),\ \lambda_0=\lambda(0)`$. In the adjoint formula take $`h=\mathbf1_{x<r}`$, divide by $r$ and let $`r\downarrow0`$. This gives
 
@@ -140,11 +140,11 @@ Continuity of $S$ gives at least one interior point with $S=0$. If $S$ has only 
 
 Take $`b_\infty<b'\le0.230`$. For a minimizer at $`b_\infty`$, increase $`\alpha`$ slightly on a closed interval of short distances where $S<0$, leaving it unchanged elsewhere. The first variation in (3) gives $H<0$ while the constraint at $b'$ still holds. By (1), every sufficiently large finite size admits a sequence with a negative coefficient. Thus $`b_{\rm sup}\le b_\infty`$, and $`b_\infty`$ is also the only zero of the continuum minimum in this exponent range.
 
-On the other hand, suppose $`b_{\rm sup}<b_\infty`$. By (2), every sufficiently large size has a positive minimum in a neighborhood of $`b_{\rm sup}`$. The remaining finitely many minima are continuous and all positive to the left of the supremum, so at least one must reach zero at the supremum itself. The [amplitude-ratio condition](cap/README.md) forces that size to satisfy $`N\ge24\,368\,350`$. At this stage two questions remained. What happens in the middle of the continuum minimizer? Can a finite size reach zero first? The [later transfer proof](../ratio_crest/upper/cutoff.en.md) answers the second question.
+On the other hand, suppose $`b_{\rm sup}<b_\infty`$. By (2), every sufficiently large size has a positive minimum in a neighborhood of $`b_{\rm sup}`$. The remaining finitely many minima are continuous and all positive to the left of the supremum, so at least one must reach zero at the supremum itself. The [amplitude-ratio condition](cap/README.en.md) forces that size to satisfy $`N\ge24\,368\,350`$. At this stage two questions remained. What happens in the middle of the continuum minimizer? Can a finite size reach zero first? The [later transfer proof](../ratio_crest/upper/cutoff.en.md) answers the second question.
 
 ## 5. Arbitrary endpoint changes to the optimized one-breakpoint profile
 
-Even before establishing global minimality, we can compare profiles directly when changes are confined to the two ends. Use the [one-breakpoint critical exponent](variation/convexity.md) $`b_c=\beta(u_*)`$ and define
+Even before establishing global minimality, we can compare profiles directly when changes are confined to the two ends. Use the [one-breakpoint critical exponent](variation/convexity.en.md) $`b_c=\beta(u_*)`$ and define
 
 $$
  F_*(x)=\frac{\min(x,u_*)^{-b_c}}{u_*^{-b_c}}

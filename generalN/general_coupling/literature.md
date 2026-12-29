@@ -1,5 +1,7 @@
 # 一般結合の先行研究と適用範囲
 
+[English](literature.en.md) · **日本語**
+
 ## 1　調査範囲
 
 英語の論文・専門書の公開情報、著者原稿、arXiv で weighted graph Laplacian, inverse-positive matrix, Robinson similarity, Toeplitz, Hausdorff moment sequence, total positivity, regular variation, nonlocal graph limit を照合した。長距離結合と輸送、干渉、符号反転に関する語でも探索した。専門書全章を通読した調査や、有料データベースでの網羅的な被引用調査までは行っていない。個々の手法と、この有限和の符号を判定する命題を分けて整理した。

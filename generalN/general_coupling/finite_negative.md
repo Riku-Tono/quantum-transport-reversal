@@ -1,5 +1,7 @@
 # 一つの有限サイズで負になることの証明
 
+[English](finite_negative.en.md) · **日本語**
+
 ## 結論
 
 [連続係数の区間証明](extremal/README.md) と組み合わせて、次の**一つの無限列**を固定する。

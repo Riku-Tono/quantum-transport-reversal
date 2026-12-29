@@ -1,6 +1,6 @@
 # Terminal sensitivity bounds the oscillation relative to a single breakpoint
 
-**English** · [日本語](depth.md)
+**English** · [日本語](depth.md) · [Appendix index](../../../APPENDICES.md)
 
 [Prerequisites and notation](README.en.md) · [Checker](depth.cpp) · [Output](depth.txt)
 
@@ -10,7 +10,7 @@ $$
  \boxed{d:=\log F(v)<0.39}
 $$
 
-Here $`v=(\lim_{x\downarrow0}x^bF(x))^{1/b}`$. The oscillation of the log amplitude ratio relative to $`F_v(x)=\max(1,(v/x)^b)`$ equals $d$. Indeed, the logarithm of the ratio starts at zero and is nondecreasing up to $v$, then nonincreasing back to zero at the endpoint. The [oscillation minimized over the central region alone](../../ratio_reef/stationary/distance.md) therefore satisfies the same upper bound.
+Here $`v=(\lim_{x\downarrow0}x^bF(x))^{1/b}`$. The oscillation of the log amplitude ratio relative to $`F_v(x)=\max(1,(v/x)^b)`$ equals $d$. Indeed, the logarithm of the ratio starts at zero and is nondecreasing up to $v$, then nonincreasing back to zero at the endpoint. The [oscillation minimized over the central region alone](../../ratio_reef/stationary/distance.en.md) therefore satisfies the same upper bound.
 
 ## 1. The distribution forced by a large height
 
@@ -47,7 +47,7 @@ $$
  (\kappa-t_0K_-)\frac{(\tau_l-\tau_+)_+}{1-\tau_+}\right]\right).
 $$
 
-Indeed, the total mass of $`\eta`$ is $`\kappa-tK_*`$. Its tail fraction on $`[1,X_+]`$ is at most that of $l^{-1/s}$. The expression in square brackets is nondecreasing in $`t_0`$, so we can replace $t$ by $`t_0`$. Set $`d_l=A-q_+(l)`$ in (9)–(10) of the [terminal-point proof](../../ratio_swell/stationary/terminal.md). For $`t_l`$ use §6 of the [earlier bound](README.en.md) with $`t_0`$ in place of $`\theta`$. At $`x=\sigma(l)`$ we have $`\int_0^x(P-1)=q(l)+x(l-1)`$, so we further improve the row-sum bound $`m_l`$ by taking its minimum with $`A+q_+(l)+t_l(l-1)`$.
+Indeed, the total mass of $`\eta`$ is $`\kappa-tK_*`$. Its tail fraction on $`[1,X_+]`$ is at most that of $l^{-1/s}$. The expression in square brackets is nondecreasing in $`t_0`$, so we can replace $t$ by $`t_0`$. Set $`d_l=A-q_+(l)`$ in (9)–(10) of the [terminal-point proof](../../ratio_swell/stationary/terminal.en.md). For $`t_l`$ use §6 of the [earlier bound](README.en.md) with $`t_0`$ in place of $`\theta`$. At $`x=\sigma(l)`$ we have $`\int_0^x(P-1)=q(l)+x(l-1)`$, so we further improve the row-sum bound $`m_l`$ by taking its minimum with $`A+q_+(l)+t_l(l-1)`$.
 
 Second, let $`C=\int(F-1)`$. From here on $C$ has the meaning used in the terminal-point proof. A similar comparison yields
 
@@ -71,7 +71,7 @@ Choose $c$ to match the two total masses. Then $`\sigma(y)-c y^{-1/s}`$ changes 
 
 ## 3. Lower bounds for the positive integrals
 
-In $`\dot\Omega(x)`$ from (6) of the [terminal-point proof](../../ratio_swell/stationary/terminal.md), all three factors of $2E(z,y)$ contribute to the derivative for $z<x<y<u$. Improve the previous estimate $`F(y)F(y-z)\ge1`$ to $`F(y)F(y-z)\ge P(y)`$. Since both $F(z)$ and $y-z$ are nonincreasing in $z$, the additional contribution is bounded below by
+In $`\dot\Omega(x)`$ from (6) of the [terminal-point proof](../../ratio_swell/stationary/terminal.en.md), all three factors of $2E(z,y)$ contribute to the derivative for $z<x<y<u$. Improve the previous estimate $`F(y)F(y-z)\ge1`$ to $`F(y)F(y-z)\ge P(y)`$. Since both $F(z)$ and $y-z$ are nonincreasing in $z$, the additional contribution is bounded below by
 
 $$
  3x\overline F_x\int_x^u(2y-x)(P(y)-1)dy
@@ -107,7 +107,7 @@ $$
  1-y+\int_{1-u}^y(2y-z)dz\ \ge\ W_0:=1+(1-u)^2/2-(3-2u)^2/6
 $$
 
-Thus $`\int_0^u T\ge u^2/2+uC/2+uB_0(W_0)_+`$. In (8) of the [terminal-point proof](../../ratio_swell/stationary/terminal.md) set $`B_{\rm extra}=B_0`$ and replace $(1-u/2)uX$ in the numerator by $`uX+2B_0(W_0)_+`$.
+Thus $`\int_0^u T\ge u^2/2+uC/2+uB_0(W_0)_+`$. In (8) of the [terminal-point proof](../../ratio_swell/stationary/terminal.en.md) set $`B_{\rm extra}=B_0`$ and replace $(1-u/2)uX$ in the numerator by $`uX+2B_0(W_0)_+`$.
 
 ## 4. Lower bounds on the level integral and interval verification
 

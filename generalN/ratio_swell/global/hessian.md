@@ -1,5 +1,7 @@
 # 二階変分を両方向の一次応答だけで抑える
 
+[English](hessian.en.md) · **日本語**
+
 [主張と適用範囲](README.md) ・ [感度密度](density.md) ・ [計算](verify.py)
 
 ## 1　端点を消し、随伴解を使う

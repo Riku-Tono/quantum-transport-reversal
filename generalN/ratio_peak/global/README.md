@@ -1,5 +1,7 @@
 # 一折れ点以外の停留点を、振幅の二点で除外する
 
+[English](README.en.md) · **日本語**
+
 ここでは [一折れ点の臨界指数](../upper/README.md) $b=b_{\ast}$ と位置 $u=u_{\ast}$ を固定する。 $R=2^{-16}$、 $\varepsilon=6\cdot10^{-6}$ とする。末端を $1$ に規格化し、 $F_{\ast}=(u/\min(x,u))^b$、 $\alpha_{\ast}(r)=b\mathbf1_{r<u}$。許容形 $G$ の局所指数を $\alpha$ と書く。比較に使う距離は
 
 $$

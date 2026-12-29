@@ -1,5 +1,7 @@
 # 最初のセルでの二つの比較
 
+[English](first.en.md) · **日本語**
+
 $b=37/162,\ s=2b,\ a=1-s,\ k=F^2,\ \rho=\int k,\ Z(x)=x^sk(x)$ とし、$\xi=2^{-20},\ \delta=2^{-10}$ とする。記号と恒等式は [切断和の証明](../../ratio_peak/positive/README.md) §1 に従う。$L_k z=k-\rho$、$\nu=-dz\ge0$ である。以下の改善は $0<p\le\delta$ の行だけに使う。[実装](refine.py) の添字は Python の 0 始まりで、$\ell_1\le Z(\delta)\le t$ はそれぞれ lo[0], hi[0] を 1000 で割ったもの。
 
 ## 1　出口の一次項を確率分布で比較する

@@ -1,5 +1,7 @@
 # 05　各サイズで初めて正値性を失う点
 
+[English](05_finite_size_scaling.en.md) · **日本語**
+
 > **訂正**　§1 の出口項に関する一様な行ノルムの評価を、[修正版](../ratio_threshold/review/05_revised.md)で二変数の積分評価に置き換えました。以下は訂正前の原稿です。
 
 $$

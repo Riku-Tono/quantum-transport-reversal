@@ -1,5 +1,7 @@
 # 臨界上限でも全サイズで同じ次数の正の下界が成り立つ
 
+[English](rate.en.md) · **日本語**
+
 $B=b_\infty=b_{\rm sup}$、 $r=1-4B$、 $n=N-1\ge2$ とする。[振幅比による二分](../upper/cutoff.md) と [振幅比180までの正値性](../cap/README.md) から、全ての $f\in\mathcal F_B$ に対し
 
 $$

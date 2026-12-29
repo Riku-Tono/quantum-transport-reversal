@@ -2,7 +2,7 @@
 
 [![DOI · all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.25769169.svg)](https://doi.org/10.5281/zenodo.25769169)
 
-**English** · [日本語](ja/README.md) · [Version 1.0.0](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.0.0) · [Run the checks](START_HERE.md) · [Cite this work](#citation-and-licenses)
+**English** · [日本語](ja/README.md) · [Version 1.1.0](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.1.0) · [All technical appendices](APPENDICES.md) · [Run the checks](START_HERE.md) · [Cite this work](#citation-and-licenses)
 
 **Can extra noise at the exit of a quantum chain prevent uphill transport from overtaking downhill transport?**
 
@@ -12,7 +12,7 @@ For **three sites**, reversals disappear when the dephasing rate at the exit rea
 
 **30 December 2026** · [What if the coupling can decay at different rates?](#allowing-the-decay-rate-to-vary) The sharp bound on the local decay exponent is approximately **0.229634853**. At the threshold, the unique normalized continuum minimizer is a power law that becomes constant about two thirds of the way along the chain. The coefficient stays strictly positive in every finite chain.
 
-[Read the proof in English](generalN/ratio_current/README.en.md) · [Download the illustrated proof as HTML](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/v1.0.0/global-minimum.en.html) · [Verification record](generalN/ratio_current/replay.txt)
+[Read the proof in English](generalN/ratio_current/README.en.md) · [Download the illustrated proof as HTML](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/v1.1.0/global-minimum.en.html) · [Verification record](generalN/ratio_current/replay.txt)
 
 [Reversal proof](#main-result) · [Coupling bounds](#allowing-the-decay-rate-to-vary) · [Reproduction ZIPs](#reproducing-the-results) · [Research materials](#research-materials)
 
@@ -125,7 +125,7 @@ $$
 - **At and below the critical exponent**, $0\le\beta\le\beta_{\ast}$, every finite chain satisfies $c_N[f]>n^{5\beta}/32$. At the zero, a positive finite-size correction survives even though $K$ vanishes.
 - **Just above it**, $\beta_{\ast}<\beta<1/4$, the coefficient is negative for every sufficiently large chain. The first size with a negative coefficient grows as a power of $1/(\beta-\beta_{\ast})$ with exponent $1/(1-4\beta_{\ast})\approx12.37825$ as $\beta$ approaches the threshold from above.
 
-Rounding matters. Entering **0.2298033** puts the exponent above the threshold. The [all-sizes proof, §8](generalN/beta_positivity/proof.md) gives a negative example at $N=2^{400}+1$. [Finite-size corrections](generalN/research_zeta_asymptotics/FINAL_REPORT.md) · [Revised argument for the finite-size zero](generalN/ratio_threshold/review/05_revised.md) · [Review](generalN/claude_beta_positivity_review/README.md)
+Rounding matters. Entering **0.2298033** puts the exponent above the threshold. The [all-sizes proof, §8](generalN/beta_positivity/proof.md) gives a negative example at $N=2^{400}+1$. [Finite-size corrections](generalN/research_zeta_asymptotics/FINAL_REPORT.en.md) · [Revised argument for the finite-size zero](generalN/ratio_threshold/review/05_revised.en.md) · [Review](generalN/claude_beta_positivity_review/README.md)
 
 ### Allowing the decay rate to vary
 
@@ -166,10 +166,10 @@ The profile follows a power law up to $u_{\ast}$, then stays flat. It may diverg
 
 ### Download and run
 
-Both editions use the same source snapshot. Find the [source revision and SHA-256 checksums](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.0.0). Use standard CPython 3.13 with pip and venv.
+Both editions use the same source snapshot. Find the [source revision and SHA-256 checksums](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.1.0). Use standard CPython 3.13 with pip and venv.
 
-- [Portable ZIP](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/v1.0.0/quantum-transport-reversal-v1.0.0-portable.zip) downloads four pinned packages at setup. Compatible wheels must be available for your platform.
-- [Windows x64 offline ZIP](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/v1.0.0/quantum-transport-reversal-v1.0.0-win64-offline.zip) includes the four wheels for 64-bit CPython 3.13 on Windows.
+- [Portable ZIP](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/v1.1.0/quantum-transport-reversal-v1.1.0-portable.zip) downloads four pinned packages at setup. Compatible wheels must be available for your platform.
+- [Windows x64 offline ZIP](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/v1.1.0/quantum-transport-reversal-v1.1.0-win64-offline.zip) includes the four wheels for 64-bit CPython 3.13 on Windows.
 
 Extract all files. In the directory containing `START_HERE.md`, run
 
@@ -198,7 +198,7 @@ python -X utf8 -B verification/check_couplings.py
 
 The [runner](verification/check_couplings.py) covers the power-law threshold, finite-size corrections, exact coefficient table and bounds for variable decay. Expect `PASS 50 coupling checks`. Append `--group peak` for the 33 checks supporting the earlier bounds through 0.228 or `--jobs 1` to run sequentially.
 
-The [positivity check](generalN/ratio_peak/positive/README.md) replays 21 certificates covering 19,887 regions. The [sensitivity check](generalN/ratio_peak/global/recompute.py) recomputes all 8,187 rows. The intermediate-size proof assumes IEEE 754 binary64 arithmetic. The upper-bound and derivative checks reuse saved quadrature sums. To regenerate them, see the [quadrature instructions](generalN/ratio_peak/upper/README.md), [earlier sums](generalN/ratio_crest/upper/README.md) and [breakpoint derivatives](generalN/ratio_wave/variation/README.md). The analytical arguments require separate review.
+The [positivity check](generalN/ratio_peak/positive/README.en.md) replays 21 certificates covering 19,887 regions. The [sensitivity check](generalN/ratio_peak/global/recompute.py) recomputes all 8,187 rows. The intermediate-size proof assumes IEEE 754 binary64 arithmetic. The upper-bound and derivative checks reuse saved quadrature sums. To regenerate them, see the [quadrature instructions](generalN/ratio_peak/upper/README.en.md), [earlier sums](generalN/ratio_crest/upper/README.en.md) and [breakpoint derivatives](generalN/ratio_wave/variation/README.en.md). The analytical arguments require separate review.
 
 ### Run the proof checks
 
@@ -245,12 +245,12 @@ python -c "from generalN.exact_strong_noise import analyse_fast; analyse_fast(13
 | Counting crossings for three and four sites | [Addendum](generalN/reversal_addendum.html) · [Threshold formula and prior work](verification/transport_prior_art.html) |
 | Progress on chains of 14 or more sites | [Initial partial proof](generalN/codex_proof/overview.md) · [Reports and checks by stage](generalN/README.md) |
 | Proof for all positive gradients | [Combined report (HTML)](generalN/theta_proof/report.html) · [Final bound](generalN/theta_proof/finish.md) · [Review and numerical checks](generalN/claude_theta_review/README.md) |
-| Power laws and the critical exponent | [Numerical study](generalN/claude_beta_star/README.md) · [All-sizes proof](generalN/beta_positivity/proof.md) · [Asymptotic expansion](generalN/research_zeta_asymptotics/FINAL_REPORT.md) |
-| General couplings | [Definition and sign](generalN/general_coupling/audit/README.en.md) · [Multiple breakpoints](generalN/ratio_surf/README.md) · [Continuum threshold](generalN/ratio_crest/README.md) · [Global minimum](generalN/ratio_current/README.en.md) |
+| Power laws and the critical exponent | [Numerical study](generalN/claude_beta_star/README.md) · [All-sizes proof](generalN/beta_positivity/proof.md) · [Asymptotic expansion](generalN/research_zeta_asymptotics/FINAL_REPORT.en.md) |
+| General couplings | [Definition and sign](generalN/general_coupling/audit/README.en.md) · [Multiple breakpoints](generalN/ratio_surf/README.en.md) · [Continuum threshold](generalN/ratio_crest/README.en.md) · [Global minimum](generalN/ratio_current/README.en.md) |
 
-Download the HTML reports and open them in a browser to view the equations. The [independent verification archive](verification/quantum_audit_code.zip) includes its own README with environment and build instructions.
+Download the HTML reports and open them in a browser to view the equations. The [independent verification archive](verification/quantum_audit_code.zip) includes [environment and build instructions in English](verification/quantum_audit.en.md) and Japanese.
 
-The [research index](generalN/README.md) distinguishes early numerical observations from later proofs and links to corrections. All ten sections of the final proof are available in English and Japanese. Some earlier technical appendices are in Japanese.
+The [research index](generalN/README.md) distinguishes early numerical observations from later proofs and links to corrections. All ten sections of the final proof are available in English and Japanese. The [bilingual index](APPENDICES.md) links the earlier proofs, reviews, tables and corrections in both languages.
 
 The model builds on [*Design Principles for Enhanced Quantum Transport with Site-Dependent Noise*](https://arxiv.org/abs/2604.23005) by Lawrence, Wang, and Segal. This repository asks what happens when the energy gradient is reversed and whether extra noise at the exit can eliminate flux reversals.
 
@@ -258,9 +258,9 @@ These research notes were developed and checked with Claude, ChatGPT, and Codex.
 
 ## Citation and licenses
 
-Riku Tono (2026). *Quantum transport reversal and exit-site noise* (version 1.0.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25769170](https://doi.org/10.5281/zenodo.25769170) · [GitHub release](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.0.0) · [CITATION.cff](CITATION.cff)
+Riku Tono (2026). *Quantum transport reversal and exit-site noise* (version 1.1.0) [Software]. [GitHub release](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.1.0) · [CITATION.cff](CITATION.cff)
 
 - **Original source code** is available under the [MIT License](LICENSE).
-- **Original documentation, figures, tables and data** are available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt) where applicable. Credit Riku Tono, link to the [source release](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.0.0) and the [license](https://creativecommons.org/licenses/by/4.0/), and indicate changes.
+- **Original documentation, figures, tables and data** are available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt) where applicable. Credit Riku Tono, link to the [source release](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.1.0) and the [license](https://creativecommons.org/licenses/by/4.0/), and indicate changes.
 
 Third-party materials, including the wheels in the offline ZIP, retain their own licenses.

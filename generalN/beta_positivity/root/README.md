@@ -1,5 +1,7 @@
 # 連続係数 $K$ の最初の零点を挟む計算機援用証明
 
+[English](README.en.md) · **日本語**
+
 [連続係数の定義](../../../ja/generalN/claude_beta_star/report.md) §3.2–3.3 を用いる。ここでの結論は
 
 $$

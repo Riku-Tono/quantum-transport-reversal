@@ -4,7 +4,7 @@ subtitle: "強位相緩和係数 c_N(∞, β) の大きな N での漸近形、�
 lang: ja
 ---
 
-[English summary](../../../generalN/claude_beta_star/README.md) · **日本語** · [研究概要](../../README.md) · [HTML](report.html)
+[English](../../../generalN/claude_beta_star/report.en.md) · **日本語** · [研究概要](../../README.md) · [HTML](report.html)
 
 > 計算コードと出力はリポジトリ直下の [generalN/claude_beta_star/](../../../generalN/claude_beta_star/) にあります。本文中の「このフォルダ」は、このリンク先を指します。
 

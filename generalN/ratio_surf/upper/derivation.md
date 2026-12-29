@@ -1,5 +1,7 @@
 # 随伴補正の誤差を証明する
 
+[English](derivation.en.md) · **日本語**
+
 [結果と再現方法](README.md) ・ [主求積](quad.py) ・ [随伴残差](adjoint.py) ・ [球演算による判定](verify.py) ・ [割線による精密化](refine.py)
 
 ## 1　端点の補正と残差の一次項

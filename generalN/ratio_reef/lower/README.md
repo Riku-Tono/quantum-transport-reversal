@@ -1,5 +1,7 @@
 # 指数 0.229 の基準形46個と随伴残差
 
+[English](README.en.md) · **日本語**
+
 [計算結果](summary.csv) ・ [試行関数の整数係数](trials.txt) ・ [求積和](sums.txt) ・ [セルの下界](fields.csv) ・ [密度の上界](upper.csv) ・ [再検査](check.py)
 
 $b=229/1000,\ s=2b,\ a=1-s,\ q=1-b$ とする。$i=54,\ldots,99$ について $i/100-10^{-6}<u^s\le i/100$ となる $u=U/10^6$ を一つずつ固定した。

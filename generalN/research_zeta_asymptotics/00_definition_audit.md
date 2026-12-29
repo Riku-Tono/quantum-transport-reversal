@@ -1,5 +1,7 @@
 # 00　出発点と監査
 
+[English](00_definition_audit.en.md) · **日本語**
+
 [一般形の導出と符号の監査](../general_coupling/audit/README.md) および [有限和](../../ja/generalN/claude_beta_star/report.md) §1 に従う。
 $N$ は全サイト数、$n=N-1$ は出口を除く数、添字は出口からの距離 $p=N-i=1,\ldots,n$ である。対象は有限の出口比で先に強位相緩和展開の係数を定め、その係数で出口比を無限大とした $c_N(\infty,b)$。以下 $b=\beta$、振幅 $j^{-b}$、率 $j^{-2b}$。
 負号を伴う流束の式と $c_N$ の正負を混同しない。

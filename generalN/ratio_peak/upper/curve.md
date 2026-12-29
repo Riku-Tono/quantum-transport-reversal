@@ -1,5 +1,7 @@
 # 一折れ点の停留点を除外できる区間
 
+[English](curve.en.md) · **日本語**
+
 $b_{\ast}= \beta(u_{\ast})$、 $v=0.66619729175$ とする。末端を規格化する前の $F(x)=\min(x,u)^{-b}$ を使い、 $g(u)=H_u(b_{\ast},u)$ と書く。 $J=[0.666179,0.666216]$ での $u_{\ast}$ の存在、一意性、 $H(b_{\ast},u_{\ast})=g(u_{\ast})=0$ は [既知の凸性](../../ratio_wave/variation/convexity.md) による。[検査](curve.py) ・ [結果](curve.txt)
 
 今回、次を得る。

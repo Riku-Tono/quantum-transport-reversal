@@ -1,5 +1,7 @@
 # 07　第二補正までの明示的な剰余上界
 
+[English](07_remainder_bounds.en.md) · **日本語**
+
 [先行証明](../../ja/generalN/beta_positivity/proof.md) §§3–6 の定数を用いて、同じ範囲 $0<b\le0.23,\ n\ge2^{34}$ で
 
 $$

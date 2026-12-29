@@ -1,5 +1,7 @@
 # 臨界候補の指数で、折れ点の位置を全区間で比較する
 
+[English](README.en.md) · **日本語**
+
 [前巻の臨界候補](../../ratio_peak/upper/README.md) の臨界指数 $b=b_*$ と折れ点 $u_*$ を用いる。ここでは末端を 1 に規格化し、
 $$
  F_u(x)=\left(\frac u{\min(x,u)}\right)^b,\quad 0<u\le1,\qquad

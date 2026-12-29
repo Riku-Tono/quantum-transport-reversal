@@ -16,7 +16,7 @@ order['ratio_tide']=["README.md","lower/README.md","lower/rows.md","cap/README.m
           "global/README.md","global/quadrature.md","branch/README.md","global/exclusion.md","branch/distance.md",
           "upper/README.md","upper/errors.md","upper/wide.md"]
 def sections(folder):
-    files=list((root/folder).glob('*.md'))
+    files=[p for p in (root/folder).glob('*.md') if not p.name.endswith('.en.md')]
     return [p.relative_to(root).as_posix() for p in sorted(files,key=lambda p:(p.name!="README.md",p.name))]
 chapters=["README.md"]+sum((sections(f) for f in ("lower","short","stationary","global","branch")),[])
 order[root.name]=chapters

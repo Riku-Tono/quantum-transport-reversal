@@ -1,5 +1,7 @@
 # 折れ点だけを動かす停留条件を幅 0.079 で排除する
 
+[English](README.en.md) · **日本語**
+
 $b=b_*$ とし、$F_u(x)=(u/\min(x,u))^b,\ h(u)=H[F_u]$ とする。$u_*$ は [一折れ点での臨界位置](../../ratio_tide/upper/README.md) である。
 
 $$

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 400" width="1080" height="400" role="img" aria-labelledby="title desc">
+<title id="title">General-coupling threshold and a neighborhood of a one-breakpoint profile</title>
+<desc id="desc">The left panel compares the previous and current intervals. The triangle on the right corresponds to a sum of exponent differences on either side of the breakpoint of at most six millionths. Except at the origin, the green region contains no ties, reversals or other stationary points.</desc>
+<style>text{font-family:"Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="1080" height="400" rx="16" fill="#f4f8fa"/>
+<path d="M560,28 L560,370" fill="none" stroke="#d2dfe5" stroke-width="1"/>
+<text x="32" y="44" font-size="22" fill="#16354b" font-weight="700" text-anchor="start">Critical exponent for general coupling</text>
+<text x="32" y="76" font-size="18" fill="#006b62" font-weight="700" text-anchor="start">Gap between the bounds reduced by 36.64%</text>
+<path d="M70.0,101 L70.0,295" fill="none" stroke="#d2dfe5" stroke-width="1"/>
+<text x="70.0" y="319" font-size="15" fill="#526f81" font-weight="400" text-anchor="middle">0.227</text>
+<path d="M216.667,101 L216.667,295" fill="none" stroke="#d2dfe5" stroke-width="1"/>
+<text x="216.667" y="319" font-size="15" fill="#526f81" font-weight="400" text-anchor="middle">0.228</text>
+<path d="M363.333,101 L363.333,295" fill="none" stroke="#d2dfe5" stroke-width="1"/>
+<text x="363.333" y="319" font-size="15" fill="#526f81" font-weight="400" text-anchor="middle">0.229</text>
+<path d="M510.0,101 L510.0,295" fill="none" stroke="#d2dfe5" stroke-width="1"/>
+<text x="510.0" y="319" font-size="15" fill="#526f81" font-weight="400" text-anchor="middle">0.230</text>
+<text x="38" y="131" font-size="17" fill="#526f81" font-weight="700" text-anchor="start">Previous</text>
+<text x="510" y="131" font-size="17" fill="#526f81" font-weight="600" text-anchor="end">Width 0.00257386</text>
+<path d="M78.945,154 L456.445,154" fill="none" stroke="#526f81" stroke-width="7"/>
+<circle cx="78.945" cy="154" r="6.4" stroke-width="3" stroke="#526f81" fill="white"/>
+<circle cx="456.445" cy="154" r="6.4" stroke-width="3" stroke="#526f81" fill="white"/>
+<text x="78.945" y="182" font-size="15" fill="#526f81" font-weight="500" text-anchor="middle">0.2270609…</text>
+<text x="456.445" y="182" font-size="15" fill="#526f81" font-weight="500" text-anchor="middle">0.2296348…</text>
+<text x="38" y="237" font-size="17" fill="#006b62" font-weight="700" text-anchor="start">Current</text>
+<text x="510" y="237" font-size="17" fill="#006b62" font-weight="600" text-anchor="end">Width 0.00163071</text>
+<path d="M217.275,260 L456.445,260" fill="none" stroke="#006b62" stroke-width="7"/>
+<circle cx="217.275" cy="260" r="6.4" stroke-width="3" stroke="#006b62" fill="white"/>
+<circle cx="456.445" cy="260" r="6.4" stroke-width="3" stroke="#006b62" fill="white"/>
+<text x="217.275" y="288" font-size="15" fill="#006b62" font-weight="500" text-anchor="middle">0.2280041…</text>
+<text x="456.445" y="288" font-size="15" fill="#006b62" font-weight="500" text-anchor="middle">0.2296348…</text>
+<text x="32" y="366" font-size="15" fill="#526f81" font-weight="400" text-anchor="start">The change in the upper bound is too small to see at this scale.</text>
+<text x="592" y="44" font-size="22" fill="#16354b" font-weight="700" text-anchor="start" textLength="440" lengthAdjust="spacingAndGlyphs">Exponent deviations from one breakpoint</text>
+<text x="592" y="76" font-size="16" fill="#526f81" font-weight="400" text-anchor="start">Left and right integrals scaled by 1,000,000</text>
+<path d="M654,301 h180 l-180,-180 Z" fill="#bde6dc"/>
+<path d="M654,112 L654,301" fill="none" stroke="#d2dfe5" stroke-width="1"/>
+<path d="M654,301 L844,301" fill="none" stroke="#d2dfe5" stroke-width="1"/>
+<text x="654" y="324" font-size="14" fill="#526f81" font-weight="500" text-anchor="middle">0</text>
+<path d="M714,112 L714,301" fill="none" stroke="#d2dfe5" stroke-width="1"/>
+<path d="M654,241 L844,241" fill="none" stroke="#d2dfe5" stroke-width="1"/>
+<text x="714" y="324" font-size="14" fill="#526f81" font-weight="500" text-anchor="middle">2</text>
+<text x="641" y="246" font-size="14" fill="#526f81" font-weight="500" text-anchor="end">2</text>
+<path d="M774,112 L774,301" fill="none" stroke="#d2dfe5" stroke-width="1"/>
+<path d="M654,181 L844,181" fill="none" stroke="#d2dfe5" stroke-width="1"/>
+<text x="774" y="324" font-size="14" fill="#526f81" font-weight="500" text-anchor="middle">4</text>
+<text x="641" y="186" font-size="14" fill="#526f81" font-weight="500" text-anchor="end">4</text>
+<path d="M834,112 L834,301" fill="none" stroke="#d2dfe5" stroke-width="1"/>
+<path d="M654,121 L844,121" fill="none" stroke="#d2dfe5" stroke-width="1"/>
+<text x="834" y="324" font-size="14" fill="#526f81" font-weight="500" text-anchor="middle">6</text>
+<text x="641" y="126" font-size="14" fill="#526f81" font-weight="500" text-anchor="end">6</text>
+<path d="M654,109 L654,301" fill="none" stroke="#16354b" stroke-width="1.5"/>
+<path d="M654,301 L846,301" fill="none" stroke="#16354b" stroke-width="1.5"/>
+<path d="M654,121 L834,301" fill="none" stroke="#006b62" stroke-width="3"/>
+<text x="617" y="119" font-size="15" fill="#16354b" font-weight="600" text-anchor="end">Right</text>
+<text x="844" y="325" font-size="15" fill="#16354b" font-weight="600" text-anchor="start">Left</text>
+<text x="678" y="263" font-size="17" fill="#006b62" font-weight="700" text-anchor="start">Sum ≤ 6</text>
+<circle cx="654" cy="301" r="6.4" stroke-width="3" stroke="#ad4a20" fill="white"/>
+<path d="M748,215 L866,150" fill="none" stroke="#006b62" stroke-width="1.4"/>
+<text x="874" y="145" font-size="16" fill="#006b62" font-weight="600" text-anchor="start">No other stationary</text>
+<text x="874" y="173" font-size="16" fill="#006b62" font-weight="600" text-anchor="start">points in green,</text>
+<text x="874" y="200" font-size="16" fill="#006b62" font-weight="600" text-anchor="start" textLength="174" lengthAdjust="spacingAndGlyphs">including the boundary</text>
+<text x="874" y="266" font-size="16" fill="#526f81" font-weight="400" text-anchor="start">Outside this region</text>
+<text x="874" y="290" font-size="16" fill="#526f81" font-weight="400" text-anchor="start">the result is open</text>
+<text x="592" y="366" font-size="15" fill="#ad4a20" font-weight="600" text-anchor="start">Only the candidate itself ties at the origin.</text>
+</svg>

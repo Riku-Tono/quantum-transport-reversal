@@ -4,7 +4,7 @@ subtitle: "反証の試み：評価の導き直し、証明書と格子の突き
 lang: ja
 ---
 
-[English](../../../generalN/claude_beta_positivity_review/README.md) · **日本語** · [研究概要](../../README.md) · [HTML](report.html)
+[English](../../../generalN/claude_beta_positivity_review/report.en.md) · **日本語** · [研究概要](../../README.md) · [HTML](report.html)
 
 > 検算用のファイルはリポジトリ直下の [generalN/claude_beta_positivity_review/](../../../generalN/claude_beta_positivity_review/) にあります。本文中の「このフォルダ」は、このリンク先を指します。
 

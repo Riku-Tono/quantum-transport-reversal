@@ -1,6 +1,6 @@
 # Minimizing over one breakpoint and taking variations over general couplings
 
-**English** · [日本語](README.md) · [Later results for general couplings](../../ratio_current/README.en.md)
+**English** · [日本語](README.md) · [Later results for general couplings](../../ratio_current/README.en.md) · [Appendix index](../../../APPENDICES.md)
 
 This chapter records an earlier stage of the analysis. The numerical bounds, notation and open questions below refer to that stage.
 
@@ -9,7 +9,7 @@ $$
  u_0=0.6661973,\quad J=[0.666179,0.666216].
 $$
 
-Here $`\beta(u)`$ denotes the local branch of the [continuum zero established in the preceding chapter](../../ratio_break/variation/branch.md). A smaller critical exponent means a worse case for positivity. **At exactly $0.6661973$ there is still room to lower the critical exponent.** Moving the breakpoint slightly to the left lowers it even within the one-breakpoint family.
+Here $`\beta(u)`$ denotes the local branch of the [continuum zero established in the preceding chapter](../../ratio_break/variation/branch.en.md). A smaller critical exponent means a worse case for positivity. **At exactly $0.6661973$ there is still room to lower the critical exponent.** Moving the breakpoint slightly to the left lowers it even within the one-breakpoint family.
 
 | Certified quantity | Rigorous bounds |
 |---|---|
@@ -18,7 +18,7 @@ Here $`\beta(u)`$ denotes the local branch of the [continuum zero established in
 | $`\beta(u_0)-\beta(u_*)`$ | $`(2.17\cdot10^{-19},2.44\cdot10^{-19})`$ |
 | General-coupling threshold $`b_{\rm sup}`$ | $`b_{\rm sup}<0.229634852894990941689`$ |
 
-See the [proof of convexity, root displacement and the finite-lattice result](convexity.md) and the [check of the constants](convexity.py). Write $`u_-=0.6661972915,\ u_+=0.666197292`$. For the counterexample that gives the upper bound, take $`b_*=0.229634852894990941689`$. Then
+See the [proof of convexity, root displacement and the finite-lattice result](convexity.en.md) and the [check of the constants](convexity.py). Write $`u_-=0.6661972915,\ u_+=0.666197292`$. For the counterexample that gives the upper bound, take $`b_*=0.229634852894990941689`$. Then
 
 $$
  \boxed{m\ge2^{2048},\qquad f(j)=\min(j,u_+m)^{-b_*},\qquad c_{m+1}[f]<0 .}
@@ -28,7 +28,7 @@ $$
 
 ## 1. A two-breakpoint profile can also lower the threshold relative to $`u_0`$
 
-First fix $`b_c=\beta(u_0)`$. Set $C=F(1)$ and denote the first variation of $H/C^3$ with respect to the local decay exponent by $`S_F(r)`$. Section 2 gives the definition and derivation. The [derivative with respect to the breakpoint](../../ratio_break/variation/README.md) and the identity $`H(b_c,u_0)=0`$ imply
+First fix $`b_c=\beta(u_0)`$. Set $C=F(1)$ and denote the first variation of $H/C^3$ with respect to the local decay exponent by $`S_F(r)`$. Section 2 gives the definition and derivation. The [derivative with respect to the breakpoint](../../ratio_break/variation/README.en.md) and the identity $`H(b_c,u_0)=0`$ imply
 
 $$
  S_F(u_0)=\frac{3H+(u_0/b_c)H_u}{C^3}
@@ -36,7 +36,7 @@ $$
  \tag{1}
 $$
 
-The strict sign follows from [§4 on the derivative at the center and its transfer to the zero](convexity.md). By continuity there is an $`\epsilon>0`$ such that throughout $`(u_0-\epsilon,u_0)`$ we have $`S_F>0`$. Define the local decay exponent and the corresponding profile by
+The strict sign follows from [§4 on the derivative at the center and its transfer to the zero](convexity.en.md). By continuity there is an $`\epsilon>0`$ such that throughout $`(u_0-\epsilon,u_0)`$ we have $`S_F>0`$. Define the local decay exponent and the corresponding profile by
 
 $$
  \alpha_{b,t}(x)=
@@ -51,11 +51,11 @@ $$
 
 At $t=0$ we have $`F_{b,0}(x)=\min(x,u_0)^{-b}/u_0^{-b}`$. This constant rescaling leaves $`S_F`$ unchanged. With $`b=b_c`$, the derivative at $t=0$ of $`H(F_{b_c,t})`$ is $`-\int_{u_0-\epsilon}^{u_0}S_F(r)\,dr/r<0`$. Hence for sufficiently small $t>0$ we have $H<0$. Now fix $t$ and decrease $b$ slightly. For $b<1/4$ the function $F^2$ is continuous in $L^2$ and the operator $L$ is continuous in operator norm. The endpoint and the integrals of triple products are also continuous. We therefore obtain some $`t<b<b_c`$ with $`H(F_{b,t})<0`$.
 
-Since $`0\le\alpha_{b,t}\le b`$ and $`\alpha_{b,t}`$ is nonincreasing, the derivative $`(\log F_{b,t})'=-\alpha_{b,t}/x`$ is nondecreasing. Thus the samples $`f(j)=F_{b,t}(j/m)/F_{b,t}(1/m)`$ satisfy the local decay constraint and are positive, nonincreasing, log-convex and convex. We have $`1\le F_{b,t}\le x^{-b}`$, $`\int F_{b,t}^2\le1/(1-2b)<2`$, and $`x F_{b,t}`$ is nondecreasing. By the [transfer to the lattice, §3.3](../../ratio_threshold/upper/README.md), negative finite examples exist for sufficiently large $m$. This proves existence for the two-breakpoint construction. The explicit upper bound at the start uses the one-breakpoint counterexample.
+Since $`0\le\alpha_{b,t}\le b`$ and $`\alpha_{b,t}`$ is nonincreasing, the derivative $`(\log F_{b,t})'=-\alpha_{b,t}/x`$ is nondecreasing. Thus the samples $`f(j)=F_{b,t}(j/m)/F_{b,t}(1/m)`$ satisfy the local decay constraint and are positive, nonincreasing, log-convex and convex. We have $`1\le F_{b,t}\le x^{-b}`$, $`\int F_{b,t}^2\le1/(1-2b)<2`$, and $`x F_{b,t}`$ is nondecreasing. By the [transfer to the lattice, §3.3](../../ratio_threshold/upper/README.en.md), negative finite examples exist for sufficiently large $m$. This proves existence for the two-breakpoint construction. The explicit upper bound at the start uses the one-breakpoint counterexample.
 
 ## 2. Reducing general variations to a single adjoint equation
 
-From here on let $`F(x)=\min(x,u)^{-b}`$ and $C=F(1)$. Write $`P=F^2,\ A=\int P,\ s=2b,\ a=1-s,\ q=1-b`$. The symbol $`\int`$ denotes integration over $(0,1)$, and $`\int_\triangle`$ denotes integration over $0<x<y<1$. Set $`d=|y-x|,\ \Delta z=z(x)-z(y),\ Rz(x)=z(1-x)`$. We use the [original definitions](../../general_coupling/extremal/README.md) in the following form.
+From here on let $`F(x)=\min(x,u)^{-b}`$ and $C=F(1)$. Write $`P=F^2,\ A=\int P,\ s=2b,\ a=1-s,\ q=1-b`$. The symbol $`\int`$ denotes integration over $(0,1)$, and $`\int_\triangle`$ denotes integration over $0<x<y<1$. Set $`d=|y-x|,\ \Delta z=z(x)-z(y),\ Rz(x)=z(1-x)`$. We use the [original definitions](../../general_coupling/extremal/README.en.md) in the following form.
 
 $$
 \begin{aligned}
@@ -101,7 +101,7 @@ $$
 \tag{3}
 $$
 
-Here $`\log(F(x)/C)=\int_x^1\alpha(r)\,dr/r`$. The two expressions agree by homogeneity of degree three. Bounded variations supported away from zero suffice. Equation (2) justifies exchanging the order of integration and gives continuity of $`S_F`$. The [first-order necessary conditions](../../ratio_break/variation/README.md) require that where $`\alpha=b`$, we have $`S_F\le0`$, and where $`\alpha=0`$, we have $`S_F\ge0`$. In particular, a local minimizer with one breakpoint must satisfy $`S_F(u)=0`$.
+Here $`\log(F(x)/C)=\int_x^1\alpha(r)\,dr/r`$. The two expressions agree by homogeneity of degree three. Bounded variations supported away from zero suffice. Equation (2) justifies exchanging the order of integration and gives continuity of $`S_F`$. The [first-order necessary conditions](../../ratio_break/variation/README.en.md) require that where $`\alpha=b`$, we have $`S_F\le0`$, and where $`\alpha=0`$, we have $`S_F\ge0`$. In particular, a local minimizer with one breakpoint must satisfy $`S_F(u)=0`$.
 
 ## 3. Determining both endpoint signs analytically
 
@@ -128,11 +128,11 @@ $$
  \ge\frac1q\left(\frac1{1+q}+\frac b{2+q}\right)>0.84
 $$
 
-The first inequality replaces all three factors $F$ by the smaller pure power $x^{-b}$. The next uses $`d^{-b}\ge1+b(1-d)`$. The bounds $1.09<C<1.1$ and $A=C^2(1-u+u/a)<1.9$, together with the [earlier estimate](../../ratio_break/narrow.md) giving $`|H|<10^{-9}`$, determine the sign.
+The first inequality replaces all three factors $F$ by the smaller pure power $x^{-b}$. The next uses $`d^{-b}\ge1+b(1-d)`$. The bounds $1.09<C<1.1$ and $A=C^2(1-u+u/a)<1.9$, together with the [earlier estimate](../../ratio_break/narrow.en.md) giving $`|H|<10^{-9}`$, determine the sign.
 
 ## 4. Certifying the breakpoint derivative
 
-We use the same differentiated equations, domain subdivision and residual estimates as in the [preceding interval proof, §§2–4](../../ratio_break/variation/certificate.md). Only on the right, where $x>u$, multiply $F$ by $e^t$. Dots denote derivatives with respect to $t$. Then $`H_u=-(b/u)\dot H`$. Let $v,w$ be trial functions for $`z,\dot z`$, respectively. Define
+We use the same differentiated equations, domain subdivision and residual estimates as in the [preceding interval proof, §§2–4](../../ratio_break/variation/certificate.en.md). Only on the right, where $x>u$, multiply $F$ by $e^t$. Dots denote derivatives with respect to $t$. Then $`H_u=-(b/u)\dot H`$. Let $v,w$ be trial functions for $`z,\dot z`$, respectively. Define
 
 $$
  V=Lv-P+A,\qquad D=Lw+\dot L v-\dot P+\dot A,\qquad
@@ -190,7 +190,7 @@ $$
  +113\cdot2\cdot10^{-26}+5\cdot10^{-11}<10^{-10}.
 $$
 
-Add the trial-solution error from equation (1) in §2 of the preceding proof before multiplying by $-b/u$. For the decision at $`u_0`$ we use only the earlier root enclosure. For the left and right points we combine the [root enclosure from this chapter](../upper/README.md) with the [convexity proof](convexity.md).
+Add the trial-solution error from equation (1) in §2 of the preceding proof before multiplying by $-b/u$. For the decision at $`u_0`$ we use only the earlier root enclosure. For the left and right points we combine the [root enclosure from this chapter](../upper/README.en.md) with the [convexity proof](convexity.en.md).
 
 ### 4.2. Reproduction
 

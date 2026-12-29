@@ -1,5 +1,7 @@
 # 中央の任意の変動を区間の重ね合わせで覆う
 
+[English](README.en.md) · **日本語**
+
 [全サイズへの適用](../README.md) ・ [基準関数と残差](../lower/README.md) ・ [区間演算の内容](interval.md) ・ [検査結果](replay.txt)
 
 $b=229/1000,\ s=2b,\ q=1-b,\ \delta=1/1024$ とする。$\widetilde F(1)=1$ とし、$\log\widetilde F(x)=\int_x^1\alpha(t)\,dt/t,\ 0\le\alpha\le b$ とする。$\widetilde P=\widetilde F^2,\ Z(x)=x^s\widetilde P(x)$ とおく。以下で示すのは

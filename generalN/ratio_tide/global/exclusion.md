@@ -1,5 +1,7 @@
 # 一折れ点と離れた競合相手をどこまで除外できるか
 
+[English](exclusion.en.md) · **日本語**
+
 [定理1](README.md) と同じく $b=b_*$、$u=u_*$、$R=2^{-16}$、$a=499/500$ とする。
 $$
  \log G(x)=\int_x^1\alpha_G(r)\frac{dr}{r},\quad 0\le\alpha_G\le b,\qquad

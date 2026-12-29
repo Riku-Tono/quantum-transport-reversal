@@ -1,5 +1,7 @@
 # 05　各サイズで初めて正値性を失う点（査読修正版）
 
+[English](05_revised.en.md) · **日本語**
+
 [第2巻 05 の原稿](../../research_zeta_asymptotics/05_finite_size_scaling.md) に対し、§1 の出口項の評価を修正し、§2 の区間計算の根拠を明記した。記号と漸近式は元の章に従う。
 
 $$

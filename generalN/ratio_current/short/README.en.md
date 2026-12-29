@@ -1,6 +1,6 @@
 # A two-point test at short distances for the candidate critical exponent
 
-**English** · [日本語](README.md)
+**English** · [日本語](README.md) · [Appendix index](../../../APPENDICES.md)
 
 [Integer certificate checker](verify.py) · [Independent coverage check](check.py) · [Reference constants for rows](rowref.py) · [Triangle check](triangle.py)
 
@@ -36,7 +36,7 @@ The last inequality uses $`5\cdot.99^4\cdot.561>1`$ and $`Z(T)\le1`$.
 
 ## 2. Recomputing the rows and triangles
 
-For $`N_0,D_0`$ in the [proof for tail integrals](../../ratio_tide/positive/rows.md), we evaluate the weighted sum of squares in §5 of that proof at exponent $`\beta`$. We check upper bounds $u$ at position $Y$ in increments of one thousandth, with $`1000u=749,\ldots,1000`$. We use $K=8192$, $`p_0=950,1000,1025`$ and $`3/(2q)=2652/(2\cdot681)`$. The resulting [43 pairs of upper endpoints and coefficients](rowref.txt) guarantee $`N_0(z)\le c_{\rm ref}D_0(z)`$. The range of $`c_{\rm ref}`$ is $[.559,.601]$.
+For $`N_0,D_0`$ in the [proof for tail integrals](../../ratio_tide/positive/rows.en.md), we evaluate the weighted sum of squares in §5 of that proof at exponent $`\beta`$. We check upper bounds $u$ at position $Y$ in increments of one thousandth, with $`1000u=749,\ldots,1000`$. We use $K=8192$, $`p_0=950,1000,1025`$ and $`3/(2q)=2652/(2\cdot681)`$. The resulting [43 pairs of upper endpoints and coefficients](rowref.txt) guarantee $`N_0(z)\le c_{\rm ref}D_0(z)`$. The range of $`c_{\rm ref}`$ is $[.559,.601]$.
 
 For the three-factor secant comparison in Sections 1–4 of that proof we allow lower bounds $`\ell\le Z'(\delta)`$ starting at $.50$. The [coefficient table](coefficients.csv) has 272 pairs satisfying
 
@@ -52,11 +52,11 @@ The [replay](triangle.txt) fixes the coefficients and recomputes the [margins at
 
 ## 3. A four-point dual inequality
 
-We use the proof in Sections 1–6 of the [four-point continuum cuts](../../ratio_swell/lower/README.md). The domains are closed intervals for the values of $Z'$ at $`(\delta,Y,T,D)`$. The main check directly uses the modules `inner`, `margin`, `extra`, `bonus`, `cutx`, `boostx`, `tangent` and `shift` from that chapter. All preparation stages use the new rational exponent. The tables in Section 2 supply the reference constants and row coefficients.
+We use the proof in Sections 1–6 of the [four-point continuum cuts](../../ratio_swell/lower/README.en.md). The domains are closed intervals for the values of $Z'$ at $`(\delta,Y,T,D)`$. The main check directly uses the modules `inner`, `margin`, `extra`, `bonus`, `cutx`, `boostx`, `tangent` and `shift` from that chapter. All preparation stages use the new rational exponent. The tables in Section 2 supply the reference constants and row coefficients.
 
 Assume $`H\le 10^{-4}`$ in each region. Write $`\int Vk`$ and $`B_0`$ for the linear and constant terms obtained from the lower bounds on the cuts and the nonnegative integer weights. With $`k=F^2,\ \rho=\int k`$, we can use a lower bound on $`B_0+\int Vk-10^{-4}`$ for $`D_1`$ in §5 of the earlier chapter. With $`c_*\le c`$ bounding the row coefficient, substitute $`\operatorname{Var}(k)/\rho\ge\max(0,D_1)/c`$. Convexity of the final cost and monotonicity of $Z'$ then reduce the calculation to integration with one switch. We impose no amplitude cap and integrate the cost for $x<2^{-20}$ using antiderivatives of powers.
 
-**Changes to the exponent and first cell.** We use Sections 1–4 of the [first-cell estimate](../../ratio_swell/lower/first.md). The [present calculation](refine.py) branches on $Z'(2^{-20})$ starting at $`\ell_1\ge.50`$. The required [short-distance sign estimate](../../ratio_peak/positive/short.md) in §3 already holds for $`\ell_1\ge.30`$. Indeed,
+**Changes to the exponent and first cell.** We use Sections 1–4 of the [first-cell estimate](../../ratio_swell/lower/first.en.md). The [present calculation](refine.py) branches on $Z'(2^{-20})$ starting at $`\ell_1\ge.50`$. The required [short-distance sign estimate](../../ratio_peak/positive/short.en.md) in §3 already holds for $`\ell_1\ge.30`$. Indeed,
 
 $$
  .5\sqrt{.3}\,\delta^{-\beta}>1.3>\frac{2}{2-s},\qquad

@@ -1,6 +1,6 @@
 # The threshold for one breakpoint and bounds for general couplings
 
-**English** · [日本語](README.md) · [Project overview](../../README.md)
+**English** · [日本語](README.md) · [Project overview](../../README.md) · [Appendix index](../../APPENDICES.md)
 
 > **Later result.** The [final comparison](../ratio_current/README.en.md) proves that the one-breakpoint profile is the unique normalized global minimizer at the critical exponent. The bounds and open questions below record the results at this earlier stage.
 
@@ -14,9 +14,9 @@ $$
 
 The width of the interval decreased by about **9.52%** from the [previous chapter](../ratio_peak/README.en.md). The target $0.229$ still lies inside it. **At this stage, positivity for all sizes at $b=0.229$ under general couplings and the exclusion of all distant nonconstant stationary points remained open.**
 
-[Typeset report (Japanese)](report.html) · [One-breakpoint proof](branch/README.md) · [Lower bound for general couplings](lower/README.md) · [Upper bound and finite counterexamples](upper/README.en.md) · [Verification script](run.py)
+[Typeset report (English)](report.en.html) · [One-breakpoint proof](branch/README.en.md) · [Lower bound for general couplings](lower/README.en.md) · [Upper bound and finite counterexamples](upper/README.en.md) · [Verification script](run.py)
 
-![Comparison of the enclosures for general couplings and the weighted distances over which the critical candidate is the only stationary point.](bounds.svg)
+![Comparison of the enclosures for general couplings and the weighted distances over which the critical candidate is the only stationary point.](bounds.en.svg)
 
 ## 1. What can we guarantee at exponent 0.229?
 
@@ -25,9 +25,9 @@ Let $`n=N-1\ge2`$. For a positive sequence of couplings $f$ satisfying $`(j/(j+1
 | Condition | Guarantee |
 |---|---|
 | $`3\le N\le293\,257\,351\,698\,624\,646`$ | $`H_n>0.0009`$ for every admissible coupling |
-| [Amplitude ratio](cap/README.md) $`f(1)/f(n)\le10000`$ | $`H_n>0.0009`$ with no size restriction |
-| [Short-distance fourth moment](moment/README.md) $`\mathcal M\le0.81`$ | $`H_n>0.001`$ with no size restriction |
-| [Distance to some breakpoint](branch/distance.md) $`d_v\le0.00017`$ | $`H_n>0.001`$ with no size restriction |
+| [Amplitude ratio](cap/README.en.md) $`f(1)/f(n)\le10000`$ | $`H_n>0.0009`$ with no size restriction |
+| [Short-distance fourth moment](moment/README.en.md) $`\mathcal M\le0.81`$ | $`H_n>0.001`$ with no size restriction |
+| [Distance to some breakpoint](branch/distance.en.md) $`d_v\le0.00017`$ | $`H_n>0.001`$ with no size restriction |
 | $f(j)$ proportional to $`\min(j,vn)^{-0.229}`$, $`0<v\le1`$ | Positive at every position and every size |
 
 The fourth-moment and distance tests use [interpolation to a continuum profile](../ratio_crest/upper/cutoff.en.md). Set $F(j/n)=f(j)/f(n)$, interpolate linearly in log–log coordinates between grid points, and extend to $x<1/n$ with exponent $0.229$. Constant sequences also give a positive coefficient.
@@ -52,16 +52,16 @@ At this stage, the narrow enclosure of width $`7\cdot10^{-29}`$ applies **only t
 
 Set $`F_{b,v}(x)=(v/\min(x,v))^b,\ h(b,v)=H[F_{b,v}]`$. At $v=0$ use the constant profile. Here $H$ denotes the [continuum functional](../ratio_wave/variation/README.en.md).
 
-1. At [every breakpoint position](global/README.md), $`h(b_*,v)\ge0.04(v-u_*)^2`$. Even with both endpoints included, $`u_*`$ is the unique minimizer.
-2. On $`0.228\le b\le0.230,\ 0<v\le1`$, the [derivative with respect to the exponent](branch/README.md) satisfies $`\partial_b h<-8v`$. The proof uses the sign of the quadratic term for reflected pairs and the contribution near the origin. No position in this family can therefore reach zero before the proposed critical exponent. On the grid, strict positivity holds at every size even at $`b_*`$.
-3. For [general stationary points](global/exclusion.md), take $`b=b_*`$ and compare local exponents between the endpoints $`R=2^{-16},\ a_0=0.998`$. With $`\log G(x)=\int_x^1\alpha_G(t)dt/t`$, the weighted distance is
+1. At [every breakpoint position](global/README.en.md), $`h(b_*,v)\ge0.04(v-u_*)^2`$. Even with both endpoints included, $`u_*`$ is the unique minimizer.
+2. On $`0.228\le b\le0.230,\ 0<v\le1`$, the [derivative with respect to the exponent](branch/README.en.md) satisfies $`\partial_b h<-8v`$. The proof uses the sign of the quadratic term for reflected pairs and the contribution near the origin. No position in this family can therefore reach zero before the proposed critical exponent. On the grid, strict positivity holds at every size even at $`b_*`$.
+3. For [general stationary points](global/exclusion.en.md), take $`b=b_*`$ and compare local exponents between the endpoints $`R=2^{-16},\ a_0=0.998`$. With $`\log G(x)=\int_x^1\alpha_G(t)dt/t`$, the weighted distance is
 
 $$
  d_v=\int_R^{a_0}|\alpha_G(t)-b_*\mathbf1_{t<v}|\frac{dt}{t}
  =b_*\log(v/R)-\log G(R)+2\log G(v)-\log G(a_0).
 $$
 
-If $`d_{u_*}\le10^{-4}`$, the candidate is the only first-order stationary point. This increases the radius by a factor of about 16.7 from $`6\cdot10^{-6}`$ in the previous chapter. Any other profile that ties or improves on the candidate must satisfy the [lower bound](branch/distance.md) $`d_v\ge(v-u_*)^2/1475`$ for every $`R\le v\le a_0`$.
+If $`d_{u_*}\le10^{-4}`$, the candidate is the only first-order stationary point. This increases the radius by a factor of about 16.7 from $`6\cdot10^{-6}`$ in the previous chapter. Any other profile that ties or improves on the candidate must satisfy the [lower bound](branch/distance.en.md) $`d_v\ge(v-u_*)^2/1475`$ for every $`R\le v\le a_0`$.
 
 4. Any such tie or improvement among general couplings would require at least two additional nonconstant stationary points. One would satisfy $`H\le0`$, the other $`H\ge1.5\cdot10^{-9}`$, and both would have $`d_{u_*}>10^{-4}`$. **The argument in this chapter does not exclude such a pair.**
 
@@ -76,4 +76,4 @@ python -B generalN/ratio_tide/run.py --quick
 python -B generalN/ratio_tide/run.py
 ~~~
 
-In addition to the short check, the original verification ran the row checks for both exponents and all 21 parts of each dual certificate separately. It also evaluated the new finite sums at 94 points and the additional quadrature for the upper bound. Normal replay reads the saved quadrature sums. For recomputation, see [finite sums at 94 points](global/quadrature.md), [residuals for the upper bound](upper/errors.md) and [the critical exponent branch](upper/wide.md).
+In addition to the short check, the original verification ran the row checks for both exponents and all 21 parts of each dual certificate separately. It also evaluated the new finite sums at 94 points and the additional quadrature for the upper bound. Normal replay reads the saved quadrature sums. For recomputation, see [finite sums at 94 points](global/quadrature.en.md), [residuals for the upper bound](upper/errors.en.md) and [the critical exponent branch](upper/wide.en.md).

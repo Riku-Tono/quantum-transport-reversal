@@ -1,5 +1,7 @@
 # 第1巻の査読値の独立検算
 
+[English](README.en.md) · **日本語**
+
 査読メモ §2 の **$b=0.2008$ の全サイズ下界は成立する**。添付の検算コードには小サイズの損失を $1/n$ 倍しすぎる誤りがある。修正後も最小下界は変わらない。§3 の $b=0.2297$ の反例も成立し、同じ誤差定数で $m=2^{780}$ から $2^{768}$ に下げられる。
 
 ここで $n=N-1$。以下は第1巻の [隣接比の証明](../../general_coupling/ratio/README.md)、[補足](../../general_coupling/ratio/sharpen.md)、[反例の区間証明](../../general_coupling/extremal/README.md)、[有限格子への移行](../../general_coupling/finite_negative.md) に基づく。今回のほかの改良や純べき乗の零点には依存しない。第2巻の査読は別に扱う。

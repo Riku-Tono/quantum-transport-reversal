@@ -1,10 +1,10 @@
 # Extending Lemma A to all finite chains, including the critical exponent
 
-**English** · [日本語](../../ja/generalN/beta_positivity/proof.md) · [Combined edition with appendices (Japanese HTML)](../../ja/generalN/beta_positivity/proof.html) · [Verification guide (Japanese)](README.md) · [Earlier numerical study](../claude_beta_star/README.md)
+**English** · [日本語](../../ja/generalN/beta_positivity/proof.md) · [Combined edition with appendices (English HTML)](report.en.html) · [Verification guide (Japanese)](README.en.md) · [Earlier numerical study](../claude_beta_star/README.md) · [Appendix index](../../APPENDICES.md)
 
 ## 1. Statement and the meaning of the endpoint
 
-Consider the coefficient $`c_N=c_N(\infty,\beta)`$ defined by the finite sum in [§1 of the earlier report](../../ja/generalN/claude_beta_star/report.md). Write $n=N-1$. Let $`\beta_{\ast}`$ be the unique zero on $[0,0.23]$ of the function $K$ defined by the integral equation in §3.3 of that report. The following bounds are computer-assisted.
+Consider the coefficient $`c_N=c_N(\infty,\beta)`$ defined by the finite sum in [§1 of the earlier report](../claude_beta_star/report.en.md). Write $n=N-1$. Let $`\beta_{\ast}`$ be the unique zero on $[0,0.23]$ of the function $K$ defined by the integral equation in §3.3 of that report. The following bounds are computer-assisted.
 
 $$
  0.2298032773285294 < \beta_{\ast} < 0.2298032773285295 .
@@ -32,9 +32,9 @@ With the normalization $`n^{1+\beta}`$ used in the original lemma, the uniform l
 
 | Range | Method |
 |---|---|
-| $`2\le n\le1024`$ | [Integer inequalities for adjacent differences](small/README.md) |
-| $`1024\le n\le 2^{34}`$ | [Piecewise constant subsolutions and supersolutions with interval bounds](blocks/README.md) |
-| $`n\ge 2^{34}`$ | Uniform error estimates in §§2–7 below and the [proof for the continuum coefficient](root/README.md) |
+| $`2\le n\le1024`$ | [Integer inequalities for adjacent differences](small/README.en.md) |
+| $`1024\le n\le 2^{34}`$ | [Piecewise constant subsolutions and supersolutions with interval bounds](blocks/README.en.md) |
+| $`n\ge 2^{34}`$ | Uniform error estimates in §§2–7 below and the [proof for the continuum coefficient](root/README.en.md) |
 
 The first two rows cover the entire real interval $`0\le\beta\le0.23`$ directly. For the last row, the key is to isolate the singular term at the exit as a square before taking the difference between the lattice sum and the integral. Monotonicity fixes the sign of the right-endpoint quadrature error. The first cell alone supplies the lower bound we need.
 
@@ -303,7 +303,7 @@ The constant $18$ in (12) comes from two facts. By symmetry, the integral of $`|
 
 ## 7. A uniform bound up to and including the zero
 
-We use the following results from the [proof and computational records for the continuum coefficient](root/README.md).
+We use the following results from the [proof and computational records for the continuum coefficient](root/README.en.md).
 
 - On $[0,0.22]$, we have $K>0.54$.
 - On $[0.22,0.23]$, we have $K'<-28$.

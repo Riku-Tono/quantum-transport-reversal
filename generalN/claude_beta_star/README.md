@@ -2,7 +2,7 @@
 
 **English** · [日本語](../../ja/generalN/claude_beta_star/README.md) · [Project overview](../../README.md)
 
-> **Later result.** The [certified zero](../beta_positivity/README.md) lies between 0.2298032773285294 and 0.2298032773285295. The decimal 0.2298033 below is a rounded numerical estimate. [Finite-size corrections](../research_zeta_asymptotics/FINAL_REPORT.md)
+> **Later result.** The [certified zero](../beta_positivity/README.en.md) lies between 0.2298032773285294 and 0.2298032773285295. The decimal 0.2298033 below is a rounded numerical estimate. [Finite-size corrections](../research_zeta_asymptotics/FINAL_REPORT.en.md)
 
 This directory answers the open question of [report.md](../report.md) §5.3 and §12: with couplings J/|i−j|^β, does the first chain length with a negative strong-dephasing coefficient,
 
@@ -10,7 +10,7 @@ This directory answers the open question of [report.md](../report.md) §5.3 and 
 
 diverge at a positive exponent or only as β → 0?
 
-**Result.** It diverges at a positive exponent, **β\* = 0.2298033** (numerical, uncertainty about 1e-8). The full report is in Japanese: [report.md](../../ja/generalN/claude_beta_star/report.md) ([HTML](../../ja/generalN/claude_beta_star/report.html)). Existing files were left unchanged.
+**Result.** It diverges at a positive exponent, **β\* = 0.2298033** (numerical, uncertainty about 1e-8). Read the [full report in English](report.en.md) ([HTML](report.en.html)). Existing files were left unchanged.
 
 | Statement | Status |
 |---|---|
@@ -43,6 +43,6 @@ None of this is a proof for all N. N_c refers to the sign of the coefficient c_N
 | [figures.py](figures.py) | The four SVG figures | fig_Nc.svg, fig_K.svg, fig_approach.svg, fig_exponent.svg |
 | [build_report.py](build_report.py) | HTML of the Japanese report (Pandoc) | ../../ja/generalN/claude_beta_star/report.html |
 
-`results/discarded/` keeps the output of a first run of the coarse-grained scans. It was wrong for N ≥ 2^53 (a block sum lost one site in floating point) and is kept only as a record; see the Japanese report §6.2.
+`results/discarded/` keeps the output of a first run of the coarse-grained scans. It was wrong for N ≥ 2^53 (a block sum lost one site in floating point) and is kept only as a record; see the report §6.2.
 
 All scripts need only NumPy and mpmath. Run them from this directory.

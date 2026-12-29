@@ -1,10 +1,10 @@
 # Local exclusion of first-order stationary points with positive values
 
-**English** · [日本語](stationary.md)
+**English** · [日本語](stationary.md) · [Appendix index](../../../APPENDICES.md)
 
 [Notation and comparison theorem](README.en.md) · [Interval checks](verify.py) · [Verification record](results.txt)
 
-The [earlier local theorem](../../ratio_swell/global/README.md) covers $`s\le.0015`$. Here we assume $`.0015\le s\le.007`$. By the [main comparison](README.en.md), a stationary point needs no endpoint replacements and satisfies $`H[\widetilde F]>0`$. Holding $`\mu,h`$ fixed, define $`f(v)=H[F_*\sqrt{1+v h}]`$. For $`0\le v\le s`$, the profile normalized at the endpoint is admissible. The [first-order condition for interpolation of squared amplitudes](../../ratio_reef/comparison/stationary.md) gives
+The [earlier local theorem](../../ratio_swell/global/README.en.md) covers $`s\le.0015`$. Here we assume $`.0015\le s\le.007`$. By the [main comparison](README.en.md), a stationary point needs no endpoint replacements and satisfies $`H[\widetilde F]>0`$. Holding $`\mu,h`$ fixed, define $`f(v)=H[F_*\sqrt{1+v h}]`$. For $`0\le v\le s`$, the profile normalized at the endpoint is admissible. The [first-order condition for interpolation of squared amplitudes](../../ratio_reef/comparison/stationary.en.md) gives
 
 $$
  0\ge f'(s)-\frac{3h(1)}{2(1+s h(1))}f(s)
@@ -28,7 +28,7 @@ $$
  0<x<h_0=1/128,\quad d,v\le.63,\quad .70\le d+v\le.98
 $$
 
-Writing $y=x+d$ gives $x<v<1-y$, so this region belongs to the integral remaining after we cancel the common part of the antiderivatives for $W$. Since $`d,v\ge.07`$, we have $`y>h_0`$. Set $`P_*=F_*^2`$ and $`p=P_*(h_0)`$. The [decrease of the principal solution](../../ratio_reef/comparison/prefix.md) gives
+Writing $y=x+d$ gives $x<v<1-y$, so this region belongs to the integral remaining after we cancel the common part of the antiderivatives for $W$. Since $`d,v\ge.07`$, we have $`y>h_0`$. Set $`P_*=F_*^2`$ and $`p=P_*(h_0)`$. The [decrease of the principal solution](../../ratio_reef/comparison/prefix.en.md) gives
 
 $$
  \Delta z\ge\frac{P_*(x)-p}{A+h_0p/(1-2\beta)}.

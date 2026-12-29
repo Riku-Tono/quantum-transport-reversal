@@ -1,5 +1,7 @@
 # 全サイズの正値性を二つの指数で証明する
 
+[English](README.en.md) · **日本語**
+
 整数 $n=N-1\ge2$、$a_j=f(j)/f(n),\ k_j=a_j^2,\ \rho=n^{-1}\sum_{j=1}^n k_j$ とする。隣接比が $(j/(j+1))^b$ 以上、$1$ 以下なら
 $$
  \boxed{\displaystyle H_n=\frac{\rho^2 f(n)c_N[f]}{2n}>\tau=\frac1{1000}

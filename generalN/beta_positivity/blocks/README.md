@@ -1,5 +1,7 @@
 # 中間サイズを一括で検証する補題
 
+[English](README.en.md) · **日本語**
+
 [係数の有限和](../../../ja/generalN/claude_beta_star/report.md) §1 を出発点とする。$n=N-1,\ s=2\beta$ とおく。
 [check_blocks.py](check_blocks.py) の有限回の不等式検査を併用して、次を示す。
 

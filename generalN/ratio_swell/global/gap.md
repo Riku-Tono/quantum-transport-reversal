@@ -1,5 +1,7 @@
 # 指数 0.229 での余裕を左端の積分から取り出す
 
+[English](gap.en.md) · **日本語**
+
 $t=0.002$ に対しては [左右を分けた判定](../short/sides.md) でさらに広い範囲を保証する。
 
 [一折れ点の近傍での一次評価](../short/near.md) ・ [原点での微分](prefix.md) ・ [計算](verify.py) ・ [出力](results.txt)

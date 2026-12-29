@@ -1,5 +1,7 @@
 # 振幅比が 50 以下なら $b=0.230$ でも全サイズで正
 
+[English](README.en.md) · **日本語**
+
 [検査コード](verify.py) ・ [証明書](witness.csv) ・ [別計算による検算](crosscheck.py) ・ [両方の実行結果](results.txt)
 
 ## 1　定理と反例への制限

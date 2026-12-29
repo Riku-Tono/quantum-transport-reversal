@@ -1,5 +1,7 @@
 # 一本の折れ点を動かすときの停留点の排除
 
+[English](wide.en.md) · **日本語**
+
 [総括](README.md) ・ [検査](stationarity.py) ・ [八点の求積](wide.py) ・ [検査結果](stationarity.txt)
 
 $H(b,u)$ は $F(x)=\min(x,u)^{-b}$ に対する連続量とする。$v=0.66619729175$ とし、以下では

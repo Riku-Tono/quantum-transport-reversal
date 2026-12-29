@@ -1,6 +1,6 @@
 # Reference profiles and trial residuals at the candidate critical exponent
 
-**English** · [日本語](trial.md)
+**English** · [日本語](trial.md) · [Appendix index](../../../APPENDICES.md)
 
 [Verification](check.py) · [Quadrature](sums.cpp) · [Cell integrals](joint.cpp) · [Reference positions](summary.csv)
 
@@ -20,7 +20,7 @@ To check this, set $z=(1-x)/(1+x)$, take the first 50 terms of $`-\log x=2\sum_{
 
 ## 1. Reading the columns
 
-As in the [previous analysis of reference profiles and residuals](../../ratio_reef/lower/README.md), set
+As in the [previous analysis of reference profiles and residuals](../../ratio_reef/lower/README.en.md), set
 
 $$
  F(x)=(u/\min(x,u))^b,\quad P=F^2,\quad
@@ -46,7 +46,7 @@ $$
 
 In summary.csv, Rhi bounds $`\epsilon=\|D\|_2`$ from above and Rlhi bounds $`\eta=\|R\|_2`$ from above. The columns z2hi and l2hi bound the integrals of the squares of the centered trial functions. Intervals for $A,I,B$ give $C=I/A$. **Hlo and Hhi bound the true value of $H[F]$ from below and above.** To pass to $J$ use the following error estimate.
 
-Take $v=L^{-1}D$ with mean zero. By the [endpoint correction identity](../../ratio_surf/upper/derivation.md),
+Take $v=L^{-1}D$ with mean zero. By the [endpoint correction identity](../../ratio_surf/upper/derivation.en.md),
 
 $$
  H[F]=J+\langle R,v\rangle-\langle v,U_Wv\rangle .
@@ -62,7 +62,7 @@ Here Hlo is expressed in the original units. If $`U_W\le \gamma L`$ has been pro
 
 ## 2. Quadrature error
 
-Use the partition, cancellation of the means, correction to $v(1)$, integration of the leading terms of $`H_v`$ and auxiliary residual $`E_0`$ from [the preceding analysis, §1](../../ratio_reef/lower/README.md). The quantities $`v,l,V,E_l`$ there correspond respectively to $`z,\lambda,D,R`$ here. The exponent in C++ is $`.22963485289499074\pm10^{-16}`$. In the complex strip, $`b\le.23`$ and the degree is at most 8. On each interval the absolute coefficients of the regular part sum to less than 435 on the primal side and 887 on the adjoint side. This permits the same upper bounds as before. On the real axis check $`3j/A+3I_0/A^2<3`$ and, before subtracting the means, use $`|z|\le436x^{-s},\ |\lambda|\le890\min(x,1-x)^{-s}`$.
+Use the partition, cancellation of the means, correction to $v(1)$, integration of the leading terms of $`H_v`$ and auxiliary residual $`E_0`$ from [the preceding analysis, §1](../../ratio_reef/lower/README.en.md). The quantities $`v,l,V,E_l`$ there correspond respectively to $`z,\lambda,D,R`$ here. The exponent in C++ is $`.22963485289499074\pm10^{-16}`$. In the complex strip, $`b\le.23`$ and the degree is at most 8. On each interval the absolute coefficients of the regular part sum to less than 435 on the primal side and 887 on the adjoint side. This permits the same upper bounds as before. On the real axis check $`3j/A+3I_0/A^2<3`$ and, before subtracting the means, use $`|z|\le436x^{-s},\ |\lambda|\le890\min(x,1-x)^{-s}`$.
 
 The maximum index and step are $224,.268$ in the inner sum and $565,.151$ in the outer sum. Using the strip constant $M$ and the real-axis constants $`B_0,\beta`$, the table bounds the expression
 
@@ -105,19 +105,19 @@ $$
 Here $`e_0`$ denotes the tabulated error for $`E_0^2`$. The term outside the second square root rounds up
 $`10(2.1\cdot10^{-9}+3\cdot1.5\cdot10^{-12}+2\cdot1.4\cdot10^{-9})+3\cdot3.5\cdot10^{-8}`$. Round the finite endpoint correction sum outward in units of $10^{-9}$, add two units on either side and check that a margin of $`6\cdot10^{-10}`$ remains beyond the ball radius.
 
-The inner contribution to the error in $`H_v`$ is at most $`50\cdot436(3\cdot1.5\cdot10^{-12}+1.4\cdot10^{-9})`$ plus twice the endpoint correction error. Combining this with the two outer rows and the error in $I$ gives the bound $`4\cdot10^{-5}`$. For small coefficients replace 436 by 21 and use the second table to obtain $`1.2\cdot10^{-7}`$. By $`\|\lambda\|_2<2.2,\ \epsilon,\eta<.001`$ and the identity in §1, widening both ends by $`2.21\epsilon`$ encloses $H[F]$. Take the maximum of the lower endpoint and zero by [nonnegativity for all single breakpoints](../../ratio_reef/stationary/README.md). For the table of $I,B$ expand the output by $10^{-15}$ on either side.
+The inner contribution to the error in $`H_v`$ is at most $`50\cdot436(3\cdot1.5\cdot10^{-12}+1.4\cdot10^{-9})`$ plus twice the endpoint correction error. Combining this with the two outer rows and the error in $I$ gives the bound $`4\cdot10^{-5}`$. For small coefficients replace 436 by 21 and use the second table to obtain $`1.2\cdot10^{-7}`$. By $`\|\lambda\|_2<2.2,\ \epsilon,\eta<.001`$ and the identity in §1, widening both ends by $`2.21\epsilon`$ encloses $H[F]$. Take the maximum of the lower endpoint and zero by [nonnegativity for all single breakpoints](../../ratio_reef/stationary/README.en.md). For the table of $I,B$ expand the output by $10^{-15}$ on either side.
 
 ## 3. Cell tables and triple products
 
-Mean subtraction, enclosures of regular parts at the endpoints, cell averages of the trial functions and their squares, and the formula for the trial sensitivity density $`D_v`$ follow [the preceding analysis, §2](../../ratio_reef/lower/README.md). Each cell has width $1/2048$. The regular parts at either end cover two cells each. In fields.csv the first column is the reference ID, followed by the zero-based cell index. Columns from Dlo onward are **valid only for indices $`2,\ldots,2044`$**. Dhi is the final column.
+Mean subtraction, enclosures of regular parts at the endpoints, cell averages of the trial functions and their squares, and the formula for the trial sensitivity density $`D_v`$ follow [the preceding analysis, §2](../../ratio_reef/lower/README.en.md). Each cell has width $1/2048$. The regular parts at either end cover two cells each. In fields.csv the first column is the reference ID, followed by the zero-based cell index. Columns from Dlo onward are **valid only for indices $`2,\ldots,2044`$**. Dhi is the final column.
 
 Only the treatment of absolute values of triple products changes. Write $j,k$ for the cell indices of distance $d$ and position $t$, respectively, and consider $`J_0(d,t)`$ from the preceding analysis. If $`j,k\ge1,\ j+k<2046`$, enclose the range after adding the three terms. At the upper end use the smaller of the expression obtained by inserting the lower bound for $`R_d(t)`$ and the previous upper bound. Store the absolute bound on this sum in TEhi and set the corresponding contributions to Qhi and Qrhi to zero. Elsewhere use the previous absolute contribution bounds. In particular, the combination of intervals when $t$ touches the origin stays the same. All terms of $`J_0`$ share the same three amplitude factors, so this procedure applies when each amplitude has the same coefficient across those terms. The sum of Bhi, TEhi, Qhi and Qrhi thus bounds the absolute contributions. Dlo and Dhi bound the full signed density from below and above.
 
-For the last three cells use the [right endpoint estimate, §3](../../ratio_reef/lower/README.md) with $`m=.0086,\ n=.055,\ Z=1.8,\ L=2.2,\ A_+=1.85,\ v_+=1.1`$ and the upper bound 3.5 for $`\|P\|_2`$. The verifier checks $`2(I_0-10^{-8})/A>A/2`$, the endpoint signs and the norms. Positivity in the first cell follows from the regular part check in joint.cpp. The negative sign of the adjoint in the final cell follows from negativity of its regular part on the right and $`j/A-I_0 F(1/2048)/A^2<0`$. The same four terms as before sum to less than $0.12$. The Slower column at the left endpoint is unused and carries no information.
+For the last three cells use the [right endpoint estimate, §3](../../ratio_reef/lower/README.en.md) with $`m=.0086,\ n=.055,\ Z=1.8,\ L=2.2,\ A_+=1.85,\ v_+=1.1`$ and the upper bound 3.5 for $`\|P\|_2`$. The verifier checks $`2(I_0-10^{-8})/A>A/2`$, the endpoint signs and the norms. Positivity in the first cell follows from the regular part check in joint.cpp. The negative sign of the adjoint in the final cell follows from negativity of its regular part on the right and $`j/A-I_0 F(1/2048)/A^2<0`$. The same four terms as before sum to less than $0.12$. The Slower column at the left endpoint is unused and carries no information.
 
 ## 4. Reproducing the checks
 
-As before, table entries are in units of $10^{-6}$ except for I0, which uses $10^{-15}$. The first lines of trials.txt, sums.txt and heads.csv are data. The Python check combines the analytical error bounds using the stored tables. As in [Rounding finite sums, §5](../../ratio_tide/global/quadrature.md), C++ requires binary64 round-to-nearest with no reassociation or contraction of multiply-add operations.
+As before, table entries are in units of $10^{-6}$ except for I0, which uses $10^{-15}$. The first lines of trials.txt, sums.txt and heads.csv are data. The Python check combines the analytical error bounds using the stored tables. As in [Rounding finite sums, §5](../../ratio_tide/global/quadrature.en.md), C++ requires binary64 round-to-nearest with no reassociation or contraction of multiply-add operations.
 
 ~~~powershell
 python -B generalN/ratio_current/central/check.py

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" width="760" height="490" font-family="system-ui, -apple-system, 'Segoe UI', 'Yu Gothic UI', Meiryo, sans-serif" role="img">
+<rect width="760" height="490" fill="#ffffff"/>
+<text x="64.0" y="22.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">First site count N_c(β) giving a negative sign</text>
+<line x1="64" x2="732" y1="440.0" y2="440.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="444.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">10⁰</text>
+<line x1="64" x2="732" y1="377.0" y2="377.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="381.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">10⁶</text>
+<line x1="64" x2="732" y1="314.0" y2="314.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="318.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">10¹²</text>
+<line x1="64" x2="732" y1="251.0" y2="251.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="255.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">10¹⁸</text>
+<line x1="64" x2="732" y1="188.0" y2="188.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="192.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">10²⁴</text>
+<line x1="64" x2="732" y1="125.0" y2="125.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="129.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">10³⁰</text>
+<line x1="64" x2="732" y1="62.0" y2="62.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="66.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">10³⁶</text>
+<line x1="64" x2="732" y1="440" y2="440" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="64.0" x2="64.0" y1="440" y2="444" stroke="#c2c2c2" stroke-width="1"/>
+<text x="64.0" y="458.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0.22</text>
+<line x1="134.3" x2="134.3" y1="440" y2="444" stroke="#c2c2c2" stroke-width="1"/>
+<text x="134.3" y="458.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0.24</text>
+<line x1="204.6" x2="204.6" y1="440" y2="444" stroke="#c2c2c2" stroke-width="1"/>
+<text x="204.6" y="458.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0.26</text>
+<line x1="274.9" x2="274.9" y1="440" y2="444" stroke="#c2c2c2" stroke-width="1"/>
+<text x="274.9" y="458.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0.28</text>
+<line x1="345.3" x2="345.3" y1="440" y2="444" stroke="#c2c2c2" stroke-width="1"/>
+<text x="345.3" y="458.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0.30</text>
+<line x1="415.6" x2="415.6" y1="440" y2="444" stroke="#c2c2c2" stroke-width="1"/>
+<text x="415.6" y="458.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0.32</text>
+<line x1="485.9" x2="485.9" y1="440" y2="444" stroke="#c2c2c2" stroke-width="1"/>
+<text x="485.9" y="458.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0.34</text>
+<line x1="556.2" x2="556.2" y1="440" y2="444" stroke="#c2c2c2" stroke-width="1"/>
+<text x="556.2" y="458.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0.36</text>
+<line x1="626.5" x2="626.5" y1="440" y2="444" stroke="#c2c2c2" stroke-width="1"/>
+<text x="626.5" y="458.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0.38</text>
+<line x1="696.8" x2="696.8" y1="440" y2="444" stroke="#c2c2c2" stroke-width="1"/>
+<text x="696.8" y="458.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0.40</text>
+<text x="398.0" y="478.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">Decay exponent β</text>
+<text x="12.0" y="46.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">N_c (log scale)</text>
+<line x1="98.5" x2="98.5" y1="62" y2="440" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="104.5" y="74.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">β* = 0.22980</text>
+<polyline points="98.9,136.7 98.9,140.9 99.0,145.2 99.0,149.4 99.0,153.6 99.1,157.8 99.1,162.0 99.2,166.2 99.2,170.4 99.3,174.5 99.4,178.7 99.5,182.8 99.5,187.0 99.6,191.1 99.7,195.2 99.8,199.3 99.9,203.4 100.0,207.4 100.2,211.5 100.3,215.5 100.4,219.5 100.6,223.5 100.8,227.5 100.9,231.5 101.1,235.4 101.4,239.3 101.6,243.3 101.8,247.1 102.1,251.0 102.4,254.8 102.7,258.6 103.1,262.4 103.4,266.1 103.8,269.9 104.2,273.6 104.7,277.2 105.2,280.8 105.7,284.4 106.3,288.0 107.0,291.5 107.6,295.0 108.4,298.5 109.2,301.9 110.0,305.3 110.9,308.6 111.9,311.9 113.0,315.1 114.2,318.4 115.4,321.5 116.8,324.6 118.3,327.7 119.8,330.7 121.5,333.7 123.4,336.7 125.4,339.5 127.5,342.4 129.9,345.2 132.4,347.9 135.1,350.6 138.0,353.2 141.2,355.8 144.6,358.3 148.3,360.8 152.3,363.3 156.6,365.6 161.2,368.0 166.3,370.3 171.7,372.5 177.5,374.7 183.9,376.8 190.7,378.9 198.1,381.0 206.0,383.0 214.6,385.0 223.9,386.9 234.0,388.8 244.8,390.7 256.5,392.6 269.2,394.5 282.8,396.5 297.6,398.5 313.5,400.7 330.7,403.3" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="239.8" cy="389.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="274.9" cy="394.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="310.1" cy="398.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="345.3" cy="401.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="380.4" cy="403.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="415.6" cy="405.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="450.7" cy="407.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="485.9" cy="408.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="521.1" cy="410.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="556.2" cy="411.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="591.4" cy="412.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="626.5" cy="413.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="661.7" cy="414.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="696.8" cy="414.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="98.6" cy="84.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="98.8" cy="125.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="99.2" cy="163.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="99.9" cy="201.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="100.9" cy="230.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="102.7" cy="258.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="107.9" cy="296.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="116.7" cy="324.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="125.5" cy="339.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="134.3" cy="349.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="151.9" cy="363.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="169.5" cy="371.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="187.1" cy="377.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="204.6" cy="382.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="243.8" y="377.4" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">66 299</text>
+<text x="349.3" y="389.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">5 195</text>
+<text x="700.8" y="402.9" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">246</text>
+<text x="108.8" y="129.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">9.9×10²⁹</text>
+<text x="110.9" y="234.9" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">8.2×10¹⁹</text>
+<text x="117.9" y="300.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">4.6×10¹³</text>
+<text x="135.5" y="341.7" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">3.5×10⁹</text>
+<text x="175.5" y="359.6" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">3.3×10⁶</text>
+<circle cx="439" cy="92" r="4" fill="#257de0"/>
+<text x="456.0" y="96.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Direct lattice (exact integer N_c)</text>
+<circle cx="439" cy="110" r="4" fill="#f47230"/>
+<text x="456.0" y="114.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Coarse lattice (interior sites grouped)</text>
+<line x1="430" x2="448" y1="128" y2="128" stroke="#00b894" stroke-width="2"/>
+<text x="456.0" y="132.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Zero of three-term asymptotic formula</text>
+</svg>

@@ -1,5 +1,7 @@
 # 候補に近い中間域を使い、左端 0.002 の指数を自由にする
 
+[English](prefix.en.md) · **日本語**
+
 [本文](README.md) ・ [純べき区間の変分式](../stationary/prefix.md) ・ [定数の検査](verify.py)
 
 $0<R\le0.002$、$b=b_*,u=u_*$ とする。$F$ は [本文](README.md) §1 の形で、ここで使う近さの条件は

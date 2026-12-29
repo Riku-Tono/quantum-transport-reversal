@@ -1,5 +1,7 @@
 # 追加分割で一般結合の下界を上げる
 
+[English](extension.en.md) · **日本語**
+
 [主証明](README.md) の重みと [追加の重み](supplement.csv.gz) を併用すると、$b_0=37/162$ の全許容連続形で
 
 $$

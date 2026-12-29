@@ -1,8 +1,8 @@
 # How the finite-chain threshold reduces to a continuum problem
 
-[General chain lengths](README.md) · [Finite-to-continuum comparison](ratio_crest/upper/cutoff.en.md) · [Positivity at 0.228](ratio_peak/positive/README.md) · [Derivative estimate](ratio_peak/slope/README.md)
+[General chain lengths](README.md) · [Finite-to-continuum comparison](ratio_crest/upper/cutoff.en.md) · [Positivity at 0.228](ratio_peak/positive/README.en.md) · [Derivative estimate](ratio_peak/slope/README.en.md)
 
-This guide covers three steps completed by 29 December 2026. The numerical lower bound below records that stage of the proof. See the [project overview](../README.md) for subsequent bounds. The links to the Japanese derivations give the auxiliary estimates and the accompanying programs.
+This guide covers three steps completed by 29 December 2026. The numerical lower bound below records that stage of the proof. See the [project overview](../README.md) for subsequent bounds. The links to the detailed derivations give the auxiliary estimates and the accompanying programs.
 
 Two different events occur at the critical exponent. The minimum of the continuum functional reaches zero. **Every finite chain still has a strictly positive coefficient at that exponent.** A positive correction from the first lattice cell explains how those statements can coexist.
 
@@ -69,7 +69,7 @@ $$
 
 For $`0.226\le b\le b_\infty`$, put $h=1/n$ and $`\tau=f(1)/f(n)`$. Interpolate $F(jh)=f(j)/f(n)$ linearly in log–log coordinates. On $0<x<h$, choose $`F(x)=\tau(h/x)^b`$. This leaves every sampled value unchanged and gives $`F\in\mathcal A_b`$. Let $`F_h(x)=F(h\lceil x/h\rceil)`$. Then $`\int F_h^2=\rho_n`$. The normalization of $`H_n`$ uses the fact that $`c_N`$ is homogeneous of degree $-1$ in the amplitudes.
 
-The correction in the [transfer formula](ratio_crest/upper/transfer.md) has a definite sign. In fact $`I\ge1/2`$ by comparison with $F=1$, and $`A\le1/(1-2b)<1.852`$. Since $`F\ge F_h`$, the first cell alone gives
+The correction in the [transfer formula](ratio_crest/upper/transfer.en.md) has a definite sign. In fact $`I\ge1/2`$ by comparison with $F=1$, and $`A\le1/(1-2b)<1.852`$. Since $`F\ge F_h`$, the first cell alone gives
 
 $$
 \frac{I}{A^2}>0.145,\qquad
@@ -126,7 +126,7 @@ H_n>H[F]+h\tau^2(0.145\cdot9\tau^2-30000-24\tau)
 \ge H[F]+7962h\tau^2.
 $$
 
-This comparison holds before using the sign of $H[F]$. For $`b\le b_\infty`$ that sign is nonnegative. For $`\tau\le180`$ the [bounded-ratio proof](ratio_crest/cap/README.md) gives $`H_n>1/1000`$ through $b=0.23$. The [earlier positivity result](ratio_surf/positive/README.md) covers $`b\le0.226`$. These cases include $`b=b_\infty`$ itself. Combined with the reverse bound from the continuum analysis, this proves equality and attainment of $`b_{\rm sup}`$.
+This comparison holds before using the sign of $H[F]$. For $`b\le b_\infty`$ that sign is nonnegative. For $`\tau\le180`$ the [bounded-ratio proof](ratio_crest/cap/README.en.md) gives $`H_n>1/1000`$ through $b=0.23$. The [earlier positivity result](ratio_surf/positive/README.en.md) covers $`b\le0.226`$. These cases include $`b=b_\infty`$ itself. Combined with the reverse bound from the continuum analysis, this proves equality and attainment of $`b_{\rm sup}`$.
 
 ## 2. Certifying positivity at 0.228
 
@@ -134,7 +134,7 @@ Take $b=57/250$, $s=2b$, $k=P$, $`\rho=A`$ and $Z(x)=x^s k(x)$. The two monotoni
 
 ### From an integral equation to cuts
 
-The [adjacent-difference comparison, §2](ratio_surf/positive/README.md) gives, in the lattice limit,
+The [adjacent-difference comparison, §2](ratio_surf/positive/README.en.md) gives, in the lattice limit,
 
 $$
 z(x)-z(y)\ge\frac{25}{64}\big(k(x)-k(y)\big),\qquad 0<x<y<1.
@@ -178,7 +178,7 @@ L_0(x)=\max\left(1,\max_i\ell_i\max(x,v_i)^{-s}\right)
 \le k(x)\le\min\left(x^{-s},\min_i u_i\min(x,v_i)^{-s}\right).
 $$
 
-For the upper cut kernel $U$, omit the constraint at $`v_1`$ from the upper envelope. For fixed $t$, the kernel $`M_U`$ built from $U$ is convex on either side of $t$. Chords between upper bounds at nodes enclose it from above. See the [inner cut refinement](ratio_peak/positive/inner.md).
+For the upper cut kernel $U$, omit the constraint at $`v_1`$ from the upper envelope. For fixed $t$, the kernel $`M_U`$ built from $U$ is convex on either side of $t$. Chords between upper bounds at nodes enclose it from above. See the [inner cut refinement](ratio_peak/positive/inner.en.md).
 
 Use right-end and midpoint lower bounds $`f_i,g_i`$ for $`\sqrt{L_0}`$ on cell $i$. Round powers down in units of $10^{-8}$ and amplitudes down in units of $1/1280$. Convexity within each cell makes $`g_i`$ a lower bound on the cell average. Round $`\max(1,0.9999 f_i^2)`$ down to units of $10^{-5}$ to get $w$. Repeat without $D$ to obtain $`w_0`$ and round $`\int w_0`$ down to get $`A_0`$. Omitting $D$ in this last step preserves the denominator correction below.
 
@@ -203,7 +203,7 @@ N_0(z_0)&\le(C'+\gamma d_0-\Psi)D_0(z_0)-E(z_0).
 \end{aligned}
 $$
 
-The improvement uses level sets of $u-Z(x)$. For heights up to $`u-u_3`$ the right endpoint reaches at least $`T_0`$. Restricting the maximum of the corresponding prefix sums to those endpoints gives the subtraction in $C'$. The [endpoint audit](ratio_peak/positive/audit.py) and the [row argument, §3](ratio_peak/positive/README.md) extend the interior comparison to both ends.
+The improvement uses level sets of $u-Z(x)$. For heights up to $`u-u_3`$ the right endpoint reaches at least $`T_0`$. Restricting the maximum of the corresponding prefix sums to those endpoints gives the subtraction in $C'$. The [endpoint audit](ratio_peak/positive/audit.py) and the [row argument, §3](ratio_peak/positive/README.en.md) extend the interior comparison to both ends.
 
 Let $`\bar c`$ be the minimum applicable $C'$ rounded up to thousandths. Use it only if $`\bar c<c_{\rm ref}`$ and $`\gamma A_0\le\bar c`$, where $`c_{\rm ref}`$ is the [reference row bound](ratio_peak/positive/rowref.py). Then
 
@@ -232,11 +232,11 @@ R_E(q)=\frac{50}{64}\int_\delta^q (1-p)^3
  E\!\left(\frac{q-p}{1-p}\right)[w(p)-U(q)]_+\,dp .
 $$
 
-The [short-row estimate](ratio_peak/positive/short.md) handles $`p\le\delta`$ separately. It uses the direct quadratic contribution only while the coefficient is provably positive, and the suffix bound thereafter.
+The [short-row estimate](ratio_peak/positive/short.en.md) handles $`p\le\delta`$ separately. It uses the direct quadratic contribution only while the coefficient is provably positive, and the suffix bound thereafter.
 
 ### The contradiction certified by the weights
 
-For a cut on a cell boundary, two cells $i<j$ contribute at least $`L^{-3}(j-i-1/4)f_{j-i+1}g_i g_j`$ to $J$. The amplitude-weighted position within a cell, measured in cell widths, lies between $(1-b)/(2-b)>1/4$ and $1/2$. This proves the distance bound. Reverse the midpoint factors for $J^r$. For $2J$ alone, reserve the first-cell excess above $`f_1`$ for a separate positive term. Inside each cell, concavity of the cut integral follows from $`(dF(d))'\ge(1-b)F(d)`$ and $`-bF(x)/x\le F'(x)\le0`$ almost everywhere. Linear interpolation of endpoint lower bounds therefore suffices. The [positive terms, §5](ratio_peak/positive/README.md) include the cell sums for $`T_c`$ and the reflected factors in $`B_{\rm out}`$.
+For a cut on a cell boundary, two cells $i<j$ contribute at least $`L^{-3}(j-i-1/4)f_{j-i+1}g_i g_j`$ to $J$. The amplitude-weighted position within a cell, measured in cell widths, lies between $(1-b)/(2-b)>1/4$ and $1/2$. This proves the distance bound. Reverse the midpoint factors for $J^r$. For $2J$ alone, reserve the first-cell excess above $`f_1`$ for a separate positive term. Inside each cell, concavity of the cut integral follows from $`(dF(d))'\ge(1-b)F(d)`$ and $`-bF(x)/x\le F'(x)\le0`$ almost everywhere. Linear interpolation of endpoint lower bounds therefore suffices. The [positive terms, §5](ratio_peak/positive/README.en.md) include the cell sums for $`T_c`$ and the reflected factors in $`B_{\rm out}`$.
 
 Nonnegative dual weights turn the cut bounds into a constant $`B_0`$ and a linear lower bound $`\int Vk`$. The [distance refinement](ratio_peak/positive/refine.py) treats the slack $U-k$ and the correction from $`\Psi`$ separately. Suppose $`H\le1/1000`$. If $`D_1\le B_0+\int Vk-1/1000`$, then $`P_0=\max(0,D_1)/c\le\operatorname{Var}(k)/\rho`$. For $`0\le g\le\bar cP_0/A_0`$, the inequalities $`\rho-A_0\ge d_0`$ and $`\gamma A_0\le\bar c`$ give
 
@@ -245,7 +245,7 @@ $$
 \le\frac{\bar c}{A_0}\int(k-A_0)^2-g(\rho-A_0-d_0)-P_0\Psi .
 $$
 
-Use the three-position $`w_0`$ for the denominator correction and the four-position $w$ for the cell ranges. Below $2^{-20}$ integrate the power bounds analytically. Split each of the remaining 20 dyadic bands into 2048 intervals. On $`[\delta,1/8]`$ take the tighter of independent interval bounds and the [secant bound, §4](ratio_break/large/README.md) from monotonicity of $Z$.
+Use the three-position $`w_0`$ for the denominator correction and the four-position $w$ for the cell ranges. Below $2^{-20}$ integrate the power bounds analytically. Split each of the remaining 20 dyadic bands into 2048 intervals. On $`[\delta,1/8]`$ take the tighter of independent interval bounds and the [secant bound, §4](ratio_break/large/README.en.md) from monotonicity of $Z$.
 
 The [saved replay](ratio_peak/positive/replay.txt) covers 21 closed ranges of $Z(Y)$ and 19,887 terminal boxes. Of these, 33 were empty and 18,560 used a split at the fourth point. Both children retain their common boundary. When first selected, $D$ is fixed for all descendants and its admissible range is rounded outwards from
 
@@ -265,7 +265,7 @@ $$
 Lu=U-\int U,\qquad Lw=\mathcal K z.
 $$
 
-Differentiate $Lz=P-A$. The terms proportional to $c$ cancel, leaving $`\dot z=u-w`$. With $`\|z\|_L^2=\langle z,Lz\rangle`$ and $`D=2/(s_0(1-s_0))-c`$, the [interval-average estimates](ratio_crest/sensitivity/lower.md) give
+Differentiate $Lz=P-A$. The terms proportional to $c$ cancel, leaving $`\dot z=u-w`$. With $`\|z\|_L^2=\langle z,Lz\rangle`$ and $`D=2/(s_0(1-s_0))-c`$, the [interval-average estimates](ratio_crest/sensitivity/lower.en.md) give
 
 $$
 \begin{aligned}
@@ -275,7 +275,7 @@ $$
 \end{aligned}
 $$
 
-Keep $T$ together with the endpoint identity $`Aw(1)=(\mathcal K z)(1)+\langle RP,w\rangle`$. Apply the [row bound](ratio_crest/caprow/README.md) to $Q(z,u)$. With $`\dot Q`$ denoting the derivative of the kernel alone,
+Keep $T$ together with the endpoint identity $`Aw(1)=(\mathcal K z)(1)+\langle RP,w\rangle`$. Apply the [row bound](ratio_crest/caprow/README.en.md) to $Q(z,u)$. With $`\dot Q`$ denoting the derivative of the kernel alone,
 
 $$
 \begin{aligned}
@@ -323,7 +323,7 @@ $$
 =2q(2q-1)\iint |1-x-y|^{2q-2}Z_c(x)Z_c(y)\,dx\,dy\ge0.
 $$
 
-The mixed derivative is integrable since $2q>1$. Each row of $K$ integrates to at most $1/(1+2q)$. Cauchy–Schwarz and the [nonincreasing-weight bound, §4](ratio_crest/sensitivity/lower.md) now give
+The mixed derivative is integrable since $2q>1$. Each row of $K$ integrates to at most $1/(1+2q)$. Cauchy–Schwarz and the [nonincreasing-weight bound, §4](ratio_crest/sensitivity/lower.en.md) now give
 
 $$
 \begin{aligned}
@@ -357,4 +357,4 @@ python -X utf8 -B generalN/ratio_peak/positive/verify.py
 
 For a partial replay append one or more part numbers from 0 through 20 to `verify.py`. Omit `--generate` during replay because it rewrites the stored data. The [first](ratio_peak/positive/parts/witness_00.csv.gz) and [last](ratio_peak/positive/parts/witness_20.csv.gz) parts illustrate the file naming scheme. Each compressed CSV row begins with four lower bounds, four upper bounds, the fourth-point index and the scaled floor or `empty`.
 
-Compare with the saved [transfer](ratio_crest/upper/cutoff.txt), [derivative](ratio_peak/slope/results.txt), [row](ratio_peak/positive/rows.txt) and [witness](ratio_peak/positive/replay.txt) logs. The triangle check covers 286 coefficient rows for 49 upper endpoints on a 4096-cell mesh. It uses direct sums for 1,228 selected cells and arbitrary-precision integer recurrences for all 887,172 suffix comparisons. It shares the table and some arrays with the primary check. These programs check specified inequalities and stored certificates. The argument still depends on the analytic reductions, rounding rules and [integer range estimates, §7](ratio_peak/positive/README.md).
+Compare with the saved [transfer](ratio_crest/upper/cutoff.txt), [derivative](ratio_peak/slope/results.txt), [row](ratio_peak/positive/rows.txt) and [witness](ratio_peak/positive/replay.txt) logs. The triangle check covers 286 coefficient rows for 49 upper endpoints on a 4096-cell mesh. It uses direct sums for 1,228 selected cells and arbitrary-precision integer recurrences for all 887,172 suffix comparisons. It shares the table and some arrays with the primary check. These programs check specified inequalities and stored certificates. The argument still depends on the analytic reductions, rounding rules and [integer range estimates, §7](ratio_peak/positive/README.en.md).

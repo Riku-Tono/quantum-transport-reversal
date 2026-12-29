@@ -1,5 +1,7 @@
 # 対にした三角形和の重みを調整する
 
+[English](README.en.md) · **日本語**
+
 [検査コード](weighted.py) · [検査記録](results.txt) · [旧行補題](../../ratio_threshold/finite/row.md) · [元の有限和](../../general_coupling/ratio/README.md)
 
 ## 結論

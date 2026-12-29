@@ -1,5 +1,7 @@
 # 指数を 0.228 より右へ動かしたときの変化率
 
+[English](README.en.md) · **日本語**
+
 $F_b=\exp(b\ell)$ と書く。 $\ell(1)=0$、 $0\le\ell(x)-\ell(y)\le\log(y/x)$ が $0<x<y\le1$ で成り立つ任意の $\ell$ を固定する。[前巻の指数微分](../../ratio_crest/sensitivity/lower.md) の補題を使い、核、端点および反射項の評価を改良する。
 
 $$

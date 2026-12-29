@@ -1,6 +1,6 @@
 # Arbitrary changes in the interior at the critical exponent
 
-**English** · [日本語](README.md)
+**English** · [日本語](README.md) · [Appendix index](../../../APPENDICES.md)
 
 [Main proof](../README.en.md) · [Trial functions and quadrature errors](trial.en.md) · [Interval check](verify.cpp) · [Coverage check](run.py) · [Full output](replay.txt)
 
@@ -84,7 +84,7 @@ $$
  J\ge J_-=\mathrm{Hlo}-\epsilon(\eta+1.30\epsilon).
 $$
 
-A subscript $G$ changes only the profile. Since $`D_G,R_G`$ have mean zero, we take the inverse on that space. The [residual formula including the endpoint, §2](../../ratio_reef/central/README.md) gives
+A subscript $G$ changes only the profile. Since $`D_G,R_G`$ have mean zero, we take the inverse on that space. The [residual formula including the endpoint, §2](../../ratio_reef/central/README.en.md) gives
 
 $$
  H[G]=J_G+\langle R_G,\mathcal L_G^{-1}D_G\rangle
@@ -113,7 +113,7 @@ $$
  \end{aligned}
 $$
 
-The bound $`C_G\in[.5,.605]`$ follows from the [distribution comparison, §3](../../ratio_reef/central/README.md) and the [row bound](../../ratio_peak/slope/README.md). Each residual has mean zero by $`\int\delta_yY=-\delta_y I`$. Integration over height yields
+The bound $`C_G\in[.5,.605]`$ follows from the [distribution comparison, §3](../../ratio_reef/central/README.en.md) and the [row bound](../../ratio_peak/slope/README.en.md). Each residual has mean zero by $`\int\delta_yY=-\delta_y I`$. Integration over height yields
 
 $$
  \begin{aligned}
@@ -134,9 +134,9 @@ For every real function use $`|Q_G(v,v)|\le\gamma\langle v,\mathcal L_G v\rangle
 |---|---:|---:|---:|---:|---:|---:|---:|
 |$`\gamma`$|.72|.71|.69|.67|.65|.63|.62|
 
-As in the [quadratic form check, §5](../../ratio_reef/central/README.md), use 256 subintervals. At distance $x$ bound the amplitude below by $`\max(1,\sqrt{i_0/1000-.000002}\,x^{-.229})`$ and use $x^{-.23}$ for the integral upper bound. Check positivity of row sums and strict diagonal dominance after factoring the integer matrix. Reflection reverses the sign of $W$ and preserves the distance kernel, giving both sides of the bound.
+As in the [quadratic form check, §5](../../ratio_reef/central/README.en.md), use 256 subintervals. At distance $x$ bound the amplitude below by $`\max(1,\sqrt{i_0/1000-.000002}\,x^{-.229})`$ and use $x^{-.23}$ for the integral upper bound. Check positivity of row sums and strict diagonal dominance after factoring the integer matrix. Reflection reverses the sign of $W$ and preserves the distance kernel, giving both sides of the bound.
 
-Let $`\mathcal L_0`$ be the Laplacian with kernel $`P(\max(x,y))`$. On the mean-zero subspace, $`\mathcal L_G,\mathcal L_{F_V}\ge\mathcal L_0\ge1`$. Write $`m_F=xP(x)+\int_x^1P`$. Then [§6 of the same proof](../../ratio_reef/central/README.md) gives
+Let $`\mathcal L_0`$ be the Laplacian with kernel $`P(\max(x,y))`$. On the mean-zero subspace, $`\mathcal L_G,\mathcal L_{F_V}\ge\mathcal L_0\ge1`$. Write $`m_F=xP(x)+\int_x^1P`$. Then [§6 of the same proof](../../ratio_reef/central/README.en.md) gives
 
 $$
  \|f\|_*^2=\langle f,\mathcal L_0^{-1}f\rangle
@@ -178,7 +178,7 @@ $$
 
 On an empty layer take $`A_y=0`$. At uncertain endpoints count all negative contributions and only the positive contributions certain to be included.
 
-When $a=0$, apply the [total integral identity, §2](../../ratio_reef/central/interval.md) to the linear term to obtain
+When $a=0$, apply the [total integral identity, §2](../../ratio_reef/central/interval.en.md) to the linear term to obtain
 
 $$
  \int_0^d D_v\ge 3J_- -4\epsilon-B+2C-\int_d^1 D_v
@@ -190,7 +190,7 @@ $$
  .0063(1+49\cdot2.62+2.6+16\cdot3.5\cdot2.45)+1.002(1.04+.0126)<3 .
 $$
 
-For $`u\ge.666198`$, the [sign of the position derivative](../../ratio_reef/stationary/README.md) gives $`S_F(u)\ge0`$. We may then use a second lower bound,
+For $`u\ge.666198`$, the [sign of the position derivative](../../ratio_reef/stationary/README.en.md) gives $`S_F(u)\ge0`$. We may then use a second lower bound,
 
 $$
  \tfrac12\int_0^u D_v\ge-120\epsilon-20\eta
@@ -216,7 +216,7 @@ $$
  \tag{7}
 $$
 
-Here $`h_-`$ is a lower bound on the true value of $`H[F_V]`$. The [quadratic bound](../../ratio_tide/global/README.md) gives $.04$ times the squared distance between $[u,(j/1000)^{1/s}]$ and $[.666197,.666198]$. By [monotonicity](../../ratio_reef/stationary/README.md), we may also take Hlo at the actual right endpoint $`u_j`$ when $`j\le829`$ or the left endpoint $`u_i`$ when $`u\ge.666198`$. Use the larger applicable bound.
+Here $`h_-`$ is a lower bound on the true value of $`H[F_V]`$. The [quadratic bound](../../ratio_tide/global/README.en.md) gives $.04$ times the squared distance between $[u,(j/1000)^{1/s}]$ and $[.666197,.666198]$. By [monotonicity](../../ratio_reef/stationary/README.en.md), we may also take Hlo at the actual right endpoint $`u_j`$ when $`j\le829`$ or the left endpoint $`u_i`$ when $`u\ge.666198`$. Use the larger applicable bound.
 
 Expand the difference of three-factor products around $`\bar p`$ using $`(p_i-\bar p_i)/(1+\bar p_i)`$. The coefficient of $`p_i-\bar p_i`$ equals that of §2 multiplied by $`\prod_j\sqrt{1+\bar p_j}/(1+\bar p_i)`$, giving
 
@@ -239,7 +239,7 @@ $$
 
 The [verifier](verify.cpp) divides $[0,m]$ into 192 equal bins. For each peak bin it divides $[0,h]$ into 384 equal parts. At each height it minimizes each lower endpoint over all endpoint boxes potentially consistent with §1. A layer below the lower edge of the peak bin cannot be empty. Discard bins whose upper edge falls below (2). Widen the height range of each endpoint box outward. Capping a lower bound at 5 cannot increase it.
 
-In units of $1/1024$, the grid starts at $0,0,1,2,4,8$, then merges multiples of 16 greater than 8 with multiples of a chosen step of 8, 12 or 16. Append any positions from $1016,1020,1022,1024$ still to be reached. Reserve $[0,0]$ for a left endpoint of zero. For $a>0$ skip boxes that cannot reach $.01$. Right endpoint boxes extend at most to $1022/1024$. The indicator for the distance kernel, forward integrals of the three factors, endpoint cell signs and power moments, integration by parts for the norm and the error $10^{-7}$ on nonnegative cumulative sums follow [Interval arithmetic, §§3–5](../../ratio_reef/central/interval.md).
+In units of $1/1024$, the grid starts at $0,0,1,2,4,8$, then merges multiples of 16 greater than 8 with multiples of a chosen step of 8, 12 or 16. Append any positions from $1016,1020,1022,1024$ still to be reached. Reserve $[0,0]$ for a left endpoint of zero. For $a>0$ skip boxes that cannot reach $.01$. Right endpoint boxes extend at most to $1022/1024$. The indicator for the distance kernel, forward integrals of the three factors, endpoint cell signs and power moments, integration by parts for the norm and the error $10^{-7}$ on nonnegative cumulative sums follow [Interval arithmetic, §§3–5](../../ratio_reef/central/interval.en.md).
 
 For noninteger powers, bring the mantissa $z$ into $.99<z<2.01$ and enclose $`\log z`$ using the series of $`2\operatorname{atanh}((z-1)/(z+1))`$ through degree 45. Enclose $`\log 2`$ in $[.6931471805599451,.6931471805599456]$, which follows from the same series. Divide the exponential argument by 16, check its absolute value is below $.7$, evaluate through degree 21 and square four times. Add $`\pm10^{-20}`$ for truncation in each series, since $2(.336)^{47}/(47(1-.336^2))$ and $3(.7)^{22}/22!$ are smaller. Use binary64 round-to-nearest without contraction or reassociation. Expand endpoints of the four basic operations and square roots outward by $`10^{-15}|x|`$ plus an absolute error allowance.
 

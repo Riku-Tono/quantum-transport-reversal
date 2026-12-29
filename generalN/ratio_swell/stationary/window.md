@@ -1,5 +1,7 @@
 # 臨界指数を含む全範囲での延長と、指数 0.229 の反例の絞り込み
 
+[English](window.en.md) · **日本語**
+
 [純べき区間の微分](prefix.md) ・ [短距離の二点の検査](../short/README.md) ・ [有理数検査](window.py) ・ [出力](window.txt)
 
 ## 1　結論

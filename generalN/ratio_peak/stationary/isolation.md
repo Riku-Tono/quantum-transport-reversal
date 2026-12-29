@@ -1,5 +1,7 @@
 # 非定数停留点は一定形にどこまで近づけるか
 
+[English](isolation.en.md) · **日本語**
+
 [前巻の停留条件](../../ratio_crest/global.md) を用いる。 $0.227\le b\le0.230$ とし、末端で $F(1)=1$ に規格化する。 $0\le\alpha\le b$ で
 
 $$

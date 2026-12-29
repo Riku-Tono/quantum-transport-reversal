@@ -1,6 +1,6 @@
 # Positivity at large amplitude ratios and equality of the critical exponents
 
-**English** · [日本語](cutoff.md)
+**English** · [日本語](cutoff.md) · [Appendix index](../../../APPENDICES.md)
 
 Write $`B=b_\infty`$ in the notation of the [earlier minimization problem](../../ratio_wave/global.en.md). We prove **positivity at every size for $`0.226\le b\le B`$ when the amplitude ratio satisfies $`f(1)/f(n)\ge180`$**. We impose no further restrictions on the local exponent in the interior or the number of switches. We then combine this result with the proof for smaller amplitude ratios.
 
@@ -20,7 +20,7 @@ $$
 
 This leaves every grid value unchanged. We have $F(1)=1$ and $`1\le F(x)/F(y)\le(y/x)^b`$ for $`0<x\le y\le1`$, so $`F\in\mathcal A_b`$. When $`b\le B`$ we can use $`H[F]\ge0`$. This step does not assume $`b_{\rm sup}=B`$.
 
-In the [transfer theorem](transfer.md), $`F_h`$ is the right endpoint sample and $`H_h`$ is the normalized grid coefficient. Since $`c_N`$ is homogeneous of degree $-1$ under positive rescaling, the following identity holds without assuming $f(1)=1$ for the original sequence.
+In the [transfer theorem](transfer.en.md), $`F_h`$ is the right endpoint sample and $`H_h`$ is the normalized grid coefficient. Since $`c_N`$ is homogeneous of degree $-1$ under positive rescaling, the following identity holds without assuming $f(1)=1$ for the original sequence.
 
 $$
  H_h=\frac{A_h^2 f(n)c_{n+1}[f]}{2n},\qquad
@@ -40,7 +40,7 @@ Here we used $`b\ge0.226`$. Set $`s=2b,\ a=1-s,\ q=1-b`$. In what follows $g=F^2
 
 ## 2. Controlling the remainder by the first grid amplitude
 
-Let $`h\le1/4,\ \tau=F(h),\ \eta=h\tau^2`$. For the normalization $F(1)=1$, we recast (1) of the [transfer theorem](transfer.md) in the following form.
+Let $`h\le1/4,\ \tau=F(h),\ \eta=h\tau^2`$. For the normalization $F(1)=1$, we recast (1) of the [transfer theorem](transfer.en.md) in the following form.
 
 $$
  \boxed{\left|H_h-H-\frac I{A^2}\int(F^4-F_h^4)\right|
@@ -127,7 +127,7 @@ $$
 
 ### 2.4. Remaining terms and total error
 
-Sum the terms using the decomposition in Sections 3–4 of the [transfer theorem](transfer.md). In this section write $`B_{\rm out,h}`$ for the term $`B_h`$ to distinguish it from the critical exponent $B$. Since $`B_{\rm out,h}=(1/2)\int F_h a_h(x,1)`$, the product estimate in §2.2 bounds its change by $`(13+6)\eta/2\le10\eta`$. For the entrance term,
+Sum the terms using the decomposition in Sections 3–4 of the [transfer theorem](transfer.en.md). In this section write $`B_{\rm out,h}`$ for the term $`B_h`$ to distinguish it from the critical exponent $B$. Since $`B_{\rm out,h}=(1/2)\int F_h a_h(x,1)`$, the product estimate in §2.2 bounds its change by $`(13+6)\eta/2\le10\eta`$. For the entrance term,
 
 $$
  \begin{aligned}
@@ -183,7 +183,7 @@ $$
 
 The expression in parentheses is increasing for $`\tau\ge180`$ and equals $7962$ at $`\tau=180`$. For every admissible grid sequence in this range, the corresponding continuum profile at the same exponent thus gives a stricter positivity test. The comparison requires no particular single-breakpoint profile.
 
-The [earlier positivity theorem](../../ratio_surf/positive/README.md) covers $`0\le b\le0.226`$. For the remaining range $`0.226\le b\le B`$, the [bounded-amplitude-ratio theorem](../cap/README.md) gives positivity at every size for sequences with $`\tau\le180`$. Together with (3) this proves positivity even at $b=B$. The [general upper bound](../../ratio_wave/global.en.md) gives $`b_{\rm sup}\le B`$, so
+The [earlier positivity theorem](../../ratio_surf/positive/README.en.md) covers $`0\le b\le0.226`$. For the remaining range $`0.226\le b\le B`$, the [bounded-amplitude-ratio theorem](../cap/README.en.md) gives positivity at every size for sequences with $`\tau\le180`$. Together with (3) this proves positivity even at $b=B$. The [general upper bound](../../ratio_wave/global.en.md) gives $`b_{\rm sup}\le B`$, so
 
 $$
  \boxed{b_{\rm sup}=b_\infty,\qquad c_N[f]>0\quad(f\in\mathcal F_{b_\infty},\ N\ge3).}

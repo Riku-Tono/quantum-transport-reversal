@@ -1,5 +1,7 @@
 # 原点の比較で、切断を越えた先の減少も使う
 
+[English](prefix.en.md) · **日本語**
+
 [全体の判定](README.md) · [前巻の感度式](../../ratio_swell/stationary/prefix.md) · [前巻の延長定理](../../ratio_swell/stationary/window.md)
 
 $t=2^{-10}$、$\beta=b_*$ とする。右の末尾を一定に戻し、$F(1)=1$ とする。ここでは局所指数 $0\le\alpha\le b\le\beta$、$b=.229$ または $b=\beta$ を扱う。$F(t)>4$ と仮定する。$(0,r)$ の指数だけを $\beta$ に置換した形を $F_r$、$M=F(r)$ とする。$0<r\le t$ なら $M>4$ である。

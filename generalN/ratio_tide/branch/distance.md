@@ -1,5 +1,7 @@
 # 指数 0.229 で、全ての折れ点の周りを同時に覆う
 
+[English](distance.en.md) · **日本語**
+
 $R=9/2^{20},\ a_0=499/500,\ b=0.229$ とする。$\log G(x)=\int_x^1 \alpha_G(t)\,dt/t$ と書き、$R\le v\le a_0$ に対して
 $$
  d_v=\int_R^{a_0}|\alpha_G(t)-b\mathbf1_{t<v}|\frac{dt}{t}

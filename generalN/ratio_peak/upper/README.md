@@ -1,5 +1,7 @@
 # 一折れ点の臨界指数と一般結合の上界
 
+[English](README.en.md) · **日本語**
+
 $F(x)=\min(x,u)^{-b}$、 $H(b,u)=H[F]$ とし、 $J=[0.666179,0.666216]$ で $H(\beta(u),u)=0$ となる [臨界指数の枝](../../ratio_wave/variation/convexity.md) の唯一の最小点を $u_{\ast}$、その値を $b_{\ast}=\beta(u_{\ast})$ とする。今回の包囲は
 
 $$

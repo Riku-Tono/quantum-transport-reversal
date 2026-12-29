@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 720" width="1050" height="720" font-family="Yu Gothic, Meiryo, sans-serif" font-size="18" fill="#16303f">
+<title>Error after successive finite-size corrections</title>
+<desc>At the midpoint of the bracket for the zero, the plot compares absolute errors after subtracting the continuum limit and then three successive corrections from the finite sum.</desc>
+<rect width="1050" height="720" fill="#f8fbfb"/>
+<rect x="0" y="0" width="1050" height="7" fill="#107051"/>
+<text x="55" y="62" font-size="31" font-weight="700">Error after successive finite-size corrections</text>
+<text x="55" y="100">β = 0.22980327732852945 (midpoint of the bracket for the zero)</text>
+<text x="55" y="150" font-size="17">Absolute error</text>
+<path d="M 121 214.52 H 975" stroke="#c8d8de"/>
+<text x="104" y="220.52" text-anchor="end">1</text>
+<path d="M 121 281.23 H 975" stroke="#c8d8de"/>
+<text x="104" y="287.23" text-anchor="end">0.3</text>
+<path d="M 121 342.10 H 975" stroke="#c8d8de"/>
+<text x="104" y="348.10" text-anchor="end">0.1</text>
+<path d="M 121 408.82 H 975" stroke="#c8d8de"/>
+<text x="104" y="414.82" text-anchor="end">0.03</text>
+<path d="M 121 469.69 H 975" stroke="#c8d8de"/>
+<text x="104" y="475.69" text-anchor="end">0.01</text>
+<path d="M 121 536.40 H 975" stroke="#c8d8de"/>
+<text x="104" y="542.40" text-anchor="end">0.003</text>
+<path d="M 121.0 189 V 559" stroke="#e2ecef"/>
+<text x="121.0" y="591" text-anchor="middle">16</text>
+<path d="M 243.0 189 V 559" stroke="#e2ecef"/>
+<text x="243.0" y="591" text-anchor="middle">32</text>
+<path d="M 365.0 189 V 559" stroke="#e2ecef"/>
+<text x="365.0" y="591" text-anchor="middle">64</text>
+<path d="M 487.0 189 V 559" stroke="#e2ecef"/>
+<text x="487.0" y="591" text-anchor="middle">128</text>
+<path d="M 609.0 189 V 559" stroke="#e2ecef"/>
+<text x="609.0" y="591" text-anchor="middle">256</text>
+<path d="M 731.0 189 V 559" stroke="#e2ecef"/>
+<text x="731.0" y="591" text-anchor="middle">512</text>
+<path d="M 853.0 189 V 559" stroke="#e2ecef"/>
+<text x="853.0" y="591" text-anchor="middle">1024</text>
+<path d="M 975.0 189 V 559" stroke="#e2ecef"/>
+<text x="975.0" y="591" text-anchor="middle">2048</text>
+<text x="975" y="625" text-anchor="end">n = N − 1</text>
+<polyline points="121.00,206.66 243.00,204.64 365.00,204.22 487.00,204.80 609.00,206.03 731.00,207.70 853.00,209.67 975.00,211.87" fill="none" stroke="#075985" stroke-width="3.5"/>
+<circle cx="121.00" cy="206.66" r="5" fill="#075985"><title>n=16, 1.1522894</title></circle>
+<circle cx="243.00" cy="204.64" r="5" fill="#075985"><title>n=32, 1.1951916</title></circle>
+<circle cx="365.00" cy="204.22" r="5" fill="#075985"><title>n=64, 1.2041699</title></circle>
+<circle cx="487.00" cy="204.80" r="5" fill="#075985"><title>n=128, 1.1916209</title></circle>
+<circle cx="609.00" cy="206.03" r="5" fill="#075985"><title>n=256, 1.1655024</title></circle>
+<circle cx="731.00" cy="207.70" r="5" fill="#075985"><title>n=512, 1.1309662</title></circle>
+<circle cx="853.00" cy="209.67" r="5" fill="#075985"><title>n=1024, 1.0913738</title></circle>
+<circle cx="975.00" cy="211.87" r="5" fill="#075985"><title>n=2048, 1.0489376</title></circle>
+<path d="M 176 147 h 30" stroke="#075985" stroke-width="4"/><text x="218" y="153" fill="#075985">K only</text>
+<polyline points="121.00,248.63 243.00,264.57 365.00,279.58 487.00,293.77 609.00,307.30 731.00,320.28 853.00,332.84 975.00,345.08" fill="none" stroke="#be4b0b" stroke-width="3.5"/>
+<circle cx="121.00" cy="248.63" r="5" fill="#be4b0b"><title>n=16, 0.5402915</title></circle>
+<circle cx="243.00" cy="264.57" r="5" fill="#be4b0b"><title>n=32, 0.40521435</title></circle>
+<circle cx="365.00" cy="279.58" r="5" fill="#be4b0b"><title>n=64, 0.30908084</title></circle>
+<circle cx="487.00" cy="293.77" r="5" fill="#be4b0b"><title>n=128, 0.23922086</title></circle>
+<circle cx="609.00" cy="307.30" r="5" fill="#be4b0b"><title>n=256, 0.1874183</title></circle>
+<circle cx="731.00" cy="320.28" r="5" fill="#be4b0b"><title>n=512, 0.14827685</title></circle>
+<circle cx="853.00" cy="332.84" r="5" fill="#be4b0b"><title>n=1024, 0.11820391</title></circle>
+<circle cx="975.00" cy="345.08" r="5" fill="#be4b0b"><title>n=2048, 0.094768635</title></circle>
+<path d="M 381 147 h 30" stroke="#be4b0b" stroke-width="4"/><text x="423" y="153" fill="#be4b0b">1 correction</text>
+<polyline points="121.00,355.45 243.00,403.63 365.00,476.05 487.00,540.10 609.00,483.95 731.00,475.07 853.00,477.60 975.00,485.40" fill="none" stroke="#107051" stroke-width="3.5"/>
+<circle cx="121.00" cy="355.45" r="5" fill="#107051"><title>n=16, 0.078596851</title></circle>
+<circle cx="243.00" cy="403.63" r="5" fill="#107051"><title>n=32, 0.032944477</title></circle>
+<circle cx="365.00" cy="476.05" r="5" fill="#107051"><title>n=64, 0.0089152371</title></circle>
+<circle cx="487.00" cy="540.10" r="5" fill="#107051"><title>n=128, 0.0028062312</title></circle>
+<circle cx="609.00" cy="483.95" r="5" fill="#107051"><title>n=256, 0.0077310084</title></circle>
+<circle cx="731.00" cy="475.07" r="5" fill="#107051"><title>n=512, 0.0090743464</title></circle>
+<circle cx="853.00" cy="477.60" r="5" fill="#107051"><title>n=1024, 0.0086702323</title></circle>
+<circle cx="975.00" cy="485.40" r="5" fill="#107051"><title>n=2048, 0.0075314852</title></circle>
+<path d="M 586 147 h 30" stroke="#107051" stroke-width="4"/><text x="628" y="153" fill="#107051">2 corrections</text>
+<polyline points="121.00,251.36 243.00,275.52 365.00,299.71 487.00,323.92 609.00,348.15 731.00,372.39 853.00,396.64 975.00,420.89" fill="none" stroke="#7c3a93" stroke-width="3.5"/>
+<circle cx="121.00" cy="251.36" r="5" fill="#7c3a93"><title>n=16, 0.51433091</title></circle>
+<circle cx="243.00" cy="275.52" r="5" fill="#7c3a93"><title>n=32, 0.33254797</title></circle>
+<circle cx="365.00" cy="299.71" r="5" fill="#7c3a93"><title>n=64, 0.21491761</title></circle>
+<circle cx="487.00" cy="323.92" r="5" fill="#7c3a93"><title>n=128, 0.13883758</title></circle>
+<circle cx="609.00" cy="348.15" r="5" fill="#7c3a93"><title>n=256, 0.089660919</title></circle>
+<circle cx="731.00" cy="372.39" r="5" fill="#7c3a93"><title>n=512, 0.057890723</title></circle>
+<circle cx="853.00" cy="396.64" r="5" fill="#7c3a93"><title>n=1024, 0.037373836</title></circle>
+<circle cx="975.00" cy="420.89" r="5" fill="#7c3a93"><title>n=2048, 0.02412765</title></circle>
+<path d="M 791 147 h 30" stroke="#7c3a93" stroke-width="4"/><text x="833" y="153" fill="#7c3a93">3 corrections</text>
+<text x="55" y="676" fill="#3b5967" font-size="17">Log scales on both axes. Each point uses the direct finite sum. Lines join adjacent points.</text></svg>

@@ -1,5 +1,7 @@
 # 02　係数に残る三つのゼータ補正
 
+[English](02_asymptotic_expansion.en.md) · **日本語**
+
 ## 定理
 
 [記号](00_definition_audit.md) に従い $b=\beta,\ n=N-1,\ h=1/n$。

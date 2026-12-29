@@ -1,5 +1,7 @@
 # 感度の余裕と、移動する中心からの区間平均
 
+[English](density.en.md) · **日本語**
+
 [本文](README.md) ・ [二階変分](hessian.md) ・ [検査](verify.py)
 
 ## 1　密度と基準の規格化

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" width="760" height="490" font-family="system-ui, -apple-system, 'Segoe UI', 'Yu Gothic UI', Meiryo, sans-serif" role="img">
+<rect width="760" height="490" fill="#ffffff"/>
+<text x="64.0" y="22.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Exponent p(β) in |c_N| ∝ N^p</text>
+<line x1="64" x2="732" y1="341.0" y2="341.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="345.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">1</text>
+<line x1="64" x2="732" y1="263.5" y2="263.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="267.5" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">1.5</text>
+<line x1="64" x2="732" y1="186.0" y2="186.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="190.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">2</text>
+<line x1="64" x2="732" y1="108.5" y2="108.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="112.5" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">2.5</text>
+<line x1="64" x2="732" y1="372" y2="372" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="64.0" x2="64.0" y1="372" y2="376" stroke="#c2c2c2" stroke-width="1"/>
+<text x="64.0" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0</text>
+<line x1="138.2" x2="138.2" y1="372" y2="376" stroke="#c2c2c2" stroke-width="1"/>
+<text x="138.2" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0.25</text>
+<line x1="212.4" x2="212.4" y1="372" y2="376" stroke="#c2c2c2" stroke-width="1"/>
+<text x="212.4" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0.5</text>
+<line x1="286.7" x2="286.7" y1="372" y2="376" stroke="#c2c2c2" stroke-width="1"/>
+<text x="286.7" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0.75</text>
+<line x1="360.9" x2="360.9" y1="372" y2="376" stroke="#c2c2c2" stroke-width="1"/>
+<text x="360.9" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">1</text>
+<line x1="435.1" x2="435.1" y1="372" y2="376" stroke="#c2c2c2" stroke-width="1"/>
+<text x="435.1" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">1.25</text>
+<line x1="509.3" x2="509.3" y1="372" y2="376" stroke="#c2c2c2" stroke-width="1"/>
+<text x="509.3" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">1.5</text>
+<line x1="583.6" x2="583.6" y1="372" y2="376" stroke="#c2c2c2" stroke-width="1"/>
+<text x="583.6" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">1.75</text>
+<line x1="657.8" x2="657.8" y1="372" y2="376" stroke="#c2c2c2" stroke-width="1"/>
+<text x="657.8" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">2</text>
+<line x1="732.0" x2="732.0" y1="372" y2="376" stroke="#c2c2c2" stroke-width="1"/>
+<text x="732.0" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">2.25</text>
+<text x="398.0" y="410.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">Decay exponent β</text>
+<text x="12.0" y="46.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">p</text>
+<polyline points="64.0,341.0 138.2,302.2 212.4,108.5" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="212.4,108.5 286.7,224.8 509.3,108.5 657.8,341.0 732.0,341.0" fill="none" stroke="#00b894" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="93.7" cy="325.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="123.4" cy="310.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="153.1" cy="263.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="167.9" cy="224.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="182.8" cy="186.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="197.6" cy="147.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="227.3" cy="131.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="242.1" cy="155.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="271.8" cy="201.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="271.8" cy="188.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="301.5" cy="199.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="331.2" cy="196.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="360.9" cy="184.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="435.1" cy="150.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="509.3" cy="148.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="657.8" cy="305.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="64" x2="82" y1="434" y2="434" stroke="#00b894" stroke-width="2"/>
+<text x="90.0" y="438.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Prediction (thick line checked against derivation, thin line estimated only)</text>
+<circle cx="73" cy="452" r="4" fill="#f47230"/>
+<text x="90.0" y="456.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Coarse lattice, slope for N = 10³⁰–10⁴⁰</text>
+<circle cx="73" cy="470" r="4" fill="#257de0"/>
+<text x="90.0" y="474.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Direct calculation, slope at N ≈ 10⁴ (still converging)</text>
+<text x="212.4" y="98.5" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">β = 1/2：5/2</text>
+<text x="509.3" y="98.5" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">β = 3/2：5/2</text>
+</svg>

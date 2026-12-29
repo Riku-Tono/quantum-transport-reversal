@@ -2,14 +2,13 @@ cff-version: 1.2.0
 message: "If you use these programs, proof certificates or numerical results, please cite this version."
 type: software
 title: "Quantum transport reversal and exit-site noise"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-30"
 authors:
   - family-names: Tono
     given-names: Riku
 repository-code: "https://github.com/Riku-Tono/quantum-transport-reversal"
-url: "https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.0.0"
-doi: "10.5281/zenodo.25769170"
+url: "https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.1.0"
 license: MIT
 abstract: >-
   This software compares steady-state transport in a quantum chain before

@@ -1,5 +1,7 @@
 # 結論　臨界点で残るゼータ補正
 
+[English](FINAL_REPORT.en.md) · **日本語**
+
 結合振幅を $j^{-\beta}$ とする。[定義と監査](00_definition_audit.md) の順に極限を取った $c_N(\infty,\beta)$ が対象である。
 以下 $n=N-1\ge2,\ C_n=c_N(\infty,\beta)/n^{1+\beta}$ とする。指数 $\beta$ は各章で $b$ とも書く。
 一般結合に対する [隣接比の問題](../general_coupling/README.md) は別の定理である。

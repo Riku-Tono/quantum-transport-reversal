@@ -1,6 +1,6 @@
 # Signed comparison of squared amplitudes matched at the origin
 
-**English** · [日本語](README.md)
+**English** · [日本語](README.md) · [Appendix index](../../../APPENDICES.md)
 
 [Checking the signed quadratic term](cells.en.md) · [Stationary points](stationary.en.md) · [Distance from the one-breakpoint family](distance.en.md) · [Interval calculations](verify.py) · [Verification record](results.txt)
 
@@ -18,7 +18,7 @@ $$
 
 ## 1. Measures of the steps on the two sides
 
-If $`s\le.0015`$, then $`L+P\le s/[2(1-s)]<.001`$, so the [earlier local theorem](../../ratio_swell/global/README.md) applies. Indeed, $`2L\le e^{2L}-1`$ and $`2P\le(1-e^{-2P})/(1-s)`$. Henceforth assume $`.0015\le s\le.066`$. Since $L,P<.1$, we can use the [endpoint replacements](../../ratio_reef/comparison/README.md). Make the right tail constant, normalize to $F(a)=1$ and set the exponent on the left interval $(0,t)$ to $`\beta`$. Call the resulting profile $`F_0`$. If $`H[F]\le0`$, then $`H[F_0]\le0`$. First-order stationary points already have this form by the [extension from the origin and the sign on the tail](../../ratio_reef/comparison/stationary.md). Here $`F_0(t)=e^{P-L}(u/t)^\beta>4`$.
+If $`s\le.0015`$, then $`L+P\le s/[2(1-s)]<.001`$, so the [earlier local theorem](../../ratio_swell/global/README.en.md) applies. Indeed, $`2L\le e^{2L}-1`$ and $`2P\le(1-e^{-2P})/(1-s)`$. Henceforth assume $`.0015\le s\le.066`$. Since $L,P<.1$, we can use the [endpoint replacements](../../ratio_reef/comparison/README.en.md). Make the right tail constant, normalize to $F(a)=1$ and set the exponent on the left interval $(0,t)$ to $`\beta`$. Call the resulting profile $`F_0`$. If $`H[F]\le0`$, then $`H[F_0]\le0`$. First-order stationary points already have this form by the [extension from the origin and the sign on the tail](../../ratio_reef/comparison/stationary.en.md). Here $`F_0(t)=e^{P-L}(u/t)^\beta>4`$.
 
 Match the multiplicative factors at the origin and write
 
@@ -29,7 +29,7 @@ $$
 
 Use $`\sigma_r=1`$ for $t<r<u$ and $`\sigma_r=-1`$ for $u<r<a$. The probability measure $`\mu=|dh|`$ assigns mass $`\ell=(e^{2L}-1)/s`$ to the left and $`1-\ell`$ to the right. The function $h$ increases from $0$ to $`\ell`$, then decreases to $`2\ell-1`$. If $`M\ge\max(\ell,1-\ell)`$, both $`|h|`$ and the difference between the maximum and minimum of $h$ are bounded by $M$.
 
-In the [expansion about the reference profile](../../ratio_reef/comparison/method.md), take $m$ equal to $s$ and retain the notation $`A,C,z,\lambda,D,R,c,d`$ from that section. To distinguish the Laplacian from the exponent deficit $L$, denote it by $`\mathcal L`$. Write $`P_*=F_*^2`$ for the squared amplitude and $U$ for the operator of the quadratic form with three factors. Set $`a_h=\int P_*h/A`$. Since $`H[F_*]=0`$, the linear term for a step, including the endpoint contribution, is $`-S_*(r)/2`$. We obtain
+In the [expansion about the reference profile](../../ratio_reef/comparison/method.en.md), take $m$ equal to $s$ and retain the notation $`A,C,z,\lambda,D,R,c,d`$ from that section. To distinguish the Laplacian from the exponent deficit $L$, denote it by $`\mathcal L`$. Write $`P_*=F_*^2`$ for the squared amplitude and $U$ for the operator of the quadratic form with three factors. Set $`a_h=\int P_*h/A`$. Since $`H[F_*]=0`$, the linear term for a step, including the endpoint contribution, is $`-S_*(r)/2`$. We obtain
 
 $$
 \begin{aligned}
@@ -40,7 +40,7 @@ $$
 \end{aligned}\tag{1}
 $$
 
-The [sensitivity enclosure](../../ratio_reef/comparison/balanced.md) determines the sign of $`S_*`$. To compute $`q_{\rm dir}`$, hold $z$ fixed, including its endpoint value, and integrate each three-factor term in $H$ after multiplying it by
+The [sensitivity enclosure](../../ratio_reef/comparison/balanced.en.md) determines the sign of $`S_*`$. To compute $`q_{\rm dir}`$, hold $z$ fixed, including its endpoint value, and integrate each three-factor term in $H$ after multiplying it by
 
 $$
  \kappa=\frac{\prod_{k=1}^3\sqrt{1+s h_k}-1-\tfrac{s}{2}\sum_{k=1}^3 h_k}{s^2}.
@@ -64,7 +64,7 @@ $$
  \in[-(1-\ell/2)/2,\ \ell/2].
 $$
 
-The lower bound follows from $`h_i\ge-(1-\ell)`$ and $`(1+s h_3)^{-1/2}\ge1-s\ell/2`$. Hence $`|\kappa|\le .135 M^2+\delta/2`$. The positive and negative parts of the reference expression each have total mass less than $2.69$ by [§2 of the earlier comparison](../../ratio_reef/comparison/method.md). When restoring the smallest argument, we can therefore bound the loss for each step at $r<.375$ by $`2.69(1/2+\ell/4)<2.02`$.
+The lower bound follows from $`h_i\ge-(1-\ell)`$ and $`(1+s h_3)^{-1/2}\ge1-s\ell/2`$. Hence $`|\kappa|\le .135 M^2+\delta/2`$. The positive and negative parts of the reference expression each have total mass less than $2.69$ by [§2 of the earlier comparison](../../ratio_reef/comparison/method.en.md). When restoring the smallest argument, we can therefore bound the loss for each step at $r<.375$ by $`2.69(1/2+\ell/4)<2.02`$.
 
 For a step at $`.375\le r<.5`$, the bound $.75$ suffices. Indeed, only the region where even the smallest argument is at least $.375$ contributes. We have $`F_*(.375)^2<1.35`$. The function $`Z=z-z(1)\ge0`$ is nonincreasing and $`\int Z<.554`$, so $Z(.375)<1.48$. The contribution from $B$ is at most $`.125\cdot1.35`$. In the remaining terms the domain $`d,v\ge.375,\ d+v\le1`$ has area $1/32$ and $`F_*(d+v)=1`$. The combined contribution of $T,E$ is at most
 
@@ -85,7 +85,7 @@ $$
 
 ## 3. Signed cross terms accounting for the error in the principal solution
 
-Set $`\|v\|_{\mathcal L}^2=\langle v,\mathcal L v\rangle`$ and denote the dual norm on the mean-zero subspace by $`\|\cdot\|_*`$. Since $`\mathcal L\ge1`$, we have $`\|\cdot\|_*\le\|\cdot\|_2`$. The [mixed-term bound](../../ratio_swell/global/hessian.md) and the [reference operator comparison](../../ratio_reef/comparison/method.md) give
+Set $`\|v\|_{\mathcal L}^2=\langle v,\mathcal L v\rangle`$ and denote the dual norm on the mean-zero subspace by $`\|\cdot\|_*`$. Since $`\mathcal L\ge1`$, we have $`\|\cdot\|_*\le\|\cdot\|_2`$. The [mixed-term bound](../../ratio_swell/global/hessian.en.md) and the [reference operator comparison](../../ratio_reef/comparison/method.en.md) give
 
 $$
  \|\widetilde U\|_{\mathcal L\to *}\le .715(1+sM)^{3/2}<.8,\qquad
@@ -149,7 +149,7 @@ In particular, we retain the signs of $`K_{ij}`$ and $`c_i d_j`$. The boundednes
 
 ## 4. Allocating the sensitivity gain separately on each side
 
-The [proof of the lower sensitivity bound](../../ratio_reef/comparison/balanced.md) gives, for $`x=|y-u|\le.1`$,
+The [proof of the lower sensitivity bound](../../ratio_reef/comparison/balanced.en.md) gives, for $`x=|y-u|\le.1`$,
 
 $$
  |S_*(y)|\ge 1.67 x + c x^2-.000023,\qquad

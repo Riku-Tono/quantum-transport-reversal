@@ -1,5 +1,7 @@
 # 指数 0.229 で振幅比の制限を外せる短距離条件
 
+[English](README.en.md) · **日本語**
+
 $b=0.229,\ s=2b,\ r=1-2s,\ a=1-s,\ \xi=2^{-20},\ \delta=2^{-10}$ とする。$F\in\mathcal A_b,\ F(1)=1,\ k=F^2,\ Z(x)=x^s k(x)$ とする。次の量は $0$ と $1$ の間にある。
 $$
  \mathcal M(F)=\frac{r}{\xi^r Z(\delta)^2}\int_0^\xi F(x)^4dx

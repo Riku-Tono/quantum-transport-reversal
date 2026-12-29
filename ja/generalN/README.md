@@ -1,6 +1,6 @@
 # 量子輸送の逆転を任意の地点数で調べる
 
-[English](../../generalN/README.md) · **日本語**
+[English](../../generalN/README.md) · **日本語** · [技術付録の日英対照目次](../../APPENDICES.md)
 
 > 検算用のファイルはリポジトリ直下の [generalN/](../../generalN/) にあります。本文中の「このフォルダ」は、このリンク先を指します。
 

@@ -1,5 +1,7 @@
 # 一折れ点からずれた形を区間の平均で比較する
 
+[English](README.en.md) · **日本語**
+
 [臨界候補での比較](balanced.md) · [停留点の必要条件](stationary.md) · [二次余り](method.md) · [区間検査](cells.md) · [原点の評価](prefix.md)
 
 $\beta=b_*,\ u=u_*$ は [一折れ点の臨界指数と位置](../../ratio_tide/upper/README.md) とする。$F(1)=1$、$\log F(x)=\int_x^1\alpha(y)dy/y$、$0\le\alpha\le b$。$b=\beta$ または $b=.229$ を扱う。切替の数と原点での振幅には条件を課さない。

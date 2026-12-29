@@ -1,5 +1,7 @@
 # 切断の損失を移動平均で抑える
 
+[English](shift.en.md) · **日本語**
+
 [前巻の記号](../../ratio_break/large/README.md) を使う。$n=N-1,\ h=1/n,\ h\le h_0=2^{-24}$、$m=1024,\ \delta=1/m,\ Y=17/32,\ d=1/2$ とする。$s=2b,\ \alpha=1-s,\ r=1-2s,\ K=s^2/(\alpha r)$。$\ell_1\le Z(\delta)\le u_1,\ \ell_2\le Z(Y)\le u$ を用いる。$u_1\le u$ である。
 本節の $\Lambda,\beta$ はそれぞれ正規化した前半と後半の質量を抑える補助係数である。$c$ は主証明における行定数。[補助検査](shift.py) は不等式の定数と、切断の上界の整数配列を計算する。
 

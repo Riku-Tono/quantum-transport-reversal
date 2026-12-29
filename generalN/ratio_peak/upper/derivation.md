@@ -1,5 +1,7 @@
 # 随伴残差を使った一折れ点の微分と値
 
+[English](derivation.en.md) · **日本語**
+
 $b=b_c=0.22963485289499073204934$、 $u=v=0.66619729175$ に固定する。 $F(x)=\min(x,u)^{-b}$、 $P=F^2,\ C=F(1),\ A=\int P,\ s=2b,\ q=1-b$ とする。[連続量と随伴式](../../ratio_surf/upper/derivation.md) および [微分方程式](../../ratio_break/variation/certificate.md) の記号を使う。[誤差検査](verify_peak.py) ・ [結果](results.txt)
 
 ## 1　微分用の二つの補正

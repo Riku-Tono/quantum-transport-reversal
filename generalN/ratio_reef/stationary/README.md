@@ -1,5 +1,7 @@
 # 一折れ点の一階停留条件を全域で決める
 
+[English](README.en.md) · **日本語**
+
 [計算の誤差](bounds.md) ・ [位置区間への補間](interpolation.md) ・ [検算](check.py)
 
 $b=b_*$、$F_u(x)=(u/\min(x,u))^b$、$h(u)=H[F_u]$ とする。$u=0$ では定数形を取る。臨界位置 $u_*$ と指数は [既存の区間](../../ratio_tide/upper/README.md) で囲われた真の値を使う。

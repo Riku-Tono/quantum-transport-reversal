@@ -1,5 +1,7 @@
 # 03　積分方程式の解に伝わる補正
 
+[English](03_operator_correction.en.md) · **日本語**
+
 [記号](00_definition_audit.md) を使う。以下 $b$ は $(0,1/4)$ 内の任意の固定したコンパクト区間を動く。$o,O$ はこの区間上で一様である。
 $\mathcal K$ は核 $k$ による積分作用素、$X=h\lceil x/h\rceil$ とする。
 

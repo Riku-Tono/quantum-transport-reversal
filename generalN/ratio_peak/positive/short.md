@@ -1,5 +1,7 @@
 # 四つの振幅の制約を使った短距離の余裕
 
+[English](short.en.md) · **日本語**
+
 [主検査](verify.py) では [前の短距離の不等式](../../ratio_surf/positive/README.md) §§2–5 を連続形に使う。この章は [refine.py](refine.py) と [extra.py](extra.py) の変更分を説明する。記号は [内側の切断](inner.md) と同じ。 $\delta=1/L,\ L=1024$ である。
 
 ## 1　上側の振幅

@@ -1,5 +1,7 @@
 # 隣接比だけで保証する全サイズの正値性
 
+[English](README.en.md) · **日本語**
+
 [定義と極限の監査](../audit/README.md) · [整数による検証](check.py) · [実行記録](results.txt)
 
 ## 定理
