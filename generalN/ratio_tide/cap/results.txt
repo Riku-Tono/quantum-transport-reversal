@@ -1,0 +1,35 @@
+python -B generalN/ratio_tide/cap/verify.py 9 10 11 12 13
+Continuum cap 10000 b 229/1000
+PASS 9 [850, 860] boxes 1662 empty 0 floor/1e8 100274 tried 1662 seconds 31.49
+PASS 10 [860, 870] boxes 1793 empty 0 floor/1e8 100160 tried 1793 seconds 33.04
+PASS 11 [870, 880] boxes 1871 empty 0 floor/1e8 100854 tried 1871 seconds 33.74
+PASS 12 [880, 890] boxes 1657 empty 0 floor/1e8 100238 tried 1657 seconds 30.29
+PASS 13 [890, 900] boxes 1535 empty 0 floor/1e8 101128 tried 1535 seconds 26.77
+
+python -B generalN/ratio_tide/cap/verify.py 6 7 8 14 15 16 17 18
+Continuum cap 10000 b 229/1000
+PASS 6 [820, 830] boxes 1140 empty 0 floor/1e8 100743 tried 1140 seconds 21.79
+PASS 7 [830, 840] boxes 1274 empty 0 floor/1e8 100330 tried 1274 seconds 22.31
+PASS 8 [840, 850] boxes 1617 empty 0 floor/1e8 100470 tried 1617 seconds 23.16
+PASS 14 [900, 910] boxes 1375 empty 0 floor/1e8 100302 tried 1375 seconds 20.8
+PASS 15 [910, 920] boxes 1075 empty 0 floor/1e8 100028 tried 1075 seconds 17.55
+PASS 16 [920, 930] boxes 790 empty 0 floor/1e8 101021 tried 790 seconds 11.69
+PASS 17 [930, 940] boxes 615 empty 0 floor/1e8 101896 tried 615 seconds 7.14
+PASS 18 [940, 960] boxes 642 empty 0 floor/1e8 101825 tried 642 seconds 7.71
+
+python -B generalN/ratio_tide/cap/verify.py 0 1 2 3 4 5 19 20
+Continuum cap 10000 b 229/1000
+PASS 0 [0, 750] boxes 101 empty 37 floor/1e8 106849 tried 101 seconds 1.2
+PASS 1 [750, 770] boxes 366 empty 0 floor/1e8 102063 tried 366 seconds 4.73
+PASS 2 [770, 790] boxes 1070 empty 0 floor/1e8 101470 tried 1070 seconds 14.86
+PASS 3 [790, 800] boxes 460 empty 0 floor/1e8 100550 tried 460 seconds 6.57
+PASS 4 [800, 810] boxes 721 empty 0 floor/1e8 100786 tried 721 seconds 11.26
+PASS 5 [810, 820] boxes 818 empty 0 floor/1e8 100073 tried 818 seconds 12.39
+PASS 19 [960, 980] boxes 234 empty 0 floor/1e8 106420 tried 234 seconds 3.66
+PASS 20 [980, 1000] boxes 117 empty 0 floor/1e8 109659 tried 117 seconds 1.8
+
+python -B generalN/ratio_tide/cap/check.py
+PASS capped extension, H_n > 9/10000 for tau <= 10000
+PASS n <= 293257351698624645 N <= 293257351698624646 first possible exception N >= 293257351698624647
+PASS row windows 17381 and dyadic threshold
+PASS parts 21 boxes 20933 empty 37 four pivots 19612 floor/1e8 100028

@@ -1,0 +1,31 @@
+base upper L2(z), L2(lambda), |z(1)| [1.707940227 +/- 3.84e-10] [1.954959296 +/- 3.10e-10] [0.5531370342 +/- 3.70e-12]
+left <= .10, lower > 3.60
+left <= .24, lower > 1.95
+left <= .34, lower > 1.19
+left <= .43, lower > .70
+left <= .52, lower > .352
+left <= .54, lower > .29
+PASS anchor signs, central density and integrated slope 1.13
+distance, height derivative, residual, Hessian [0.01000000000 +/- 1e-16] [26.72598800 +/- 3e-13] [20.83420000 +/- 3e-13] [299.3772700 +/- 3e-12]
+distance, height derivative, residual, Hessian [0.001000000000 +/- 3e-17] [23.93568000 +/- 3e-13] [20.14455000 +/- 3e-13] [284.1535250 +/- 3e-12]
+PASS both sets of uniform derivative estimates
+local lambda, dz, dz1, dlambda [14.99904210 +/- 3.06e-9] [12.69076129 +/- 3.23e-10] [7.967741935 +/- 4.84e-10] [142.6862795 +/- 3.85e-8]
+single, triangle and total density change [640.4492215 +/- 1.71e-8] [312.2398078 +/- 3.45e-8] [952.6890292 +/- 4.86e-8]
+prefix R, S/(r M^4) upper [0.002000000000 +/- 3e-17] [-1.312032646 +/- 9.56e-12]
+gap prefix coefficient lower, derivative cost upper [1.020040525 +/- 3.91e-10] [0.3427290414 +/- 7.30e-12]
+gap t, d_beta, left gain, H lower [1.525878906e-5 +/- 2.50e-15] [0.01000000000 +/- 1e-16] [0.02219444618 +/- 7.71e-12] [0.03542797440 +/- 6.15e-12]
+gap t, d_beta, left gain, H lower [1.525878906e-5 +/- 2.50e-15] [0.01500000000 +/- 1e-16] [0.02175182877 +/- 5.48e-12] [0.01695360153 +/- 5.65e-12]
+gap t, d_beta, left gain, H lower [1.525878906e-5 +/- 2.50e-15] [0.01820000000 +/- 3e-16] [0.02147318822 +/- 3.57e-12] [0.00082072997 +/- 6.68e-12]
+gap t, d_beta, left gain, H lower 0.0002441406250 [0.01000000000 +/- 1e-16] [0.02648782114 +/- 8.22e-12] [0.03346733768 +/- 5.37e-12]
+gap t, d_beta, left gain, H lower 0.0002441406250 [0.01500000000 +/- 1e-16] [0.02595540382 +/- 4.60e-12] [0.01466418664 +/- 6.89e-12]
+gap t, d_beta, left gain, H lower 0.0002441406250 [0.01780000000 +/- 1e-16] [0.02566191806 +/- 7.90e-12] [0.00064603024 +/- 8.44e-12]
+gap t, d_beta, left gain, H lower [0.002000000000 +/- 3e-17] [0.01000000000 +/- 1e-16] [0.02844590458 +/- 6.37e-12] [0.02854600829 +/- 7.30e-12]
+gap t, d_beta, left gain, H lower [0.002000000000 +/- 3e-17] [0.01500000000 +/- 1e-16] [0.02786607838 +/- 6.37e-12] [0.00943257226 +/- 6.95e-12]
+gap t, d_beta, left gain, H lower [0.002000000000 +/- 3e-17] [0.01680000000 +/- 1e-16] [0.02766022001 +/- 8.83e-12] [0.00066526359 +/- 8.99e-12]
+separate sides right .0172 H lower [0.00060695469 +/- 7.31e-12]
+separate sides left .0168 H lower [0.00066526359 +/- 8.99e-12]
+separate sides left .020 H lower [0.00112608315 +/- 6.61e-12]
+separate sides left .025 H lower [0.0008863304 +/- 2.92e-11]
+central quadratic coefficient before scaling [0.08886631451 +/- 3.71e-12]
+PASS profile reduction and stationary exclusion, delta <= 0.001
+PASS extended reduction with cumulative errors 0.01, 0.0055, 0.0034, 0.002, 0.001

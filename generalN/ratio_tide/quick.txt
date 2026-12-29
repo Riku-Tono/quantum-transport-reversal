@@ -1,0 +1,111 @@
+mode quick, row and dual certificates skipped
+Running global/check.py
+Replaying saved binary64 enclosures from sums.txt
+upper bound on second log-breakpoint derivative 3201073359777/31250000000
+PASS quadrature and transfer constants
+density rows 8187 min 24199/16384
+changes in S, D after scaling 23760079/25000 264853641/50000
+PASS weighted exclusion radius 1/10000 mountain-pass height 3/2000000000
+positive anchors 94 smallest lower [5.39675761948e-6 +/- 4.80e-18]
+central nodes 16 subintervals 4096 H/(u-u*)^2 > [0.335454845880 +/- 1.12e-13]
+central derivative ratio on abs(t) <= .019 > [0.718146466677 +/- 4.47e-13]
+outer chords 76 minimum admissible curvature cap [125.633056598 +/- 2.28e-10]
+PASS H(F_u) >= 0.04 (u-u*)^2 at b_* over all breakpoints
+Running branch/check.py
+minimum margin (rounded down, scale 10^6), b*10000, v*200
+8150162 2280 199
+PASS 4000 closed boxes, derivative strictly less than -8v
+one-breakpoint floor at .229, scale 10^8 1107622 interval 153
+PASS all profiles: |S|<59 at low nonnegative H; radius .00017 at b=.229
+Running upper/certify_tide.py
+PASS coefficient tables, strip bounds and end estimates
+base inner [7.719435394e-30 +/- 3.38e-40]
+base H [1.821111271e-28 +/- 1.08e-38]
+pair inner [6.816800019e-30 +/- 2.78e-41]
+pair outer [3.009475653e-28 +/- 3.88e-38]
+dual inner [1.530046582e-14 +/- 3.77e-24]
+dual square [8.395701007e-35 +/- 1.96e-46]
+tilt inner [4.340880527e-19 +/- 4.29e-29]
+tilt H [4.209080062e-20 +/- 3.61e-30]
+tilt square [2.187543395e-33 +/- 2.14e-43]
+source inner [1.789936938e-9 +/- 1.33e-19]
+source square [9.033381705e-10 +/- 4.44e-20]
+anchor inner [7.301680749e-18 +/- 9.84e-29]
+anchor H [1.735575262e-15 +/- 1.28e-25]
+anchor square [7.589897773e-36 +/- 4.49e-46]
+anchor mass [1.518136394e-33 +/- 5.66e-44]
+base weight [9.37555878536 +/- 3.15e-12] two moments [24.55174962 +/- 3.25e-9]
+pair weight [6.09799063935 +/- 3.94e-12] two moments [24.55135802 +/- 1.55e-9]
+tilt weight [28.0692713405 +/- 4.76e-12] two moments [24.55170593 +/- 6.59e-10]
+anchor weight [21.9707068749 +/- 2.83e-11] two moments [24.55103782 +/- 1.02e-9]
+residual norms [1.77466749e-15 +/- 1.42e-24] [6.18377620e-15 +/- 8.00e-25] [5.15530705e-13 +/- 3.15e-22] [4.52456289e-8 +/- 1.67e-18]
+value errors [6.161546939e-28 +/- 3.73e-38] [7.629267485e-28 +/- 1.84e-38]
+H at v [5.89717381091958696434566896583852336215e-22 +/- 2.57e-61] [5.89720204484228420542049345176961206558e-22 +/- 4.08e-61]
+corrected source norm [0.743769944102 +/- 4.25e-13]
+derivative errors before factor b/v [1.740948039e-17 +/- 1.79e-28] [1.110971052e-15 +/- 2.07e-25]
+H_u at v [-6.28684369149920572238043758809010128634e-12 +/- 1.57e-51] [-6.28606546739005409149939038292463298067e-12 +/- 3.04e-51]
+anchor residuals [1.65845570e-15 +/- 3.43e-24] [6.04614814e-15 +/- 2.64e-24]
+anchor errors before factor b/u [1.962583231e-15 +/- 1.26e-25] [1.441936683e-13 +/- 2.56e-23]
+H_u at anchor [4.79780990189879173559167427761521155720e-8 +/- 4.00e-47] [4.79781997820981558576992192096513848913e-8 +/- 1.29e-47]
+PASS analytic radius 0.08 and bound 3000
+H_uu at b_* for |u-v| <= 1e-11 [0.959661869599495482169543341146152265822 +/- 1.14e-41] [0.959715928976004967615692824469249494826 +/- 8.25e-41]
+u_* [0.666197291756549922943972814817148794938 +/- 2.60e-40] [0.666197291756551103023500320291571888268 +/- 2.99e-41]
+loss H(b_*,v) [2.05866217899881305069646321678348312574e-23 +/- 3.73e-63] [2.05928806370620573027853877413883025484e-23 +/- 3.71e-62]
+beta(u_*) [0.229634852894990732049344004111146654752 +/- 1.10e-40] [0.229634852894990732049344004180436992013 +/- 3.36e-40]
+beta(v) [0.229634852894990732049344148993648656458 +/- 2.51e-40] [0.229634852894990732049344149019095583674 +/- 3.08e-41]
+PASS transfer from the all-position comparison to the five exponents off K
+0.2296348528949907320493440089 positive to 2^ 1008 [1.046634527e-26 +/- 3.88e-36] negative from 2^ 1009 [-1.763080493e-26 +/- 9.05e-38]
+0.229634852894990732049344007 positive to 2^ 1017 [5.171034950e-27 +/- 3.25e-37] negative from 2^ 1018 [-7.809767898e-27 +/- 2.02e-37]
+0.22963485289499073204934400585 positive to 2^ 1026 [2.977135529e-27 +/- 1.35e-37] negative from 2^ 1027 [-9.098112802e-28 +/- 4.33e-38]
+0.22963485289499073204934400419 positive to 2^ 1080 [6.506791983e-28 +/- 4.91e-38] negative from 2^ 1119 [-5.051147406e-29 +/- 6.52e-40]
+0.229634852894990732049344004181 positive to 2^ 1083 [8.233147744e-29 +/- 9.19e-40] negative from 2^ 1169 [-4.419609327e-30 +/- 3.31e-40]
+PASS refined location, critical exponent and five finite sign windows
+Running upper/stationarity.py
+PASS analytic radius 0.08 and bound 3000
+inner [3.877992372e-8 +/- 4.53e-18]
+residual [1.734516034e-15 +/- 1.27e-25]
+H_t [1.418804643e-6 +/- 4.52e-16]
+mass [1.745613578e-13 +/- 1.88e-23]
+PASS broad-grid coefficients and quadrature constants
+probe 0 [0.6514252917500 +/- 3e-18] H_u [-0.0151 +/- 8.62e-5] secant [1.02 +/- 5.19e-3]
+probe 1 [0.6532072917500 +/- 3e-18] H_u [-0.013 +/- 2.26e-4] secant [1.01 +/- 8.16e-3]
+probe 2 [0.6565552917500 +/- 3e-18] H_u [-0.01 +/- 4.32e-4] secant [1.0 +/- 7.66e-3]
+probe 3 [0.6610672917500 +/- 3e-18] H_u [-0.0050 +/- 9.35e-5] secant [1e+0 +/- 0.0322]
+probe 4 [0.6713272917500 +/- 3e-18] H_u [0.0048 +/- 8.29e-5] secant [0.9 +/- 0.0519]
+probe 5 [0.6758392917500 +/- 3e-18] H_u [0.0089 +/- 7.08e-5] secant [0.92 +/- 8.72e-3]
+probe 6 [0.6791872917500 +/- 3e-18] H_u [0.0118 +/- 7.84e-5] secant [0.91 +/- 5.19e-3]
+probe 7 [0.6809692917500 +/- 3e-18] H_u [0.013 +/- 4.02e-4] secant [0.90 +/- 7.22e-3]
+secant bounds on 4000 closed cells [0.831046175893 +/- 1.30e-13] [1.09333521496 +/- 4.72e-12]
+PASS unique stationary breakpoint on [0.65119729175, 0.68119729175] at b_*
+bounds for H_t, H_bt, H_bu [129.86369054 +/- 4.29e-9] [10128.567996 +/- 3.05e-7] [3783.7451224 +/- 8.91e-9]
+PASS critical branch on K, quadratic gap and strict derivative signs
+Running upper/audit.py
+PASS 27 unfolded derivative source rows including the corrected density
+PASS 27 unfolded anchor rows and differentiated primitives
+PASS 72 unfolded rows at the eight additional breakpoints
+Running lower/slope.py
+k 1.543878755512110336
+Z 2.21213312837257
+M 123.3760091823250258181
+J 2.481458424085642029376
+W0 8.1627712436947833
+W1 1.496544011372751563902
+T0 1.414237669509704083748
+I0 1.114208064952783488903
+E0 0.73246914049171
+F0 4.12554228385752
+R0 3.669211578985956734005
+Qz 1.797019295007743045604
+Qd 28.45880002897449432629
+L 242.2534879215873471595
+lower 0.2281594677046421869175
+PASS
+Running cap/check.py
+PASS capped extension, H_n > 9/10000 for tau <= 10000
+PASS n <= 293257351698624645 N <= 293257351698624646 first possible exception N >= 293257351698624647
+PASS row windows 17381 and dyadic threshold
+PASS parts 21 boxes 20933 empty 37 four pivots 19612 floor/1e8 100028
+Running moment/check.py
+boxes 20896 min upper pivot / 1000 187 max numerator / (1024*10^8) 430430674042
+PASS for normalized fourth moment <= 81/100
+PASS 8 programs, using saved quadrature data

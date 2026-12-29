@@ -1,0 +1,18 @@
+PASS analytic radius 0.08 and bound 3000
+inner [3.877992372e-8 +/- 4.53e-18]
+residual [1.734516034e-15 +/- 1.27e-25]
+H_t [1.418804643e-6 +/- 4.52e-16]
+mass [1.745613578e-13 +/- 1.88e-23]
+PASS broad-grid coefficients and quadrature constants
+probe 0 [0.6514252917500 +/- 3e-18] H_u [-0.0151 +/- 8.62e-5] secant [1.02 +/- 5.19e-3]
+probe 1 [0.6532072917500 +/- 3e-18] H_u [-0.013 +/- 2.26e-4] secant [1.01 +/- 8.16e-3]
+probe 2 [0.6565552917500 +/- 3e-18] H_u [-0.01 +/- 4.32e-4] secant [1.0 +/- 7.66e-3]
+probe 3 [0.6610672917500 +/- 3e-18] H_u [-0.0050 +/- 9.35e-5] secant [1e+0 +/- 0.0322]
+probe 4 [0.6713272917500 +/- 3e-18] H_u [0.0048 +/- 8.29e-5] secant [0.9 +/- 0.0519]
+probe 5 [0.6758392917500 +/- 3e-18] H_u [0.0089 +/- 7.08e-5] secant [0.92 +/- 8.72e-3]
+probe 6 [0.6791872917500 +/- 3e-18] H_u [0.0118 +/- 7.84e-5] secant [0.91 +/- 5.19e-3]
+probe 7 [0.6809692917500 +/- 3e-18] H_u [0.013 +/- 4.02e-4] secant [0.90 +/- 7.22e-3]
+secant bounds on 4000 closed cells [0.831046175893 +/- 1.30e-13] [1.09333521496 +/- 4.72e-12]
+PASS unique stationary breakpoint on [0.65119729175, 0.68119729175] at b_*
+bounds for H_t, H_bt, H_bu [129.86369054 +/- 4.29e-9] [10128.567996 +/- 3.05e-7] [3783.7451224 +/- 8.91e-9]
+PASS critical branch on K, quadratic gap and strict derivative signs

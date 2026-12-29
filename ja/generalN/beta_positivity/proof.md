@@ -1,6 +1,6 @@
 # 補題 A の拡張　臨界点を含む全有限鎖の正値性
 
-[数式付きの一冊版](proof.html) · [再検証の手順とコード](../../../generalN/beta_positivity/README.md) · [出発式と従来の数値計算](../claude_beta_star/report.md)
+[English](../../../generalN/beta_positivity/proof.md) · **日本語** · [数式付きの一冊版](proof.html) · [再検証の手順とコード](../../../generalN/beta_positivity/README.md) · [出発式と従来の数値計算](../claude_beta_star/report.md)
 
 ## 1　主張と端点の意味
 

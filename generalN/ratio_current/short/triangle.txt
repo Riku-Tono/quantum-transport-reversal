@@ -1,0 +1,4 @@
+PASS node margins 272 3069 per pivot pair, both endpoints
+b 203/884 grid 4096 gamma 8/25 entries 272
+range / 1e6 542560 610377
+PASS all suffix bounds

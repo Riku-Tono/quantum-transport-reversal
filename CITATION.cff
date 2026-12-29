@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use these programs, proof certificates or numerical results, please cite this version."
+type: software
+title: "Quantum transport reversal and exit-site noise"
+version: "1.0.0"
+date-released: "2026-12-30"
+authors:
+  - family-names: Tono
+    given-names: Riku
+repository-code: "https://github.com/Riku-Tono/quantum-transport-reversal"
+url: "https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.0.0"
+license: MIT
+abstract: >-
+  This software compares steady-state transport in a quantum chain before
+  and after reversing its energy gradient. For inverse-distance coupling,
+  the analysis finds a finite exit-dephasing cutoff at three sites and
+  no finite cutoff for chains of at least fourteen sites. For couplings
+  with a variable local decay exponent, a computer-assisted proof identifies
+  the sharp threshold for positivity of a strong-dephasing coefficient.
+  The normalized continuum minimizer at the threshold has one breakpoint.
+  Every finite chain retains a strictly positive coefficient at the threshold.
+  The archive includes Python and C++ verification programs, certificates,
+  numerical tables, and English and Japanese research notes. The work has
+  not undergone independent peer review or proof-assistant verification.
+  Original code is licensed under MIT. Original documents, figures, tables
+  and data are licensed under CC BY 4.0 where applicable.
+keywords:
+  - quantum transport
+  - open quantum systems
+  - dephasing
+  - Lindblad equation
+  - computer-assisted proof
+  - interval arithmetic
+  - variational problems

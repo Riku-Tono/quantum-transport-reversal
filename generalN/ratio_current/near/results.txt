@@ -1,0 +1,20 @@
+reference, density, distance conversion, negative direct term PASS
+bands 112 operator grid 2048 central band 1364 1366
+central eps, rem, energy, charge, cross lo hi
+0.05320503 0.34818699 0.82633197 0.56098624 -0.01575839 0.10371010
+quantity s_lo s_hi (1e-4), lower bounds for left >= half and left <= half (1e-6)
+H 15 200 128700 129270
+H 200 400 84711 80075
+H 400 500 65477 56225
+H 500 580 45678 34587
+H 580 620 37742 24130
+H 620 640 32092 17435
+H 640 650 29534 14028
+H 650 660 26745 9255
+stationary 15 30 36576 36424
+stationary 30 45 31779 30935
+stationary 45 55 26963 25354
+stationary 55 60 24686 22659
+stationary 60 65 19254 12799
+stationary 65 70 7091 4798
+PASS

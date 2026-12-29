@@ -1,0 +1,5 @@
+minimum margin (rounded down, scale 10^6), b*10000, v*200
+8150162 2280 199
+PASS 4000 closed boxes, derivative strictly less than -8v
+one-breakpoint floor at .229, scale 10^8 1107622 interval 153
+PASS all profiles: |S|<59 at low nonnegative H; radius .00017 at b=.229

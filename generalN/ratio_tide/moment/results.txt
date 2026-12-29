@@ -1,0 +1,2 @@
+boxes 20896 min upper pivot / 1000 187 max numerator / (1024*10^8) 430430674042
+PASS for normalized fourth moment <= 81/100

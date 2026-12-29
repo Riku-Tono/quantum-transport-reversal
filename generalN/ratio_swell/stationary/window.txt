@@ -1,0 +1,5 @@
+den 2400 b >= 571/2500 X intervals 1000 max upper rounded up / 10^6 -162299 cell 474
+den 2048 b >= 229/1000 X intervals 1000 max upper rounded up / 10^6 -267701 cell 474
+den 1600 b >= 287/1250 X intervals 1000 max upper rounded up / 10^6 -172747 cell 476
+den 750 b >= 571/2500 X intervals 299 max upper rounded up / 10^6 -289696 cell 298
+PASS stationary prefixes and pure-power replacement

@@ -1,0 +1,358 @@
+Checks with --audit --rows work_current/rows.exe --jobs 4.
+The replay uses the central finite quadrature sums and fields saved during generation.
+The distance and stationary gap checks below were run separately.
+
+
+Checking short/rowref.py
+b K pivot 1000*u 1000*c ceil(1e9*bound)
+203/884 8192 1025 749 559 558840311
+203/884 8192 1025 752 560 559935941
+203/884 8192 1025 754 561 560650818
+203/884 8192 1025 757 562 561701636
+203/884 8192 1025 760 563 562726340
+203/884 8192 1025 763 564 563726257
+203/884 8192 1025 766 565 564702078
+203/884 8192 1025 770 566 565966119
+203/884 8192 1025 773 567 566887778
+203/884 8192 1025 776 568 567787008
+203/884 8192 1025 780 569 568953330
+203/884 8192 1025 783 570 569803332
+203/884 8192 1025 787 571 570906451
+203/884 8192 1025 791 572 571974678
+203/884 8192 1025 794 573 572754355
+203/884 8192 1025 798 574 573766076
+203/884 8192 1025 803 575 574987170
+203/884 8192 1025 807 576 575930836
+203/884 8192 1025 811 577 576846350
+203/884 8192 1025 816 578 577952303
+203/884 8192 1025 820 579 578807430
+203/884 8192 1025 825 580 579841407
+203/884 8192 1025 830 581 580837613
+203/884 8192 1025 836 582 581985977
+203/884 8192 1025 841 583 582905407
+203/884 8192 1025 847 584 583966179
+203/884 8192 1025 853 585 584982125
+203/884 8192 1025 859 586 585956405
+203/884 8192 1000 865 587 586888498
+203/884 8192 1000 872 588 587918353
+203/884 8192 1000 879 589 588899656
+203/884 8192 1000 887 590 589965838
+203/884 8192 1000 895 591 590976530
+203/884 8192 1000 903 592 591935238
+203/884 8192 1000 912 593 592955548
+203/884 8192 1000 921 594 593918851
+203/884 8192 1000 931 595 594926686
+203/884 8192 1000 942 596 595965001
+203/884 8192 1000 953 597 596935667
+203/884 8192 950 966 598 597995253
+203/884 8192 950 979 599 598938848
+203/884 8192 950 994 600 599943598
+203/884 8192 950 1000 601 600322315
+PASS rows for all continuum suffixes with Y = 17/32
+
+Checking short/triangle.py
+PASS node margins 272 3069 per pivot pair, both endpoints
+b 203/884 grid 4096 gamma 8/25 entries 272
+range / 1e6 542560 610377
+PASS all suffix bounds
+
+Checking short/check_triangle.py
+b = 203/884
+PASS integer powers at all endpoints and integer sum caps
+pivots 26 table rows 272 direct I rows 1044 gradient pairs 35496 suffix tests 843744
+PASS sampled direct cell sums and all integer scalar suffix checks
+PASS saved margins at both endpoint heights 1687488
+
+Checking short/verify.py
+PASS 0 [0, 750] boxes 56 empty 19 floor/1e8 146034 tried 56 seconds 0.86
+PASS 1 [750, 770] boxes 95 empty 3 floor/1e8 18135 tried 95 seconds 1.74
+PASS 2 [770, 790] boxes 95 empty 2 floor/1e8 22179 tried 95 seconds 1.72
+PASS 3 [790, 800] boxes 46 empty 0 floor/1e8 80142 tried 46 seconds 1.1
+PASS 4 [800, 810] boxes 44 empty 0 floor/1e8 13337 tried 44 seconds 0.76
+PASS 5 [810, 820] boxes 35 empty 1 floor/1e8 75329 tried 35 seconds 0.58
+PASS 6 [820, 830] boxes 29 empty 0 floor/1e8 49328 tried 29 seconds 0.58
+PASS 7 [830, 840] boxes 28 empty 0 floor/1e8 355492 tried 28 seconds 0.56
+PASS 8 [840, 850] boxes 28 empty 0 floor/1e8 448508 tried 28 seconds 0.82
+PASS 9 [850, 860] boxes 26 empty 0 floor/1e8 594324 tried 26 seconds 0.66
+PASS 10 [860, 870] boxes 22 empty 0 floor/1e8 11240 tried 22 seconds 0.45
+PASS 11 [870, 880] boxes 21 empty 0 floor/1e8 692627 tried 21 seconds 0.35
+PASS 12 [880, 890] boxes 17 empty 1 floor/1e8 130028 tried 17 seconds 0.25
+PASS 13 [890, 900] boxes 17 empty 1 floor/1e8 1089233 tried 17 seconds 0.23
+PASS 14 [900, 910] boxes 17 empty 1 floor/1e8 816076 tried 17 seconds 0.22
+PASS 15 [910, 920] boxes 13 empty 0 floor/1e8 392186 tried 13 seconds 0.18
+PASS 16 [920, 930] boxes 14 empty 0 floor/1e8 1216686 tried 14 seconds 0.19
+PASS 17 [930, 940] boxes 11 empty 0 floor/1e8 299128 tried 11 seconds 0.15
+PASS 18 [940, 960] boxes 10 empty 0 floor/1e8 12646 tried 10 seconds 0.12
+PASS 19 [960, 980] boxes 10 empty 0 floor/1e8 3949226 tried 10 seconds 0.13
+PASS 20 [980, 1000] boxes 6 empty 0 floor/1e8 533309 tried 6 seconds 0.07
+
+Checking short/verify.py
+PASS 0 [0, 750] boxes 8 empty 1 floor/1e8 74141 tried 8 seconds 0.27
+PASS 1 [750, 770] boxes 15 empty 0 floor/1e8 129761 tried 15 seconds 0.45
+PASS 2 [770, 790] boxes 43 empty 0 floor/1e8 32426 tried 43 seconds 1.2
+PASS 3 [790, 800] boxes 49 empty 0 floor/1e8 39866 tried 49 seconds 1.28
+PASS 4 [800, 810] boxes 60 empty 0 floor/1e8 11249 tried 60 seconds 1.77
+PASS 5 [810, 820] boxes 81 empty 0 floor/1e8 14044 tried 81 seconds 2.36
+PASS 6 [820, 830] boxes 99 empty 0 floor/1e8 79311 tried 99 seconds 2.94
+PASS 7 [830, 840] boxes 101 empty 0 floor/1e8 24359 tried 101 seconds 2.64
+PASS 8 [840, 850] boxes 98 empty 0 floor/1e8 12962 tried 98 seconds 1.98
+PASS 9 [850, 860] boxes 90 empty 0 floor/1e8 15061 tried 90 seconds 1.69
+PASS 10 [860, 870] boxes 77 empty 0 floor/1e8 11844 tried 77 seconds 1.57
+PASS 11 [870, 880] boxes 65 empty 0 floor/1e8 32012 tried 65 seconds 1.2
+PASS 12 [880, 890] boxes 55 empty 0 floor/1e8 21214 tried 55 seconds 1.14
+PASS 13 [890, 900] boxes 46 empty 0 floor/1e8 26331 tried 46 seconds 0.76
+PASS 14 [900, 910] boxes 31 empty 0 floor/1e8 144133 tried 31 seconds 0.56
+PASS 15 [910, 920] boxes 26 empty 0 floor/1e8 70606 tried 26 seconds 0.44
+PASS 16 [920, 930] boxes 18 empty 0 floor/1e8 183660 tried 18 seconds 0.3
+PASS 17 [930, 940] boxes 15 empty 0 floor/1e8 188894 tried 15 seconds 0.25
+PASS 18 [940, 960] boxes 16 empty 0 floor/1e8 453395 tried 16 seconds 0.27
+PASS 19 [960, 980] boxes 14 empty 0 floor/1e8 12266 tried 14 seconds 0.21
+PASS 20 [980, 1000] boxes 7 empty 0 floor/1e8 203841 tried 7 seconds 0.11
+
+Checking short/check.py
+PASS exponent conversion and short-distance constants
+PASS slope and row windows 57360 and dyadic sign threshold
+PASS parts 21 boxes 640 empty 28 four pivots 83 floor/1e8 11240
+PASS parts 21 boxes 1014 empty 1 four pivots 805 floor/1e8 11249
+
+Checking ../ratio_swell/stationary/window.py
+den 2400 b >= 571/2500 X intervals 1000 max upper rounded up / 10^6 -162299 cell 474
+den 2048 b >= 229/1000 X intervals 1000 max upper rounded up / 10^6 -267701 cell 474
+den 1600 b >= 287/1250 X intervals 1000 max upper rounded up / 10^6 -172747 cell 476
+den 750 b >= 571/2500 X intervals 299 max upper rounded up / 10^6 -289696 cell 298
+PASS stationary prefixes and pure-power replacement
+
+Checking work_current\check.exe
+H(d) upper bound 0.947082127712
+PASS a > 1/100, boxes 3620 maximum S/(a M^4) -0.0100443460577
+PASS v/u > 0.125 boxes 1152 minimum terminal margin 0.000270169793874
+
+Checking work_current\depth.exe
+PASS log F(v) < 0.39 boxes 3476 minimum terminal margin 7.29737226086e-05
+
+Checking central/check.py
+PASS trial references 31 cells 63488 max residuals 9 43 unit 1e-6
+quadrature: saved field arrays: saved
+
+Checking central/energy.py
+PASS t >= 539998 /10^6  gamma = 72 /100  min row 76555969  Cholesky margin 64015407268
+PASS t >= 609998 /10^6  gamma = 71 /100  min row 90978890  Cholesky margin 63941713964
+PASS t >= 659998 /10^6  gamma = 69 /100  min row 62527956  Cholesky margin 63928953601
+PASS t >= 759998 /10^6  gamma = 67 /100  min row 77708709  Cholesky margin 63823494912
+PASS t >= 829998 /10^6  gamma = 65 /100  min row 72187180  Cholesky margin 63747621667
+PASS t >= 899998 /10^6  gamma = 63 /100  min row 70150240  Cholesky margin 63768930874
+PASS t >= 939998 /10^6  gamma = 62 /100  min row 76940173  Cholesky margin 63725893004
+
+Checking ../ratio_reef/comparison/balanced.py
+stationarity derivative < 236, moment constants 17, 23, 53
+linear comparison 0 6076114
+linear comparison 1000 8303105
+balance 85 to 40 floor /1e6 126152
+balance 90 to 110 floor /1e6 115686
+balance 94 to 150 floor /1e6 152957
+balance 97 to 180 floor /1e6 153396
+balance 99 to 200 floor /1e6 138278
+balance 100 to 220 floor /1e6 59753
+PASS
+
+Checking near/verify.py
+reference, density, distance conversion, negative direct term PASS
+Q coefficient 0.712474
+bands 112
+2 4
+4 8
+8 16
+16 32
+32 64
+64 128
+128 192
+192 256
+256 320
+320 384
+384 448
+448 512
+512 576
+576 640
+640 704
+704 768
+768 832
+832 896
+896 960
+960 1024
+1024 1040
+1040 1056
+1056 1072
+1072 1088
+1088 1104
+1104 1120
+1120 1136
+1136 1152
+1152 1168
+1168 1184
+1184 1192
+1192 1200
+1200 1208
+1208 1216
+1216 1224
+1224 1232
+1232 1240
+1240 1248
+1248 1256
+1256 1264
+1264 1272
+1272 1280
+1280 1288
+1288 1296
+1296 1300
+1300 1304
+1304 1308
+1308 1312
+1312 1316
+1316 1320
+1320 1324
+1324 1328
+1328 1332
+1332 1336
+1336 1340
+1340 1344
+1344 1346
+1346 1348
+1348 1350
+1350 1352
+1352 1354
+1354 1356
+1356 1358
+1358 1360
+1360 1362
+1362 1364
+1364 1366
+1366 1368
+1368 1370
+1370 1372
+1372 1374
+1374 1376
+1376 1378
+1378 1380
+1380 1382
+1382 1384
+1384 1388
+1388 1392
+1392 1396
+1396 1400
+1400 1404
+1404 1408
+1408 1412
+1412 1416
+1416 1420
+1420 1424
+1424 1432
+1432 1440
+1440 1448
+1448 1456
+1456 1464
+1464 1472
+1472 1480
+1480 1488
+1488 1496
+1496 1504
+1504 1520
+1520 1536
+1536 1552
+1552 1568
+1568 1584
+1584 1600
+1600 1616
+1616 1632
+1632 1648
+1648 1664
+1664 1728
+1728 1792
+1792 1856
+1856 1920
+1920 1984
+1984 2045
+bands 112 operator grid 2048 central band 1364 1366
+central eps, rem, energy, charge, cross lo hi
+0.05320503 0.34818699 0.82633197 0.56098624 -0.01575839 0.10371010
+quantity s_lo s_hi (1e-4), lower bounds for left >= half and left <= half (1e-6)
+H 15 200 128700 129270
+H 200 400 84711 80075
+H 400 500 65477 56225
+H 500 580 45678 34587
+H 580 620 37742 24130
+H 620 640 32092 17435
+H 640 650 29534 14028
+H 650 660 26745 9255
+stationary 15 30 36576 36424
+stationary 30 45 31779 30935
+stationary 45 55 26963 25354
+stationary 55 60 24686 22659
+stationary 60 65 19254 12799
+stationary 65 70 7091 4798
+PASS
+
+Checking ../ratio_crest/upper/cutoff.py
+total coefficients 135962/5 113/5
+PASS tau >= 180, lower excess > 7962 h tau^2
+
+Checking central/run.py
+RESULT 560 600 16 0 999 0.35149349 71 0.053214184 0 0.053214184
+RESULT 600 640 16 0 999 0.42710151 55 0.028470115 0 0.028470115
+RESULT 640 660 16 0 999 0.46490553 25 0.034695173 0 0.034695173
+RESULT 660 680 16 0 999 0.5151529 192 0.015154559 0 0.015154559
+RESULT 680 700 16 0 999 0.4705885 192 0.012411759 0 0.012411759
+RESULT 700 720 16 0 999 0.42857163 192 0.010068845 0 0.010068845
+RESULT 720 740 16 0 999 0.38888977 27 0.0056358721 0 0.0056358721
+RESULT 740 760 16 0 999 0.35135206 30 0.0017487494 0 0.0017487494
+RESULT 760 770 16 0 999 0.31579013 19 0.0031880961 0 0.0031880961
+RESULT 770 780 12 0 999 0.2987019 17 0.002047283 0 0.002047283
+RESULT 780 790 8 0 999 0.28205158 16 0.001026508 0 0.001026508
+RESULT 790 800 8 0 999 0.2658231 18 0.00021508736 0 0.00021508736
+RESULT 800 805 8 24000 999 0.2500002 14 0.00062708847 0 0.00062708847
+RESULT 805 810 8 24000 999 0.2422365 14 0.00039995981 0 0.00039995981
+RESULT 810 815 8 24000 999 0.23456836 16 0.00019961913 0 0.00019961913
+RESULT 815 820 8 24000 999 0.22699407 19 2.7282727e-05 0 2.7282727e-05
+RESULT 820 825 8 24000 999 0.21951285 16 -0.00010318204 28583 1.7594918e-05
+RESULT 820 825 8 24000 45 0.045 78 3.2458375e-05 0 3.2458375e-05
+RESULT 825 830 8 29000 999 0.21212134 24 -7.0146519e-05 29830 2.004313e-05
+RESULT 825 830 8 29000 45 0.045 113 0.000150416 0 0.000150416
+RESULT 830 835 8 24000 999 0.20481968 23 -0.00011607039 29870 2.1141389e-05
+RESULT 830 835 8 24000 45 0.045 104 6.2582512e-05 0 6.2582512e-05
+RESULT 835 840 8 24000 999 0.19760547 21 -0.00012957332 28818 1.4147422e-05
+RESULT 835 840 8 24000 45 0.045 91 1.2394982e-05 0 1.2394982e-05
+RESULT 840 845 8 24000 999 0.19047639 19 -2.8501181e-05 23810 9.9549819e-06
+RESULT 840 845 8 24000 45 0.045 78 8.4076258e-05 0 8.4076258e-05
+RESULT 845 850 8 24000 999 0.18343258 16 0.00014091233 0 0.00014091233
+RESULT 850 855 8 24000 999 0.17647102 19 0.00032503897 0 0.00032503897
+RESULT 855 860 8 24000 999 0.16959108 18 0.00054020506 0 0.00054020506
+RESULT 860 870 8 0 999 0.1627914 105 0.00011793192 0 0.00011793192
+RESULT 870 880 8 0 999 0.14942594 135 0.00033463916 0 0.00033463916
+RESULT 880 890 8 0 999 0.13636432 128 0.00086220585 0 0.00086220585
+RESULT 890 900 8 0 999 0.12359595 191 0.0017304677 0 0.0017304677
+RESULT 900 920 16 0 999 0.11111141 191 0.00033804431 0 0.00033804431
+RESULT 920 940 16 0 999 0.086956748 190 0.0047018359 0 0.0047018359
+RESULT 940 1000 16 0 999 0.063830156 191 0.0053163845 0 0.0053163845
+PASS 31 of 31 position intervals, 36 peak checks, minimum reported positive bound 9.9549819e-06
+
+PASS current chapter, with the cited earlier lemmas
+Recomputed sums, fields, rows, second triangle: False False True True
+Saved data used for optional checks shown as False.
+
+Checking near/distance.py
+short sensitivity factor [117.567180 +/- 3e-11]
+global sensitivity factor [617.331321 +/- 4.41e-7]
+central sensitivity factor [294.529182 +/- 3e-11]
+radius .0275 ratio [0.644387516 +/- 3.92e-10]
+radius .038 ratio [0.467122701 +/- 1.73e-11]
+Ideal interpolation norm < [3.57321545 +/- 7.37e-10]  rounded bound 3.8
+3000000 7200000 in units 1/300000000, |S| > .0146
+7200000 188009100 in units 1/300000000, |S| > .0345
+211709100 299400000 in units 1/300000000, |S| > .0345
+minimum margin [0.0002007744258 +/- 3.90e-14]
+PASS separation from arbitrary single breakpoint > 0.000055 when H >= 0
+
+Checking gap.py
+PASS H > 6e-6 at all stationary points except F_*
+Near lower bound in units of 1e-6: 6117111/1000000 central > 9
+
+PASS Combined results match all 112 near bands, 31 central intervals and 36 peak checks.

@@ -1,0 +1,3 @@
+PASS 27 unfolded derivative source rows including the corrected density
+PASS 27 unfolded anchor rows and differentiated primitives
+PASS 72 unfolded rows at the eight additional breakpoints

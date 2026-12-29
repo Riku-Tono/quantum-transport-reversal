@@ -10,29 +10,41 @@
 
 | Question | Where to start |
 |---|---|
-| Why does the sign change at 14 sites? | [Exact decomposition](general_coupling/audit/README.md) and [table of rational values](general_coupling/audit/results.csv) |
-| How does the first negative size diverge? | [Initial numerical study](claude_beta_star/README.md), [all-sizes positivity proof](../ja/generalN/beta_positivity/proof.md), [checks](beta_positivity/README.md) and [review](claude_beta_positivity_review/README.md) |
+| Why does the sign change at 14 sites? | [Exact decomposition](general_coupling/audit/README.en.md) and [table of rational values](general_coupling/audit/results.csv) |
+| How does the first negative size diverge? | [Initial numerical study](claude_beta_star/README.md), [all-sizes positivity proof](beta_positivity/proof.md), [checks](beta_positivity/README.md) and [review](claude_beta_positivity_review/README.md) |
 | What remains when the leading term vanishes? | [Zeta corrections](research_zeta_asymptotics/FINAL_REPORT.md), [revised chapter 05](ratio_threshold/review/05_revised.md) and [finite-size data](research_zeta_asymptotics/results/comparison.csv) |
 | What if the coupling is not a power law? | [First counterexamples](general_coupling/README.md), [refined estimates](ratio_threshold/README.md), [repeated sign changes as size varies](ratio_next/upper/extra.md) and [the breakpoint family](ratio_break/README.md) |
-| Can adding breakpoints lower the threshold? | [Continuum minimizers](ratio_wave/global.md), [local comparison](ratio_surf/local/README.md) and [numerical searches](ratio_surf/middle/README.md) |
-| Can a finite chain reach zero first? | [Equality of the thresholds](ratio_crest/upper/cutoff.md) and [finite-size corrections](ratio_crest/upper/critical.md) |
-| What bounds hold for all admissible couplings? | [Latest results](ratio_peak/README.md), [positivity at 0.228](ratio_peak/positive/README.md), [lower bound](ratio_peak/slope/README.md), [upper bound](ratio_peak/upper/README.md) and [verification records](ratio_peak/verification.txt) |
-| Could a different profile tie or beat the one-breakpoint candidate? | [Sensitivity on the full interval](ratio_crest/sensitivity/README.md) and [necessary conditions for competing profiles](ratio_peak/global/amplitude.md) |
+| Can adding breakpoints lower the threshold? | [Continuum minimizers](ratio_wave/global.en.md), [local comparison](ratio_surf/local/README.md) and [numerical searches](ratio_surf/middle/README.md) |
+| Can a finite chain reach zero first? | [Equality of the thresholds](ratio_crest/upper/cutoff.en.md) and [finite-size corrections](ratio_crest/upper/critical.md) |
+| What bounds hold for all admissible couplings? | [Positivity through 0.228](ratio_peak/README.en.md), [positivity at 0.228](ratio_peak/positive/README.md), [lower bound](ratio_peak/slope/README.md), [upper bound](ratio_peak/upper/README.md) and [verification records](ratio_peak/verification.txt) |
+| Which profile actually minimizes the continuum functional? | [Global minimum](ratio_current/README.en.md) · [English report](ratio_current/report.en.html) · [Certificate record](ratio_current/replay.txt) |
 
-The recent technical reports are mostly in Japanese. For power laws, the earlier numerical estimate 0.2298033 exceeds the certified root. The revised chapter 05 corrects the exit-term estimate used to justify convergence of the finite-size zeros.
+### From finite chains to a unique continuum minimizer
 
-### Which limit sets the threshold?
-
-Under the adjacent-ratio condition, the first zero of the continuum minimum sets the threshold for all chain lengths. **Every finite chain with $N\ge3$ still has a strictly positive coefficient at the threshold.** The [computer-assisted bounds](ratio_peak/README.md) give
+The [latest proof](ratio_current/README.en.md) determines the sharp cap on the local decay exponent. The coefficient is strictly positive at this cap for every finite chain. Only the continuum minimum reaches zero.
 
 $$
 \begin{aligned}
-0.228004147192143559 &< b_{\mathrm{sup}}=b_\infty \\
-&\le b_{\ast}<0.22963485289499073204934400884 .
+b_{\mathrm{sup}} &= b_\infty = b_{\ast},\\
+0.229634852894990732049344004111 &< b_{\ast}\\
+&< 0.229634852894990732049344004181 .
 \end{aligned}
 $$
 
-Here $b_{\ast}$ is the minimum critical exponent for a power law that becomes constant at a single breakpoint in $[0.666179,0.666216]$. The [local result](ratio_peak/global/amplitude.md) rules out nearby competitors. Whether $b_{\mathrm{sup}}=b_{\ast}$ and whether the minimizing profile is unique remain open.
+| Read in order | Result |
+|---|---|
+| [Derivation of the coefficient](general_coupling/audit/README.en.md) · [Continuum functional](ratio_wave/variation/README.en.md) | The ordered strong-dephasing and large-exit limits give a coefficient whose sign can be studied separately from flux crossings. |
+| [Continuum minimizers](ratio_wave/global.en.md) · [Transfer theorem](ratio_crest/upper/cutoff.en.md) | Interpolation and a strict finite-size correction reduce the threshold problem to the continuum. |
+| [Earlier proof guide](COUPLING_PROOFS.md) · [Positivity through 0.228](ratio_peak/README.en.md) | Uniform bounds for arbitrary coupling sequences give a lower bound on the critical exponent. |
+| [A single breakpoint](ratio_tide/README.en.md) · [Enclosure](ratio_tide/upper/README.en.md) | Optimize over all breakpoint positions and enclose the critical exponent and location. |
+| [Bounded stationary profiles](ratio_swell/README.en.md) · [Unbounded profiles](ratio_reef/README.en.md) | Raise the all-sizes positivity bound first to 0.2284 and then to 0.229. |
+| [Final comparison](ratio_current/README.en.md) · [Replay instructions](../START_HERE.md) | Overlapping estimates cover all admissible profiles. At the critical exponent the normalized minimizer is unique. |
+
+The final chapter has ten parts in English and Japanese. Some earlier technical appendices are available in Japanese only. Earlier reports describe the questions open at the time. For pure power laws, the early numerical estimate 0.2298033 exceeds the certified root. The revised chapter 05 corrects the exit-term estimate used for convergence of the finite-size zeros.
+
+### Which limit sets the threshold?
+
+The continuum minimum first reaches zero at the exponent of the single-breakpoint profile. At this exponent, every other nonconstant first-order stationary profile would have to satisfy $H>6\cdot10^{-6}$. Whether such profiles exist remains open.
 
 ## How to read the proof
 

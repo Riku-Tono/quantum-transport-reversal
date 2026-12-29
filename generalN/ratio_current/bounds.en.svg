@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="464" viewBox="0 0 960 464" role="img" aria-labelledby="title desc">
+<title id="title">Coverage of the proof and bounds on other stationary profiles</title>
+<desc id="desc">The local and central proofs overlap from 0.029 to 0.0319. Any other nonconstant stationary profile has oscillation between 0.000055 and 0.39.</desc>
+<rect width="960" height="464" rx="18" fill="#f2f6fa"/>
+<g font-family="Arial, sans-serif">
+<text x="35.0" y="39.0" text-anchor="start" fill="#153249" font-size="22" font-weight="700">01    Global minimum</text>
+<text x="923.0" y="38.0" text-anchor="end" fill="#415d71" font-size="16" font-weight="500">Exponent distance after adjusting the endpoints    Δ = L + P</text>
+<rect x="546.6" y="78.0" width="48.3" height="115.0" rx="0" fill="#c5e6e1"/>
+<rect x="64.0" y="86.0" width="530.8" height="36.0" rx="5" fill="#00786d"/>
+<rect x="546.6" y="144.0" width="349.4" height="36.0" rx="5" fill="#26568d"/>
+<path d="M892 144 l22 18 -22 18z" fill="#26568d"/>
+<text x="78.0" y="110.0" text-anchor="start" fill="white" font-size="17" font-weight="700">Local proof    0 ≤ Δ ≤ 0.0319</text>
+<text x="559.6" y="168.0" text-anchor="start" fill="white" font-size="17" font-weight="700">Central proof    Δ ≥ 0.029</text>
+<text x="570.7" y="68.0" text-anchor="middle" fill="#00786d" font-size="15" font-weight="700">Overlap</text>
+<rect x="64.0" y="197.0" width="832.0" height="1.0" rx="0" fill="#bdccd6"/>
+<rect x="63.5" y="197.0" width="1.0" height="7.0" rx="0" fill="#415d71"/>
+<text x="64.0" y="223.0" text-anchor="middle" fill="#415d71" font-size="15" font-weight="500">0</text>
+<rect x="229.9" y="197.0" width="1.0" height="7.0" rx="0" fill="#415d71"/>
+<text x="230.4" y="223.0" text-anchor="middle" fill="#415d71" font-size="15" font-weight="500">0.01</text>
+<rect x="396.3" y="197.0" width="1.0" height="7.0" rx="0" fill="#415d71"/>
+<text x="396.8" y="223.0" text-anchor="middle" fill="#415d71" font-size="15" font-weight="500">0.02</text>
+<rect x="546.1" y="197.0" width="1.0" height="7.0" rx="0" fill="#415d71"/>
+<text x="546.6" y="223.0" text-anchor="end" fill="#415d71" font-size="15" font-weight="500">0.029</text>
+<rect x="594.3" y="197.0" width="1.0" height="7.0" rx="0" fill="#415d71"/>
+<text x="594.8" y="223.0" text-anchor="start" fill="#415d71" font-size="15" font-weight="500">0.0319</text>
+<rect x="729.1" y="197.0" width="1.0" height="7.0" rx="0" fill="#415d71"/>
+<text x="729.6" y="223.0" text-anchor="middle" fill="#415d71" font-size="15" font-weight="500">0.04</text>
+<rect x="895.5" y="197.0" width="1.0" height="7.0" rx="0" fill="#415d71"/>
+<text x="896.0" y="223.0" text-anchor="middle" fill="#415d71" font-size="15" font-weight="500">0.05</text>
+<rect x="32.0" y="250.0" width="896.0" height="1.0" rx="0" fill="#bdccd6"/>
+<text x="35.0" y="288.0" text-anchor="start" fill="#153249" font-size="22" font-weight="700">02    Other nonconstant stationary profiles</text>
+<text x="923.0" y="287.0" text-anchor="end" fill="#415d71" font-size="16" font-weight="500">Oscillation d with a free breakpoint (log scale)</text>
+<rect x="64.0" y="341.0" width="832.0" height="36.0" rx="5" fill="#c4e7e0"/>
+<rect x="187.2" y="341.0" width="640.8" height="36.0" rx="0" fill="#ffdcba"/>
+<text x="507.6" y="365.0" text-anchor="middle" fill="#a94408" font-size="17" font-weight="700">Open region    H &gt; 0.000006 required</text>
+<rect x="186.4" y="332.0" width="1.6" height="48.0" rx="0" fill="#153249"/>
+<text x="187.2" y="326.0" text-anchor="middle" fill="#153249" font-size="16" font-weight="700">0.000055</text>
+<rect x="827.2" y="332.0" width="1.6" height="48.0" rx="0" fill="#153249"/>
+<text x="828.0" y="326.0" text-anchor="middle" fill="#153249" font-size="16" font-weight="700">0.39</text>
+<text x="73.0" y="365.0" text-anchor="start" fill="#00786d" font-size="15" font-weight="700">Excluded</text>
+<text x="895.0" y="365.0" text-anchor="end" fill="#00786d" font-size="12" font-weight="700">Excluded</text>
+<rect x="64.0" y="396.0" width="832.0" height="1.0" rx="0" fill="#bdccd6"/>
+<rect x="63.5" y="396.0" width="1.0" height="7.0" rx="0" fill="#415d71"/>
+<text x="64.0" y="425.0" text-anchor="middle" fill="#415d71" font-size="15" font-weight="500">0.00001</text>
+<rect x="229.9" y="396.0" width="1.0" height="7.0" rx="0" fill="#415d71"/>
+<text x="230.4" y="425.0" text-anchor="middle" fill="#415d71" font-size="15" font-weight="500">0.0001</text>
+<rect x="396.3" y="396.0" width="1.0" height="7.0" rx="0" fill="#415d71"/>
+<text x="396.8" y="425.0" text-anchor="middle" fill="#415d71" font-size="15" font-weight="500">0.001</text>
+<rect x="562.7" y="396.0" width="1.0" height="7.0" rx="0" fill="#415d71"/>
+<text x="563.2" y="425.0" text-anchor="middle" fill="#415d71" font-size="15" font-weight="500">0.01</text>
+<rect x="729.1" y="396.0" width="1.0" height="7.0" rx="0" fill="#415d71"/>
+<text x="729.6" y="425.0" text-anchor="middle" fill="#415d71" font-size="15" font-weight="500">0.1</text>
+<rect x="895.5" y="396.0" width="1.0" height="7.0" rx="0" fill="#415d71"/>
+<text x="896.0" y="425.0" text-anchor="middle" fill="#415d71" font-size="15" font-weight="500">1</text>
+</g></svg>

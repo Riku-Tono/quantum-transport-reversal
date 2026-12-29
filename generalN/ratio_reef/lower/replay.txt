@@ -1,0 +1,2 @@
+PASS references 46 cells 94208 minimum H floor 62872 max residuals 60 98 minimum origin integral floor -9466144 unit 1e-6
+quadrature: saved field arrays: recalculated

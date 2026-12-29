@@ -18,29 +18,36 @@
 | べき乗以外の結合 | [最初の反例](../../generalN/general_coupling/README.md) · [評価の改良](../../generalN/ratio_threshold/README.md) · [地点数を変えたときの無限回の符号変化](../../generalN/ratio_next/upper/extra.md) · [折れ点のある結合](../../generalN/ratio_break/README.md) |
 | 折れ点を増やすと臨界指数は下がるか | [連続極限の最小点](../../generalN/ratio_wave/global.md) · [局所比較](../../generalN/ratio_surf/local/README.md) · [数値探索](../../generalN/ratio_surf/middle/README.md) |
 | 有限サイズで先にゼロになるか | [上限の一致](../../generalN/ratio_crest/upper/cutoff.md) · [有限サイズ補正](../../generalN/ratio_crest/upper/critical.md) |
-| 一般の結合で正値性を保証できる範囲 | [最新の結果](../../generalN/ratio_peak/README.md) · [指数 0.228 での正値性](../../generalN/ratio_peak/positive/README.md) · [下界](../../generalN/ratio_peak/slope/README.md) · [上界](../../generalN/ratio_peak/upper/README.md) · [検算記録](../../generalN/ratio_peak/verification.txt) |
-| 一折れ点候補と同率か、それを下回る別の形があるか | [全区間での感度](../../generalN/ratio_crest/sensitivity/README.md) · [別の形が存在するための必要条件](../../generalN/ratio_peak/global/amplitude.md) |
+| 一般の結合で正値性を保証できる範囲 | [指数 0.228 までの結果](../../generalN/ratio_peak/README.md) · [指数 0.228 での正値性](../../generalN/ratio_peak/positive/README.md) · [下界](../../generalN/ratio_peak/slope/README.md) · [上界](../../generalN/ratio_peak/upper/README.md) · [検算記録](../../generalN/ratio_peak/verification.txt) |
+| 最小点の一意性と残る停留点の問題 | [最新の証明](../../generalN/ratio_current/README.md) · [数式表示版](../../generalN/ratio_current/report.html) · [検算記録](../../generalN/ratio_current/replay.txt) |
 
 べき乗結合の初期の概算値 0.2298033 は、厳密な臨界指数を上回ります。有限サイズの零点の収束については、出口項の評価を訂正した第05章の修正版を参照してください。
 
 ### 全サイズの正値性の上限はどこで決まるか
 
-隣接比条件のもとでは、連続極限で最小値が初めてゼロになる指数が、全サイズの正値性の上限を決めます。**上限ちょうどでも、有限の $N\ge3$ では係数は厳密に正です。** [計算機援用証明](../../generalN/ratio_peak/README.md)で得た上下界は次のとおりです。
+隣接比条件のもとでは、連続極限で最小値が初めてゼロになる指数が、全サイズの正値性の上限を決めます。上限ちょうどでも、有限の $`N\ge3`$ では係数が厳密に正です。
 
 $$
 \begin{aligned}
-0.228004147192143559 &< b_{\mathrm{sup}}=b_\infty \\
-&\le b_{\ast}<0.22963485289499073204934400884 .
+b_{\mathrm{sup}} &= b_\infty = b_{\ast},\\
+0.229634852894990732049344004111 &< b_{\ast}\\
+&< 0.229634852894990732049344004181 .
 \end{aligned}
 $$
 
-ここで $b_{\ast}$ は、べき乗から定数に切り替わる折れ点を $[0.666179,0.666216]$ 内で動かしたときの臨界指数の最小値です。[局所比較](../../generalN/ratio_peak/global/amplitude.md)により、候補の近くでは同率も逆転も起きません。一般結合全体で $b_{\mathrm{sup}}=b_{\ast}$ が成り立つか、最小値を与える形が一意かは未解決です。
+| 証明の順序 | 結果 |
+|---|---|
+| [一折れ点の臨界指数](../../generalN/ratio_tide/README.md) · [区間評価](../../generalN/ratio_tide/upper/README.md) | 折れ点の全範囲で最適な位置を決定します。 |
+| [有界な停留点](../../generalN/ratio_swell/README.md) · [非有界な停留点](../../generalN/ratio_reef/README.md) | 全サイズ共通の正値性を 0.2284、さらに 0.229 まで拡張します。 |
+| [大域最小性](../../generalN/ratio_current/README.md) · [再現手順](../../START_HERE.md) | 近傍と中央の評価を合わせ、臨界点で規格化した最小点が一意であることを示します。 |
+
+各章には執筆時の未解決事項が残っています。現在も、臨界点で $`H>6\cdot10^{-6}`$ を満たす別の非定数の一階停留点が存在するかは未決定です。
 
 ## 証明の読み方
 
-結合指数 $\beta=1$ の場合を扱います。総地点数は $`N`$、出口を除いた地点数は $`n=N-1`$、勾配は $a=d/J>0$ です。ここでいう「全勾配」は、固定した各 $N$ で、任意の正の勾配と再注入率に対して逆転の有限な消滅境界がないという意味です。
+結合指数 $`\beta=1`$ の場合を扱います。総地点数は $`N`$、出口を除いた地点数は $`n=N-1`$、勾配は $`a=d/J>0`$ です。ここでいう「全勾配」は、固定した各 $`N`$ で、任意の正の勾配と再注入率に対して逆転の有限な消滅境界がないという意味です。
 
-1. [判定量の定義と同時極限](codex_proof/F_criterion.md)で、なぜ $F(-a)>F(a)$ なら下り優勢の点を確保できるかを確認します。上り優勢の点は[強ノイズ側の結果](beta1_threshold_proof.html)を使います。
+1. [判定量の定義と同時極限](codex_proof/F_criterion.md)で、なぜ $`F(-a)>F(a)`$ なら下り優勢の点を確保できるかを確認します。上り優勢の点は[強ノイズ側の結果](beta1_threshold_proof.html)を使います。
 2. [全範囲の証明](theta_proof/report.md)の最初の表で、地点数と勾配がどの評価に対応するかを確認します。最後の範囲では[両端の寄与を合わせる計算](theta_proof/finish.md)の §4 が要点です。
 3. [検討報告](claude_theta_review/report.md)の §6〜7 で、点検された論証と、既報から引き継いだ前提を確認できます。[数値照合のスクリプトと出力](claude_theta_review/README.md)も収録しています。
 
@@ -52,11 +59,11 @@ $$
 |---|---|
 | [初期の部分証明](codex_proof/overview.md) | 14〜33地点で全勾配を扱い、34地点以上では中間の勾配が残った |
 | [主要項と残差への分解](claude_final_proof/report.md) | 地点数ごとの証明書で14〜221地点を連続して確認。[保存記録](../../generalN/claude_final_proof/results/)には257、385、513地点の個別計算もある |
-| [テプリッツ行列の交換子](toeplitz_proof/report.md) | 地点数に上限を設けず、14地点以上で $a\ge0.10$ を保証 |
+| [テプリッツ行列の交換子](toeplitz_proof/report.md) | 地点数に上限を設けず、14地点以上で $`a\ge0.10`$ を保証 |
 | [残差の一様評価](residual_proof/report.md) | 全勾配の保証が3,516地点まで拡大。大きな地点数と小さな勾配の同時極限も評価 |
-| [有限サイズの補正](claude_residual_proof/report.md) | 小勾配の条件を $an\le2.37$ に広げ、3,704地点まで接続。二つの数列の上界は未確定 |
-| [厳密解の列和と小勾配](delta_proof/report.md) | 列和の減衰率を評価。別に $an\le6.75$ まで広げ、[14,034地点まで接続](delta_proof/coverage.md) |
-| [両端の寄与と対角補正](theta_proof/report.md) | 残った範囲で混合項の打ち消しを使い、すべての $N\ge14$ と $a>0$ で $\Delta F/a\ge0.01$ を導出 |
+| [有限サイズの補正](claude_residual_proof/report.md) | 小勾配の条件を $`an\le2.37`$ に広げ、3,704地点まで接続。二つの数列の上界は未確定 |
+| [厳密解の列和と小勾配](delta_proof/report.md) | 列和の減衰率を評価。別に $`an\le6.75`$ まで広げ、[14,034地点まで接続](delta_proof/coverage.md) |
+| [両端の寄与と対角補正](theta_proof/report.md) | 残った範囲で混合項の打ち消しを使い、すべての $`N\ge14`$ と $`a>0`$ で $`\Delta F/a\ge0.01`$ を導出 |
 | [Claude によるレビュー](claude_theta_review/report.md) | 最後の不等式と検算コードを点検。既報の解析補題の一部は再点検の対象外 |
 
 ### 証明書を確認する

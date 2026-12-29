@@ -1,5 +1,7 @@
 # 一折れ点の最小点と一般結合への変分
 
+[English](README.en.md) · **日本語**
+
 $$
  F(x)=\min(x,u)^{-b},\qquad H(\beta(u),u)=0,\qquad
  u_0=0.6661973,\quad J=[0.666179,0.666216].

@@ -1,0 +1,3 @@
+H(d) upper bound 0.947082127712
+PASS a > 1/100, boxes 3620 maximum S/(a M^4) -0.0100443460577
+PASS v/u > 0.125 boxes 1152 minimum terminal margin 0.000270169793874

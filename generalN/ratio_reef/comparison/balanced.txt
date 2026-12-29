@@ -1,0 +1,10 @@
+stationarity derivative < 236, moment constants 17, 23, 53
+linear comparison 0 6076114
+linear comparison 1000 8303105
+balance 85 to 40 floor /1e6 126152
+balance 90 to 110 floor /1e6 115686
+balance 94 to 150 floor /1e6 152957
+balance 97 to 180 floor /1e6 153396
+balance 99 to 200 floor /1e6 138278
+balance 100 to 220 floor /1e6 59753
+PASS

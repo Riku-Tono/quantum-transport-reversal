@@ -1,0 +1,16 @@
+Upper bound for u <= 1/2: 0.348494883191
+Upper bound for u <= 1: 0.488591331449
+Terminal boxes: 3323 minimum strict margin: 3.8471832402e-06
+PASS v / u > 0.041 (with 1/1600)
+Upper bound for u <= 1/2: 0.339612378996
+Upper bound for u <= 1: 0.425663108652
+Terminal boxes: 1874 minimum strict margin: 3.19947142324e-06
+PASS v / u > 0.045 (with 1/1024)
+theta = .031 upper u = 1 envelope [0.34545634610233 +/- 3.72e-15]
+theta = .041 upper u = .5 envelope [0.34849488065259 +/- 4.35e-15]
+theta = .041 upper u = 1 envelope [0.48859132903173 +/- 5.47e-16]
+PASS log scale bound [0.73349626195142 +/- 6.81e-16] < 0.7335
+For the terminal comparison on 1/2 <= u <= 1 also run far.cpp.
+5000 upper bounds, max [-0.03290301946967 +/- 3.10e-15]
+PASS every nonconstant stationary profile at b* starts with a power beyond 1/1024
+PASS improved logarithmic bound [0.71211944265066 +/- 4.34e-15]

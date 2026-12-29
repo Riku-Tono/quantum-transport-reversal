@@ -1,0 +1,101 @@
+Running stationary/check.cpp
+first-switch boxes 1048576 maximum upper bound -0.234334
+origin boxes 3471 maximum upper bound -0.00123124
+normalized row maximum -0.0195489
+mode 0 terminal boxes 1037 minimum lower bound 0.100332
+mode 1 terminal boxes 1676 minimum lower bound 3.74427e-05
+mode 4 terminal boxes 1969 minimum lower bound 8.90414e-05
+PASS origin, terminal switch, moments and first switch
+Running branch/verify.py
+PASS h'(u)/(u-u*) > .17 on [.626697,.705697]
+intervals 175 lower [0.17072198148222959085900701042632201357989098959 +/- 3.93e-48]
+Running global/verify.py
+base upper L2(z), L2(lambda), |z(1)| [1.707940227 +/- 3.84e-10] [1.954959296 +/- 3.10e-10] [0.5531370342 +/- 3.70e-12]
+left <= .10, lower > 3.60
+left <= .24, lower > 1.95
+left <= .34, lower > 1.19
+left <= .43, lower > .70
+left <= .52, lower > .352
+left <= .54, lower > .29
+PASS anchor signs, central density and integrated slope 1.13
+distance, height derivative, residual, Hessian [0.01000000000 +/- 1e-16] [26.72598800 +/- 3e-13] [20.83420000 +/- 3e-13] [299.3772700 +/- 3e-12]
+distance, height derivative, residual, Hessian [0.001000000000 +/- 3e-17] [23.93568000 +/- 3e-13] [20.14455000 +/- 3e-13] [284.1535250 +/- 3e-12]
+PASS both sets of uniform derivative estimates
+local lambda, dz, dz1, dlambda [14.99904210 +/- 3.06e-9] [12.69076129 +/- 3.23e-10] [7.967741935 +/- 4.84e-10] [142.6862795 +/- 3.85e-8]
+single, triangle and total density change [640.4492215 +/- 1.71e-8] [312.2398078 +/- 3.45e-8] [952.6890292 +/- 4.86e-8]
+prefix R, S/(r M^4) upper [0.002000000000 +/- 3e-17] [-1.312032646 +/- 9.56e-12]
+gap prefix coefficient lower, derivative cost upper [1.020040525 +/- 3.91e-10] [0.3427290414 +/- 7.30e-12]
+gap t, d_beta, left gain, H lower [1.525878906e-5 +/- 2.50e-15] [0.01000000000 +/- 1e-16] [0.02219444618 +/- 7.71e-12] [0.03542797440 +/- 6.15e-12]
+gap t, d_beta, left gain, H lower [1.525878906e-5 +/- 2.50e-15] [0.01500000000 +/- 1e-16] [0.02175182877 +/- 5.48e-12] [0.01695360153 +/- 5.65e-12]
+gap t, d_beta, left gain, H lower [1.525878906e-5 +/- 2.50e-15] [0.01820000000 +/- 3e-16] [0.02147318822 +/- 3.57e-12] [0.00082072997 +/- 6.68e-12]
+gap t, d_beta, left gain, H lower 0.0002441406250 [0.01000000000 +/- 1e-16] [0.02648782114 +/- 8.22e-12] [0.03346733768 +/- 5.37e-12]
+gap t, d_beta, left gain, H lower 0.0002441406250 [0.01500000000 +/- 1e-16] [0.02595540382 +/- 4.60e-12] [0.01466418664 +/- 6.89e-12]
+gap t, d_beta, left gain, H lower 0.0002441406250 [0.01780000000 +/- 1e-16] [0.02566191806 +/- 7.90e-12] [0.00064603024 +/- 8.44e-12]
+gap t, d_beta, left gain, H lower [0.002000000000 +/- 3e-17] [0.01000000000 +/- 1e-16] [0.02844590458 +/- 6.37e-12] [0.02854600829 +/- 7.30e-12]
+gap t, d_beta, left gain, H lower [0.002000000000 +/- 3e-17] [0.01500000000 +/- 1e-16] [0.02786607838 +/- 6.37e-12] [0.00943257226 +/- 6.95e-12]
+gap t, d_beta, left gain, H lower [0.002000000000 +/- 3e-17] [0.01680000000 +/- 1e-16] [0.02766022001 +/- 8.83e-12] [0.00066526359 +/- 8.99e-12]
+separate sides right .0172 H lower [0.00060695469 +/- 7.31e-12]
+separate sides left .0168 H lower [0.00066526359 +/- 8.99e-12]
+separate sides left .020 H lower [0.00112608315 +/- 6.61e-12]
+separate sides left .025 H lower [0.0008863304 +/- 2.92e-11]
+central quadratic coefficient before scaling [0.08886631451 +/- 3.71e-12]
+PASS profile reduction and stationary exclusion, delta <= 0.001
+PASS extended reduction with cumulative errors 0.01, 0.0055, 0.0034, 0.002, 0.001
+Running short/near.py
+left logarithmic integral from 17/8192 exceeds [23.205902038649884775099222484086339 +/- 4.68e-34]
+left logarithmic integral exceeds [34.149710219952854949686229716814055 +/- 2.13e-34]
+remainder/d^2 < [144.91235366918515473719847172892821 +/- 5.58e-34]
+65536 .0069 distance to the critical shape [0.013682886076576026696038203841728195 +/- 3.55e-37] floor [0.00077045212420533785454307255114805276 +/- 1.18e-39]
+4096 .007 distance to the critical shape [0.012022700099643424864705314355295657 +/- 1.64e-37] floor [0.00061474053484207152252711948595615005 +/- 1.01e-40]
+500 .0061 distance to the critical shape [0.0097875041113618454597733863926921921 +/- 3.00e-38] floor [0.00070094065842463769082188494918444228 +/- 4.62e-39]
+PASS
+Running lower/slope.py
+k 1.554065159032439248
+Z 2.22692277758657
+M 126.2610343810466813623
+J 2.493460204135384597384
+W0 8.19952966707375074
+W1 1.495367064973558794023
+T0 1.415522552555391394505
+I0 1.115175995565747050711
+E0 0.73316592054074
+F0 4.13949009473427
+R0 3.681911771520876830233
+Qz 1.809767067095432551265
+Qd 28.87227286917754527934
+L 245.5012305440228002819
+lower 0.2283991350149670652151
+PASS
+Running lower/slope.py --extend
+k 1.55407585358753177879
+Z 2.22693830067569
+M 126.2640556663488386357
+J 2.493467089694140091128
+W0 8.19958682308789058
+W1 1.495374207589636280392
+T0 1.415523891978723424936
+I0 1.115177004324132863069
+E0 0.73316664686206
+F0 4.13950472576361
+R0 3.681924250400624409461
+Qz 1.809780446616442483658
+Qd 28.87270839598786778781
+L 245.5060816121940578258
+extended lower bound 9083965/39772134
+continuum margin at 0.2284 0.00005922469135802469135802
+lower 0.2284002412342269590060
+PASS
+Running lower/check.py
+PASS slope and row windows 57360 and dyadic sign threshold
+PASS parts 21 boxes 18951 empty 31 four pivots 17544 floor/1e8 100001
+Running lower/check_extension.py
+PASS parent count 1047 retained 17873 floor/1e8 150065
+PASS children 2095 floor/1e8 151086
+PASS merged tree 19999 empty 31 floor/1e8 150065
+Running stationary/window.py
+den 2400 b >= 571/2500 X intervals 1000 max upper rounded up / 10^6 -162299 cell 474
+den 2048 b >= 229/1000 X intervals 1000 max upper rounded up / 10^6 -267701 cell 474
+den 1600 b >= 287/1250 X intervals 1000 max upper rounded up / 10^6 -172747 cell 476
+den 750 b >= 571/2500 X intervals 299 max upper rounded up / 10^6 -289696 cell 298
+PASS stationary prefixes and pure-power replacement
+PASS 8 Python checks. Prior quadrature and sensitivity data reused.

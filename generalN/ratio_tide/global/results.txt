@@ -1,0 +1,11 @@
+Replaying saved binary64 enclosures from sums.txt
+upper bound on second log-breakpoint derivative 3201073359777/31250000000
+PASS quadrature and transfer constants
+density rows 8187 min 24199/16384
+changes in S, D after scaling 23760079/25000 264853641/50000
+PASS weighted exclusion radius 1/10000 mountain-pass height 3/2000000000
+positive anchors 94 smallest lower [5.39675761948e-6 +/- 4.80e-18]
+central nodes 16 subintervals 4096 H/(u-u*)^2 > [0.335454845880 +/- 1.12e-13]
+central derivative ratio on abs(t) <= .019 > [0.718146466677 +/- 4.47e-13]
+outer chords 76 minimum admissible curvature cap [125.633056598 +/- 2.28e-10]
+PASS H(F_u) >= 0.04 (u-u*)^2 at b_* over all breakpoints

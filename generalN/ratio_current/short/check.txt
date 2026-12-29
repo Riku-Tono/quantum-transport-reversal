@@ -1,0 +1,4 @@
+PASS exponent conversion and short-distance constants
+PASS slope and row windows 57360 and dyadic sign threshold
+PASS parts 21 boxes 640 empty 28 four pivots 83 floor/1e8 11240
+PASS parts 21 boxes 1014 empty 1 four pivots 805 floor/1e8 11249

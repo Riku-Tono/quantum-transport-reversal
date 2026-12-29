@@ -1,0 +1,11 @@
+short sensitivity factor [117.567180 +/- 3e-11]
+global sensitivity factor [617.331321 +/- 4.41e-7]
+central sensitivity factor [294.529182 +/- 3e-11]
+radius .0275 ratio [0.644387516 +/- 3.92e-10]
+radius .038 ratio [0.467122701 +/- 1.73e-11]
+Ideal interpolation norm < [3.57321545 +/- 7.37e-10]  rounded bound 3.8
+3000000 7200000 in units 1/300000000, |S| > .0146
+7200000 188009100 in units 1/300000000, |S| > .0345
+211709100 299400000 in units 1/300000000, |S| > .0345
+minimum margin [0.0002007744258 +/- 3.90e-14]
+PASS separation from arbitrary single breakpoint > 0.000055 when H >= 0

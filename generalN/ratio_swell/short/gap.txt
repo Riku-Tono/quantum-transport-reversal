@@ -1,0 +1,14 @@
+PASS 0 [0, 750] boxes 11 empty 4 floor/1e8 2317035 tried 11 seconds 0.3
+PASS 1 [750, 760] boxes 7 empty 0 floor/1e8 252284 tried 7 seconds 0.17
+PASS 2 [760, 770] boxes 13 empty 0 floor/1e8 111476 tried 13 seconds 0.31
+PASS 3 [770, 780] boxes 21 empty 0 floor/1e8 328780 tried 21 seconds 0.52
+PASS 4 [780, 790] boxes 27 empty 0 floor/1e8 125507 tried 27 seconds 0.64
+PASS 5 [790, 800] boxes 35 empty 0 floor/1e8 112146 tried 35 seconds 0.83
+PASS 6 [800, 820] boxes 76 empty 0 floor/1e8 103249 tried 76 seconds 1.74
+PASS 7 [820, 840] boxes 91 empty 0 floor/1e8 121545 tried 91 seconds 2.2
+PASS 8 [840, 860] boxes 76 empty 0 floor/1e8 135239 tried 76 seconds 2.38
+PASS 9 [860, 880] boxes 79 empty 0 floor/1e8 118447 tried 79 seconds 2.58
+PASS 10 [880, 900] boxes 85 empty 0 floor/1e8 127759 tried 85 seconds 2.68
+PASS 11 [900, 940] boxes 157 empty 0 floor/1e8 117037 tried 157 seconds 4.53
+PASS 12 [940, 980] boxes 94 empty 0 floor/1e8 128397 tried 94 seconds 2.48
+PASS 13 [980, 1000] boxes 45 empty 0 floor/1e8 131818 tried 45 seconds 1.13

@@ -1,0 +1,7 @@
+abs(t) <= .13 h derivative ratio > [0.70867093704 +/- 2.74e-12]
+abs(t) <= .70 h derivative ratio > [0.63354012693 +/- 2.19e-12]
+global G [70.10997552 +/- 3e-12] B [617.3313214 +/- 4.01e-8]
+small G [13.78536800 +/- 3e-13] B [94.66526281 +/- 5.01e-9]
+central G [26.27598800 +/- 3e-13] B [275.2867520 +/- 3e-12]
+Minimum sign margin [6.7439832299e-5 +/- 4.17e-16]
+PASS every other nonconstant stationary point has log(F(v)/F(0.998)) > 0.00002

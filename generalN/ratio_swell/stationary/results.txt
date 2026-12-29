@@ -1,0 +1,7 @@
+first-switch boxes 1048576 maximum upper bound -0.234334
+origin boxes 3471 maximum upper bound -0.00123124
+normalized row maximum -0.0195489
+mode 0 terminal boxes 1037 minimum lower bound 0.100332
+mode 1 terminal boxes 1676 minimum lower bound 3.74427e-05
+mode 4 terminal boxes 1969 minimum lower bound 8.90414e-05
+PASS origin, terminal switch, moments and first switch

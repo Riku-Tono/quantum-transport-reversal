@@ -1,6 +1,6 @@
 # Quantum transport reversal and exit-site noise
 
-**English** · [日本語](ja/README.md)
+**English** · [日本語](ja/README.md) · [Version 1.0.0](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.0.0) · [Run the checks](START_HERE.md) · [Cite this work](#citation-and-licenses)
 
 **Can extra noise at the exit of a quantum chain prevent uphill transport from overtaking downhill transport?**
 
@@ -8,7 +8,9 @@ We compare the steady-state flux through a quantum chain before and after revers
 
 For **three sites**, reversals disappear when the dephasing rate at the exit reaches about **2.915 times** the rate at the other sites. For **14 or more sites**, the analysis finds **no finite cutoff** for any positive gradient. At every sufficiently large but finite ratio, varying the overall noise strength reverses which direction carries more flux.
 
-**29 December 2026** · [How fast can the coupling decay?](#allowing-the-decay-rate-to-vary) For a decay exponent capped at **0.228**, every finite chain with at least three sites has a positive strong-dephasing coefficient. The continuum limit sets the threshold, and the coefficient stays positive in every finite chain even at that threshold.
+**30 December 2026** · [What if the coupling can decay at different rates?](#allowing-the-decay-rate-to-vary) The sharp bound on the local decay exponent is approximately **0.229634853**. At the threshold, the unique normalized continuum minimizer is a power law that becomes constant about two thirds of the way along the chain. The coefficient stays strictly positive in every finite chain.
+
+[Read the proof in English](generalN/ratio_current/README.en.md) · [Download the illustrated proof as HTML](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/v1.0.0/global-minimum.en.html) · [Verification record](generalN/ratio_current/replay.txt)
 
 [Reversal proof](#main-result) · [Coupling bounds](#allowing-the-decay-rate-to-vary) · [Reproduction ZIPs](#reproducing-the-results) · [Research materials](#research-materials)
 
@@ -101,7 +103,7 @@ Continuity guarantees at least two reversals. Looking only at the sign in the st
 
 Why does the 14-site chain behave differently? For inverse-distance coupling, the strong-dephasing coefficient at large exit noise is about **+1.211 for 13 sites** and **−4.896 for 14**. At 14 sites the contribution from triangles inside the chain (−78.268) outweighs the contribution from triangles touching the exit (+73.372). [Exact calculations](generalN/general_coupling/audit/results.csv) · [Decomposition](generalN/claude_beta_star/results/check_formula.txt)
 
-To vary the distance dependence, write the coupling at distance $j$ as $J f(j)$ with $f(j)>0$. For $N\ge3$ and $n=N-1$, [the coefficient](generalN/general_coupling/audit/README.md) is
+To vary the distance dependence, write the coupling at distance $j$ as $J f(j)$ with $f(j)>0$. For $N\ge3$ and $n=N-1$, [the coefficient](generalN/general_coupling/audit/README.en.md) is
 
 $$
 c_N[f]=\lim_{r\to\infty}\lim_{\Gamma\to\infty}
@@ -121,7 +123,7 @@ $$
 - **At and below the critical exponent**, $0\le\beta\le\beta_{\ast}$, every finite chain satisfies $c_N[f]>n^{5\beta}/32$. At the zero, a positive finite-size correction survives even though $K$ vanishes.
 - **Just above it**, $\beta_{\ast}<\beta<1/4$, the coefficient is negative for every sufficiently large chain. The first size with a negative coefficient grows as a power of $1/(\beta-\beta_{\ast})$ with exponent $1/(1-4\beta_{\ast})\approx12.37825$ as $\beta$ approaches the threshold from above.
 
-Rounding matters. Entering **0.2298033** puts the exponent above the threshold. The [all-sizes proof, §8](ja/generalN/beta_positivity/proof.md) gives a negative example at $N=2^{400}+1$. [Finite-size corrections](generalN/research_zeta_asymptotics/FINAL_REPORT.md) · [Revised argument for the finite-size zero](generalN/ratio_threshold/review/05_revised.md) · [Review](generalN/claude_beta_positivity_review/README.md)
+Rounding matters. Entering **0.2298033** puts the exponent above the threshold. The [all-sizes proof, §8](generalN/beta_positivity/proof.md) gives a negative example at $N=2^{400}+1$. [Finite-size corrections](generalN/research_zeta_asymptotics/FINAL_REPORT.md) · [Revised argument for the finite-size zero](generalN/ratio_threshold/review/05_revised.md) · [Review](generalN/claude_beta_positivity_review/README.md)
 
 ### Allowing the decay rate to vary
 
@@ -131,37 +133,41 @@ $$
 \left(\frac{j}{j+1}\right)^b\le\frac{f(j+1)}{f(j)}\le1 \qquad (j\ge1).
 $$
 
-Let $b_{\mathrm{sup}}$ be the largest cap for which **every** admissible sequence has $c_N[f]>0$ for every $N\ge3$. In the continuum limit, minimize the normalized coefficient over all admissible profiles at each $b$. Call the first zero of this minimum $b_\infty$. The [computer-assisted bounds](generalN/ratio_peak/README.md) give
+Let $b_{\mathrm{sup}}$ be the largest cap for which every admissible sequence has $c_N[f]>0$ for every $N\ge3$. In the continuum problem, minimize the [normalized functional](generalN/ratio_wave/variation/README.en.md) $H$ at each cap. Let $b_\infty$ be the first cap where this minimum is zero. The [computer-assisted proof](generalN/ratio_current/README.en.md) identifies both thresholds with the critical exponent $b_{\ast}$ of a profile with one breakpoint.
 
 $$
 \begin{aligned}
-0.228004147192143559 &< b_{\mathrm{sup}}=b_\infty \\
-&\le b_{\ast}<0.22963485289499073204934400884 .
+b_{\mathrm{sup}} &= b_\infty = b_{\ast},\\
+0.229634852894990732049344004111 &< b_{\ast}\\
+&< 0.229634852894990732049344004181 .
 \end{aligned}
 $$
 
-**Why the continuum limit decides the threshold.** A finite chain cannot reach zero first. If $f(1)/f(n)\le180$, a [direct estimate](generalN/ratio_crest/cap/README.md) guarantees positivity up to $b=0.230$. Above that amplitude ratio, the [comparison with an interpolated profile](generalN/ratio_crest/upper/cutoff.md) gives a strictly positive finite-size correction near the threshold. At $b=b_{\mathrm{sup}}$, **the coefficient is still positive for every finite chain**.
-
-For $0\le b\le0.228$, the [uniform estimate](generalN/ratio_peak/positive/README.md) is $c_N[f]>0.000591872\cdot n/f(n)$. A [derivative bound](generalN/ratio_peak/slope/README.md) extends positivity to slightly larger exponents. Allowing the decay rate to vary lowers the threshold below the pure power-law value $\beta_{\ast}$.
-
-**Can one breakpoint explain the entire gap?** For $f(j)=\min(j,u\cdot n)^{-b}$, the coupling stops decaying at $u\cdot n$. Within $[0.666179,0.666216]$, the continuum critical exponent has a unique minimum $b_{\ast}=\beta(u_{\ast})$ at
+**What attains the bound?** Allow any measurable local exponent between zero and $b_{\ast}$, with no bound on the amplitude ratio or on the number of switches. Among continuum profiles normalized by $F(1)=1$, exactly one gives $H[F]=0$.
 
 $$
-0.666197291756451 < u_{\ast} < 0.666197291756648 .
+F_{\ast}(x)=\left(\frac{u_{\ast}}{\min(x,u_{\ast})}\right)^{b_{\ast}},
+\qquad 0.66619729175654992 < u_{\ast} < 0.66619729175655111 .
 $$
 
-At the slightly higher exponent $b=0.2296348528949907320493440089$, [two nearby breakpoints give opposite signs](generalN/ratio_peak/upper/README.md) for every integer $n\ge2^{1150}$. The coefficient is positive at $u=0.66619729175$ and negative at $u=0.66619729175655$. The breakpoint is unrounded. This size is sufficient, and the first negative size is unknown.
+The profile follows a power law up to $u_{\ast}$, then stays flat. It may diverge at the origin. Without normalization, positive multiples give the same equality. The displayed decimal intervals matter when reproducing the calculation. Rounding $b_{\ast}$ to 0.229634853 puts the input **above** the threshold.
 
-At $b=b_{\ast}$, the [sensitivity changes sign only at the breakpoint](generalN/ratio_crest/sensitivity/README.md) for this candidate. A [local comparison](generalN/ratio_peak/global/amplitude.md) rules out ties or improvements if the change in the local decay exponent, integrated in absolute value against $dr/r$ over $[2^{-16},0.998]$, is at most $6\cdot10^{-6}$. A competitor farther away would require at least two additional nonconstant stationary profiles. **Whether $b_{\mathrm{sup}}=b_{\ast}$ and whether the minimizing profile is unique remain open.**
+**How the proof covers all profiles.** If a profile has $H\le0$, the [endpoint estimates](generalN/ratio_current/far/README.en.md) and [short-distance test](generalN/ratio_current/short/README.en.md) let us fix its behavior at both ends. The remaining distance $\Delta$ measures how far its local exponent is from that of the candidate. A [local comparison](generalN/ratio_current/near/README.en.md) covers $\Delta\le0.0319$. The [central estimate](generalN/ratio_current/central/README.en.md) gives strict positivity for $\Delta\ge0.029$. These ranges overlap, leaving only the stated equality case.
+
+![The local and central estimates overlap. A separate test confines any other nonconstant stationary profile to an open interval in oscillation.](generalN/ratio_current/bounds.en.svg)
+
+**Finite chains.** The [transfer argument](generalN/ratio_crest/upper/cutoff.en.md) gives strict positivity at every finite $N\ge3$ even at the threshold. For $b>b_{\ast}$ there is a finite counterexample. At $0\le b\le0.228$, the earlier [uniform estimate](generalN/COUPLING_PROOFS.md) gives $c_N[f]>0.000591872\cdot n/f(n)$. The variable-decay threshold is strictly below the pure power-law threshold $\beta_{\ast}$.
+
+**What remains open?** Any other nonconstant first-order stationary profile at the critical cap must have $H>6\cdot10^{-6}$. The [stationarity analysis](generalN/ratio_current/README.en.md) leaves the existence of such profiles open. The coefficient describes an ordered limit. Determining a flux reversal still requires both signs at the same exit-noise ratio.
 
 ## Reproducing the results
 
 ### Download and run
 
-Both editions use the same source snapshot. Find the [source revision and SHA-256 checksums](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/repro-couplings-20261229). Use standard CPython 3.13 with pip and venv.
+Both editions use the same source snapshot. Find the [source revision and SHA-256 checksums](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.0.0). Use standard CPython 3.13 with pip and venv.
 
-- [Portable ZIP](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-couplings-20261229/quantum-transport-reversal-couplings-20261229-portable.zip) downloads four pinned packages at setup. Compatible wheels must be available for your platform.
-- [Windows x64 offline ZIP](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-couplings-20261229/quantum-transport-reversal-couplings-20261229-win64-offline.zip) includes the four wheels for 64-bit CPython 3.13 on Windows.
+- [Portable ZIP](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/v1.0.0/quantum-transport-reversal-v1.0.0-portable.zip) downloads four pinned packages at setup. Compatible wheels must be available for your platform.
+- [Windows x64 offline ZIP](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/v1.0.0/quantum-transport-reversal-v1.0.0-win64-offline.zip) includes the four wheels for 64-bit CPython 3.13 on Windows.
 
 Extract all files. In the directory containing `START_HERE.md`, run
 
@@ -169,7 +175,17 @@ Extract all files. In the directory containing `START_HERE.md`, run
 python -X utf8 -B reproduce.py --setup
 ```
 
-The runner verifies file hashes, creates a temporary environment and runs **4 examples, 50 coupling checks and 17 reversal checks**. It compares both plots with the saved SVGs. Allow several minutes or longer. Success ends with `PASS`. Use `--examples`, `--couplings` or `--proofs` to select one group. Choose a named ZIP above. GitHub's automatic source archives omit `reproduce.py`.
+The runner verifies the file hashes, creates a temporary environment and runs **4 examples, 50 coupling checks and 17 reversal checks**. It compares both plots with the saved SVGs. The Zenodo source and the GitHub source archives also contain the runner. The offline ZIP adds the four Windows wheels.
+
+**Run the global minimum checks separately.** In an x64 Native Tools Command Prompt for Visual Studio 2022 with the C++ tools installed, run
+
+~~~sh
+python -X utf8 -B reproduce.py --setup --current
+~~~
+
+This compiles three C++ programs and replays the latest chapter, including 31 position intervals and 36 peak checks. It uses saved quadrature sums, trial densities and local row tables, and relies on earlier analytical lemmas. [Reproduction guide](START_HERE.md) · [Optional recomputations](generalN/ratio_current/README.en.md#4-replaying-the-checks)
+
+Allow several minutes for each command. Both end with `PASS` on success.
 
 ### Check the coupling results from a clone
 
@@ -178,9 +194,9 @@ python -m pip install numpy==2.5.5 python-flint==0.9.0 mpmath==1.3.0
 python -X utf8 -B verification/check_couplings.py
 ```
 
-The [runner](verification/check_couplings.py) covers the power-law threshold, finite-size corrections, exact coefficient table and bounds for variable decay. Expect `PASS 50 coupling checks`. Append `--group peak` for the 33 checks supporting the latest bounds or `--jobs 1` to run sequentially.
+The [runner](verification/check_couplings.py) covers the power-law threshold, finite-size corrections, exact coefficient table and bounds for variable decay. Expect `PASS 50 coupling checks`. Append `--group peak` for the 33 checks supporting the earlier bounds through 0.228 or `--jobs 1` to run sequentially.
 
-The [positivity check](generalN/ratio_peak/positive/README.md) replays 21 certificates covering 19,887 regions. The [sensitivity check](generalN/ratio_peak/global/recompute.py) recomputes all 8,187 rows. The intermediate-size proof assumes IEEE 754 binary64 arithmetic. The upper-bound and derivative checks reuse saved quadrature sums. To regenerate them, see the [latest quadrature instructions](generalN/ratio_peak/upper/README.md), [earlier sums](generalN/ratio_crest/upper/README.md) and [breakpoint derivatives](generalN/ratio_wave/variation/README.md). The analytical arguments require separate review.
+The [positivity check](generalN/ratio_peak/positive/README.md) replays 21 certificates covering 19,887 regions. The [sensitivity check](generalN/ratio_peak/global/recompute.py) recomputes all 8,187 rows. The intermediate-size proof assumes IEEE 754 binary64 arithmetic. The upper-bound and derivative checks reuse saved quadrature sums. To regenerate them, see the [quadrature instructions](generalN/ratio_peak/upper/README.md), [earlier sums](generalN/ratio_crest/upper/README.md) and [breakpoint derivatives](generalN/ratio_wave/variation/README.md). The analytical arguments require separate review.
 
 ### Run the proof checks
 
@@ -227,13 +243,22 @@ python -c "from generalN.exact_strong_noise import analyse_fast; analyse_fast(13
 | Counting crossings for three and four sites | [Addendum](generalN/reversal_addendum.html) · [Threshold formula and prior work](verification/transport_prior_art.html) |
 | Progress on chains of 14 or more sites | [Initial partial proof](generalN/codex_proof/overview.md) · [Reports and checks by stage](generalN/README.md) |
 | Proof for all positive gradients | [Combined report (HTML)](generalN/theta_proof/report.html) · [Final bound](generalN/theta_proof/finish.md) · [Review and numerical checks](generalN/claude_theta_review/README.md) |
-| Power laws and the critical exponent | [Numerical study](generalN/claude_beta_star/README.md) · [Certificates](generalN/beta_positivity/README.md) · [Asymptotic expansion](generalN/research_zeta_asymptotics/FINAL_REPORT.md) |
-| General couplings | [Definition and sign](generalN/general_coupling/audit/README.md) · [Multiple breakpoints](generalN/ratio_surf/README.md) · [Continuum threshold](generalN/ratio_crest/README.md) · [Latest bounds and open questions](generalN/ratio_peak/README.md) |
+| Power laws and the critical exponent | [Numerical study](generalN/claude_beta_star/README.md) · [All-sizes proof](generalN/beta_positivity/proof.md) · [Asymptotic expansion](generalN/research_zeta_asymptotics/FINAL_REPORT.md) |
+| General couplings | [Definition and sign](generalN/general_coupling/audit/README.en.md) · [Multiple breakpoints](generalN/ratio_surf/README.md) · [Continuum threshold](generalN/ratio_crest/README.md) · [Global minimum](generalN/ratio_current/README.en.md) |
 
 Download the HTML reports and open them in a browser to view the equations. The [independent verification archive](verification/quantum_audit_code.zip) includes its own README with environment and build instructions.
 
-The [research index](generalN/README.md) distinguishes early numerical observations from later proofs and links to corrections. Most of the new technical reports are in Japanese.
+The [research index](generalN/README.md) distinguishes early numerical observations from later proofs and links to corrections. All ten sections of the final proof are available in English and Japanese. Some earlier technical appendices are in Japanese.
 
 The model builds on [*Design Principles for Enhanced Quantum Transport with Site-Dependent Noise*](https://arxiv.org/abs/2604.23005) by Lawrence, Wang, and Segal. This repository asks what happens when the energy gradient is reversed and whether extra noise at the exit can eliminate flux reversals.
 
 These research notes were developed and checked with Claude, ChatGPT, and Codex. They have not undergone independent academic peer review or verification in a proof assistant.
+
+## Citation and licenses
+
+Riku Tono (2026). *Quantum transport reversal and exit-site noise* (version 1.0.0) [Software]. [GitHub release](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.0.0) · [CITATION.cff](CITATION.cff)
+
+- **Original source code** is available under the [MIT License](LICENSE).
+- **Original documentation, figures, tables and data** are available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt) where applicable. Credit Riku Tono, link to the [source release](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/v1.0.0) and the [license](https://creativecommons.org/licenses/by/4.0/), and indicate changes.
+
+Third-party materials, including the wheels in the offline ZIP, retain their own licenses.

@@ -1,0 +1,30 @@
+python -B generalN/ratio_swell/lower/verify.py 11 14 7 6 18 3 20
+PASS 11 [870, 880] boxes 1614 empty 0 floor/1e8 100020 tried 1614 seconds 99.88
+PASS 14 [900, 910] boxes 1366 empty 0 floor/1e8 100088 tried 1366 seconds 70.82
+PASS 7 [830, 840] boxes 1077 empty 0 floor/1e8 101433 tried 1077 seconds 55.72
+PASS 6 [820, 830] boxes 913 empty 0 floor/1e8 100206 tried 913 seconds 42.5
+PASS 18 [940, 960] boxes 687 empty 0 floor/1e8 102365 tried 687 seconds 31.99
+PASS 3 [790, 800] boxes 498 empty 0 floor/1e8 100257 tried 498 seconds 18.78
+PASS 20 [980, 1000] boxes 152 empty 0 floor/1e8 105070 tried 152 seconds 6.35
+
+python -B generalN/ratio_swell/lower/verify.py 12 9 15 2 5 1 19
+PASS 12 [880, 890] boxes 1545 empty 0 floor/1e8 100374 tried 1545 seconds 97.42
+PASS 9 [850, 860] boxes 1381 empty 0 floor/1e8 100328 tried 1381 seconds 71.13
+PASS 15 [910, 920] boxes 1132 empty 0 floor/1e8 101092 tried 1132 seconds 57.09
+PASS 2 [770, 790] boxes 897 empty 0 floor/1e8 100001 tried 897 seconds 34.33
+PASS 5 [810, 820] boxes 741 empty 0 floor/1e8 100160 tried 741 seconds 34.14
+PASS 1 [750, 770] boxes 392 empty 0 floor/1e8 102041 tried 392 seconds 14.05
+PASS 19 [960, 980] boxes 261 empty 0 floor/1e8 105384 tried 261 seconds 11.19
+
+python -B generalN/ratio_swell/lower/verify.py 10 13 8 16 17 4 0
+PASS 10 [860, 870] boxes 1486 empty 0 floor/1e8 100239 tried 1486 seconds 92.69
+PASS 13 [890, 900] boxes 1413 empty 0 floor/1e8 100572 tried 1413 seconds 72.87
+PASS 8 [840, 850] boxes 1229 empty 0 floor/1e8 100608 tried 1229 seconds 62.4
+PASS 16 [920, 930] boxes 853 empty 0 floor/1e8 100002 tried 853 seconds 40.67
+PASS 17 [930, 940] boxes 649 empty 0 floor/1e8 109009 tried 649 seconds 30.19
+PASS 4 [800, 810] boxes 569 empty 0 floor/1e8 104661 tried 569 seconds 23.69
+PASS 0 [0, 750] boxes 96 empty 31 floor/1e8 115426 tried 96 seconds 2.76
+
+python -B generalN/ratio_swell/lower/check.py
+PASS slope and row windows 57360 and dyadic sign threshold
+PASS parts 21 boxes 18951 empty 31 four pivots 17544 floor/1e8 100001
