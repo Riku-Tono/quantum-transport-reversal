@@ -1,0 +1,5 @@
+H_t, H_bt upper bounds (display only) 203.5906500515168 21451.41005375547
+PASS |H_bu| < 7800
+PASS 0.666197291657 < u_* < 0.666197291856
+PASS H difference > 4.9e-21 at both previous endpoints
+PASS 0 <= beta(u)-beta(u_*) < 6.75e-23

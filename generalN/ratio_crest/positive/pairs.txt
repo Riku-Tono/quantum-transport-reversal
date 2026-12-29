@@ -1,0 +1,15 @@
+python -B generalN/ratio_crest/positive/check_pairs.py
+PASS power bound at all 1023 positive mesh positions and B slope
+b 227/1000 nonempty boxes 1257
+  box 0 125 500 1000
+  box 738 742 888 894
+  box 984 1000 984 1000
+  box 597 599 819 827
+b 47/207 nonempty boxes 1735
+  box 0 125 500 1000
+  box 781 796 781 796
+  box 984 1000 984 1000
+  box 823 827 929 941
+coefficient endpoints 500000 610000, cases 16 pair checks 221776
+largest cut times 80 1292312194389760 largest total rounded loss 9100873780214
+PASS direct integer sums for 1024 cuts per case, constants and reflected B

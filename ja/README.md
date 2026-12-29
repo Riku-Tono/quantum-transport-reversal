@@ -8,7 +8,7 @@
 
 3地点では、出口のノイズがほかの地点の **約2.915倍** になるところに、逆転が消える境界があります。**14地点以上では、どの正の勾配でも、このような有限の境界はありません。** 出口のノイズ比を十分大きな有限値に固定しても、全体のノイズを変えると上りと下りの優劣が入れ替わります。
 
-**2026年12月28日更新**　[距離による結合の弱まり方を変えると、どちらが優勢になるか](#結合の減衰と流束差の符号)を調べました。べき乗結合の臨界指数は約 0.22980328 です。距離ごとに減衰率を変えると、強位相緩和係数がすべての鎖で正になると保証できる範囲が狭まります。
+**2026年12月29日更新**　[距離ごとに結合の減衰率を変えても](#距離によって減衰率を変える場合)、指数の上限が **0.228** なら、3地点以上のすべての有限鎖で強位相緩和係数は正です。正値性の限界は連続極限で決まり、その限界でも有限鎖の係数は正に保たれます。
 
 [逆転の証明](#証明の到達点) · [一般結合の上下界](#距離によって減衰率を変える場合) · [再現用ZIP](#手元で再現する) · [研究資料](#研究資料)
 
@@ -129,25 +129,37 @@ $$
 \left(\frac{j}{j+1}\right)^b\le\frac{f(j+1)}{f(j)}\le1 \qquad (j\ge1).
 $$
 
-条件を満たす **すべての結合列** で、すべての $N\ge3$ に対して $c_N[f]>0$ を保証できる指数 $b\ge0$ の上限を $b_{\mathrm{sup}}$ とします。距離ごとに減衰率を変えられると、この上限はべき乗結合の臨界指数よりも小さくなります。
+条件を満たす **すべての結合列** で、すべての $N\ge3$ に対して $c_N[f]>0$ を保証できる最大の指数を $b_{\mathrm{sup}}$ とします。連続極限では、指数 $b$ ごとに許容されるすべての形の中で規格化した係数を最小化し、最小値が初めてゼロになる指数を $b_\infty$ とします。[計算機援用証明](../generalN/ratio_peak/README.md)で次の範囲が得られました。
 
 $$
-\boxed{\frac{61}{271}<b_{\rm sup}<0.229634852894990941689<\beta_{\ast}}
+\begin{aligned}
+0.228004147192143559 &< b_{\mathrm{sup}}=b_\infty \\
+&\le b_{\ast}<0.22963485289499073204934400884 .
+\end{aligned}
 $$
 
-- $0\le b\le61/271$ では、[全サイズの下界](../generalN/ratio_wave/positive/README.md)は $c_N[f]>(1-2b)^2 n/(500 f(n))$ です。特に $b=0.225$ で $c_N[f]>0.000605\cdot n/f(n)$ となります。
-- $b=0.229634852894990941689$ とし、 $f(j)=\min(j,0.666197292\cdot n)^{-b}$ とすると、任意の整数 $n\ge2^{2048}$ で[係数が負になります](../generalN/ratio_wave/variation/convexity.md)。これは反例を作れる十分な大きさです。一方、 $b\le0.230$ で係数がゼロ以下になるには [少なくとも24,368,350地点](../generalN/ratio_wave/cap/README.md) が必要です。
+**有限鎖が先にゼロに達することはありません。** 振幅比 $f(1)/f(n)\le180$ なら、[有限鎖を直接評価](../generalN/ratio_crest/cap/README.md)して $b=0.230$ まで正値性を保証できます。振幅比がそれを超えるときは、臨界点付近で[格子点間を補間した連続形と比較](../generalN/ratio_crest/upper/cutoff.md)すると、有限サイズの補正は正です。したがって、**上限 $b=b_{\mathrm{sup}}$ でもすべての有限鎖で係数は厳密に正です。**
 
-べき乗から一定値に切り替わる折れ点が一つの場合、連続極限の臨界指数を最小にする位置は **区間 $[0.666179,0.666216]$ 内で一意** で、 $0.6661972915<u_{\ast}<0.6661972920$ です。一般結合の連続極限でも、[最小値が初めてゼロになるときの形](../generalN/ratio_wave/global.md)は、短距離でべき乗、長距離で一定と分かりました。中間に複数の折れ点を置くとさらに臨界指数が下がるか、有限鎖が連続極限より先にゼロに達するかは未解決です。[最新の上下界と証明](../generalN/ratio_wave/README.md)
+$0\le b\le0.228$ では、[全サイズ共通の下界](../generalN/ratio_peak/positive/README.md)は $c_N[f]>0.000591872\cdot n/f(n)$ です。[指数に関する微分の評価](../generalN/ratio_peak/slope/README.md)により、正値性は 0.228 を少し超えても続きます。距離ごとに減衰率を変えると、上限は純粋なべき乗結合の臨界指数 $\beta_{\ast}$ よりも小さくなります。
+
+**折れ点が一つの形で限界が決まるか。** $f(j)=\min(j,u\cdot n)^{-b}$ は、距離 $u\cdot n$ でべき乗から一定値に切り替わります。区間 $[0.666179,0.666216]$ 内で連続極限の臨界指数が最小値 $b_{\ast}=\beta(u_{\ast})$ を取る位置は一意で、次の範囲にあります。
+
+$$
+0.666197291756451 < u_{\ast} < 0.666197291756648 .
+$$
+
+わずかに大きい指数 $b=0.2296348528949907320493440089$ では、任意の整数 $n\ge2^{1150}$ で、[折れ点のわずかな違いで符号が変わります](../generalN/ratio_peak/upper/README.md)。 $u=0.66619729175$ なら正、 $u=0.66619729175655$ なら負です。折れ点は整数に丸めません。このサイズは十分条件で、初めて負になるサイズは未確定です。
+
+$b=b_{\ast}$ では、この候補の[感度の符号](../generalN/ratio_crest/sensitivity/README.md)は折れ点で一度だけ変わります。[局所比較](../generalN/ratio_peak/global/amplitude.md)により、区間 $[2^{-16},0.998]$ で局所指数の差の絶対値を $dr/r$ で積分した値が $6\cdot10^{-6}$ 以下なら、別の形が同じ値を取ることも、下回ることもありません。離れた形が同率以下になるには、候補のほかに少なくとも二つの非定数停留点が必要です。**一般結合全体で $b_{\mathrm{sup}}=b_{\ast}$ か、最小値を与える形が一意かは未解決です。**
 
 ## 手元で再現する
 
 ### 再現用ZIPをダウンロードする
 
-両版に同じソースを収録しています。[リリースページ](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/repro-couplings-20261228)で対象コミットと各ZIPのSHA-256を確認できます。標準の CPython 3.13 と pip、venv を用意してください。
+両版に同じソースを収録しています。[リリースページ](https://github.com/Riku-Tono/quantum-transport-reversal/releases/tag/repro-couplings-20261229)で対象コミットと各ZIPのSHA-256を確認できます。標準の CPython 3.13 と pip、venv を用意してください。
 
-- [通常版 ZIP](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-couplings-20261228/quantum-transport-reversal-couplings-20261228-portable.zip) は、実行時に指定バージョンの4パッケージをダウンロードします。お使いの環境向けの wheel が必要です。
-- [Windows x64 オフライン版 ZIP](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-couplings-20261228/quantum-transport-reversal-couplings-20261228-win64-offline.zip) は、Windows 64ビット版 CPython 3.13 用の4パッケージを同梱しています。
+- [通常版 ZIP](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-couplings-20261229/quantum-transport-reversal-couplings-20261229-portable.zip) は、実行時に指定バージョンの4パッケージをダウンロードします。お使いの環境向けの wheel が必要です。
+- [Windows x64 オフライン版 ZIP](https://github.com/Riku-Tono/quantum-transport-reversal/releases/download/repro-couplings-20261229/quantum-transport-reversal-couplings-20261229-win64-offline.zip) は、Windows 64ビット版 CPython 3.13 用の4パッケージを同梱しています。
 
 すべて展開し、`START_HERE.md` と同じフォルダーで実行します。
 
@@ -155,7 +167,7 @@ $$
 python -X utf8 -B reproduce.py --setup
 ```
 
-ファイルのハッシュを照合し、一時環境で **計算例4件、結合の検算20件、逆転の検算17件** を実行します。日英の図も保存版と比較します。実行には数分以上かかります。最後に `PASS` が出れば成功です。`--couplings`、`--proofs`、`--examples` のいずれかを末尾に付けると、結合、逆転、計算例のうち一つだけを実行できます。
+ファイルのハッシュを照合し、一時環境で **計算例4件、結合の検算50件、逆転の検算17件** を実行します。日英の図も保存版と比較します。実行には数分以上かかります。最後に `PASS` が出れば成功です。`--examples`、`--couplings`、`--proofs` で範囲を選べます。GitHub が自動生成する Source code には `reproduce.py` が含まれないため、上のどちらかのZIPをお使いください。
 
 ### リポジトリから結合の結果を検算する
 
@@ -164,7 +176,9 @@ python -m pip install numpy==2.5.5 python-flint==0.9.0 mpmath==1.3.0
 python -X utf8 -B verification/check_couplings.py
 ```
 
-[検算コード](../verification/check_couplings.py)は、べき乗結合の臨界指数、有限サイズ補正、有理数の係数表、一般結合の上下界を調べます。成功時の最終行は `PASS 20 coupling checks` です。中間サイズの証明は IEEE 754 binary64 の演算を前提とします。上界と微分の検査には保存済みの求積和を使います。積分から再計算する場合は[上界](../generalN/ratio_wave/upper/README.md)と[変分](../generalN/ratio_wave/variation/README.md)の手順を参照してください。解析的な論証の検証は実行範囲に含みません。
+[検算コード](../verification/check_couplings.py)は、べき乗結合の臨界指数、有限サイズ補正、有理数の係数表、一般結合の上下界を調べます。成功時の最終行は `PASS 50 coupling checks` です。最新の上下界に関係する33件に絞るには `--group peak`、順番に実行するには `--jobs 1` を付けます。
+
+[正値性の検査](../generalN/ratio_peak/positive/README.md)では証明書21部の19,887領域を再検算し、[感度表の検査](../generalN/ratio_peak/global/recompute.py)では8,187行を再計算します。中間サイズの証明は IEEE 754 binary64 の演算を前提とします。上界と微分の検査には保存済みの求積和を使います。積分から再計算する場合は[今回の求積](../generalN/ratio_peak/upper/README.md)、[前巻の主求積](../generalN/ratio_crest/upper/README.md)、[折れ点の微分](../generalN/ratio_wave/variation/README.md)を参照してください。解析的な論証は別途確認が必要です。
 
 ### 逆転の証明を検算する
 
@@ -209,7 +223,7 @@ python -c "from generalN.exact_strong_noise import analyse_fast; analyse_fast(13
 | 14地点以上の証明の経緯 | [初期の部分証明](generalN/codex_proof/overview.md) · [各段階の報告と検算](generalN/README.md) |
 | 全勾配を覆う証明とレビュー | [統合報告 HTML](generalN/theta_proof/report.html) · [最終評価](generalN/theta_proof/finish.md) · [レビューと数値照合](generalN/claude_theta_review/README.md) |
 | べき乗結合と臨界指数 | [数値探索](generalN/claude_beta_star/report.md) · [全サイズの証明](generalN/beta_positivity/proof.md) · [漸近展開](../generalN/research_zeta_asymptotics/FINAL_REPORT.md) |
-| 一般の結合 | [定義と符号](../generalN/general_coupling/audit/README.md) · [最新の上下界](../generalN/ratio_wave/README.md) · [残る課題](../generalN/ratio_wave/global.md) |
+| 一般の結合 | [定義と符号](../generalN/general_coupling/audit/README.md) · [複数の折れ点](../generalN/ratio_surf/README.md) · [連続極限との一致](../generalN/ratio_crest/README.md) · [最新の上下界と残る課題](../generalN/ratio_peak/README.md) |
 
 検算コードと計算結果は英語版と共通です。各報告書の手順は、リポジトリ直下の [generalN](../generalN/) または [quantum-reversal](../quantum-reversal/) 内の該当フォルダで実行してください。
 

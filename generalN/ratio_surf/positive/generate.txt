@@ -1,0 +1,2 @@
+b 113/500 n >= 16777216 boxes 452 empty 7 smallest conditional floor/1e6 1047
+PASS H > 1/1000

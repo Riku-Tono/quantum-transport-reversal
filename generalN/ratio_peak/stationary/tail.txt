@@ -1,0 +1,3 @@
+D upper bound 26779261/250000
+S lower bound 2/385 + 3H
+PASS

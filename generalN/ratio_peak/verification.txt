@@ -1,0 +1,260 @@
+=== Full run, subprogram exit status checked ===
+python -B generalN/ratio_peak/positive/rowref.py
+python -B generalN/ratio_peak/positive/triangle.py
+python -B generalN/ratio_peak/positive/check_triangle.py
+python -B generalN/ratio_peak/positive/audit.py
+python -B generalN/ratio_peak/positive/verify.py
+python -B generalN/ratio_peak/slope/check.py
+python -B generalN/ratio_peak/upper/curve.py
+python -B generalN/ratio_peak/upper/verify_peak.py
+python -B generalN/ratio_peak/upper/compare.py
+python -B generalN/ratio_peak/stationary/check.py
+python -B generalN/ratio_peak/stationary/tail.py
+python -B generalN/ratio_peak/stationary/extend.py
+python -B generalN/ratio_peak/global/recompute.py
+python -B generalN/ratio_peak/global/check.py
+python -B generalN/ratio_peak/global/amplitude.py
+PASS 15 programs. Upper checks use saved quadrature sums.
+
+=== positive/rows.txt ===
+python -B -X utf8 generalN\ratio_peak\positive\rowref.py
+b K pivot 1000*u 1000*c ceil(10^6*upper)
+57/250 8192 1000 755 562 -2480
+57/250 8192 1000 770 567 -2482
+57/250 8192 1000 785 571 -1906
+57/250 8192 1000 800 575 -2035
+57/250 8192 1000 805 577 -3159
+57/250 8192 1000 810 578 -2942
+57/250 8192 1000 815 579 -2786
+57/250 8192 1000 820 580 -2689
+57/250 8192 1000 825 581 -2647
+57/250 8192 1000 830 582 -2660
+57/250 8192 1000 835 583 -2725
+57/250 8192 1000 840 584 -2841
+57/250 8192 1000 845 585 -3005
+57/250 8192 1000 850 586 -3216
+57/250 8192 1000 860 587 -2312
+57/250 8192 1000 865 588 -2652
+57/250 8192 1000 870 589 -3032
+57/250 8192 1000 880 590 -2428
+57/250 8192 1000 885 591 -2920
+57/250 8192 1000 895 592 -2513
+57/250 8192 1000 900 593 -3106
+57/250 8192 1000 910 594 -2879
+57/250 8192 1000 920 595 -2759
+57/250 8192 1000 940 597 -2815
+57/250 8192 1000 960 599 -3226
+57/250 8192 1000 1000 602 -3381
+PASS rows for n >= 65536 with Y = 17/32
+python -B -X utf8 generalN\ratio_peak\positive\triangle.py
+b 57/250 grid 4096 gamma 8/25 entries 286
+range / 1e6 543675 609467
+PASS all suffix bounds
+python -B -X utf8 generalN\ratio_peak\positive\audit.py
+PASS endpoints and row lower 132347/250000
+PASS files 21 boxes 19887 empty 33 four pivots 18560 floor/1e8 100005
+python -B -X utf8 generalN\ratio_peak\positive\verify.py 0
+PASS 0 [0, 750] boxes 89 empty 33 floor/1e8 120522 tried 89 seconds 1.0
+python -B generalN/ratio_peak/positive/check_triangle.py
+b = 57/250
+PASS integer powers at all endpoints and integer sum caps
+pivots 49 table rows 286 direct I rows 1228 gradient pairs 41752 suffix tests 887172
+PASS sampled direct cell sums and all integer scalar suffix checks
+
+=== positive/replay.txt ===
+PASS 0 [0, 750] boxes 89 empty 33 floor/1e8 120522 tried 89 seconds 1.56
+PASS 1 [750, 770] boxes 244 empty 0 floor/1e8 100875 tried 244 seconds 4.54
+PASS 2 [770, 790] boxes 668 empty 0 floor/1e8 100477 tried 668 seconds 12.48
+PASS 10 [860, 870] boxes 1572 empty 0 floor/1e8 102579 tried 1572 seconds 34.76
+PASS 11 [870, 880] boxes 1709 empty 0 floor/1e8 100158 tried 1709 seconds 39.93
+PASS 12 [880, 890] boxes 1864 empty 0 floor/1e8 100135 tried 1864 seconds 40.32
+PASS 3 [790, 800] boxes 337 empty 0 floor/1e8 103208 tried 337 seconds 4.37
+PASS 4 [800, 810] boxes 602 empty 0 floor/1e8 100033 tried 602 seconds 8.13
+PASS 5 [810, 820] boxes 788 empty 0 floor/1e8 100034 tried 788 seconds 11.13
+PASS 6 [820, 830] boxes 1145 empty 0 floor/1e8 101033 tried 1145 seconds 16.2
+PASS 7 [830, 840] boxes 1244 empty 0 floor/1e8 100226 tried 1244 seconds 16.46
+PASS 8 [840, 850] boxes 1593 empty 0 floor/1e8 100691 tried 1593 seconds 19.27
+PASS 9 [850, 860] boxes 1588 empty 0 floor/1e8 100334 tried 1588 seconds 19.02
+PASS 13 [890, 900] boxes 1538 empty 0 floor/1e8 100005 tried 1538 seconds 18.6
+PASS 14 [900, 910] boxes 1357 empty 0 floor/1e8 100376 tried 1357 seconds 17.07
+PASS 16 [920, 930] boxes 768 empty 0 floor/1e8 100897 tried 768 seconds 11.62
+PASS 17 [930, 940] boxes 630 empty 0 floor/1e8 100137 tried 630 seconds 9.13
+PASS 19 [960, 980] boxes 236 empty 0 floor/1e8 110331 tried 236 seconds 3.61
+PASS 20 [980, 1000] boxes 109 empty 0 floor/1e8 144568 tried 109 seconds 1.47
+PASS 15 [910, 920] boxes 1184 empty 0 floor/1e8 100134 tried 1184 seconds 13.94
+PASS 18 [940, 960] boxes 622 empty 0 floor/1e8 101239 tried 622 seconds 7.17
+
+=== slope/results.txt ===
+k 1.541356960129227566
+Z 2.2084704459087
+M 122.6819993927915334826
+J 2.479814289551105780184
+W0 8.149255945403103
+W1 1.494829223186772683271
+T0 1.413916749209159217515
+I0 1.113966231265057277446
+E0 0.73229509781512
+F0 4.12208557640406
+R0 3.670104520575294458209
+Qz 1.793862162161358988420
+Qd 28.35685849365602100062
+L 241.1261211535459519467
+PASS
+
+=== upper/curve.txt ===
+PASS analytic radius 0.08 and bound 3000
+curvature -18.29175 18.70825 1000 [0.902176941425 +/- 7.21e-14] [1.01695128894 +/- 8.49e-13]
+curvature -.0001 .0001 1 [0.951200550845 +/- 1.95e-13] [0.968182926693 +/- 6.83e-14]
+slope from v -287.29175 -18 1500 [0.0439469553903 +/- 2.55e-14] [1.87716443654 +/- 1.50e-12]
+slope from v 18 682.70825 3000 [0.0629167699162 +/- 8.33e-15] [1.85065168821 +/- 2.53e-12]
+
+=== upper/results.txt ===
+quadrature inner [5.482381985e-29 +/- 5.70e-40]
+quadrature D^2 [8.349853516e-33 +/- 4.68e-43]
+quadrature H [4.552778261e-25 +/- 2.68e-35]
+quadrature I [8.349853516e-33 +/- 4.68e-43]
+quadrature lambda D [4.174926758e-34 +/- 2.33e-44]
+quadrature adjoint inner [2.242188989e-12 +/- 4.92e-22]
+quadrature adjoint norm squared [2.182118307e-17 +/- 8.67e-28]
+PASS shape, quadrature and transfer constants
+adjoint inner [2.040062787567e-13 +/- 1.40e-26]
+adjoint outer [2.518710110238e-24 +/- 1.13e-37]
+base inner [1.108060657453e-29 +/- 3.88e-42]
+base H [1.138195379428e-26 +/- 4.86e-39]
+pairing inner [1.842402152148e-29 +/- 2.34e-42]
+pairing outer [4.193092970372e-26 +/- 4.26e-39]
+tilt inner [8.135562663094e-19 +/- 2.03e-32]
+tilt square [4.375086790426e-20 +/- 4.54e-33]
+tilt H [4.209517570275e-16 +/- 3.36e-29]
+tilt mass [4.375086790426e-20 +/- 4.54e-33]
+tilt pairing [4.375086790428e-20 +/- 4.62e-33]
+PASS quadrature bounds
+nodes 2781 1401
+D2 [3.08356561474783097889961e-30 +/- 4.06e-54]
+B [0.924831532593808341144191 +/- 4.66e-25]
+T [0.184967639330690705733438 +/- 2.19e-25]
+E [1.66301617656749243268333 +/- 8.37e-25]
+W [2.77281489904275242917775 +/- 3.89e-25]
+I [1.09895134267849643430885 +/- 3.24e-24]
+X2 [12.2758735331112587399632 +/- 4.71e-23]
+lambda D [-1.47330832534216464519762e-16 +/- 1.47e-41]
+dual square [8.83362686906524e-16 +/- 9.50e-32]
+dual error at old exponent [4.524129990116848e-8 +/- 2.80e-24]
+D2 [3.141044705066081404594300e-30 +/- 2.86e-55]
+B [0.9248315325938083203283302 +/- 4.80e-26]
+T [0.1849676393306907066366737 +/- 1.33e-26]
+E [1.663016176567492364608928 +/- 4.59e-25]
+W [2.772815292647309287856253 +/- 7.59e-26]
+I [1.098951342678496402107562 +/- 1.40e-25]
+X2 [12.27587480837931006603900 +/- 1.28e-24]
+lambda D [-1.479457045897596826802726e-16 +/- 1.08e-41]
+residual norm [1.7746674914101702e-15 +/- 3.97e-32]
+adjoint residual norm [4.5245628901663851e-8 +/- 4.21e-25]
+variational error [6.6631530057078813e-23 +/- 9.43e-40]
+H [5.275529220113725463474794013e-22 +/- 2.91e-50] [6.630160476305954867342484570e-22 +/- 3.32e-50]
+D2 [3.82096850892290382534350e-29 +/- 2.36e-53]
+Bdot [1.59661672659843918372295 +/- 2.70e-24]
+Tdot [-1.06464316835097569457581 +/- 8.51e-25]
+Edot [-0.557384049829234201740465 +/- 4.59e-25]
+Wdot [-0.0254110175085943320148428 +/- 2.68e-26]
+mass [0.0850226402481112743053060 +/- 1.63e-26]
+X2 [12.2758529653293147904899 +/- 7.11e-24]
+lamDot [1.62494087325436262027882e-15 +/- 3.44e-40]
+V2 [3.14104471938207884039657e-30 +/- 2.58e-54]
+linear [2.77281534849199139157367 +/- 2.78e-24]
+quadratic [2.77280855090858229889704 +/- 3.75e-25]
+I [1.09895134267849640210756 +/- 1.87e-24]
+D1 [1.905064e-12 +/- 8.76e-19] norm [2.0976176972600e-10 +/- 4.73e-24]
+tangent variational error [8.28135276745917e-14 +/- 1.03e-29]
+H_u [-6.3214075318196172849393216801139475e-12 +/- 2.54e-47] [-6.2514937362263171624328689816685469e-12 +/- 4.60e-47]
+D2 [3.141044705066081404594300e-30 +/- 2.86e-55]
+B [0.9248315325938083203283302 +/- 4.80e-26]
+T [0.1849676393306907066366737 +/- 1.33e-26]
+E [1.663016176567492364608928 +/- 4.59e-25]
+W [2.772815292647309287856253 +/- 7.59e-26]
+I [1.098951342678496402107562 +/- 1.40e-25]
+X2 [12.27587480837931006603900 +/- 1.28e-24]
+lambda D [-1.479457045897596826802726e-16 +/- 1.08e-41]
+dual square [1.456508927e-28 +/- 7.53e-38]
+residual caps [1.77466749141017e-15 +/- 1.61e-31] [1.99013191926513e-11 +/- 1.14e-26] variational error [2.93116442143626e-26 +/- 2.98e-41]
+new pairing [-1.479456990240676497898145367e-16 +/- 9.64e-45]
+H [5.8947844852851049879229867631287066e-22 +/- 2.45e-57] [5.8995913704767661818431756544794289e-22 +/- 4.79e-57]
+beta(v) [0.22963485289499073204934414731262921 +/- 4.73e-36] [0.22963485289499073204934415070012120 +/- 2.17e-36]
+u* [0.66619729175645148982782600834791006 +/- 3.95e-36] [0.66619729175664711631559461994149876 +/- 7.41e-37]
+loss H(b_*,v) [2.0164462777951492886672069949657678e-23 +/- 4.54e-58] [2.1009565841884979474786673651517030e-23 +/- 3.34e-58]
+beta(u*) [0.22963485289499073204934399949850437 +/- 2.64e-36] [0.22963485289499073204934400883159171 +/- 4.72e-38]
+H at old v [1.9673286672297344016202783564234032e-23 +/- 2.11e-59] [2.0154736882889772960413458196579511e-23 +/- 2.07e-58]
+H at new break [-1.3409818614146374790609047245469045e-24 +/- 2.81e-59] [-5.0232032347179057815971158142599683e-27 +/- 1.17e-62]
+uniform transfer at n >= 2^1150 [1.26077424924690e-27 +/- 6.88e-43]
+finite at old v [1.9672025897696361888976720164503913e-23 +/- 1.01e-58] [2.0155997657490755087639521596309630e-23 +/- 1.28e-58]
+finite at new break [-1.3422426360156196062869681242770236e-24 +/- 4.90e-59] [-3.7624286337357785555337160841408892e-27 +/- 5.24e-63]
+loss at test break, b_* [4.7017110836444575754329648033467522e-27 +/- 1.47e-62] [4.7017110836444575754329648033467522e-27 +/- 1.47e-62]
+PASS explicit finite signs and upper bound
+
+=== upper/compare.txt ===
+PASS 33 multipliers, 33 reflected J and 198 folded row checks
+PASS 231 folded rows against independent formulas
+D2 [3.82096850892290382534350e-29 +/- 2.36e-53]
+Bdot [1.59661672659843918372295 +/- 2.70e-24]
+Tdot [-1.06464316835097569457581 +/- 8.51e-25]
+Edot [-0.557384049829234201740465 +/- 4.59e-25]
+Wdot [-0.0254110175085943320148428 +/- 2.68e-26]
+mass [0.0850226402481112743053060 +/- 1.63e-26]
+X2 [12.2758529653293147904899 +/- 7.11e-24]
+lamDot [1.62494087325436262027882e-15 +/- 3.44e-40]
+V2 [3.14104471938207884039657e-30 +/- 2.58e-54]
+linear [2.77281534849199139157367 +/- 2.78e-24]
+quadratic [2.77280855090858229889704 +/- 3.75e-25]
+I [1.09895134267849640210756 +/- 1.87e-24]
+PASS Bdot, Tdot, mass and X2 at 6453 outer points
+
+=== stationary/results.txt ===
+b >= 227/1000 r <= 2^-26 cells 4096 max cell 3644 scaled margin >= 10620 / 10000
+b >= 57/250 r <= 2^-24 cells 4096 max cell 3634 scaled margin >= 13611 / 10000
+b >= 287/1250 r <= 2^-22 cells 4096 max cell 3614 scaled margin >= 14834 / 10000
+PASS
+
+=== stationary/tail.txt ===
+D upper bound 26779261/250000
+S lower bound 2/385 + 3H
+PASS
+
+=== stationary/extend.txt ===
+b >= 227/1000 r <= 1/262144 cells 4096 max cell 3950 scaled margin >= 16335 / 10000
+b >= 57/250 r <= 9/1048576 cells 4096 max cell 3949 scaled margin >= 11528 / 10000
+b >= 287/1250 r <= 1/65536 cells 4096 max cell 3949 scaled margin >= 21744 / 10000
+PASS
+
+=== global/results.txt ===
+python -B generalN/ratio_peak/global/recompute.py
+left budget [-2.736746959393344267521831962123876600353 +/- 3.10e-40] tiny [-0.15753067480762037049146538109897227060454 +/- 8.63e-42]
+right integral budget [0.39234170019745253543051771374656282362239 +/- 6.34e-42]
+L2 squares and first cell [3e+0 +/- 0.130] [4e+0 +/- 0.606] [+/- 1.29] [+/- 3.06] [-3e+0 +/- 0.839]
+center 5457 trial density floor 2.0858688354492188
+left integral floor 0.037545010447502136
+right integral floor 0.029650220181792974
+selected r, trial density lower, integral lower to inner cell boundary
+0.000244140625 -1743.7967681884766 6.367292969953269
+0.0098876953125 25.540245056152344 7.244014326483011
+0.0999755859375 20.976760864257812 4.847350141964853
+0.25 11.677406311035156 2.499644363299012
+0.5 4.720180511474609 0.5599557729437947
+0.64990234375 2.4100074768066406 0.037545010447502136
+0.6661376953125 2.215972900390625 0.0
+0.6800537109375 2.084735870361328 0.029650220181792974
+0.75 1.475982666015625 0.15378626435995102
+0.89990234375 0.35445404052734375 0.2900183047167957
+0.99951171875 -31.49454116821289 0.18793106079101562
+PASS signed integral bounds on all 8187 closed cells
+PASS all 8187 density rows regenerated, exact match
+python -B generalN/ratio_peak/global/check.py
+cells 8187 central lower 273399/131072
+dS upper 3631657/1250 dD upper 731988/25
+excluded weighted radius 3/500000 height lower 27/12500000000000
+PASS stationary exclusion, coercivity, mountain-pass height
+python -B generalN/ratio_peak/global/amplitude.py
+PASS D(x) < 0 whenever F(x) >= 11.5, all 0 <= b <= .23
+PASS amplitude at R = 2^-16 and three-point test
+PASS 3 programs. Upper checks use saved quadrature sums.
+
+=== Earlier grid and transfer checks recorded separately in transfer.txt ===

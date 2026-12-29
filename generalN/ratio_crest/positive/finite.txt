@@ -1,0 +1,45 @@
+python -B generalN/ratio_threshold/finite/row.py
+b=23/100 c=31/50 L=60..511 all suffixes < 0. L>=512 last quarter negative, earlier suffix means (normalizing by L) < -9612/10^6. Row inequality for n>=128.
+b=9/40 c=123/200 L=60..511 all suffixes < 0. L>=512 last quarter negative, earlier suffix means (normalizing by L) < -6307/10^6. Row inequality for n>=128.
+b=11/50 c=61/100 L=60..511 all suffixes < 0. L>=512 last quarter negative, earlier suffix means (normalizing by L) < -2902/10^6. Row inequality for n>=128.
+b=23/100 c=613/1000 L>=2048 last quarter negative, earlier suffix means (normalizing by L) < -1712/10^6. Row inequality for n>=8192.
+b=9/40 c=61/100 L>=2048 last quarter negative, earlier suffix means (normalizing by L) < -1257/10^6. Row inequality for n>=8192.
+b=11/50 c=607/1000 L>=2048 last quarter negative, earlier suffix means (normalizing by L) < -705/10^6. Row inequality for n>=8192.
+
+
+python -B generalN/ratio_threshold/finite/finite.py
+b=23/100 n=2..384 H > 2287/10^6 (minimal bound at n=127)
+b=23/100 c=31/50 n=384..768 H > 111810/10^6 (minimal bound at z cell 166/256, mesh=512)
+b=23/100 c=31/50 n=768..3072 H > 96165/10^6 (minimal bound at z cell 202/256, mesh=512)
+b=23/100 c=31/50 n=3072..8192 H > 99595/10^6 (minimal bound at z cell 220/256, mesh=512)
+b=23/100 c=613/1000 n=8192..16384 H > 68824/10^6 (minimal bound at z cell 229/256, mesh=512)
+b=23/100 c=613/1000 n=16384..32768 H > 7308/10^6 (minimal bound at z cell 472/512, mesh=1024)
+b=9/40 c=61/100 n=32768..131072 H > 1904/10^6 (minimal bound at z cell 479/512, mesh=1024)
+b=111/500 c=61/100 n=131072..393216 H > 1054/10^6 (minimal bound at z cell 482/512, mesh=1024)
+b=221/1000 c=61/100 n=393216..589824 H > 3430/10^6 (minimal bound at z cell 483/512, mesh=1024)
+b=11/50 c=607/1000 n=589824..1048576 H > 1550/10^6 (minimal bound at z cell 606/640, mesh=1280)
+
+
+python -B generalN/ratio_break/finite/verify.py
+b 23/100 n 32768 .. 1048576 boxes 100 empty 3 smallest conditional floor/1e6 1542
+PASS H > 1/1000
+b 23/100 n 1048576 .. 16777216 boxes 342 empty 4 smallest conditional floor/1e6 1026
+PASS H > 1/1000
+
+
+python -B generalN/ratio_break/finite/crosscheck.py
+n 32768 .. 1048576
+closed coverage 500500/500500 ordered unit boxes
+minimum base kernel integer slack 346216
+independent direct band integrals 1568259 entries, 1291091 positive
+total 100 empty 3 gain active 97
+minimum dual integer slack 34212028
+minimum conditional bound 0.001542602068022265 (531, 562, 750, 812)
+n 1048576 .. 16777216
+closed coverage 500500/500500 ordered unit boxes
+minimum base kernel integer slack 2566165
+independent direct band integrals 1568259 entries, 1291091 positive
+total 342 empty 4 gain active 338
+minimum dual integer slack 39395587
+minimum conditional bound 0.0010262279395502477 (632, 640, 741, 765)
+PASS

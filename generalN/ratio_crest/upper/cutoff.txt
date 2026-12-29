@@ -1,0 +1,2 @@
+total coefficients 135962/5 113/5
+PASS tau >= 180, lower excess > 7962 h tau^2

@@ -1,0 +1,73 @@
+<svg width="1060" height="430" viewBox="0 0 1060 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<title id="title">三折れ点の二次の増加と、一折れ点の最小位置</title>
+<desc id="desc">左は求積を細かくしたときの数値差。右は一折れ点の位置の新旧の厳密な範囲で、同じ座標軸を使う。</desc>
+<rect width="1060" height="430" rx="15" fill="#f2f7fa"/>
+<rect x="533" y="15" width="512" height="400" rx="12" fill="#ffffff"/>
+<g font-family="Yu Gothic UI,Meiryo,sans-serif">
+<text x="34" y="43" font-size="16" fill="#aa4c10" font-weight="700" text-anchor="start">数値探索   /   三折れ点と一折れ点</text>
+<text x="34" y="81" font-size="23" fill="#113448" font-weight="700" text-anchor="start">幅の二乗で割ると差がほぼ一定に</text>
+<text x="34" y="112" font-size="17" fill="#486878" font-weight="500" text-anchor="start">（三折れ点の H − 一折れ点の H）/ δ²</text>
+<text x="77" y="315.0" font-size="15" fill="#486878" font-weight="500" text-anchor="end">0.792</text>
+<path d="M89,310.0 L483,310.0" fill="none" stroke="#c9dbe3" stroke-width="1" stroke-dasharray="none"/>
+<text x="77" y="274.99999999999994" font-size="15" fill="#486878" font-weight="500" text-anchor="end">0.793</text>
+<path d="M89,269.99999999999994 L483,269.99999999999994" fill="none" stroke="#c9dbe3" stroke-width="1" stroke-dasharray="none"/>
+<text x="77" y="234.99999999999994" font-size="15" fill="#486878" font-weight="500" text-anchor="end">0.794</text>
+<path d="M89,229.99999999999994 L483,229.99999999999994" fill="none" stroke="#c9dbe3" stroke-width="1" stroke-dasharray="none"/>
+<text x="77" y="194.9999999999999" font-size="15" fill="#486878" font-weight="500" text-anchor="end">0.795</text>
+<path d="M89,189.9999999999999 L483,189.9999999999999" fill="none" stroke="#c9dbe3" stroke-width="1" stroke-dasharray="none"/>
+<text x="77" y="154.99999999999986" font-size="15" fill="#486878" font-weight="500" text-anchor="end">0.796</text>
+<path d="M89,149.99999999999986 L483,149.99999999999986" fill="none" stroke="#c9dbe3" stroke-width="1" stroke-dasharray="none"/>
+<text x="110" y="338" font-size="17" fill="#113448" font-weight="600" text-anchor="middle">10⁻²</text>
+<text x="227" y="338" font-size="17" fill="#113448" font-weight="600" text-anchor="middle">10⁻³</text>
+<text x="344" y="338" font-size="17" fill="#113448" font-weight="600" text-anchor="middle">10⁻⁴</text>
+<text x="461" y="338" font-size="17" fill="#113448" font-weight="600" text-anchor="middle">10⁻⁵</text>
+<text x="286" y="364" font-size="15" fill="#486878" font-weight="500" text-anchor="middle">片側の幅 δ</text>
+<circle cx="110" cy="164.9521708074028" r="4.5" fill="#aa4c10"/>
+<path d="M110,164.9521708074028 L227,286.3336855578988" fill="none" stroke="#aa4c10" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="227" cy="286.3336855578988" r="4.5" fill="#aa4c10"/>
+<path d="M227,286.3336855578988 L344,275.3109028712894" fill="none" stroke="#aa4c10" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="344" cy="275.3109028712894" r="4.5" fill="#aa4c10"/>
+<path d="M344,275.3109028712894 L461,263.4230788128175" fill="none" stroke="#aa4c10" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="461" cy="263.4230788128175" r="4.5" fill="#aa4c10"/>
+<circle cx="87" cy="393" r="5" fill="#aa4c10"/>
+<text x="101" y="399" font-size="16" fill="#aa4c10" font-weight="700" text-anchor="start">次数 8</text>
+<circle cx="110" cy="160.87151601555354" r="4.5" fill="#7290a0"/>
+<path d="M110,160.87151601555354 L227,290.9425721635936" fill="none" stroke="#7290a0" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="227" cy="290.9425721635936" r="4.5" fill="#7290a0"/>
+<path d="M227,290.9425721635936 L344,288.0704740487014" fill="none" stroke="#7290a0" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="344" cy="288.0704740487014" r="4.5" fill="#7290a0"/>
+<path d="M344,288.0704740487014 L461,279.36588144643474" fill="none" stroke="#7290a0" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="461" cy="279.36588144643474" r="4.5" fill="#7290a0"/>
+<circle cx="217" cy="393" r="5" fill="#7290a0"/>
+<text x="231" y="399" font-size="16" fill="#7290a0" font-weight="700" text-anchor="start">次数 12</text>
+<circle cx="110" cy="158.78641867632075" r="4.5" fill="#067266"/>
+<path d="M110,158.78641867632075 L227,291.1650208896996" fill="none" stroke="#067266" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="227" cy="291.1650208896996" r="4.5" fill="#067266"/>
+<path d="M227,291.1650208896996 L344,293.8427455983325" fill="none" stroke="#067266" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="344" cy="293.8427455983325" r="4.5" fill="#067266"/>
+<path d="M344,293.8427455983325 L461,285.80517498926065" fill="none" stroke="#067266" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="461" cy="285.80517498926065" r="4.5" fill="#067266"/>
+<circle cx="347" cy="393" r="5" fill="#067266"/>
+<text x="361" y="399" font-size="16" fill="#067266" font-weight="700" text-anchor="start">次数 16</text>
+<text x="560" y="43" font-size="16" fill="#067266" font-weight="700" text-anchor="start">厳密評価   /   一折れ点の臨界指数</text>
+<text x="560" y="81" font-size="23" fill="#113448" font-weight="700" text-anchor="start">最小位置 u* の範囲を絞る</text>
+<text x="560" y="112" font-size="17" fill="#486878" font-weight="500" text-anchor="start">中央の基準点  v = 0.66619729175</text>
+<path d="M790,134 L790,315" fill="none" stroke="#90adb9" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="563" y="158" font-size="16" fill="#7290a0" font-weight="700" text-anchor="start">前回</text>
+<path d="M585.0,177 L995.0,177" fill="none" stroke="#7290a0" stroke-width="8" stroke-dasharray="none"/>
+<path d="M585.0,167 L585.0,187" fill="none" stroke="#7290a0" stroke-width="3" stroke-dasharray="none"/>
+<text x="585.0" y="210" font-size="16" fill="#7290a0" font-weight="700" text-anchor="middle">−250</text>
+<path d="M995.0,167 L995.0,187" fill="none" stroke="#7290a0" stroke-width="3" stroke-dasharray="none"/>
+<text x="995.0" y="210" font-size="16" fill="#7290a0" font-weight="700" text-anchor="middle">+250</text>
+<text x="563" y="245" font-size="16" fill="#067266" font-weight="700" text-anchor="start">今回</text>
+<path d="M713.74,264 L876.92,264" fill="none" stroke="#067266" stroke-width="8" stroke-dasharray="none"/>
+<path d="M713.74,254 L713.74,274" fill="none" stroke="#067266" stroke-width="3" stroke-dasharray="none"/>
+<text x="713.74" y="297" font-size="16" fill="#067266" font-weight="700" text-anchor="middle">−93</text>
+<path d="M876.92,254 L876.92,274" fill="none" stroke="#067266" stroke-width="3" stroke-dasharray="none"/>
+<text x="876.92" y="297" font-size="16" fill="#067266" font-weight="700" text-anchor="middle">+106</text>
+<circle cx="790" cy="264" r="5" fill="#113448"/>
+<text x="790" y="329" font-size="16" fill="#486878" font-weight="500" text-anchor="middle">基準点からの差   10¹² × (u* − v)</text>
+<text x="790" y="368" font-size="19" fill="#067266" font-weight="700" text-anchor="middle">0.666197291657 &lt; u* &lt; 0.666197291856</text>
+<text x="790" y="397" font-size="15" fill="#486878" font-weight="500" text-anchor="middle">指定した一折れ点の枝での保証</text>
+</g>
+</svg>

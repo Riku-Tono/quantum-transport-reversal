@@ -1,0 +1,7 @@
+integer margins 80627296 63673363 546798
+PASS exact prefix integrals and all cell sums
+global and central transfer bounds 1.70954e-05 3.98324e-06
+PASS transfer estimates
+origin norm [1.074584017220995926823011338983839214651e-19 +/- 4.87e-59] sensitivity multiplier 991803/50
+PASS local radii d <= 1e-510 or weighted d <= 1e-19
+PASS nominal trial and powers at 16384 interior points

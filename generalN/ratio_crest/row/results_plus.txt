@@ -1,0 +1,11 @@
+python -B generalN/ratio_crest/row/triangle.py --plus
+b 47/207 grid 4096 gamma 8/25 entries 286
+range / 1e6 543329 608939
+PASS all suffix bounds
+
+
+python -B generalN/ratio_crest/row/check_triangle.py --plus
+b = 47/207
+PASS integer powers at all endpoints and integer sum caps
+pivots 49 table rows 286 direct I rows 1228 gradient pairs 41752 suffix tests 887172
+PASS sampled direct cell sums and all integer scalar suffix checks

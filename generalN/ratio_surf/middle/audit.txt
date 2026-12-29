@@ -1,0 +1,6 @@
+12 free 564 forced 44 minimum H increment 0.005605613745704785
+24 free 380 forced 92 minimum H increment 0.0013605746286662335
+36 free 196 forced 140 minimum H increment 0.0005999411186408121
+PASS numerical record checks
+500 pulse placements max absolute mass difference 5.551115123125783e-17
+PASS links

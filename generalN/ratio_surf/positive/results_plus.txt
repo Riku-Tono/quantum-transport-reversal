@@ -1,0 +1,7 @@
+python -B generalN/ratio_surf/positive/triangle.py --plus
+b 31/137 grid 4096 gamma 8/25 entries 286
+range / 1e6 543421 608063
+PASS all suffix bounds
+python -B generalN/ratio_surf/positive/verify.py --plus
+b 31/137 n >= 16777216 boxes 1046 empty 7 smallest conditional floor/1e6 1064
+PASS H > 1/1000

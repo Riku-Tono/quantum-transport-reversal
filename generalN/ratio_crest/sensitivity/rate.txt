@@ -1,0 +1,3 @@
+upper D/F^4 -0.1865388387096774
+upper short-distance cost 0.0005816007572279931
+PASS coefficient 4e-5 and all arithmetic comparisons in the endpoint estimates

@@ -8,7 +8,7 @@
 
 ## 結合の減衰と強位相緩和係数
 
-[符号の読み方](../README.md#結合の減衰と流束差の符号) · [20件の検算](../README.md#リポジトリから結合の結果を検算する)
+[符号の読み方](../README.md#結合の減衰と流束差の符号) · [結合の検算手順](../README.md#リポジトリから結合の結果を検算する)
 
 | 調べたいこと | 資料 |
 |---|---|
@@ -16,9 +16,25 @@
 | 係数が負になる最初の地点数の発散 | [数値探索](claude_beta_star/report.md) · [全サイズの正値性](beta_positivity/proof.md) · [検算](../../generalN/beta_positivity/README.md) · [検討報告](claude_beta_positivity_review/report.md) |
 | 主項が消える臨界点に残る項 | [ゼータ補正](../../generalN/research_zeta_asymptotics/FINAL_REPORT.md) · [第05章の修正版](../../generalN/ratio_threshold/review/05_revised.md) · [有限サイズの数表](../../generalN/research_zeta_asymptotics/results/comparison.csv) |
 | べき乗以外の結合 | [最初の反例](../../generalN/general_coupling/README.md) · [評価の改良](../../generalN/ratio_threshold/README.md) · [地点数を変えたときの無限回の符号変化](../../generalN/ratio_next/upper/extra.md) · [折れ点のある結合](../../generalN/ratio_break/README.md) |
-| 一般の結合で正値性を保証できる範囲 | [最新の上下界](../../generalN/ratio_wave/README.md) · [連続極限の最小点](../../generalN/ratio_wave/global.md) · [検算記録](../../generalN/ratio_wave/verification.txt) |
+| 折れ点を増やすと臨界指数は下がるか | [連続極限の最小点](../../generalN/ratio_wave/global.md) · [局所比較](../../generalN/ratio_surf/local/README.md) · [数値探索](../../generalN/ratio_surf/middle/README.md) |
+| 有限サイズで先にゼロになるか | [上限の一致](../../generalN/ratio_crest/upper/cutoff.md) · [有限サイズ補正](../../generalN/ratio_crest/upper/critical.md) |
+| 一般の結合で正値性を保証できる範囲 | [最新の結果](../../generalN/ratio_peak/README.md) · [指数 0.228 での正値性](../../generalN/ratio_peak/positive/README.md) · [下界](../../generalN/ratio_peak/slope/README.md) · [上界](../../generalN/ratio_peak/upper/README.md) · [検算記録](../../generalN/ratio_peak/verification.txt) |
+| 一折れ点候補と同率か、それを下回る別の形があるか | [全区間での感度](../../generalN/ratio_crest/sensitivity/README.md) · [別の形が存在するための必要条件](../../generalN/ratio_peak/global/amplitude.md) |
 
-初期の概算値 0.2298033 は、厳密な臨界指数を上回ります。有限サイズの零点の収束については、出口項の評価を訂正した第05章の修正版を参照してください。
+べき乗結合の初期の概算値 0.2298033 は、厳密な臨界指数を上回ります。有限サイズの零点の収束については、出口項の評価を訂正した第05章の修正版を参照してください。
+
+### 全サイズの正値性の上限はどこで決まるか
+
+隣接比条件のもとでは、連続極限で最小値が初めてゼロになる指数が、全サイズの正値性の上限を決めます。**上限ちょうどでも、有限の $N\ge3$ では係数は厳密に正です。** [計算機援用証明](../../generalN/ratio_peak/README.md)で得た上下界は次のとおりです。
+
+$$
+\begin{aligned}
+0.228004147192143559 &< b_{\mathrm{sup}}=b_\infty \\
+&\le b_{\ast}<0.22963485289499073204934400884 .
+\end{aligned}
+$$
+
+ここで $b_{\ast}$ は、べき乗から定数に切り替わる折れ点を $[0.666179,0.666216]$ 内で動かしたときの臨界指数の最小値です。[局所比較](../../generalN/ratio_peak/global/amplitude.md)により、候補の近くでは同率も逆転も起きません。一般結合全体で $b_{\mathrm{sup}}=b_{\ast}$ が成り立つか、最小値を与える形が一意かは未解決です。
 
 ## 証明の読み方
 

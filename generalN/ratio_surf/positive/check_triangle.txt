@@ -1,0 +1,4 @@
+b = 113/500
+PASS integer powers at all endpoints and integer sum caps
+pivots 49 table rows 286 direct I rows 1228 gradient pairs 41752 suffix tests 887172
+PASS sampled direct cell sums and all integer scalar suffix checks

@@ -6,7 +6,7 @@
 
 ## Coupling and the strong-dephasing coefficient
 
-[Overview and sign convention](../README.md#how-the-coupling-changes-the-sign) · [Run 20 checks](../README.md#check-the-coupling-results-from-a-clone)
+[Overview and sign convention](../README.md#how-the-coupling-changes-the-sign) · [Run the coupling checks](../README.md#check-the-coupling-results-from-a-clone)
 
 | Question | Where to start |
 |---|---|
@@ -14,9 +14,25 @@
 | How does the first negative size diverge? | [Initial numerical study](claude_beta_star/README.md), [all-sizes positivity proof](../ja/generalN/beta_positivity/proof.md), [checks](beta_positivity/README.md) and [review](claude_beta_positivity_review/README.md) |
 | What remains when the leading term vanishes? | [Zeta corrections](research_zeta_asymptotics/FINAL_REPORT.md), [revised chapter 05](ratio_threshold/review/05_revised.md) and [finite-size data](research_zeta_asymptotics/results/comparison.csv) |
 | What if the coupling is not a power law? | [First counterexamples](general_coupling/README.md), [refined estimates](ratio_threshold/README.md), [repeated sign changes as size varies](ratio_next/upper/extra.md) and [the breakpoint family](ratio_break/README.md) |
-| How tight are the bounds today? | [Latest bounds](ratio_wave/README.md), [continuum minimizers](ratio_wave/global.md) and [calculation records](ratio_wave/verification.txt) |
+| Can adding breakpoints lower the threshold? | [Continuum minimizers](ratio_wave/global.md), [local comparison](ratio_surf/local/README.md) and [numerical searches](ratio_surf/middle/README.md) |
+| Can a finite chain reach zero first? | [Equality of the thresholds](ratio_crest/upper/cutoff.md) and [finite-size corrections](ratio_crest/upper/critical.md) |
+| What bounds hold for all admissible couplings? | [Latest results](ratio_peak/README.md), [positivity at 0.228](ratio_peak/positive/README.md), [lower bound](ratio_peak/slope/README.md), [upper bound](ratio_peak/upper/README.md) and [verification records](ratio_peak/verification.txt) |
+| Could a different profile tie or beat the one-breakpoint candidate? | [Sensitivity on the full interval](ratio_crest/sensitivity/README.md) and [necessary conditions for competing profiles](ratio_peak/global/amplitude.md) |
 
-The new technical reports are mostly in Japanese. The earlier numerical estimate 0.2298033 exceeds the certified root. The revised chapter 05 corrects the exit-term estimate used to justify convergence of the finite-size zeros.
+The recent technical reports are mostly in Japanese. For power laws, the earlier numerical estimate 0.2298033 exceeds the certified root. The revised chapter 05 corrects the exit-term estimate used to justify convergence of the finite-size zeros.
+
+### Which limit sets the threshold?
+
+Under the adjacent-ratio condition, the first zero of the continuum minimum sets the threshold for all chain lengths. **Every finite chain with $N\ge3$ still has a strictly positive coefficient at the threshold.** The [computer-assisted bounds](ratio_peak/README.md) give
+
+$$
+\begin{aligned}
+0.228004147192143559 &< b_{\mathrm{sup}}=b_\infty \\
+&\le b_{\ast}<0.22963485289499073204934400884 .
+\end{aligned}
+$$
+
+Here $b_{\ast}$ is the minimum critical exponent for a power law that becomes constant at a single breakpoint in $[0.666179,0.666216]$. The [local result](ratio_peak/global/amplitude.md) rules out nearby competitors. Whether $b_{\mathrm{sup}}=b_{\ast}$ and whether the minimizing profile is unique remain open.
 
 ## How to read the proof
 

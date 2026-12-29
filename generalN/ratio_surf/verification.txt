@@ -1,0 +1,377 @@
+=== positive/rows.txt ===
+b K pivot 1000*u 1000*c ceil(10^6*upper)
+113/500 8192 1000 755 561 -2988
+113/500 8192 1000 770 566 -2900
+113/500 8192 1000 785 570 -2230
+113/500 8192 1000 800 574 -2290
+113/500 8192 1000 805 576 -3418
+113/500 8192 1000 810 577 -3175
+113/500 8192 1000 815 578 -2994
+113/500 8192 1000 820 579 -2874
+113/500 8192 1000 825 580 -2812
+113/500 8192 1000 830 581 -2807
+113/500 8192 1000 835 582 -2855
+113/500 8192 1000 840 583 -2956
+113/500 8192 1000 845 584 -3107
+113/500 8192 1000 850 585 -3307
+113/500 8192 1000 860 586 -2353
+113/500 8192 1000 865 587 -2685
+113/500 8192 1000 870 588 -3060
+113/500 8192 1000 880 589 -2418
+113/500 8192 1000 885 590 -2907
+113/500 8192 1000 895 591 -2471
+113/500 8192 1000 900 592 -3064
+113/500 8192 1000 910 593 -2814
+113/500 8192 1000 920 594 -2676
+113/500 8192 1000 940 596 -2706
+113/500 8192 1000 960 598 -3102
+113/500 8192 1000 1000 601 -3240
+PASS rows for n >= 65536 with Y = 17/32
+
+=== positive/results.txt ===
+python -B generalN/ratio_surf/positive/triangle.py
+b 113/500 grid 4096 gamma 8/25 entries 286
+range / 1e6 543336 607931
+PASS all suffix bounds
+python -B generalN/ratio_surf/positive/verify.py
+b 113/500 n >= 16777216 boxes 452 empty 7 smallest conditional floor/1e6 1047
+PASS H > 1/1000
+python -B generalN/ratio_threshold/finite/row.py
+b=23/100 c=31/50 L=60..511 all suffixes < 0. L>=512 last quarter negative, earlier suffix means (normalizing by L) < -9612/10^6. Row inequality for n>=128.
+b=9/40 c=123/200 L=60..511 all suffixes < 0. L>=512 last quarter negative, earlier suffix means (normalizing by L) < -6307/10^6. Row inequality for n>=128.
+b=11/50 c=61/100 L=60..511 all suffixes < 0. L>=512 last quarter negative, earlier suffix means (normalizing by L) < -2902/10^6. Row inequality for n>=128.
+b=23/100 c=613/1000 L>=2048 last quarter negative, earlier suffix means (normalizing by L) < -1712/10^6. Row inequality for n>=8192.
+b=9/40 c=61/100 L>=2048 last quarter negative, earlier suffix means (normalizing by L) < -1257/10^6. Row inequality for n>=8192.
+b=11/50 c=607/1000 L>=2048 last quarter negative, earlier suffix means (normalizing by L) < -705/10^6. Row inequality for n>=8192.
+python -B generalN/ratio_threshold/finite/finite.py
+b=23/100 n=2..384 H > 2287/10^6 (minimal bound at n=127)
+b=23/100 c=31/50 n=384..768 H > 111810/10^6 (minimal bound at z cell 166/256, mesh=512)
+b=23/100 c=31/50 n=768..3072 H > 96165/10^6 (minimal bound at z cell 202/256, mesh=512)
+b=23/100 c=31/50 n=3072..8192 H > 99595/10^6 (minimal bound at z cell 220/256, mesh=512)
+b=23/100 c=613/1000 n=8192..16384 H > 68824/10^6 (minimal bound at z cell 229/256, mesh=512)
+b=23/100 c=613/1000 n=16384..32768 H > 7308/10^6 (minimal bound at z cell 472/512, mesh=1024)
+b=9/40 c=61/100 n=32768..131072 H > 1904/10^6 (minimal bound at z cell 479/512, mesh=1024)
+b=111/500 c=61/100 n=131072..393216 H > 1054/10^6 (minimal bound at z cell 482/512, mesh=1024)
+b=221/1000 c=61/100 n=393216..589824 H > 3430/10^6 (minimal bound at z cell 483/512, mesh=1024)
+b=11/50 c=607/1000 n=589824..1048576 H > 1550/10^6 (minimal bound at z cell 606/640, mesh=1280)
+python -B generalN/ratio_break/finite/verify.py
+b 23/100 n 32768 .. 1048576 boxes 100 empty 3 smallest conditional floor/1e6 1542
+PASS H > 1/1000
+b 23/100 n 1048576 .. 16777216 boxes 342 empty 4 smallest conditional floor/1e6 1026
+PASS H > 1/1000
+python -B generalN/ratio_break/finite/crosscheck.py
+n 32768 .. 1048576
+closed coverage 500500/500500 ordered unit boxes
+minimum base kernel integer slack 346216
+independent direct band integrals 1568259 entries, 1291091 positive
+total 100 empty 3 gain active 97
+minimum dual integer slack 34212028
+minimum conditional bound 0.001542602068022265 (531, 562, 750, 812)
+n 1048576 .. 16777216
+closed coverage 500500/500500 ordered unit boxes
+minimum base kernel integer slack 2566165
+independent direct band integrals 1568259 entries, 1291091 positive
+total 342 empty 4 gain active 338
+minimum dual integer slack 39395587
+minimum conditional bound 0.0010262279395502477 (632, 640, 741, 765)
+PASS
+
+=== positive/check_triangle.txt ===
+b = 113/500
+PASS integer powers at all endpoints and integer sum caps
+pivots 49 table rows 286 direct I rows 1228 gradient pairs 41752 suffix tests 887172
+PASS sampled direct cell sums and all integer scalar suffix checks
+
+=== positive/check_bonus.txt ===
+b = 113/500
+checked coarse powers 1024 distance bands 768
+boxes 452 coeff sets before tail check 441
+bands across boxes 338688 positive supports 271578
+minimum curvature margin 0.3233137178012723
+PASS short-range coefficient audit
+
+=== positive/crosscheck.txt ===
+b = 113/500
+closed coverage 500500/500500 ordered unit boxes
+minimum base kernel integer slack 9060244
+independent direct band integrals 1194864 entries, 1082099 positive
+checked monotone window 14336 cells
+checked 1024 grid powers and first-cell mesh
+first cell refined 441 matrix correction 444
+cut ratios 462396 entries
+total 452 empty 7 triangle active 321 gain active 445 switch active 434 old tail criterion met 445
+minimum dual integer slack 102914116
+minimum conditional bound 0.00104750607013487 (843, 851, 929, 953)
+PASS
+
+=== positive/rows_plus.txt ===
+b K pivot 1000*u 1000*c ceil(10^6*upper)
+31/137 8192 1000 755 561 -2725
+31/137 8192 1000 770 566 -2649
+31/137 8192 1000 785 570 -1990
+31/137 8192 1000 800 574 -2059
+31/137 8192 1000 805 576 -3188
+31/137 8192 1000 810 577 -2947
+31/137 8192 1000 815 578 -2769
+31/137 8192 1000 820 579 -2651
+31/137 8192 1000 825 580 -2591
+31/137 8192 1000 830 581 -2588
+31/137 8192 1000 835 582 -2638
+31/137 8192 1000 840 583 -2741
+31/137 8192 1000 845 584 -2893
+31/137 8192 1000 850 585 -3094
+31/137 8192 1000 860 586 -2144
+31/137 8192 1000 865 587 -2477
+31/137 8192 1000 870 588 -2852
+31/137 8192 1000 880 589 -2213
+31/137 8192 1000 885 590 -2704
+31/137 8192 1000 895 591 -2269
+31/137 8192 1000 900 592 -2863
+31/137 8192 1000 910 593 -2614
+31/137 8192 1000 920 594 -2477
+31/137 8192 1000 940 596 -2508
+31/137 8192 1000 960 598 -2906
+31/137 8192 1000 1000 601 -3043
+PASS rows for n >= 65536 with Y = 17/32
+
+=== positive/results_plus.txt ===
+python -B generalN/ratio_surf/positive/triangle.py --plus
+b 31/137 grid 4096 gamma 8/25 entries 286
+range / 1e6 543421 608063
+PASS all suffix bounds
+python -B generalN/ratio_surf/positive/verify.py --plus
+b 31/137 n >= 16777216 boxes 1046 empty 7 smallest conditional floor/1e6 1064
+PASS H > 1/1000
+
+=== positive/check_triangle_plus.txt ===
+b = 31/137
+PASS integer powers at all endpoints and integer sum caps
+pivots 49 table rows 286 direct I rows 1228 gradient pairs 41752 suffix tests 887172
+PASS sampled direct cell sums and all integer scalar suffix checks
+
+=== positive/check_bonus_plus.txt ===
+b = 31/137
+checked coarse powers 1024 distance bands 768
+boxes 1046 coeff sets before tail check 1035
+bands across boxes 794880 positive supports 646859
+minimum curvature margin 0.3238868955939564
+PASS short-range coefficient audit
+
+=== positive/crosscheck_plus.txt ===
+b = 31/137
+closed coverage 500500/500500 ordered unit boxes
+minimum base kernel integer slack 5856041
+independent direct band integrals 1194864 entries, 1082099 positive
+checked monotone window 14336 cells
+checked 1024 grid powers and first-cell mesh
+first cell refined 1035 matrix correction 1038
+cut ratios 1070058 entries
+total 1046 empty 7 triangle active 854 gain active 1039 switch active 1024 old tail criterion met 1039
+minimum dual integer slack 102088165
+minimum conditional bound 0.001064763747984186 (609, 617, 875, 906)
+PASS
+
+=== local/results.txt ===
+python -B generalN/ratio_surf/local/verify.py --saved
+quadrature errors [2.002918822e-9 +/- 4.31e-19] [1.304021541e-8 +/- 2.65e-18] [0.000575685601 +/- 1.58e-13] [1.304021539e-8 +/- 4.14e-18]
+V2 [+/- 1.26e-16]
+V1 [+/- 5.36e-9]
+D2 [+/- 1.56e-16]
+D1 [+/- 1.15e-8]
+O2 [+/- 4.12e-16]
+O1 [+/- 2.45e-8]
+B [-0.25304634 +/- 1.93e-9]
+T [-0.2002264 +/- 4.98e-8]
+E [-2.5923570 +/- 7.62e-8]
+Q [-2.301826 +/- 1.66e-7]
+mass [-0.8982313 +/- 1.95e-8]
+H [-0.743804 +/- 3.55e-7]
+energy errors v,w,o [0.000141421366 +/- 4.86e-13] [0.000424264097 +/- 7.51e-15] [0.00183847776 +/- 2.88e-12]
+endpoint errors [0.000263506826 +/- 4.81e-13] [0.00142986563 +/- 3.43e-12] [0.0078068293 +/- 4.11e-11]
+variational error [0.189123943 +/- 1.83e-10]
+H_tt-2H_t lower [-0.9359282983080 +/- 4.47e-14] upper [-0.5516797016920 +/- 4.47e-14]
+S' lower at optimum [1.1744711563 +/- 1.41e-11]
+PASS S' > 1.12 at the optimal single switch in J
+python -B generalN/ratio_surf/local/check.py
+PASS 330 direct midpoint sums and interval reflection bounds overlap
+
+=== upper/first.txt ===
+quadrature inner [1.623897669e-24 +/- 8.17e-35]
+quadrature D^2 [6.659508005e-26 +/- 4.07e-36]
+quadrature H [1.313377708e-21 +/- 1.98e-31]
+quadrature I [6.659508005e-26 +/- 4.07e-36]
+quadrature lambda D [3.329754003e-27 +/- 2.97e-37]
+quadrature adjoint inner [1.558354363e-9 +/- 2.79e-19]
+quadrature adjoint norm squared [4.019386120e-14 +/- 1.34e-24]
+nodes 2781 1401
+D2 [3.08356561474783097889961e-30 +/- 4.06e-54]
+B [0.924831532593808341144191 +/- 4.66e-25]
+T [0.184967639330690705733438 +/- 2.19e-25]
+E [1.66301617656749243268333 +/- 8.37e-25]
+W [2.77281489904275242917775 +/- 3.89e-25]
+I [1.09895134267849643430885 +/- 3.24e-24]
+X2 [12.2758735331112587399632 +/- 4.71e-23]
+lambda D [-1.47330832534216464519762e-16 +/- 1.47e-41]
+trial [1.440042285345561270e-12 +/- 2.23e-31]
+endpoint correction [-1.44131968219e-12 +/- 1.70e-24]
+residual norm [2.588495384691230e-13 +/- 4.59e-29]
+corrected midpoint arithmetic [-1.13006601e-15 +/- 3.60e-24]
+adjoint square sum [8.83363298204757e-16 +/- 4.68e-31]
+adjoint residual norm [2.927433155820210e-7 +/- 3.53e-23]
+variational error [6.288123578941038e-20 +/- 3.14e-36]
+H interval [-1.130149894835156738031337191e-15 +/- 1.85e-43] [-1.129982130266470610171738960e-15 +/- 4.50e-43]
+continuous branch at u [0.2296348528949907319959921502 +/- 3.28e-29] [0.2296348528949907321021141108 +/- 8.24e-30]
+continuous minimum on J [0.2296348528949907319956171501 +/- 2.79e-29] [0.2296348528949907321021141109 +/- 3.27e-30]
+finite error for 2^ 2304 [2.4082772686576e-23 +/- 4.81e-37]
+PASS primary enclosure and transfer
+
+=== upper/residual.txt ===
+b 11481742644749537/50000000000000000 u 2664789167/4000000000
+I [1.09895134267849643430885 +/- 4.24e-24]
+S [8.83363298204757e-16 +/- 4.67e-31]
+
+=== upper/location.txt ===
+H_t, H_bt upper bounds (display only) 203.5906500515168 21451.41005375547
+PASS |H_bu| < 7800
+PASS 0.666197291657 < u_* < 0.666197291856
+PASS H difference > 4.9e-21 at both previous endpoints
+PASS 0 <= beta(u)-beta(u_*) < 6.75e-23
+
+=== upper/results.txt ===
+quadrature inner [1.623897669e-24 +/- 8.17e-35]
+quadrature D^2 [6.659508005e-26 +/- 4.07e-36]
+quadrature H [1.313377708e-21 +/- 1.98e-31]
+quadrature I [6.659508005e-26 +/- 4.07e-36]
+quadrature lambda D [3.329754003e-27 +/- 2.97e-37]
+quadrature adjoint inner [1.558354363e-9 +/- 2.79e-19]
+quadrature adjoint norm squared [4.019386120e-14 +/- 1.34e-24]
+nodes 2781 1401
+D2 [3.08356561474783097889961e-30 +/- 4.06e-54]
+B [0.924831532593808341144191 +/- 4.66e-25]
+T [0.184967639330690705733438 +/- 2.19e-25]
+E [1.66301617656749243268333 +/- 8.37e-25]
+W [2.77281489904275242917775 +/- 3.89e-25]
+I [1.09895134267849643430885 +/- 3.24e-24]
+X2 [12.2758735331112587399632 +/- 4.71e-23]
+lambda D [-1.47330832534216464519762e-16 +/- 1.47e-41]
+trial [1.440042285345561270e-12 +/- 2.23e-31]
+endpoint correction [-1.44131968219e-12 +/- 1.70e-24]
+residual norm [2.588495384691230e-13 +/- 4.59e-29]
+corrected midpoint arithmetic [-1.13006601e-15 +/- 3.60e-24]
+adjoint square sum [8.83363298204757e-16 +/- 4.68e-31]
+adjoint residual norm [2.927433155820210e-7 +/- 3.53e-23]
+variational error [6.288123578941038e-20 +/- 3.14e-36]
+H interval [-1.130149894835156738031337191e-15 +/- 1.85e-43] [-1.129982130266470610171738960e-15 +/- 4.50e-43]
+adjoint square sum [8.83363298204757e-16 +/- 4.68e-31]
+offset target 11481742647249537/50000000000000000
+offset quadrature inner [1.207720617e-20 +/- 1.85e-30]
+offset quadrature D^2 [2.590239222e-20 +/- 4.23e-30]
+offset quadrature H [7.172134316e-18 +/- 2.29e-28]
+offset quadrature I [2.590239222e-20 +/- 4.23e-30]
+offset quadrature lambda D [1.295119611e-21 +/- 2.12e-31]
+offset D2 [5.54232511046160945e-19 +/- 1.06e-37]
+offset B [0.924831532724714840 +/- 2.00e-19]
+offset T [0.184967639325010448 +/- 1.65e-19]
+offset E [1.66301617699559778 +/- 2.81e-18]
+offset W [2.77281108526531999 +/- 2.64e-18]
+offset I [1.09895134288100343 +/- 3.17e-18]
+offset X2 [12.2758611811615482 +/- 2.41e-17]
+offset lambda D [3.86665166504863884e-12 +/- 4.45e-30]
+offset residual norm [7.617299463981462e-10 +/- 4.86e-26]
+offset adjoint residual norm [1.304935136317007e-6 +/- 1.22e-22]
+offset variational error [8.255382344166753e-16 +/- 2.03e-33]
+offset H interval [-7.106749283187428009147052049e-9 +/- 8.01e-38] [-7.106747342095809378617613078e-9 +/- 4.24e-37]
+slope [142.1348514386214674232178368 +/- 3.26e-26] [142.1350358644027664922759868 +/- 2.05e-26]
+root [0.2296348528949907320487488508 +/- 6.14e-30] [0.2296348528949907320499395515 +/- 5.00e-29]
+minimum on J [0.2296348528949907320486813508 +/- 5.16e-30] [0.2296348528949907320499395515 +/- 4.90e-29]
+transfer at 2^2304 [2.408277268658e-23 +/- 4.49e-36]
+finite lower and upper at b=[0.229634852894990732048680 +/- 1e-29] m>=2^2304 [9.768022906175821552713141645e-21 +/- 4.51e-49] [1.790471857491275923154849634e-19 +/- 8.51e-48]
+finite lower and upper at b=[0.229634852894990732049940 +/- 1e-29] m>=2^2304 [-1.693218899744041972811102106e-19 +/- 8.48e-48] [-4.295937210292358421390207533e-23 +/- 3.80e-51]
+finite lower and upper at b=[0.229634852894990732050180 +/- 3e-29] m>=2^2048 [-2.365639325314243767007562142e-19 +/- 2.92e-47] [-1.025689767808560304286416116e-21 +/- 2.74e-49]
+PASS branch and finite signs
+
+=== upper/check.txt ===
+PASS 33 multipliers, 33 reflected J and 198 folded row checks
+nodes 2781 1401
+D2 [3.08356561474783097889961e-30 +/- 4.06e-54]
+B [0.924831532593808341144191 +/- 4.66e-25]
+T [0.184967639330690705733438 +/- 2.19e-25]
+E [1.66301617656749243268333 +/- 8.37e-25]
+W [2.77281489904275242917775 +/- 3.89e-25]
+I [1.09895134267849643430885 +/- 3.24e-24]
+X2 [12.2758735331112587399632 +/- 4.71e-23]
+lambda D [-1.47330832534216464519762e-16 +/- 1.47e-41]
+PASS B, T, I, X2 by power sums and piecewise primitives at 8343 outer points
+
+=== middle/results.txt ===
+vertices 4096
+switches 0 111111111111 gap 0.023557829770385563
+switches 1 111111110000 gap 0.0
+switches 2 111111110001 gap 0.008348440452210504
+switches 3 111111101000 gap 0.005605613745704785
+switches 4 111111110101 gap 0.014127148615706187
+switches 5 111111101010 gap 0.013673056390058669
+switches 6 111111010101 gap 0.02798916025168907
+switches 7 111110101010 gap 0.04167624496450628
+switches 8 111101010101 gap 0.08058501659803197
+switches 9 111010101010 gap 0.12897411730179464
+switches 10 110101010101 gap 0.23212886345217476
+switches 11 101010101010 gap 0.3873426422758328
+switches 12 010101010101 gap 0.7800636964389702
+cells 12 power 0 starts 282 longest 4 final ['111111110000'] ref -0.0018691005871316335 signed min 0.002216641699346411 FD 2.3008250860101498e-10
+forced 22 gap 0.005605613745704785 i 7 111111101000
+cells 24 power 0 starts 190 longest 5 final ['111111111111111100000000'] ref -0.00013028494203726204 signed min 0.0006299904955417412 FD 1.6644741140936503e-10
+forced 46 gap 0.0013605746286662335 i 15 111111111111111010000000
+cells 36 power 0 starts 98 longest 5 final ['111111111111111111111111000000000000'] ref -0.0001020589281068851 signed min 0.00028686652853180365 FD 2.7093150422805024e-11
+forced 70 gap 0.0005999411186408121 i 23 111111111111111111111110100000000000
+cells 12 power 2 starts 282 longest 3 final ['111111110000'] ref -0.0007631421065409617 signed min 0.0009722857240101983 FD 8.945361118506412e-11
+forced 22 gap 0.002173347516617627 i 8 111111110100
+cells 24 power 2 starts 190 longest 3 final ['111111111111111100000000'] ref -5.313951470924317e-05 signed min 0.0002593273484104054 FD 5.49172374242346e-11
+forced 46 gap 0.000554804137066228 i 15 111111111111111010000000
+cells 36 power 2 starts 98 longest 3 final ['111111111111111111111111000000000000'] ref -4.162593072054721e-05 signed min 0.00011824631276817882 FD 1.7350121339632096e-11
+forced 70 gap 0.0002446012392505865 i 23 111111111111111111111110100000000000
+
+=== middle/refine.txt ===
+forced-8-7 0.005599886274 0.005598340643 0.005598140482 0.005598041368
+forced-8-8 0.005758019772 0.005755023114 0.005754137664 0.005754020112
+forced-16-15 0.001360095741 0.001359944627 0.00136013278 0.001360113258
+forced-16-16 0.001697099482 0.001695201319 0.001694729135 0.001694605788
+forced-24-23 0.0006003464172 0.0005994908452 0.0006000945816 0.0005999049426
+forced-24-24 0.0007997498243 0.0007973600037 0.0007965707119 0.0007967256827
+swap-0.05 0.002039792438 0.002039014915 0.002039279596 0.002039269892
+swap-0.01 8.220879567e-05 7.981620561e-05 7.966767894e-05 7.956413855e-05
+swap-0.005 1.985682656e-05 1.957668823e-05 1.986254881e-05 1.982936152e-05
+swap-0.001 5.821933984e-07 9.70477336e-07 7.908304292e-07 7.554206721e-07
+swap-0.0005 1.922726723e-07 2.260588934e-07 2.007787703e-07 1.866289986e-07
+swap-0.0001 7.257929258e-10 6.292434906e-09 6.085077886e-09 7.469223823e-09
+swap-5e-05 1.022128215e-09 2.799079524e-09 1.236520553e-09 1.420993059e-09
+swap-1e-05 2.949029909e-11 2.787475806e-11 -4.368480855e-10 6.653547158e-11
+five 0.2495836652 0.249582845 0.2495832216 0.2495832799
+seven 0.6733166528 0.6733094733 0.6733089636 0.6733089165
+eleven 0.3770062733 0.3770063465 0.3770075836 0.3770078118
+
+=== middle/split.txt ===
+width 0.01
+8 0.00011272136879292294 7.95626195729815e-05 0.795626195729815
+12 7.31760189786046e-05 7.957282120996112e-05 0.7957282120996112
+16 5.415461801372423e-05 7.95780339533092e-05 0.795780339533092
+width 0.001
+8 0.00011409031763776056 7.925916578610526e-07 0.7925916578610526
+12 7.373382743802726e-05 7.924764356959102e-07 0.7924764356959102
+16 5.442890343299034e-05 7.924708744777575e-07 0.7924708744777575
+width 0.0001
+8 0.0001142907227541512 7.928672274282178e-09 0.7928672274282178
+12 7.379802590312678e-05 7.925482381487825e-09 0.7925482381487825
+16 5.4461055833288086e-05 7.924039313600417e-09 0.7924039313600417
+width 1e-05
+8 0.00011427996729629353 7.931644230296797e-11 0.7931644230296796
+12 7.380850219229629e-05 7.927658529638393e-11 0.7927658529638392
+16 5.446419527721513e-05 7.926048706252686e-11 0.7926048706252685
+
+=== middle/audit.txt ===
+12 free 564 forced 44 minimum H increment 0.005605613745704785
+24 free 380 forced 92 minimum H increment 0.0013605746286662335
+36 free 196 forced 140 minimum H increment 0.0005999411186408121
+PASS numerical record checks
+500 pulse placements max absolute mass difference 5.551115123125783e-17
+PASS links

@@ -1,0 +1,236 @@
+cap python -B generalN/ratio_crest/caprow/rowref.py
+b K pivot 1000*u 1000*c ceil(10^6*upper)
+
+23/100 8192 1000 755 565 -4543
+
+23/100 8192 1000 770 570 -4641
+
+23/100 8192 1000 785 574 -4200
+
+23/100 8192 1000 800 578 -4416
+
+23/100 8192 1000 805 580 -5500
+
+23/100 8192 1000 810 581 -5330
+
+23/100 8192 1000 815 582 -5215
+
+23/100 8192 1000 820 583 -5154
+
+23/100 8192 1000 825 584 -5145
+
+23/100 8192 1000 830 585 -5187
+
+23/100 8192 1000 835 586 -5278
+
+23/100 8192 1000 840 587 -5417
+
+23/100 8192 1000 845 588 -5600
+
+23/100 8192 1000 850 589 -5828
+
+23/100 8192 1000 860 590 -5027
+
+23/100 8192 1000 865 591 -5375
+
+23/100 8192 1000 870 592 -5761
+
+23/100 8192 1000 880 593 -5237
+
+23/100 8192 1000 885 594 -5729
+
+23/100 8192 1000 895 595 -5388
+
+23/100 8192 1000 900 596 -5976
+
+23/100 8192 1000 910 597 -5802
+
+23/100 8192 1000 920 598 -5727
+
+23/100 8192 1000 940 600 -5853
+
+23/100 8192 1000 960 602 -6311
+
+23/100 8192 1000 1000 605 -6558
+
+PASS rows for n >= 65536 with Y = 17/32
+
+cap python -B generalN/ratio_crest/caprow/triangle.py
+b 23/100 grid 4096 gamma 8/25 entries 286
+
+range / 1e6 544389 610584
+
+PASS all suffix bounds
+
+cap python -B generalN/ratio_crest/caprow/check_triangle.py
+b = 23/100
+
+PASS integer powers at all endpoints and integer sum caps
+
+pivots 49 table rows 286 direct I rows 1228 gradient pairs 41752 suffix tests 887172
+
+PASS sampled direct cell sums and all integer scalar suffix checks
+
+cap python -B generalN/ratio_crest/cap/verify.py
+cap 180 b 23/100 n >= 16777216 boxes 215 empty 9 smallest conditional floor/1e6 1219
+
+PASS H > 1/1000
+
+cap python -B generalN/ratio_crest/cap/crosscheck.py
+b = 23/100
+
+closed coverage 500500/500500 ordered unit boxes
+
+minimum base kernel integer slack 6005105
+
+independent direct band integrals 1194864 entries, 1082099 positive
+
+checked monotone window 14336 cells
+
+checked 1024 grid powers and first-cell mesh
+
+first cell refined 200 matrix correction 205
+
+cut ratios 219945 entries
+
+total 215 empty 9 triangle active 73 gain active 206 switch active 184 old tail criterion met 206
+
+minimum dual integer slack 95676386
+
+minimum conditional bound 0.0012197853350695423 (546, 554, 812, 843)
+
+PASS
+
+cap python -B generalN/ratio_crest/cap/check_bonus.py
+b = 23/100
+
+checked coarse powers 1024 distance bands 768
+
+boxes 215 coeff sets before tail check 200
+
+bands across boxes 153600 positive supports 115572
+
+minimum curvature margin 0.3345715210076407
+
+PASS short-range coefficient audit
+
+constants python -B generalN/ratio_crest/upper/cutoff.py
+total coefficients 135962/5 113/5
+
+PASS tau >= 180, lower excess > 7962 h tau^2
+
+constants python -B generalN/ratio_crest/sensitivity/rate.py
+upper D/F^4 -0.1865388387096774
+
+upper short-distance cost 0.0005816007572279931
+
+PASS coefficient 4e-5 and all arithmetic comparisons in the endpoint estimates
+
+constants python -B generalN/ratio_crest/sensitivity/lower.py
+k 1.50071904163350939
+
+Z 2.14937526861478
+
+M 109.2815213659566384268
+
+J 2.105025375594092873896
+
+W0 9.134844891612815
+
+W1 10.56130250068190423407
+
+T0 1.408585701442683400181
+
+I0 1.109944422262891790168
+
+E0 1.161201998837488755596
+
+Qz 2.088559345844147558283
+
+Qd 26.73713334210044044434
+
+L 268.7530223696366959155
+
+beta exact 4214479/18561000
+
+beta 0.2270609880933139378266
+
+uniform margin at beta >= 0.000001938279626973472782078
+
+PASS
+
+finite python -B generalN/ratio_threshold/finite/row.py
+b=23/100 c=31/50 L=60..511 all suffixes < 0. L>=512 last quarter negative, earlier suffix means (normalizing by L) < -9612/10^6. Row inequality for n>=128.
+
+b=9/40 c=123/200 L=60..511 all suffixes < 0. L>=512 last quarter negative, earlier suffix means (normalizing by L) < -6307/10^6. Row inequality for n>=128.
+
+b=11/50 c=61/100 L=60..511 all suffixes < 0. L>=512 last quarter negative, earlier suffix means (normalizing by L) < -2902/10^6. Row inequality for n>=128.
+
+b=23/100 c=613/1000 L>=2048 last quarter negative, earlier suffix means (normalizing by L) < -1712/10^6. Row inequality for n>=8192.
+
+b=9/40 c=61/100 L>=2048 last quarter negative, earlier suffix means (normalizing by L) < -1257/10^6. Row inequality for n>=8192.
+
+b=11/50 c=607/1000 L>=2048 last quarter negative, earlier suffix means (normalizing by L) < -705/10^6. Row inequality for n>=8192.
+
+finite python -B generalN/ratio_threshold/finite/finite.py
+b=23/100 n=2..384 H > 2287/10^6 (minimal bound at n=127)
+
+b=23/100 c=31/50 n=384..768 H > 111810/10^6 (minimal bound at z cell 166/256, mesh=512)
+
+b=23/100 c=31/50 n=768..3072 H > 96165/10^6 (minimal bound at z cell 202/256, mesh=512)
+
+b=23/100 c=31/50 n=3072..8192 H > 99595/10^6 (minimal bound at z cell 220/256, mesh=512)
+
+b=23/100 c=613/1000 n=8192..16384 H > 68824/10^6 (minimal bound at z cell 229/256, mesh=512)
+
+b=23/100 c=613/1000 n=16384..32768 H > 7308/10^6 (minimal bound at z cell 472/512, mesh=1024)
+
+b=9/40 c=61/100 n=32768..131072 H > 1904/10^6 (minimal bound at z cell 479/512, mesh=1024)
+
+b=111/500 c=61/100 n=131072..393216 H > 1054/10^6 (minimal bound at z cell 482/512, mesh=1024)
+
+b=221/1000 c=61/100 n=393216..589824 H > 3430/10^6 (minimal bound at z cell 483/512, mesh=1024)
+
+b=11/50 c=607/1000 n=589824..1048576 H > 1550/10^6 (minimal bound at z cell 606/640, mesh=1280)
+
+finite python -B generalN/ratio_break/finite/verify.py
+b 23/100 n 32768 .. 1048576 boxes 100 empty 3 smallest conditional floor/1e6 1542
+
+PASS H > 1/1000
+
+b 23/100 n 1048576 .. 16777216 boxes 342 empty 4 smallest conditional floor/1e6 1026
+
+PASS H > 1/1000
+
+finite python -B generalN/ratio_break/finite/crosscheck.py
+n 32768 .. 1048576
+
+closed coverage 500500/500500 ordered unit boxes
+
+minimum base kernel integer slack 346216
+
+independent direct band integrals 1568259 entries, 1291091 positive
+
+total 100 empty 3 gain active 97
+
+minimum dual integer slack 34212028
+
+minimum conditional bound 0.001542602068022265 (531, 562, 750, 812)
+
+n 1048576 .. 16777216
+
+closed coverage 500500/500500 ordered unit boxes
+
+minimum base kernel integer slack 2566165
+
+independent direct band integrals 1568259 entries, 1291091 positive
+
+total 342 empty 4 gain active 338
+
+minimum dual integer slack 39395587
+
+minimum conditional bound 0.0010262279395502477 (632, 640, 741, 765)
+
+PASS
+
+PASS 13 programs. Upper certificate uses saved quadrature sums.

@@ -1,0 +1,11 @@
+python -B generalN/ratio_crest/caprow/triangle.py
+b 23/100 grid 4096 gamma 8/25 entries 286
+range / 1e6 544389 610584
+PASS all suffix bounds
+
+
+python -B generalN/ratio_crest/caprow/check_triangle.py
+b = 23/100
+PASS integer powers at all endpoints and integer sum caps
+pivots 49 table rows 286 direct I rows 1228 gradient pairs 41752 suffix tests 887172
+PASS sampled direct cell sums and all integer scalar suffix checks

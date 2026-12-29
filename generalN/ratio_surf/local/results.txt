@@ -1,0 +1,22 @@
+python -B generalN/ratio_surf/local/verify.py --saved
+quadrature errors [2.002918822e-9 +/- 4.31e-19] [1.304021541e-8 +/- 2.65e-18] [0.000575685601 +/- 1.58e-13] [1.304021539e-8 +/- 4.14e-18]
+V2 [+/- 1.26e-16]
+V1 [+/- 5.36e-9]
+D2 [+/- 1.56e-16]
+D1 [+/- 1.15e-8]
+O2 [+/- 4.12e-16]
+O1 [+/- 2.45e-8]
+B [-0.25304634 +/- 1.93e-9]
+T [-0.2002264 +/- 4.98e-8]
+E [-2.5923570 +/- 7.62e-8]
+Q [-2.301826 +/- 1.66e-7]
+mass [-0.8982313 +/- 1.95e-8]
+H [-0.743804 +/- 3.55e-7]
+energy errors v,w,o [0.000141421366 +/- 4.86e-13] [0.000424264097 +/- 7.51e-15] [0.00183847776 +/- 2.88e-12]
+endpoint errors [0.000263506826 +/- 4.81e-13] [0.00142986563 +/- 3.43e-12] [0.0078068293 +/- 4.11e-11]
+variational error [0.189123943 +/- 1.83e-10]
+H_tt-2H_t lower [-0.9359282983080 +/- 4.47e-14] upper [-0.5516797016920 +/- 4.47e-14]
+S' lower at optimum [1.1744711563 +/- 1.41e-11]
+PASS S' > 1.12 at the optimal single switch in J
+python -B generalN/ratio_surf/local/check.py
+PASS 330 direct midpoint sums and interval reflection bounds overlap

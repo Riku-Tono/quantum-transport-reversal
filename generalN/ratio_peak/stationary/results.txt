@@ -1,0 +1,4 @@
+b >= 227/1000 r <= 2^-26 cells 4096 max cell 3644 scaled margin >= 10620 / 10000
+b >= 57/250 r <= 2^-24 cells 4096 max cell 3634 scaled margin >= 13611 / 10000
+b >= 287/1250 r <= 2^-22 cells 4096 max cell 3614 scaled margin >= 14834 / 10000
+PASS

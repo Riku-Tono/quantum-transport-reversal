@@ -1,0 +1,43 @@
+python -B -X utf8 generalN\ratio_peak\positive\rowref.py
+b K pivot 1000*u 1000*c ceil(10^6*upper)
+57/250 8192 1000 755 562 -2480
+57/250 8192 1000 770 567 -2482
+57/250 8192 1000 785 571 -1906
+57/250 8192 1000 800 575 -2035
+57/250 8192 1000 805 577 -3159
+57/250 8192 1000 810 578 -2942
+57/250 8192 1000 815 579 -2786
+57/250 8192 1000 820 580 -2689
+57/250 8192 1000 825 581 -2647
+57/250 8192 1000 830 582 -2660
+57/250 8192 1000 835 583 -2725
+57/250 8192 1000 840 584 -2841
+57/250 8192 1000 845 585 -3005
+57/250 8192 1000 850 586 -3216
+57/250 8192 1000 860 587 -2312
+57/250 8192 1000 865 588 -2652
+57/250 8192 1000 870 589 -3032
+57/250 8192 1000 880 590 -2428
+57/250 8192 1000 885 591 -2920
+57/250 8192 1000 895 592 -2513
+57/250 8192 1000 900 593 -3106
+57/250 8192 1000 910 594 -2879
+57/250 8192 1000 920 595 -2759
+57/250 8192 1000 940 597 -2815
+57/250 8192 1000 960 599 -3226
+57/250 8192 1000 1000 602 -3381
+PASS rows for n >= 65536 with Y = 17/32
+python -B -X utf8 generalN\ratio_peak\positive\triangle.py
+b 57/250 grid 4096 gamma 8/25 entries 286
+range / 1e6 543675 609467
+PASS all suffix bounds
+python -B -X utf8 generalN\ratio_peak\positive\audit.py
+PASS endpoints and row lower 132347/250000
+PASS files 21 boxes 19887 empty 33 four pivots 18560 floor/1e8 100005
+python -B -X utf8 generalN\ratio_peak\positive\verify.py 0
+PASS 0 [0, 750] boxes 89 empty 33 floor/1e8 120522 tried 89 seconds 1.0
+python -B generalN/ratio_peak/positive/check_triangle.py
+b = 57/250
+PASS integer powers at all endpoints and integer sum caps
+pivots 49 table rows 286 direct I rows 1228 gradient pairs 41752 suffix tests 887172
+PASS sampled direct cell sums and all integer scalar suffix checks

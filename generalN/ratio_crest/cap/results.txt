@@ -1,0 +1,32 @@
+python -B generalN/ratio_crest/cap/verify.py --generate
+cap 180 b 23/100 n >= 16777216 boxes 215 empty 9 smallest conditional floor/1e6 1219
+PASS H > 1/1000
+
+
+python -B generalN/ratio_crest/cap/verify.py
+cap 180 b 23/100 n >= 16777216 boxes 215 empty 9 smallest conditional floor/1e6 1219
+PASS H > 1/1000
+
+
+python -B generalN/ratio_crest/cap/crosscheck.py
+b = 23/100
+closed coverage 500500/500500 ordered unit boxes
+minimum base kernel integer slack 6005105
+independent direct band integrals 1194864 entries, 1082099 positive
+checked monotone window 14336 cells
+checked 1024 grid powers and first-cell mesh
+first cell refined 200 matrix correction 205
+cut ratios 219945 entries
+total 215 empty 9 triangle active 73 gain active 206 switch active 184 old tail criterion met 206
+minimum dual integer slack 95676386
+minimum conditional bound 0.0012197853350695423 (546, 554, 812, 843)
+PASS
+
+
+python -B generalN/ratio_crest/cap/check_bonus.py
+b = 23/100
+checked coarse powers 1024 distance bands 768
+boxes 215 coeff sets before tail check 200
+bands across boxes 153600 positive supports 115572
+minimum curvature margin 0.3345715210076407
+PASS short-range coefficient audit

@@ -1,0 +1,27 @@
+python -B generalN/ratio_crest/positive/verify.py
+b 227/1000 n >= 16777216 boxes 1265 empty 8 smallest conditional floor/1e6 1001
+PASS H > 1/1000
+
+
+python -B generalN/ratio_crest/positive/crosscheck.py
+b = 227/1000
+closed coverage 500500/500500 ordered unit boxes
+minimum base kernel integer slack 8421120
+independent direct band integrals 1194864 entries, 1082099 positive
+checked monotone window 14336 cells
+checked 1024 grid powers and first-cell mesh
+first cell refined 1253 matrix correction 1256
+cut ratios 1294095 entries
+total 1265 empty 8 triangle active 938 gain active 1257 switch active 1242 old tail criterion met 1257
+minimum dual integer slack 102414341
+minimum conditional bound 0.0010016673754383886 (597, 599, 819, 827)
+PASS
+
+
+python -B generalN/ratio_crest/positive/check_bonus.py
+b = 227/1000
+checked coarse powers 1024 distance bands 768
+boxes 1265 coeff sets before tail check 1253
+bands across boxes 962304 positive supports 776351
+minimum curvature margin 0.3217729622077446
+PASS short-range coefficient audit

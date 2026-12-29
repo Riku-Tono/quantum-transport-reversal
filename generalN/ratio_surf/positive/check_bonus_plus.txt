@@ -1,0 +1,6 @@
+b = 31/137
+checked coarse powers 1024 distance bands 768
+boxes 1046 coeff sets before tail check 1035
+bands across boxes 794880 positive supports 646859
+minimum curvature margin 0.3238868955939564
+PASS short-range coefficient audit
